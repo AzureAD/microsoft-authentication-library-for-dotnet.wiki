@@ -35,9 +35,8 @@ catch (Exception ex)
 
 if (result != null)
 {
-    ResultText.Text = await GetHttpContentWithToken(graphAPIEndpoint, result.AccessToken);
-    DisplayBasicTokenInfo(result);
-    this.SignOutButton.Visibility = Visibility.Visible;
+    string accessToken = result.AccessToken;
+    // Use the token
 }
 
 ```
