@@ -15,8 +15,8 @@ The picture below shows in which case you want to use MSAL.NET: when you want th
 
 But you still need to use ADAL.NET if your application needs to sign-in users with Active Directory Federation Services ([ADFS](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services))
 
-Also, before choosing to use MSAL.NET you might also want to read:
-- [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
-- [Should I use the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-limitations)
+Also, before choosing to use MSAL.NET you might also want to read [Should I use the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-limitations), and in particular the restrictions as of today
+
+If you are already familiar with the V1 endpoint (and ADAL.NET), you might want to read [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
 
 > Note that MSAL is work in progress.
