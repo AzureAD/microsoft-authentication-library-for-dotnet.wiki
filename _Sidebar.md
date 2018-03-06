@@ -6,7 +6,7 @@
 - [Acquiring Tokens](Acquiring-Tokens)
 
 #### All Apps
-[AcquireTokenSilentAsync](AcquireTokenSilentAsync-using-a-cached-token)
+- [AcquireTokenSilentAsync](AcquireTokenSilentAsync-using-a-cached-token)
 
 #### Desktop/Mobile apps
 - [Acquiring a token interactively](Acquiring-tokens-interactively)
