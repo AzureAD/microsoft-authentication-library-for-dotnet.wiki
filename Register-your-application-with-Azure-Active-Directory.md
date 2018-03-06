@@ -7,12 +7,12 @@ Azure AD currently supports several kinds of applications, depending on type of 
 If you are not familiar with v2 application registration, you might want to follow the following tutorial: [Call the Microsoft Graph API from a Windows Desktop app](https://docs.microsoft.com/en-us/azure/active-directory/develop/guidedsetups/active-directory-windesktop). Reading the following article will also be valuable: [Type of Apps in the V2 endpoint](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-flows)
 
 
-The picture below shows in which case you want to use MSAL.NET: when you want the users of the application to sign-in with Azure AD (work and school accounts) or Microsoft (personal) accounts (MSA), or with Azure AD B2C. 
+The picture below shows in which case you want to use MSAL.NET: when you want the users of the application to sign-in with Azure AD (work and school accounts) or Microsoft (personal) accounts (MSA), or with [Azure AD B2C](aka.ms/aadb2c). 
 ![image](https://user-images.githubusercontent.com/13203188/37057063-1076865a-217e-11e8-862b-e2211642175d.png)
 
-But you cannot use MSAL.NET yet if your application needs to sign-in users with Active Directory Federation Services ([ADFS](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services))
+But you still need to use ADAL.NET if your application needs to sign-in users with Active Directory Federation Services ([ADFS](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services))
 
-Before choosing to use MSAL.NET you might also want to read:
+Also, before choosing to use MSAL.NET you might also want to read:
 - [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
 - [Should I use the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-limitations)
 
