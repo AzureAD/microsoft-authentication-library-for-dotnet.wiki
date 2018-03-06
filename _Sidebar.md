@@ -3,3 +3,4 @@
 - [Why use MSAL.NET?](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms)
 - [Register your app with AAD](Register-your-application-with-Azure-Active-Directory)
 - [Client Applications](Client-Applications)
+- [Acquiring Tokens](Acquiring-Tokens)
