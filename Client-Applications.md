@@ -10,8 +10,8 @@ It's immediately obvious that:
 - Both kind of applications can acquire a token silently (in case the token is already in the token cache)
 - Public client applications have many ways of acquiring a token. Most involve having UI, and this can be controlled by the application developer. 
     > There are two special public client application flows, which don't present a UI in a web control but these flows are not yet implemented in MSAL / the V2 endpoint. These are:
-	- Device Code Flow, which is for devices which are not capable of displaying a web page but are limited to displaying text
-	- Username / password flow (where no UI is presented)
+	> - Device Code Flow, which is for devices which are not capable of displaying a web page but are limited to displaying text
+	> - Username / password flow (where no UI is presented)
     
 - Confidential client applications, on the other hand, don't have methods to acquire tokens interactively. Instead, they support the following grants:
 	- Client credential, which is used when the service wants to call another service with no user - here it's important to understand that the client is the application. It's not a user
