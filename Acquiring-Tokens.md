@@ -1,0 +1,39 @@
+### Acquiring a token: this depends on the kind of application
+There are many ways of acquiring a token. They are detailed in the next topics. Some require user interactions through a web browser. Some don't require any user interactions. 
+In general the way to acquire a token is different depending on if the application is a public client application (Desktop / Mobile) or a confidential client application (Web App, Web API, daemon application like a windows service)
+
+#### MSAL.NET caches tokens
+For both Public client and confidential client applications, ADAL.NET maintains a token cache (or 2 caches in the case of confidential client applications), and applications should [try to get a token from the cache](AcquireTokenSilentAsync-using-a-cached-token) first.
+
+#### Public client application:
+- will often [acquire token interactively]Acquiring-tokens-interactively), having the user sign-in.
+  > Remember that this is not possible yet in .NET Core as .NET core does not provide UI capabilities and this is required for interactive authentication 
+ > the other non-interactive public client applications flows/grants are not yet supported in MSAL.NET / the V2 endpoint (these are integrated windows authentication on domain or AAD joint windows machines, username passwords, or device code, for apps running on devices which don't have a Web browser)
+
+#### Confidential client applications will rather:
+- Acquire token **for the application itself** [client credential](Client-credential-flows), and not for a user. This can be used for synching tools, or tools which process users in general, not a particular user. 
+- In the case of Web Apps or Web APIs **calling the Microsoft Graph in the name of the user** (and in the future another Web API in the name of the user), using the [On Behalf Of flow]() and still identifying the application itself with client credentials to acquire a token based on some User assertion (SAML for instance, or a JWT token). This can be used for applications which need to access resources of a particular user.
+- **For Web apps**, acquire tokens [by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) after letting the user sign-in through the authorization request URL. This is typically the mechanism used by an open id connect application, which lets the user sign-in using Open ID connect, but then wants to access Web APIs for this particular user.
+
+### AuthenticationResult properties in MSAL.NET 
+In all cases above, methods to acquire tokens return an ``AuthenticationResult`` (or in the case of the async methods a ``Task<AuthenticationResult>``.
+
+In MSAL.NET, AuthenticationResult exposes:
+- ``AccessToken`` for the Web API to access to. This is a string, usually a base64 encoded JWT but the client should never look inside the access token. The format isn't guaranteed to remain stable and it can be encrypted for the resource. People writing code depending on access token content on the client is one of the biggest sources of errors and client logic breaks 
+- ``IdToken`` for the user (this is a JWT)
+- ``ExpiresOn`` tells the date/time when the token expires
+- ``TenantId`` contains the tenant in which the user was found. Note that in the case of guest users (Azure AD B2B scenarios), the TenantId is the guest tenant, not the unique tenant
+When the token is delivered in the name of a user, ``AuthenticationResult`` also contains information about this user. For confidential client flows where tokens are requested with no user (for the application), this User information is null.
+- The ``Scopes`` for which the token was issued (See next paragraph)
+- The unique Id for the user.
+
+### IUser
+The information about the user is also simpler than in ADAL.NET:
+- The displayable id
+- The unique identifier (named Identifier)
+- The identity provider
+- And the name (given name)
+
+![image](https://user-images.githubusercontent.com/13203188/37058781-7a0914e8-2183-11e8-92cd-41d1ca94390c.png)
+
+
