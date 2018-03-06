@@ -1,0 +1,17 @@
+Before using MSAL.NET you will have to [register you applications](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-glossary#application-registration) with Azure AD. 
+
+Azure AD currently supports several kinds of applications, depending on type of users they target:
+- Azure AD v1 applications, let users sign-in with their work and school account use [ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki#documentation) and need to be registered in the Azure portal ([https://portal.azure.com](https://portal.azure.com/)). 
+- Azure AD v2 application let users sign-in with their work and school accounts or their personal accounts use [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet), which is a different library, currently in Preview.
+
+If you are not familiar with v2 application registration, you might want to follow the following tutorial: [Call the Microsoft Graph API from a Windows Desktop app](https://docs.microsoft.com/en-us/azure/active-directory/develop/guidedsetups/active-directory-windesktop). Reading the following article will also be valuable: [Type of Apps in the V2 endpoint](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-flows)
+
+
+The picture below shows in which case you want to use MSAL.NET: when you want the users of the application to sign-in with Azure AD (work and school accounts) or Microsoft (personal) accounts (MSA), or with Azure AD B2C. 
+But you cannot use MSAL.NET yet if your application needs to sign-in users with Active Directory Federation Services ([ADFS](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services))
+
+Before choosing to use MSAL.NET you might also want to read
+- [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
+- [Should I use the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-limitations)
+
+> Note that MSAL is work in progress.
