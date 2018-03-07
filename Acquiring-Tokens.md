@@ -12,7 +12,7 @@ For both Public client and confidential client applications, ADAL.NET maintains 
 
 #### Confidential client applications will rather:
 - Acquire token **for the application itself** [client credential](Client-credential-flows), and not for a user. This can be used for synching tools, or tools which process users in general, not a particular user. 
-- In the case of Web Apps or Web APIs **calling the Microsoft Graph in the name of the user** (and in the future another Web API in the name of the user), using the [On Behalf Of flow]() and still identifying the application itself with client credentials to acquire a token based on some User assertion (SAML for instance, or a JWT token). This can be used for applications which need to access resources of a particular user.
+- In the case of Web Apps or Web APIs **calling the Microsoft Graph in the name of the user** (and in the future another Web API in the name of the user), using the [On Behalf Of flow](on-behalf-of) and still identifying the application itself with client credentials to acquire a token based on some User assertion (SAML for instance, or a JWT token). This can be used for applications which need to access resources of a particular user.
 - **For Web apps**, acquire tokens [by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) after letting the user sign-in through the authorization request URL. This is typically the mechanism used by an open id connect application, which lets the user sign-in using Open ID connect, but then wants to access Web APIs for this particular user.
 
 ### AuthenticationResult properties in MSAL.NET 
