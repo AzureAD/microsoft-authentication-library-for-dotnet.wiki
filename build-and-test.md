@@ -14,7 +14,7 @@ you can then either build MSAL.Net in Visual Studio or from the command line:
 $ msbuild MSAL.sln /t:build /p:configuration=release 
 ```
 
-To run the unit tests:
+### To run the unit tests:
 ```
 vstest.console tests\Test.MSAL.NET.Unit\bin\release\net45\Test.MSAL.NET.Unit.dll
 ```
