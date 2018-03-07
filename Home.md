@@ -2,25 +2,25 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 
 ## Conceptual documentation
 ### Getting started with MSAL.NET
-- Supported application architectures, and platforms, and [Why use MSAL.NET?](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms)
-- Pre-requisite: you need to [Register your app with AAD](Register-your-application-with-Azure-Active-Directory)
-- Type of [Client Applications](Client-Applications) (public client applications and confidential client applications)
-- [Acquiring Tokens](Acquiring-Tokens) to access a protected API
+1. [Why use MSAL.NET?](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms)? for which application architectures?, and which platforms / target OS.
+1. Pre-requisite: you need to [Register your app](Register-your-application-with-Azure-Active-Directory) with Azure Active Directory
+1. Type of [Client Applications](Client-Applications): public client applications and confidential client applications
+1. [Acquiring Tokens](Acquiring-Tokens) to access a protected API
 
-### All the ways of acquiring tokens
-#### In any app Apps
+### Details on the ways to acquire tokens
+#### Acquring tokens from cache in any app
 - [AcquireTokenSilentAsync](AcquireTokenSilentAsync-using-a-cached-token) enables you to get a previously cached token
 
-#### In Desktop/Mobile apps (public client applications)
+#### Acquiring tokens in Desktop/Mobile apps (public client applications)
 - [Acquiring a token interactively](Acquiring-tokens-interactively)
 
-#### In Web Apps / Web APIs / daemon apps (confidential client applications)
-- [Acquiring a token for the app](Client-credential-flows) (for no user)
-- [Acquiring a token on behalf of a user](on-behalf-of) in services to services calls
-- [Acquiring a token by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) in Web Apps
+#### Acquiring tokens in Web Apps / Web APIs / daemon apps (confidential client applications)
+- Acquiring a token for the app (without a user) with [client credential flows](Client-credential-flows) 
+- Acquiring a token [on behalf of a user](on-behalf-of) in services to services calls
+- Acquiring a token for the signed-in user [by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) in Web Apps
 
-### Advanced topics
-- [Exceptions in MSAL](exceptions) in MSAL.Net
+### Advanced topics.
+- [Handling Exceptions in MSAL](exceptions) in MSAL.Net
 - How to customize the [Token cache serialization](token-cache-serialization)
 - How to enable diagnostics and [Logging](logging) in MSAL.NET apps
 
