@@ -1,0 +1,13 @@
+#### Client Credentials in MSAL.NET
+In MSAL client credentials are very similar to what they are in ADAL.NET, except that the Client Credentials are passed as a parameter of both ``ConfidentialClientApplication`` constructors:
+
+![image](https://user-images.githubusercontent.com/13203188/37081843-a3bf7886-21e2-11e8-8899-2b81f0bb48e3.png)
+
+Then, once the confidential client application is constructed, acquiring the token is a question of calling overrides of ``AcquireTokenForClientAsync``, passing the scope, and forcing or not a refresh of the token
+Focusing back, on the construction of a confidential client application, client credentials can be, like in ADAL.NET, either an application secret, or a Client Assertion certificate.
+
+![image](https://user-images.githubusercontent.com/13203188/37081859-b8589822-21e2-11e8-9e1b-d68768a128ff.png)
+
+The ``ClientAssertionCertificate`` class, passed as an argument to the ConfidentialClientApplication constructors is very similar to the ADAL.NET one, but this time the ClientAssertionCertificate is a Client Assertion like the application secret. Unsurprisingly, the ClientAssertionCertificate is instantiated passing a X509Certificate2 instance.
+
+![image](https://user-images.githubusercontent.com/13203188/37081953-048b0464-21e3-11e8-820b-4d49f28c6f8d.png)
