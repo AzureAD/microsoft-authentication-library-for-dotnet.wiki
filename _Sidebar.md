@@ -21,3 +21,6 @@
 - [Exceptions in MSAL](exceptions)
 - [Token cache serialization](token-cache-serialization)
 - [Logging](logging)
+
+#### FAQ
+- Troubleshooting [Xamarin.Android issues with MSAL](./Troubleshooting-Xamarin.Android-issues-with-MSAL)
