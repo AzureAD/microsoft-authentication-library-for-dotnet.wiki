@@ -2,7 +2,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 
 - [Conceptual documentation](#conceptual-documentation)
 - [Samples](#samples)
-- [FAS](#FAQ)
+- [FAQ](#FAQ)
 
 ## Conceptual documentation
 ### Getting started with MSAL.NET
