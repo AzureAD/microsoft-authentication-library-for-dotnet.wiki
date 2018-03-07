@@ -15,8 +15,8 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 - [Acquiring a token interactively](Acquiring-tokens-interactively)
 
 ##### Web Apps / Web APIs / daemon apps (confidential client applications)
-- [Acquiring a token for the app](Client-credential-flows)
-- [Acquiring a token on behalf of a user](on-behalf-of) Service to Services calls
+- [Acquiring a token for the app](Client-credential-flows) (for no user)
+- [Acquiring a token on behalf of a user](on-behalf-of) in services to services calls
 - [Acquiring a token by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) in Web Apps
 
 #### Advanced
