@@ -13,5 +13,5 @@
 
 #### Web Apps / Web APIs / daemon apps
 - [Acquiring a token for the app](Client-credential-flows)
-- [Acquiring a toke on behalf of a user](on-behalf-of)
-
+- [Acquiring a token on behalf of a user](on-behalf-of) Service to Services calls
+- [Acquiring a token by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) in Web Apps
