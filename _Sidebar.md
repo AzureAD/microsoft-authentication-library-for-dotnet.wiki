@@ -11,3 +11,6 @@
 #### Desktop/Mobile apps
 - [Acquiring a token interactively](Acquiring-tokens-interactively)
 
+#### Web Apps / Web APIs / daemon apps
+- [Acquiring a token for the app](Client-credential-flows)
+
