@@ -40,7 +40,10 @@ May 9th, 2017 | MSAL 1.1.0-preview | [Azure AD at Microsoft Build 2017](https://
 For previous, or intermediate releases, see [releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases). See also [Semantic versioning - API change management](Semantic-versioning.-API-change-management) to understand changes in MSAL.NET public API.
 
 ## Samples
-
+Sample | Description | Platform | Scenarios
+------ | ------ | ------ | ------  
+[azure-samples/active-directory-dotnet-desktop-msgraph-v2](https://github.com/azure-samples/active-directory-dotnet-desktop-msgraph-v2) | Sample showing how a windows Desktop .NET (WPF) application can get an access token using MSAL.NET and call the Microsoft Graph API or other APIs protected by Azure Active Directory v2 | Desktop (WPF) | Interactive
+[azure-samples/active-directory-dotnet-native-uwp-v2](https://github.com/azure-samples/active-directory-dotnet-native-uwp-v2) | A Windows Universal Platform client application using msal.net, accessing the Microsoft Graph for a user authenticating with Azure AD V2 endpoint | Desktop/Mobile (UWP) | Interactive
 
 ## FAQ
 - How MSAL.NET uses [Web browsers](MSAL.NET-uses-web-browser) for interactive authentication
