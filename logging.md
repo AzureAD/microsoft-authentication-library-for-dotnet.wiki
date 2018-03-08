@@ -1,4 +1,8 @@
-#### Logging in MSAL.NET
+## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
+By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to turn this on (See ``PiiLoggingEnabled`` below). By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements and in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
+
+
+## Logging in MSAL.NET
 In MSAL.NET, there is public class named ``Logger``. You will need to:
 - Set the logging level you expect
 - Set if you want to see PII information logged or not (by default it's not)
