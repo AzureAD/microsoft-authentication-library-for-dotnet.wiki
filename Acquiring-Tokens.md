@@ -3,7 +3,7 @@ There are many ways of acquiring a token. They are detailed in the next topics. 
 In general the way to acquire a token is different depending on if the application is a public client application (Desktop / Mobile) or a confidential client application (Web App, Web API, daemon application like a windows service)
 
 #### MSAL.NET caches tokens
-For both Public client and confidential client applications, MSAL.NET maintains a token cache (or 2 caches in the case of confidential client applications), and applications should [try to get a token from the cache](AcquireTokenSilentAsync-using-a-cached-token) first before any other means.
+For both Public client and confidential client applications, MSAL.NET maintains a token cache (or two caches in the case of confidential client applications), and applications should [try to get a token from the cache](AcquireTokenSilentAsync-using-a-cached-token) first before any other means. In the case of UWP, Xamarin iOS and Xamarin Android, the token cache serialization to an isolated storage is provided by MSAL.NET. In the case of .NET Desktop (.NET Framework and .NET Core) platforms, though, the application needs to customize the [token cache serialization](token-cache-serialization).
 
 #### Public client application:
 - will often [acquire token interactively]Acquiring-tokens-interactively), having the user sign-in.
