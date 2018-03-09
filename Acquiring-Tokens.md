@@ -6,7 +6,7 @@ In general the way to acquire a token is different depending on if the applicati
 For both Public client and confidential client applications, MSAL.NET maintains a token cache (or two caches in the case of confidential client applications), and applications should [try to get a token from the cache](AcquireTokenSilentAsync-using-a-cached-token) first before any other means. In the case of UWP, Xamarin iOS and Xamarin Android, the token cache serialization to an isolated storage is provided by MSAL.NET. In the case of .NET Desktop (.NET Framework and .NET Core) platforms, though, the application needs to customize the [token cache serialization](token-cache-serialization).
 
 #### Public client application:
-- will often [acquire token interactively]Acquiring-tokens-interactively), having the user sign-in.
+- will often [acquire token interactively](Acquiring-tokens-interactively), having the user sign-in.
   > Remember that this is not possible yet in .NET Core as .NET core does not provide UI capabilities and this is required for interactive authentication 
  > the other non-interactive public client applications flows/grants are not yet supported in MSAL.NET / the V2 endpoint (these are integrated windows authentication on domain or AAD joint windows machines, username passwords, or device code, for apps running on devices which don't have a Web browser)
 
@@ -14,6 +14,20 @@ For both Public client and confidential client applications, MSAL.NET maintains 
 - Acquire token **for the application itself**, not for a user, using [client credentials](Client-credential-flows), which can be an application secret or a certificate. This can be used for synching tools, or tools which process users in general, not a particular user. 
 - In the case of Web Apps or Web APIs **calling the Microsoft Graph in the name of the user** (and, in the future, calling another Web API in the name of the user), using the [On Behalf Of flow](on-behalf-of) and still identifying the application itself with client credentials to acquire a token based on some User assertion (SAML for instance, or a JWT token). This can be used for applications which need to access resources of a particular user in service to service calls.
 - **For Web apps**, acquire tokens [by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) after letting the user sign-in through the authorization request URL. This is typically the mechanism used by an open id connect application, which lets the user sign-in using Open ID connect, but then wants to access Web APIs for this particular user.
+
+##### summary for confidential client applications
+The following table summarizes the ways available to acquire tokens in confidential client applications depending on the Operating system, and therefore the chosen platform, and the kind of application.
+
+Operating System | Library Platform | Kind of App | [Client Credential](Client-credential-flows) | [On behalf of](on-behalf-of) | [Auth Code](Acquiring-tokens-with-authorization-codes-on-web-apps)
+ -- | -------- | --- | ----------  | --- | --- 
+Windows	| .NET Framework | Web App | Y | | Y
+Windows, MacOS, Linux | (ASP).NET Core | Web App | Y | | Y | 	
+Windows | .NET Framework | Web API | Y | Y | 	
+Windows, MacOS, Linux | (ASP).NET Core | Web API | Y | Y | 	
+Windows	| .NET Framework | Daemon app (windows service) | Y | |
+Windows, MacOS, Linux | .NET Core | Daemon | Y | | 	
+
+
 
 ### AuthenticationResult properties in MSAL.NET 
 In all cases above, methods to acquire tokens return an ``AuthenticationResult`` (or in the case of the async methods a ``Task<AuthenticationResult>``.
