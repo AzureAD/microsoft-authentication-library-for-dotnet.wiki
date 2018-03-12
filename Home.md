@@ -4,7 +4,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 - [Roadmap](#Roadmap)
 - [Samples](#samples)
 - [FAQ](#FAQ)
-- [How to port ADAL.NET applications to MSA.NET](Adal-to-Msal)
+- [Migrating an ADAL.NET application to MSA.NET](Adal-to-Msal)
 
 ## Conceptual documentation
 ### Getting started with MSAL.NET
