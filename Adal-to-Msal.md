@@ -59,6 +59,7 @@ MSAL.NET makes the token cache a sealed class, removing the ability to extend it
 Not all the grants are yet supported in MSAL.NET / V2. Here is a summary comparing ADAL.NET and MSAL.NET's supported grants
 #### Public client applications
 Here are the grants supported in ADAL.NET and MSAL.NET for Desktop and Mobile applications
+
 Grant | ADAL.NET | MSAL.NET
 ----- |----- | -----  
 Interactive | [Interative Auth](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows) | [Acquiring tokens interactively in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively)
@@ -68,8 +69,12 @@ Device code flow | [Device profile for devices without web browsers](https://git
 
 #### Confidential client applications
 Here are the grants supported in ADAL.NET and MSAL.NET for Web Applications, Web APIs and daemon applications:
-Grant | ADAL.NET | MSAL.NET
------ |----- | -----  
+
+Type of App | Grant | ADAL.NET | MSAL.NET
+----- | ----- | ----- | -----  
+Web App, Web API, daemon | Client Credentials | [Client credential flows in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows) | (Client credential flows in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-credential-flows)
+Web API | On behalf of | [Service to service calls on behalf of the user with ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Service-to-service-calls-on-behalf-of-the-user) | [On behalf of in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/on-behalf-of)
+Web App | Auth Code | [Acquiring tokens with authorization codes on web apps with ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) | [Acquiring tokens with authorization codes on web apps with A MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps)
 
 ### signification of the common authority
 In V1, if you use the https://logon.microsoftonline.com/common authority, you will allow users to sign-in with any AAD account (for any organization). See [Authority Validation in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD#authority-validation)
