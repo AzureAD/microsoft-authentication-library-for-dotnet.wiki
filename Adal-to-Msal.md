@@ -4,12 +4,14 @@ See [choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)](Registe
 ## Porting ADAL.NET (Azure AD V1) apps to MSAL.NET (Azure AD V2)
 If you are already familiar with the V1 endpoint (and ADAL.NET), you might want to read [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
 
+### Overview of the changes
 The picture below summarizes some of the differences between ADAL.NET and MSAL.NET
 ![mage](https://user-images.githubusercontent.com/13203188/37241832-04d26a46-2460-11e8-8401-d97434317d6f.png)
 
-### Overview of the changes
-#### Namespace
-The Adal.net namespace is “Microsoft.IdentityModel.Clients.AciveDirectory”. In MSAL.NET you will need to references classes in  “Microsoft.Identity.Client”
+#### NuGet package and Namespace
+ADAL.NET is consumer from the [Microsoft.IdentityModel.Clients.ActiveDirectory](https://www.nuget.org/packages/Microsoft.IdentityModel.Clients.ActiveDirectory) NuGet package. the namespace to use is ``Microsoft.IdentityModel.Clients.ActiveDirectory``. 
+
+To use MSAL.NET you will need to add the [](https://www.nuget.org/packages/Microsoft.Identity.Client) NuGet package (for the moment in Preview), and use the ``Microsoft.Identity.Client`` namespace
 
 #### Scopes not resources
 Whereas ADAL.NET acquires token for *resources*, MSAL.NET acquires them for **scopes**. A number of MSAL.NET AcquireToken overrides require a parameter called scopes(``IEnumerable<string> scopes``) which is a simple list of strings that declare the desired permissions and resources that are requested. Well known scopes are the [Microsoft Graph's scopes](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference). 
@@ -47,9 +49,12 @@ catch(MsalUiRequiredException exception)
 #### Cache persistence
 ADAL.NET allows you to extend the ``TokenCache`` class to implement the desired persistence functionality on platforms without a secure storage (.NET Framework and .NET core) by using the ``BeforeAccess``, ``AfterAccess`` and ``BeforeWrite`` methods. MSAL.NET makes the token cache a sealed class, removing the ability to extend it. Therefore, your implementation of token cache persistence must be in the form of a helper class of sorts that interacts with the sealed token cache. 
 
-### Scopes
+### signification of the common authority
+In V1, if you use the https://logon.microsoftonline.com/common authority, you will allow users to sign-in with any AAD account (for any organization)
+In V1, if you use the https://logon.microsoftonline.com/common authority in V2, you will allow users to sign-in with any AAD organization or a Microsoft personal account (MSA). In MSA.NET, if you want to restrict login to any AAD account (same behavior as with ADAL.NET), you need to use https://logon.microsoftonline.com/organizations
 
-#### Scopes for a V1 application 
+
+### Scopes for a V1 application 
 OAuth2 permissions are  permission scopes that a V1 web API (resource) application exposes to client applications. These permission scopes may be granted to client applications during consent. See the section about oauth2Permissions in the [Azure Active Directory application manifest](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-application-manifest) article
 
 If ones want to acquire a token for all the scopes of a V1 application, one would need to use
@@ -66,7 +71,4 @@ ResourceId = "https://graph.windows.net/";
 var scopes = new [] { ResourceId + “Directory.Read”, ResourceID + “Directory.Write”}
 ```
 
-### signification of the common authority
-In V1, if you use the https://logon.microsoftonline.com/common authority, you will allow users to sign-in with any AAD account (for any organization)
-In V1, if you use the https://logon.microsoftonline.com/common authority in V2, you will allow users to sign-in with any AAD organization or a Microsoft personal account (MSA). In MSA.NET, if you want to restrict login to any AAD account (same behavior as with ADAL.NET), you need to use https://logon.microsoftonline.com/organizations
 
