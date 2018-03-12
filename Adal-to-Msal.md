@@ -8,6 +8,7 @@ If you are already familiar with the V1 endpoint (and ADAL.NET), you might want 
 The picture below summarizes some of the differences between ADAL.NET and MSAL.NET
 ![mage](https://user-images.githubusercontent.com/13203188/37241832-04d26a46-2460-11e8-8401-d97434317d6f.png)
 
+### Details
 #### NuGet package and Namespace
 ADAL.NET is consumer from the [Microsoft.IdentityModel.Clients.ActiveDirectory](https://www.nuget.org/packages/Microsoft.IdentityModel.Clients.ActiveDirectory) NuGet package. the namespace to use is ``Microsoft.IdentityModel.Clients.ActiveDirectory``. 
 
