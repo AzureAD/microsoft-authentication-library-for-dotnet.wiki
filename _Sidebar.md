@@ -4,7 +4,6 @@
 - [Register your app with AAD](Register-your-application-with-Azure-Active-Directory)
 - [Client Applications](Client-Applications)
 - [Acquiring Tokens](Acquiring-Tokens)
-- [ADAL.NET vs MSAL.NET](Adal-vs-Msal)
 
 ### Acquiring tokens
 - [AcquireTokenSilentAsync](AcquireTokenSilentAsync-using-a-cached-token)
@@ -21,6 +20,7 @@
 - [Exceptions in MSAL](exceptions)
 - [Token cache serialization](token-cache-serialization)
 - [Logging](logging)
+- [Porting an ADAL.NET app to MSAL.NET](Adal-to-Msal)
 
 ### News
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)
