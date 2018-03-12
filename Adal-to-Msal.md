@@ -56,7 +56,20 @@ ADAL.NET allows you to extend the ``TokenCache`` class to implement the desired 
 MSAL.NET makes the token cache a sealed class, removing the ability to extend it. Therefore, your implementation of token cache persistence must be in the form of a helper class of sorts that interacts with the sealed token cache. This is described in [Token Cache Serialization in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization)
 
 ### Supported grants
+Not all the grants are yet supported in MSAL.NET / V2. Here is a summary comparing ADAL.NET and MSAL.NET's supported grants
+#### Public client applications
+Here are the grants supported in ADAL.NET and MSAL.NET for Desktop and Mobile applications
+Grant | ADAL.NET | MSAL.NET
+----- |----- | -----  
+Interactive | [Interative Auth](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows) | [Acquiring tokens interactively in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively)
+Windows Integrated Authentication | [AcquireTokenSilentAsync using Integrated authentication on Windows (Kerberos)](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) | Not yet supported
+Username / Password | [Acquiring tokens with username and password](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password)| Not yet supported
+Device code flow | [Device profile for devices without web browsers](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) | Not yet supported
 
+#### Confidential client applications
+Here are the grants supported in ADAL.NET and MSAL.NET for Web Applications, Web APIs and daemon applications:
+Grant | ADAL.NET | MSAL.NET
+----- |----- | -----  
 
 ### signification of the common authority
 In V1, if you use the https://logon.microsoftonline.com/common authority, you will allow users to sign-in with any AAD account (for any organization). See [Authority Validation in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD#authority-validation)
