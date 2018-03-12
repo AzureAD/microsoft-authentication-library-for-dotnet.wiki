@@ -16,7 +16,7 @@ To use MSAL.NET you will need to add the [](https://www.nuget.org/packages/Micro
 #### Scopes not resources
 Whereas ADAL.NET acquires token for *resources*, MSAL.NET acquires them for **scopes**. A number of MSAL.NET AcquireToken overrides require a parameter called scopes(``IEnumerable<string> scopes``) which is a simple list of strings that declare the desired permissions and resources that are requested. Well known scopes are the [Microsoft Graph's scopes](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference). 
 
-It's also possible in MSAL.NET to access V1 resources. See details in []()
+It's also possible in MSAL.NET to access V1 resources. See details in [Scopes for a V1 application](scopes-for-a-v1-application) below
 
 #### Core classes
 - ADAL.NET uses ``AuthenticationContext`` as the representation of your connection to the Security Token Service (STS) or authorization server, through an Authority. Contrary to this design, MSAL.NET separates public client applications and confidential client applications into two separate classes ``PublicClientApplication`` and ``ConfidentialClientApplication``
