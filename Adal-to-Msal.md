@@ -25,6 +25,7 @@ It's also possible in MSAL.NET to access V1 resources. See details in [Scopes fo
 - Acquiring Tokens: ADAL.NET and MSAL.NET have the same authentication calls (``AcquireTokenAsync`` and  ``AcquireTokenSilentAsync``) but with different parameters required. One difference is the fact that, in MSAL.NET, you no longer have to pass in the ``ClientID`` of your application in every AcquireTokenXX call as the ``ClientID`` only needs to be set once when calling the constructor of the (``PublicClientApplication`` or ``ConfidentialClientApplication``.
 
 #### Exceptions
+##### Interaction required exceptions
 MSAL.NET has more explicit [exceptions](exceptions). For example: when silent authentication fails in ADAL, the current procedure is to catch the exception and look for the “user_interaction_required” error code:
 
 ADAL.NET: 
@@ -49,7 +50,15 @@ catch(MsalUiRequiredException exception)
 }
 ```
 
+#####  Handling Claim challenge exceptions in MSAL.NET
+###### How ADAL.NET does it:
+- ``AdalClaimChallengeException`` is an exception (deriving from ``AdalServiceException``) thrown by the service in case a resource requires more claims from the user (for instance two-factors authentication). The ``Claims`` member contain some json fragment with the claims which are expected. 
+- Still in ADAL.NET, the public client application receiving this exception needs to call the ``AcquireTokenAsync`` override having a claims parameters. This override of ``AcquireTokenAsync`` does not even try to hit the cache, it’s necessarily interactive. The reason is the token in the cache does not have the right claims (otherwise an ``AdalClaimChallengeException`` would not have been thrown), so there is no need looking at the cache. Note that the ``ClaimChallengeException`` can be received in a WebAPI doing OBO, whereas the ``AcquireTokenAsync`` needs to be called in a public client application calling this Web API.
 
+###### How to handle claim challenge exceptions in MSAL.NET?
+- The ``Claims`` are surfaced in the ``MsalServiceException``. 
+- Almost all the ``AcquireTokenAsync`` overrides in MSAL.NET all have ``extraQueryParameters`` parameter. The way to go today is to add ``$"&claims={msalServiceException.Claims}”`` to the current ``extraQueryParameters``.
+ 
 #### Supported grants
 Not all the grants are yet supported in MSAL.NET / V2. Here is a summary comparing ADAL.NET and MSAL.NET's supported grants
 ##### Public client applications
