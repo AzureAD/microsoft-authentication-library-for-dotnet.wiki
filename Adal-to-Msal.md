@@ -9,10 +9,10 @@ The picture below summarizes some of the differences between ADAL.NET and MSAL.N
 ![mage](https://user-images.githubusercontent.com/13203188/37241832-04d26a46-2460-11e8-8401-d97434317d6f.png)
 
 ### Details
-#### NuGet package and Namespace
-ADAL.NET is consumer from the [Microsoft.IdentityModel.Clients.ActiveDirectory](https://www.nuget.org/packages/Microsoft.IdentityModel.Clients.ActiveDirectory) NuGet package. the namespace to use is ``Microsoft.IdentityModel.Clients.ActiveDirectory``. 
+#### NuGet packages and Namespaces
+ADAL.NET is consumed from the [Microsoft.IdentityModel.Clients.ActiveDirectory](https://www.nuget.org/packages/Microsoft.IdentityModel.Clients.ActiveDirectory) NuGet package. the namespace to use is ``Microsoft.IdentityModel.Clients.ActiveDirectory``. 
 
-To use MSAL.NET you will need to add the [](https://www.nuget.org/packages/Microsoft.Identity.Client) NuGet package (for the moment in Preview), and use the ``Microsoft.Identity.Client`` namespace
+To use MSAL.NET you will need to add the [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) NuGet package (for the moment in Preview), and use the ``Microsoft.Identity.Client`` namespace
 
 #### Scopes not resources
 Whereas ADAL.NET acquires token for *resources*, MSAL.NET acquires them for **scopes**. A number of MSAL.NET AcquireToken overrides require a parameter called scopes(``IEnumerable<string> scopes``) which is a simple list of strings that declare the desired permissions and resources that are requested. Well known scopes are the [Microsoft Graph's scopes](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference). 
