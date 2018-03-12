@@ -20,7 +20,7 @@
 - [Exceptions in MSAL](exceptions)
 - [Token cache serialization](token-cache-serialization)
 - [Logging](logging)
-- [Porting an ADAL.NET app to MSAL.NET](Adal-to-Msal)
+- [Migrating an ADAL.NET app to MSAL.NET](Adal-to-Msal)
 
 ### News
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)
