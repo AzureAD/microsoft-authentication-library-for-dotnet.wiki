@@ -1,3 +1,4 @@
+# Differences between ADAL.NET and MSAL.NET applications
 ## Choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)
 See [choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)](Register-your-application-with-Azure-Active-Directory#choosing-between-adalnet-azure-ad-v1-and-msalnet-azure-ad-v2) to understand why you might want to use MSAL.NET instead of ADAL.NET, and the current contraints.
 
