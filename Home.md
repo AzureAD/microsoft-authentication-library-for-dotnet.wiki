@@ -4,7 +4,6 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 - [Roadmap](#Roadmap)
 - [Samples](#samples)
 - [FAQ](#FAQ)
-- [Migrating an ADAL.NET application to MSA.NET](Adal-to-Msal)
 
 ## Conceptual documentation
 ### Getting started with MSAL.NET
@@ -29,6 +28,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 - [Handling Exceptions in MSAL](exceptions) in MSAL.Net
 - How to customize the [Token cache serialization](token-cache-serialization)
 - How to enable diagnostics and [Logging](logging) in MSAL.NET apps
+- [Migrating an ADAL.NET application to MSA.NET](Adal-to-Msal)
 
 ## Roadmap
 Date | Release | Blog post| Main features
