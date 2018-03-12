@@ -50,10 +50,11 @@ catch(MsalUiRequiredException exception)
 }
 ```
 
-#####  Handling Claim challenge exceptions in MSAL.NET
+#####  Handling Claim challenge exceptions
 ###### How ADAL.NET does it:
 - ``AdalClaimChallengeException`` is an exception (deriving from ``AdalServiceException``) thrown by the service in case a resource requires more claims from the user (for instance two-factors authentication). The ``Claims`` member contain some json fragment with the claims which are expected. 
-- Still in ADAL.NET, the public client application receiving this exception needs to call the ``AcquireTokenAsync`` override having a claims parameters. This override of ``AcquireTokenAsync`` does not even try to hit the cache, it’s necessarily interactive. The reason is the token in the cache does not have the right claims (otherwise an ``AdalClaimChallengeException`` would not have been thrown), so there is no need looking at the cache. Note that the ``ClaimChallengeException`` can be received in a WebAPI doing OBO, whereas the ``AcquireTokenAsync`` needs to be called in a public client application calling this Web API.
+- Still in ADAL.NET, the public client application receiving this exception needs to call the ``AcquireTokenAsync`` override having a claims parameters. This override of ``AcquireTokenAsync`` does not even try to hit the cache, it’s necessarily interactive. The reason is the token in the cache does not have the right claims (otherwise an ``AdalClaimChallengeException`` would not have been thrown), so there is no need looking at the cache. Note that the ``ClaimChallengeException`` can be received in a WebAPI doing OBO, whereas the ``AcquireTokenAsync`` needs to be called in a public client application calling this Web API. 
+- for details, including samples see Handling [AdalClaimChallengeException](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET#handling-adalclaimchallengeexception)
 
 ###### How to handle claim challenge exceptions in MSAL.NET?
 - The ``Claims`` are surfaced in the ``MsalServiceException``. 
