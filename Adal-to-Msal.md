@@ -3,7 +3,7 @@ See [choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)](Registe
 
 If you are already familiar with the V1 endpoint (and ADAL.NET), you might want to read [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
 
-## Porting ADAL.NET (Azure AD V1) apps to MSAL.NET (Azure AD V2)
+## Migrating ADAL.NET (Azure AD V1) apps to MSAL.NET (Azure AD V2)
 ### Overview of the differences
 The picture below summarizes some of the differences between ADAL.NET and MSAL.NET
 ![mage](https://user-images.githubusercontent.com/13203188/37241832-04d26a46-2460-11e8-8401-d97434317d6f.png)
