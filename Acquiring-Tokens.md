@@ -38,7 +38,7 @@ In MSAL.NET, AuthenticationResult exposes:
 - ``ExpiresOn`` tells the date/time when the token expires
 - ``TenantId`` contains the tenant in which the user was found. Note that in the case of guest users (Azure AD B2B scenarios), the TenantId is the guest tenant, not the unique tenant.
 When the token is delivered in the name of a user, ``AuthenticationResult`` also contains information about this user. For confidential client flows where tokens are requested with no user (for the application), this User information is null.
-- The ``Scopes`` for which the token was issued (See next paragraph)
+- The ``Scopes`` for which the token was issued (See [Scopes not resources](Adal-to-Msal#scopes-not-resources))
 - The unique Id for the user.
 
 ### IUser
