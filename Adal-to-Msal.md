@@ -1,8 +1,72 @@
-#### Choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)
+## Choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)
 See [choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)](Register-your-application-with-Azure-Active-Directory#choosing-between-adalnet-azure-ad-v1-and-msalnet-azure-ad-v2) to understand why you might want to use MSAL.NET instead of ADAL.NET, and the current contraints.
 
-#### Moving from apps using ADAL.NET (Azure AD V1) to using MSAL.NET (Azure AD V2)
+## Porting ADAL.NET (Azure AD V1) apps to MSAL.NET (Azure AD V2)
 If you are already familiar with the V1 endpoint (and ADAL.NET), you might want to read [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
 
-The picture below summarizes a a few insights into what is different between ADAL.NET and MSAL.NET
-![image](https://user-images.githubusercontent.com/13203188/37241832-04d26a46-2460-11e8-8401-d97434317d6f.png)
+The picture below summarizes some of the differences between ADAL.NET and MSAL.NET
+![mage](https://user-images.githubusercontent.com/13203188/37241832-04d26a46-2460-11e8-8401-d97434317d6f.png)
+
+### Overview of the changes
+#### Namespace
+The Adal.net namespace is “Microsoft.IdentityModel.Clients.AciveDirectory”. In MSAL.NET you will need to references classes in  “Microsoft.Identity.Client”
+
+#### Scopes not resources
+Whereas ADAL.NET acquires token for *resources*, MSAL.NET acquires them for **scopes**. A number of MSAL.NET AcquireToken overrides require a parameter called scopes(``IEnumerable<string> scopes``) which is a simple list of strings that declare the desired permissions and resources that are requested. Well known scopes are the [Microsoft Graph's scopes](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference). 
+
+It's also possible in MSAL.NET to access V1 resources
+
+#### Core classes
+- ADAL.NET uses ``AuthenticationContext`` as the representation of your connection to the Security Token Service (STS) or authorization server, through an Authority. Contrary to this design, MSAL.NET separates public client applications and confidential client applications into two separate classes ``PublicClientApplication`` and ``ConfidentialClientApplication``
+
+- Acquiring Tokens: ADAL.NET and MSAL.NET have the same authentication calls (``AcquireTokenAsync`` and  ``AcquireTokenSilentAsync``) but with different parameters required. One difference is the fact that, in MSAL.NET, you no longer have to pass in the ``ClientID`` of your application in every AcquireTokenXX call as the ``ClientID`` only needs to be set once when calling the constructor of the (``PublicClientApplication`` or ``ConfidentialClientApplication``.
+
+#### Exceptions
+MSAL.NET has more explicit exceptions. For example: when silent authentication fails in ADAL, the current procedure is to catch the exception and look for the “user_interaction_required” error code:
+
+ADAL.NET: 
+```CSharp
+catch(AdalException exception)
+{
+ if (exception.ErrorCode == ““user_interaction_required”)
+ { 
+  try 
+  {“try to authenticate interactively”}}
+ }
+}
+```
+
+In MSAL.NET, you can catch ``MsalUiRequiredException``
+```CSharp 
+catch(MsalUiRequiredException exception)
+{	
+ Try {“try to authenticate interactively”}
+}
+```
+
+#### Cache persistence
+ADAL.NET allows you to extend the ``TokenCache`` class to implement the desired persistence functionality on platforms without a secure storage (.NET Framework and .NET core) by using the ``BeforeAccess``, ``AfterAccess`` and ``BeforeWrite`` methods. MSAL.NET makes the token cache a sealed class, removing the ability to extend it. Therefore, your implementation of token cache persistence must be in the form of a helper class of sorts that interacts with the sealed token cache. 
+
+### Scopes
+
+#### Scopes for a V1 application 
+OAuth2 permissions are  permission scopes that a V1 web API (resource) application exposes to client applications. These permission scopes may be granted to client applications during consent. See the section about oauth2Permissions in the [Azure Active Directory application manifest](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-application-manifest) article
+
+If ones want to acquire a token for all the scopes of a V1 application, one would need to use
+```CSharp
+ResourceId = "someAppIDURI";
+var scopes = new [] {  ResourceId+"/.default"};
+```
+
+#### Scopes for specific OAuth2 permissions of a V1 application
+if one wants to acquire tokens for specific scopes of a V1 application (for instance the AAD graph which is https://graph.windows.net), one would need to create ``scopes`` by concatenating a desired resource identifier with a desired OAuth2 permissions for that resource. For example, if you want to read and write with MSAL.NET the Directory using the AAD graph API (https://graph.windows.net/), you would create a list of scopes like this:
+
+```CSharp
+ResourceId = "https://graph.windows.net/";
+var scopes = new [] { ResourceId + “Directory.Read”, ResourceID + “Directory.Write”}
+```
+
+### signification of the common authority
+In V1, if you use the https://logon.microsoftonline.com/common authority, you will allow users to sign-in with any AAD account (for any organization)
+In V1, if you use the https://logon.microsoftonline.com/common authority in V2, you will allow users to sign-in with any AAD organization or a Microsoft personal account (MSA). In MSA.NET, if you want to restrict login to any AAD account (same behavior as with ADAL.NET), you need to use https://logon.microsoftonline.com/organizations
+
