@@ -5,7 +5,7 @@ If you are already familiar with the V1 endpoint (and ADAL.NET), you might want 
 
 
 ## Porting ADAL.NET (Azure AD V1) apps to MSAL.NET (Azure AD V2)
-### Overview of the changes
+### Overview of the differences
 The picture below summarizes some of the differences between ADAL.NET and MSAL.NET
 ![mage](https://user-images.githubusercontent.com/13203188/37241832-04d26a46-2460-11e8-8401-d97434317d6f.png)
 
@@ -21,12 +21,12 @@ Whereas ADAL.NET acquires token for *resources*, MSAL.NET acquires them for **sc
 It's also possible in MSAL.NET to access V1 resources. See details in [Scopes for a V1 application](scopes-for-a-v1-application) below
 
 #### Core classes
-- ADAL.NET uses ``AuthenticationContext`` as the representation of your connection to the Security Token Service (STS) or authorization server, through an Authority. Contrary to this design, MSAL.NET separates public client applications and confidential client applications into two separate classes ``PublicClientApplication`` and ``ConfidentialClientApplication``
+- ADAL.NET uses [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD) as the representation of your connection to the Security Token Service (STS) or authorization server, through an Authority. Contrary MSAL.NET is designed around [client applications](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications). It provides two separate classes ``PublicClientApplication`` and ``ConfidentialClientApplication``
 
 - Acquiring Tokens: ADAL.NET and MSAL.NET have the same authentication calls (``AcquireTokenAsync`` and  ``AcquireTokenSilentAsync``) but with different parameters required. One difference is the fact that, in MSAL.NET, you no longer have to pass in the ``ClientID`` of your application in every AcquireTokenXX call as the ``ClientID`` only needs to be set once when calling the constructor of the (``PublicClientApplication`` or ``ConfidentialClientApplication``.
 
 #### Exceptions
-MSAL.NET has more explicit exceptions. For example: when silent authentication fails in ADAL, the current procedure is to catch the exception and look for the “user_interaction_required” error code:
+MSAL.NET has more explicit [exceptions](exceptions). For example: when silent authentication fails in ADAL, the current procedure is to catch the exception and look for the “user_interaction_required” error code:
 
 ADAL.NET: 
 ```CSharp
@@ -39,8 +39,10 @@ catch(AdalException exception)
  }
 }
 ```
+See details in [The recommended pattern to acquire a token](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-a-cached-token#recommended-pattern-to-acquire-a-token) with ADAL.NET
 
-In MSAL.NET, you can catch ``MsalUiRequiredException``
+In MSAL.NET, you can catch ``MsalUiRequiredException`` as described in [AcquireTokenSilentAsync](AcquireTokenSilentAsync)
+
 ```CSharp 
 catch(MsalUiRequiredException exception)
 {	
@@ -49,12 +51,17 @@ catch(MsalUiRequiredException exception)
 ```
 
 #### Cache persistence
-ADAL.NET allows you to extend the ``TokenCache`` class to implement the desired persistence functionality on platforms without a secure storage (.NET Framework and .NET core) by using the ``BeforeAccess``, ``AfterAccess`` and ``BeforeWrite`` methods. MSAL.NET makes the token cache a sealed class, removing the ability to extend it. Therefore, your implementation of token cache persistence must be in the form of a helper class of sorts that interacts with the sealed token cache. 
+ADAL.NET allows you to extend the ``TokenCache`` class to implement the desired persistence functionality on platforms without a secure storage (.NET Framework and .NET core) by using the ``BeforeAccess``, ``AfterAccess`` and ``BeforeWrite`` methods. For details see [Token Cache Serialization in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Token-cache-serialization).
+
+MSAL.NET makes the token cache a sealed class, removing the ability to extend it. Therefore, your implementation of token cache persistence must be in the form of a helper class of sorts that interacts with the sealed token cache. This is described in [Token Cache Serialization in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization)
+
+### Supported grants
+
 
 ### signification of the common authority
-In V1, if you use the https://logon.microsoftonline.com/common authority, you will allow users to sign-in with any AAD account (for any organization)
-In V1, if you use the https://logon.microsoftonline.com/common authority in V2, you will allow users to sign-in with any AAD organization or a Microsoft personal account (MSA). In MSA.NET, if you want to restrict login to any AAD account (same behavior as with ADAL.NET), you need to use https://logon.microsoftonline.com/organizations
+In V1, if you use the https://logon.microsoftonline.com/common authority, you will allow users to sign-in with any AAD account (for any organization). See [Authority Validation in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD#authority-validation)
 
+If you use the https://logon.microsoftonline.com/common authority in V2, you will allow users to sign-in with any AAD organization or a Microsoft personal account (MSA). In MSA.NET, if you want to restrict login to any AAD account (same behavior as with ADAL.NET), you need to use https://logon.microsoftonline.com/organizations. For details see the ``authority`` parameter in [public client application](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications#publicclientapplication).
 
 ### Scopes for a V1 application 
 OAuth2 permissions are  permission scopes that a V1 web API (resource) application exposes to client applications. These permission scopes may be granted to client applications during consent. See the section about oauth2Permissions in the [Azure Active Directory application manifest](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-application-manifest) article
