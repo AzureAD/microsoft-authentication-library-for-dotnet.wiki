@@ -4,6 +4,7 @@
 - [Register your app with AAD](Register-your-application-with-Azure-Active-Directory)
 - [Client Applications](Client-Applications)
 - [Acquiring Tokens](Acquiring-Tokens)
+- [ADAL.NET vs MSAL.NET](Adal-vs-Msal)
 
 ### Acquiring tokens
 - [AcquireTokenSilentAsync](AcquireTokenSilentAsync-using-a-cached-token)
