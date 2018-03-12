@@ -24,6 +24,6 @@ Also, before choosing to use MSAL.NET you might want to read [Should I use the v
 #### Moving from apps using ADAL.NET (Azure AD V1) to using MSAL.NET (Azure AD V2)
 If you are already familiar with the V1 endpoint (and ADAL.NET), you might want to read [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
 
-See also [adal-to-msal], which explains how to port an application using ADAL.NET to MSAL.NET
+See also [ADAL.NET to MSAL.NET](adal-to-msal), which explains how to port an application using ADAL.NET to MSAL.NET
 
 > Note that MSAL is work in progress.
