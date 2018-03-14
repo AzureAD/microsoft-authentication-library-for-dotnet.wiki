@@ -45,7 +45,7 @@ For the code in context, please see the [active-directory-dotnet-desktop-msgraph
 
 ### Recommended call pattern in Web Apps using the Authorization Code flow to authenticate the user
 For Web applications which use OpenID Connect [Authorization Code](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) flow, the recommended pattern in the Controllers is to:
-- instantiate a ConfidentialClientApplication with a token cache for which you would have customized the serialization [See token cache serialization for Web apps](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization#token-cache-for-a-web-app-confidential-client-application)
+- instantiate a `ConfidentialClientApplication` with a token cache for which you would have customized the serialization [See token cache serialization for Web apps](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization#token-cache-for-a-web-app-confidential-client-application)
 - Call `AcquireTokenSilentAsync`
 - if this fails with a `MsalUiRequiredException`, request more scopes.
 
