@@ -38,7 +38,7 @@ Feb 2nd, 2018 | MSAL.NET 1.1.2-preview | blog coming | Fixes reference issues fo
 Jan 6th, 2018 | MSAL.NET 1.1.1-preview| | Support for conditional access, full support for certificates on .NET 4.7, changes for GDPR and bug fixes
 May 9th, 2017 | MSAL 1.1.0-preview | [Azure AD at Microsoft Build 2017](https://cloudblogs.microsoft.com/enterprisemobility/2017/05/10/azure-active-directory-at-microsoft-build-2017/) | Support for .NET Standard, client certificate assertion in .NET Core. System web browsers in iOS/Android
 
-For previous, or intermediate releases, see [releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases). See also [Semantic versioning - API change management](Semantic-versioning.-API-change-management) to understand changes in MSAL.NET public API, and [ADAL Release Cadence](adal-release-cadence) to understand when ADAL.NET is released
+For previous, or intermediate releases, see [releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases). See also [Semantic versioning - API change management](Semantic-versioning.-API-change-management) to understand changes in MSAL.NET public API, and [ADAL Release Cadence](msal-release-cadence) to understand when MSAL.NET is released
 
 ## Samples
 Sample | Description | Platform | Scenarios
