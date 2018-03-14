@@ -4,7 +4,7 @@ Once MSAL.NET has acquired a user token for a Web API, it caches it. Next time t
 ### AcquireTokenAsync don't get token from the cache
 Contrary to what happens in ADAL.NET, the design of MSAL.NET is such that ``AcquireTokenAsync`` never looks at the cache. This is your responsibility as an application developer to call ``AcquireTokenSilentAsync`` first.
 
-### Recommended call pattern
+### Recommended call pattern in public client applications
 The recommanded call pattern is to first try to call ``AcquireTokenSilentAsync``, and if it fails with a ``MsalUiRequiredException``, call ``AcquireTokenAsync``
 ```CSharp
 AuthenticationResult result = null;
@@ -43,3 +43,10 @@ if (result != null)
 
 For the code in context, please see the [active-directory-dotnet-desktop-msgraph-v2](https://github.com/Azure-Samples/active-directory-dotnet-desktop-msgraph-v2/blob/master/active-directory-wpf-msgraph-v2/MainWindow.xaml.cs#L45-L67) sample
 
+### Recommended call pattern in Web Apps using the Authorization Code flow to authenticate the user
+For Web applications which use OpenID Connect [Authorization Code](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) flow, the recommended pattern in the Controllers is to:
+- instantiate a ConfidentialClientApplication with a token cache for which you would have customized the serialization [See token cache serialization for Web apps](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization#token-cache-for-a-web-app-confidential-client-application)
+- Call `AcquireTokenSilentAsync`
+- if this fails with a `MsalUiRequiredException`, request more scopes.
+
+This is illustrated in the [active-directory-dotnet-webapp-openidconnect-v2](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2) sample in [HomeController, line 116-145](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/c2087374e849fd58b5bf75ffebef1ac0e106884d/WebApp/Controllers/HomeController.cs#L116-L145)
