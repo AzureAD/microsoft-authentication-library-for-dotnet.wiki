@@ -48,7 +48,7 @@ private async Task OnAuthorization(AuthorizationCodeReceivedNotification context
 This very operation has the side effect of adding the token to the token cache, and therefore the controllers that will need a token later will be able to acquire a token silently.
 
 
-### Interesting samples using the authentication code
+### Interesting samples using the authorization code flow
 Sample | Description
 ------ | ------------
 [active-directory-dotnet-webapp-openidconnect-v2](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2) | Web application that handles sign on via the (AAD V2) unified Azure AD and MSA endpoint, so that users can sign in using both their work/school account or Microsoft account. The sample also shows how to use MSAL to obtain a token for invoking the Microsoft Graph. 
