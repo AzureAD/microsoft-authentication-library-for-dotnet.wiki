@@ -54,14 +54,14 @@ Finally, MSAL ``PublicClientApplication`` for WinRT have another boolean propert
 In addition to the ``ClientId``, confidential client application constructors also take:
 - A redirect URI (or Reply URI), which is the URI at which Azure AD will contact back the application with the token. This can be the URL of the Web application / Web API if the confidential is one of these. 
 **Tip:** This redirect URI needs to be registered in the app registration. This is especially important when you deploy an application that you have initially tested locally; you then need to add the reply URL of the deployed application in the application registration portal.
-- client credentials which represent the application identity (a secret string, or a certificate which public key was shared with Azure AD part of the application registration)
+- client credentials of type ClientCredential which represent the application identity (a secret string, or a certificate which public key was shared with Azure AD part of the application registration)
 
 ![image](https://user-images.githubusercontent.com/13203188/37058029-1dff9ffc-2181-11e8-936a-490952144aea.png)
 
 Optionally, the application developer can also provide
 - the authority, if he does not want to target the Azure AD common endpoint (which is ``DefaultAuthority``)
-- two caches:
-	- the user token cache (for the on-behalf-of and device profile grants). This is the same cache as in the case of public client applications
+- two caches of type TokenCache:
+	- the user token cache (for the on-behalf-of grant). This is the same cache as in the case of public client applications.
 	- the application cache, which is only used for the client credential flow where the application acquires tokens in its own name, that is for no user (``AcquireTokenForClientAsync``)
 
 > Important: don't use the same cache instance for both arguments!
