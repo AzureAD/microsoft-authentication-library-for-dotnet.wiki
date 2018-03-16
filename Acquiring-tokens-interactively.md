@@ -31,4 +31,5 @@ The public members are:
 
 ## Samples illustrating acquiring tokens interactively with MSAL.NET
 Sample | Platform | Description 
+------ | -------- | -----------
 [active-directory-dotnet-native-uwp-v2](https://github.com/azure-samples/active-directory-dotnet-native-uwp-v2) | UWP | A Windows Universal Platform client application using msal.net, accessing the Microsoft Graph for a user authenticating with Azure AD V2 endpoint
