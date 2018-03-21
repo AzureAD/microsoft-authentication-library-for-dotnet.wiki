@@ -17,7 +17,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 - [AcquireTokenSilentAsync](AcquireTokenSilentAsync-using-a-cached-token) enables you to get a previously cached token
 
 #### Acquiring tokens in Desktop/Mobile apps (public client applications)
-- [Acquiring a token interactively](Acquiring-tokens-interactively)
+- [Acquiring a token interactively](Acquiring-tokens-interactively). There are specificities, though depending on the platforms ([Xamarin Android](Xamarin-android-specificities), [Xamarin iOS](Xamarin-ios-specificities), or [UWP](uwp-specificities))
 
 #### Acquiring tokens in Web Apps / Web APIs / daemon apps (confidential client applications)
 - Acquiring a token for the app (without a user) with [client credential flows](Client-credential-flows) 
