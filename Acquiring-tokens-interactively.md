@@ -1,8 +1,10 @@
+## AcquireTokenAsync
 In MSAL.NET, all the overrides of ``AcquireTokenAsync`` are interactive. 
-The parameters are the following:
 
 ![image](https://user-images.githubusercontent.com/13203188/37063988-40e52368-2193-11e8-887e-e86b97c54d19.png)
 
+### Parameters
+The parameters are the following:
 - ``Scopes`` contains an enumeration of strings which define the scopes for which a token is required. If the token is for the Microsoft Graph, the required scopes can be found in api reference of each Microsoft graph API in the section named "Permissions". For instance, to [list the user's contacts](https://developer.microsoft.com/en-us/graph/docs/api-reference/v1.0/api/user_list_contacts), the scope "User.Read", "Contacts.Read" will need to be used. See also [Microsoft Graph permissions reference](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference). 
 - ``User`` (optional) of type ``IUser``, provides a hint to the STS about the user for which to get the token. This can be set from the User member of a previous AuthenticationResult, or one of the elements of the ``Users`` property of the ``PublicClientApplication``. 
 - ``loginHint`` (optional) offers an alternative to user. It's used like userIdentifyer in ADAL. Needs to be passed the UPN (User Principal Name)
@@ -13,7 +15,7 @@ The parameters are the following:
                - This is also indispensable in the case where you want to provide scopes for several resources. Indeed, the STS (token endpoint) accepts several scopes but they need to be for the same resource (for example several scopes for the Microsoft Graph). In case you want to authenticate with two resources, for example (scope={"User.Read" "https://myresource/access_as_user"}) you will get through login and consent fine, but then MSAL will send all scopes to the token endpoint along with the multi-resources acquired authCode, which will fail by design as the token endpoint accepts scopes for only one resource, since access tokens can't be issued for multiple resources). To achieve the desired effect, use the scopes for only one of the resources (for instance "https://myresource/access_as_user") in the *scopes* parameter, and "User.Read" in the ``extraScopesToConsent``.
 - ``parent`` (optional) enables, for some platform, to specify the parent UI (window in Windows, Activity in Android, .) which will be the parent of the dialog.
 
-#### Controlling the interactivity with the user with the behavior parameter (UIBehavior)
+### Controlling the interactivity with the user with the behavior parameter (UIBehavior)
 Equivalent to the ``PromptBehavior`` in ADAL.NET, MSAL.NET defines the notion of ``UIBehavior``. This is actually a structure with public static members.
 
 ![image](https://user-images.githubusercontent.com/13203188/37064286-39d466e6-2194-11e8-9df9-b5f9ab36567e.png)
@@ -24,10 +26,16 @@ The public members are:
 - ``Never`` (for .NET 4.5 and WinRT only) will not prompt the user, but instead will try to use the cookie stored in the hidden embedded web view (See below: Web Views in MSAL.NET). This might fail, and in that case AcquireTokenAsync will throw an exception to notify that a UI interaction is needed, and you will try again by calling an override of AcquireTokenAsync without a ``UIBehavior`` or with a different ``UIBehavior``
 - ``SelectAccount``: will force the STS to present the account for which the user has a session. This is useful when applications developers want to let user choose among different identities. This is done by sending ``prompt=select_account`` to Azure AD
 
-#### Controlling the location of the dialog with the parent parameters (``UIParent``)
+### Controlling the location of the dialog with the parent parameters (``UIParent``)
 ``UIParent`` is used, in the platforms allowing it, to specify the parent window for the authentication dialog. 
 - For .NET 4.5 and WinRT, it provides a constructor with an object: the ``OwerWindow`` parameter
 - For Android, it provides a constructor with the parent ``Activity``.
+
+## More specificities depending on the platforms
+Depending on the platforms, you will need to do a bit of extra work to use MSAL.NET. For more details on each platform, see:
+- [Xamarin Android specificities](Xamarin-android-specificities)
+- [Xamarin iOS specificities](Xamarin-ios-specificities) 
+- [UWP specificities](uwp-specificities) 
 
 ## Samples illustrating acquiring tokens interactively with MSAL.NET
 Sample | Platform | Description 
