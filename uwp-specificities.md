@@ -14,6 +14,7 @@ WIA is not enabled by default because applications requesting the Enterprise Aut
 
 ## Sample illustrating UWP specific properties
 More details are provided in the following samples:
+
 Sample | Platform | Description 
 ------ | -------- | -----------
 [active-directory-dotnet-native-uwp-v2](https://github.com/azure-samples/active-directory-dotnet-native-uwp-v2) | UWP | A Windows Universal Platform client application using msal.net, accessing the Microsoft Graph for a user authenticating with Azure AD V2 endpoint. ![](https://github.com/Azure-Samples/active-directory-dotnet-native-uwp-v2/blob/master/ReadmeFiles/Topology.png)
