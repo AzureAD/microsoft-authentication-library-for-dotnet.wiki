@@ -10,9 +10,9 @@
 
 #### Desktop/Mobile apps
 - [Acquiring a token interactively](Acquiring-tokens-interactively)
-- [Xamarin Android specificities](Xamarin-android-speficities)
-- [Xamarin iOS specificities](Xamarin-ios-speficities) 
-- [UWP specificities](uwp-speficities) 
+- [Xamarin Android specificities](Xamarin-android-specificities)
+- [Xamarin iOS specificities](Xamarin-ios-specificities) 
+- [UWP specificities](uwp-specificities) 
 
 #### Web Apps / Web APIs / daemon apps
 - [Acquiring a token for the app](Client-credential-flows)
