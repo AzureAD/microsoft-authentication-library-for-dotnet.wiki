@@ -2,6 +2,8 @@ This is article explains how to build and test MSAL.Net. MSAL.NET is not just bu
 
 ### Initial build of MSAL.Net
 We recommend that you use Visual Studio 2017 with Xamarin, .Net Core and UWP installed. 
+
+To see a full list of required components, [click here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Visual-Studio-2017-Required-Components)
 > Important node: 
 ADAL.Net uses a multi-targeting projects to generate assemblies for several platforms. There are issues with the Nuget package manager in Visual Studio 2017, not recognizing nuget packages in the MSAL.NET project. Therefore you'd want to restore the nuget packages using this command line:
 
