@@ -11,3 +11,10 @@ Focusing back on the construction of a confidential client application, client c
 The ``ClientAssertionCertificate`` class passed as an argument to the ConfidentialClientApplication constructors is very similar to the ADAL.NET one, however, in this case, the ClientAssertionCertificate is a Client Assertion like the application secret. Unsurprisingly, the ClientAssertionCertificate is instantiated passing a X509Certificate2 instance.
 
 ![image](https://user-images.githubusercontent.com/13203188/37081953-048b0464-21e3-11e8-820b-4d49f28c6f8d.png)
+
+
+
+## Samples illustrating acquiring tokens interactively with ADAL.NET
+Sample | Platform | Description 
+------ | -------- | -----------
+[active-directory-dotnet-daemon-v2](https://github.com/Azure-Samples/active-directory-dotnet-daemon-v2) | ASP.NET MVC | A web application that sync's data from the Microsoft Graph using the identity of the application, instead of on behalf of a user.
