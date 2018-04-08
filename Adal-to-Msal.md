@@ -1,123 +1,144 @@
 # Differences between ADAL.NET and MSAL.NET applications
+
 ## Choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)
-See [choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)](Register-your-application-with-Azure-Active-Directory#choosing-between-adalnet-azure-ad-v1-and-msalnet-azure-ad-v2) to understand why you might want to use MSAL.NET instead of ADAL.NET, and the current contraints.
+
+See [choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)](Register-your-application-with-Azure-Active-Directory#choosing-between-adalnet-azure-ad-v1-and-msalnet-azure-ad-v2) to understand why you might want to use MSAL.NET instead of ADAL.NET, and the current constraints.
 
 If you are already familiar with the V1 endpoint (and ADAL.NET), you might want to read [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
 
 ## Differences between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2) apps
+
 ### Overview of the differences
+
 The picture below summarizes some of the differences between ADAL.NET and MSAL.NET
-![mage](https://user-images.githubusercontent.com/13203188/37241832-04d26a46-2460-11e8-8401-d97434317d6f.png)
+![sideBySideCodeAdalMsal](https://user-images.githubusercontent.com/13203188/37241832-04d26a46-2460-11e8-8401-d97434317d6f.png)
 
 ### Details
+
 #### NuGet packages and Namespaces
-ADAL.NET is consumed from the [Microsoft.IdentityModel.Clients.ActiveDirectory](https://www.nuget.org/packages/Microsoft.IdentityModel.Clients.ActiveDirectory) NuGet package. the namespace to use is ``Microsoft.IdentityModel.Clients.ActiveDirectory``. 
+
+ADAL.NET is consumed from the [Microsoft.IdentityModel.Clients.ActiveDirectory](https://www.nuget.org/packages/Microsoft.IdentityModel.Clients.ActiveDirectory) NuGet package. the namespace to use is ``Microsoft.IdentityModel.Clients.ActiveDirectory``.
 
 To use MSAL.NET you will need to add the [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) NuGet package (for the moment in Preview), and use the ``Microsoft.Identity.Client`` namespace
 
 #### Scopes not resources
-Whereas ADAL.NET acquires token for *resources*, MSAL.NET acquires them for **scopes**. A number of MSAL.NET AcquireToken overrides require a parameter called scopes(``IEnumerable<string> scopes``) which is a simple list of strings that declare the desired permissions and resources that are requested. Well known scopes are the [Microsoft Graph's scopes](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference). 
+
+Whereas ADAL.NET acquires token for *resources*, MSAL.NET acquires them for **scopes**. A number of MSAL.NET AcquireToken overrides require a parameter called scopes(``IEnumerable<string> scopes``). This parameter is a simple list of strings that declare the desired permissions and resources that are requested. Well known scopes are the [Microsoft Graph's scopes](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference).
 
 It's also possible in MSAL.NET to access V1 resources. See details in [Scopes for a V1 application](scopes-for-a-v1-application) below
 
 #### Core classes
-- ADAL.NET uses [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD) as the representation of your connection to the Security Token Service (STS) or authorization server, through an Authority. Contrary MSAL.NET is designed around [client applications](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications). It provides two separate classes ``PublicClientApplication`` and ``ConfidentialClientApplication``
 
-- Acquiring Tokens: ADAL.NET and MSAL.NET have the same authentication calls (``AcquireTokenAsync`` and  ``AcquireTokenSilentAsync``) but with different parameters required. One difference is the fact that, in MSAL.NET, you no longer have to pass in the ``ClientID`` of your application in every AcquireTokenXX call as the ``ClientID`` only needs to be set once when calling the constructor of the (``PublicClientApplication`` or ``ConfidentialClientApplication``.
+- ADAL.NET uses [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD) as the representation of your connection to the Security Token Service (STS) or authorization server, through an Authority. On the contrary, MSAL.NET is designed around [client applications](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications). It provides two separate classes ``PublicClientApplication`` and ``ConfidentialClientApplication``
+
+- Acquiring Tokens: ADAL.NET and MSAL.NET have the same authentication calls (``AcquireTokenAsync`` and  ``AcquireTokenSilentAsync``) but with different parameters required. One difference is the fact that, in MSAL.NET, you no longer have to pass in the ``ClientID`` of your application in every AcquireTokenXX call. Indeed, the ``ClientID`` is set only  once when calling the constructor of the (``PublicClientApplication`` or ``ConfidentialClientApplication``.
 
 #### Exceptions
+
 ##### Interaction required exceptions
+
 MSAL.NET has more explicit [exceptions](exceptions). For example: when silent authentication fails in ADAL, the current procedure is to catch the exception and look for the “user_interaction_required” error code:
 
-ADAL.NET: 
+ADAL.NET:
+
 ```CSharp
 catch(AdalException exception)
 {
  if (exception.ErrorCode == ““user_interaction_required”)
- { 
-  try 
+ {
+  try
   {“try to authenticate interactively”}}
  }
 }
 ```
+
 See details in [The recommended pattern to acquire a token](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-a-cached-token#recommended-pattern-to-acquire-a-token) with ADAL.NET
 
 In MSAL.NET, you can catch ``MsalUiRequiredException`` as described in [AcquireTokenSilentAsync](AcquireTokenSilentAsync)
 
-```CSharp 
+```CSharp
 catch(MsalUiRequiredException exception)
-{	
+{
  Try {“try to authenticate interactively”}
 }
 ```
 
-#####  Handling Claim challenge exceptions
-###### How ADAL.NET does it:
-- ``AdalClaimChallengeException`` is an exception (deriving from ``AdalServiceException``) thrown by the service in case a resource requires more claims from the user (for instance two-factors authentication). The ``Claims`` member contain some json fragment with the claims which are expected. 
-- Still in ADAL.NET, the public client application receiving this exception needs to call the ``AcquireTokenAsync`` override having a claims parameters. This override of ``AcquireTokenAsync`` does not even try to hit the cache, it’s necessarily interactive. The reason is the token in the cache does not have the right claims (otherwise an ``AdalClaimChallengeException`` would not have been thrown), so there is no need looking at the cache. Note that the ``ClaimChallengeException`` can be received in a WebAPI doing OBO, whereas the ``AcquireTokenAsync`` needs to be called in a public client application calling this Web API. 
+##### Handling Claim challenge exceptions
+
+###### How ADAL.NET does it?
+
+- ``AdalClaimChallengeException`` is an exception (deriving from ``AdalServiceException``) thrown by the service in case a resource requires more claims from the user (for instance two-factors authentication). The ``Claims`` member contains some json fragment with the claims, which are expected.
+- Still in ADAL.NET, the public client application receiving this exception needs to call the ``AcquireTokenAsync`` override having a claims parameter. This override of ``AcquireTokenAsync`` does not even try to hit the cache, it’s necessarily interactive. The reason is that the token in the cache does not have the right claims (otherwise an ``AdalClaimChallengeException`` would not have been thrown). Therefore, there is no need looking at the cache. Note that the ``ClaimChallengeException`` can be received in a WebAPI doing OBO, whereas the ``AcquireTokenAsync`` needs to be called in a public client application calling this Web API.
 - for details, including samples see Handling [AdalClaimChallengeException](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET#handling-adalclaimchallengeexception)
 
 ###### How to handle claim challenge exceptions in MSAL.NET?
-- The ``Claims`` are surfaced in the ``MsalServiceException``. 
+
+- The ``Claims`` are surfaced in the ``MsalServiceException``.
 - Almost all the ``AcquireTokenAsync`` overrides in MSAL.NET all have ``extraQueryParameters`` parameter. The way to go today is to add ``$"&claims={msalServiceException.Claims}”`` to the current ``extraQueryParameters``.
- 
+
 #### Supported grants
+
 Not all the grants are yet supported in MSAL.NET / V2. Here is a summary comparing ADAL.NET and MSAL.NET's supported grants
+
 ##### Public client applications
+
 Here are the grants supported in ADAL.NET and MSAL.NET for Desktop and Mobile applications
 
 Grant | ADAL.NET | MSAL.NET
------ |----- | -----  
+----- |----- | -----
 Interactive | [Interative Auth](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows) | [Acquiring tokens interactively in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively)
 Windows Integrated Authentication | [AcquireTokenSilentAsync using Integrated authentication on Windows (Kerberos)](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) | Not yet supported
 Username / Password | [Acquiring tokens with username and password](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password)| Not yet supported
 Device code flow | [Device profile for devices without web browsers](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) | Not yet supported
 
 ##### Confidential client applications
-Here are the grants supported in ADAL.NET and MSAL.NET for Web Applications, Web APIs and daemon applications:
+
+Here are the grants supported in ADAL.NET and MSAL.NET for Web Applications, Web APIs, and daemon applications:
 
 Type of App | Grant | ADAL.NET | MSAL.NET
------ | ----- | ----- | -----  
+----- | ----- | ----- | -----
 Web App, Web API, daemon | Client Credentials | [Client credential flows in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows) | [Client credential flows in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-credential-flows)
 Web API | On behalf of | [Service to service calls on behalf of the user with ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Service-to-service-calls-on-behalf-of-the-user) | [On behalf of in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/on-behalf-of)
 Web App | Auth Code | [Acquiring tokens with authorization codes on web apps with ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) | [Acquiring tokens with authorization codes on web apps with A MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps)
 
-
 #### Cache persistence
-ADAL.NET allows you to extend the ``TokenCache`` class to implement the desired persistence functionality on platforms without a secure storage (.NET Framework and .NET core) by using the ``BeforeAccess``, ``AfterAccess`` and ``BeforeWrite`` methods. For details see [Token Cache Serialization in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Token-cache-serialization).
 
-MSAL.NET makes the token cache a sealed class, removing the ability to extend it. Therefore, your implementation of token cache persistence must be in the form of a helper class of sorts that interacts with the sealed token cache. This is described in [Token Cache Serialization in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization)
+ADAL.NET allows you to extend the ``TokenCache`` class to implement the desired persistence functionality on platforms without a secure storage (.NET Framework and .NET core) by using the ``BeforeAccess``, ``AfterAccess`` and ``BeforeWrite`` methods. For details, see [Token Cache Serialization in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Token-cache-serialization).
+
+MSAL.NET makes the token cache a sealed class, removing the ability to extend it. Therefore, your implementation of token cache persistence must be in the form of a helper class that interacts with the sealed token cache. This interaction is described in [Token Cache Serialization in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization)
 
 ### Signification of the common authority
-In V1, if you use the https://logon.microsoftonline.com/common authority, you will allow users to sign-in with any AAD account (for any organization). See [Authority Validation in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD#authority-validation)
 
-If you use the https://logon.microsoftonline.com/common authority in V2, you will allow users to sign-in with any AAD organization or a Microsoft personal account (MSA). In MSA.NET, if you want to restrict login to any AAD account (same behavior as with ADAL.NET), you need to use https://logon.microsoftonline.com/organizations. For details see the ``authority`` parameter in [public client application](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications#publicclientapplication).
+In V1, if you use the https://logon.microsoftonline.com/common authority, you will allow users to sign in with any AAD account (for any organization). See [Authority Validation in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD#authority-validation)
 
-### Scopes for a V1 application 
+If you use the https://logon.microsoftonline.com/common authority in V2, you will allow users to sign in with any AAD organization or a Microsoft personal account (MSA). In MSA.NET, if you want to restrict login to any AAD account (same behavior as with ADAL.NET), you need to use https://logon.microsoftonline.com/organizations. For details, see the ``authority`` parameter in [public client application](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications#publicclientapplication).
+
+### Scopes for a V1 application
+
 OAuth2 permissions are  permission scopes that a V1 web API (resource) application exposes to client applications. These permission scopes may be granted to client applications during consent. See the section about oauth2Permissions in the [Azure Active Directory application manifest](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-application-manifest) article
 
 #### Scopes to request access to specific OAuth2 permissions of a V1 application
 
-if you want to acquire tokens for specific scopes of a V1 application (for instance the AAD graph which is https://graph.windows.net), one would need to create ``scopes`` by concatenating a desired resource identifier with a desired OAuth2 permissions for that resource. 
+if you want to acquire tokens for specific scopes of a V1 application (for instance the AAD graph, which is https://graph.windows.net), you'd need to create ``scopes`` by concatenating a desired resource identifier with a desired OAuth2 permission for that resource.
 
-For instance, to access, in the name of the user, a V1 Web API which App ID URI is `ResourceId`, you want to use:
+For instance, to access, in the name of the user, a V1 Web API which App ID URI is `ResourceId`, you'd want to use:
 
 ```CSharp
 var scopes = new [] {  ResourceId+"/user_impersonation"};
 ```
-Another example is, if you want to read and write with MSAL.NET Azure Active Directory using the AAD graph API (https://graph.windows.net/), you would create a list of scopes like this:
+
+If you want to read and write with MSAL.NET Azure Active Directory using the AAD graph API (https://graph.windows.net/), you would create a list of scopes like in the following snippet:
 
 ```CSharp
 ResourceId = "https://graph.windows.net/";
 var scopes = new [] { ResourceId + “Directory.Read”, ResourceID + “Directory.Write”}
 ```
 
-
 #### Scopes to request access to all the permissions of a V1 application
-For instance if you want to acquire a token for all the scopes of a V1 application, one would need to use
+
+For instance, if you want to acquire a token for all the scopes of a V1 application, one would need to use
 
 ```CSharp
 ResourceId = "someAppIDURI";
 var scopes = new [] {  ResourceId+"/.default"};
 ```
-
