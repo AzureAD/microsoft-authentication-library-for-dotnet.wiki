@@ -96,18 +96,28 @@ If you use the https://logon.microsoftonline.com/common authority in V2, you wil
 ### Scopes for a V1 application 
 OAuth2 permissions are  permission scopes that a V1 web API (resource) application exposes to client applications. These permission scopes may be granted to client applications during consent. See the section about oauth2Permissions in the [Azure Active Directory application manifest](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-application-manifest) article
 
-If ones want to acquire a token for all the scopes of a V1 application, one would need to use
-```CSharp
-ResourceId = "someAppIDURI";
-var scopes = new [] {  ResourceId+"/.default"};
-```
+#### Scopes to request access to specific OAuth2 permissions of a V1 application
 
-#### Scopes for specific OAuth2 permissions of a V1 application
-if one wants to acquire tokens for specific scopes of a V1 application (for instance the AAD graph which is https://graph.windows.net), one would need to create ``scopes`` by concatenating a desired resource identifier with a desired OAuth2 permissions for that resource. For example, if you want to read and write with MSAL.NET the Directory using the AAD graph API (https://graph.windows.net/), you would create a list of scopes like this:
+if you want to acquire tokens for specific scopes of a V1 application (for instance the AAD graph which is https://graph.windows.net), one would need to create ``scopes`` by concatenating a desired resource identifier with a desired OAuth2 permissions for that resource. 
+
+For instance, to access, in the name of the user, a V1 Web API which App ID URI is `ResourceId`, you want to use:
+
+```CSharp
+var scopes = new [] {  ResourceId+"/user_impersonation"};
+```
+Another example is, if you want to read and write with MSAL.NET Azure Active Directory using the AAD graph API (https://graph.windows.net/), you would create a list of scopes like this:
 
 ```CSharp
 ResourceId = "https://graph.windows.net/";
 var scopes = new [] { ResourceId + “Directory.Read”, ResourceID + “Directory.Write”}
 ```
 
+
+#### Scopes to request access to all the permissions of a V1 application
+For instance if you want to acquire a token for all the scopes of a V1 application, one would need to use
+
+```CSharp
+ResourceId = "someAppIDURI";
+var scopes = new [] {  ResourceId+"/.default"};
+```
 
