@@ -25,7 +25,7 @@ To use MSAL.NET you will need to add the [Microsoft.Identity.Client](https://www
 
 Whereas ADAL.NET acquires token for *resources*, MSAL.NET acquires them for **scopes**. A number of MSAL.NET AcquireToken overrides require a parameter called scopes(``IEnumerable<string> scopes``). This parameter is a simple list of strings that declare the desired permissions and resources that are requested. Well known scopes are the [Microsoft Graph's scopes](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference).
 
-It's also possible in MSAL.NET to access V1 resources. See details in [Scopes for a V1 application](scopes-for-a-v1-application) below
+It's also possible in MSAL.NET to access V1 resources. See details in [Scopes for a V1 application](#scopes-for-a-v1-application) below
 
 #### Core classes
 
