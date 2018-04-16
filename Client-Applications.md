@@ -44,7 +44,7 @@ However, it is possible to override the Redirect Uri using the ``PublicClientApp
 
 - still have the possibility of bypassing the authority validation by setting the ``ValidateAuthority`` property of the application to ``false``. Note that the validation is not done in the constructor, but the first time an interaction with the STS is required (for instance the first time the developer tries to acquire a token).
 - The valid authorities are the same as presented [Authority validation], except ADFS authorities which are not supported yet in MSAL.Net
-Finally, MSAL ``PublicClientApplication`` for WinRT have another boolean property named ``UseCorporateNetwork``. Its behavior is explained in detail in [Properties of PlatformParameter specific to WinRT and UWP].
+Finally, MSAL ``PublicClientApplication`` for WinRT have another boolean property named ``UseCorporateNetwork``. Its behavior is explained in detail in [Properties of PlatformParameter specific to WinRT and UWP](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/uwp-specificities#properties-of-platformparameter-specific-to-winrt-and-uwp-corporate-network).
 
 
 ####  ConfidentialClientApplication
