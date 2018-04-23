@@ -37,6 +37,10 @@ Depending on the platforms, you will need to do a bit of extra work to use MSAL.
 - [Xamarin iOS specificities](Xamarin-ios-specificities) 
 - [UWP specificities](uwp-specificities) 
 
+## How to get consent for several resources
+The Azure AD V2 endpoint does not allow you to get a token for several resources at once. Therefore the scopes parameter should only contain scopes for a single resource. However, you can ensure that the user pre-consents to several resources by using the `extraScopesToConsent` parameter. See [this](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/550#issuecomment-383572227) GitHub issue for an example.
+
+
 ## Samples illustrating acquiring tokens interactively with MSAL.NET
 Sample | Platform | Description 
 ------ | -------- | -----------
