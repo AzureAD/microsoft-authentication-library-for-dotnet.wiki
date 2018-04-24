@@ -14,12 +14,12 @@ Indeed, in May 2018, a European privacy law, the [General Data Protection Regula
 - The LogLevel enumeration (Information, Verbose, Warning, Error)
 - The message to log
 
-![LoggerTypes](media\loggerTypes.png)
+![LoggerTypes](loggerTypes.png)
 
 The legacy way of logging information is by setting an instance of this class implementing `IAdalLogCallback` to the `Callback` properties of the `LoggerCallbackHandler` static class. In versions of ADAL prior to 3.18, ADAL.NET used to log all the information, including secrets and Personally Identifiable Information (PII). Your application can still use the old mechanism:
 But you will get an obsolete warning telling you to use the new mechanism:
 
-![ErrorList](media\errorList.png)
+![ErrorList](errorList.png)
 
 If you are using ADAL > 3.17.2, no PII will ever be logged through the `IAdalLogCallback` to help you be GDPR-compliant.
 
