@@ -34,7 +34,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *future* | *MSAL vNext* |  | *Common cache format for ADAL.NET and MSAL.NET so that you can upgrade your applications to MSAL.NET and keep the SSO state*
-Feb 2nd, 2018 | MSAL.NET 1.1.2-preview | blog coming | Fixes reference issues for Xamarin Android 
+Feb 2nd, 2018 | MSAL.NET 1.1.2-preview | [ADAL.NET 3.19.4 and MSAL 1.1.2-preview released](blogs/2018_Q1/adalnet_3_19.md) | Fixes reference issues for Xamarin Android 
 Jan 6th, 2018 | MSAL.NET 1.1.1-preview| | Support for conditional access, full support for certificates on .NET 4.7, changes for GDPR and bug fixes
 May 9th, 2017 | MSAL 1.1.0-preview | [Azure AD at Microsoft Build 2017](https://cloudblogs.microsoft.com/enterprisemobility/2017/05/10/azure-active-directory-at-microsoft-build-2017/) | Support for .NET Standard, client certificate assertion in .NET Core. System web browsers in iOS/Android
 
