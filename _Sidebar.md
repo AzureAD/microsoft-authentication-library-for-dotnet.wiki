@@ -24,6 +24,7 @@
 - [Token cache serialization](token-cache-serialization)
 - [Logging](logging)
 - [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
+- [Using MSAL.NET with a proxy](proxy)
 
 ### News
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)
