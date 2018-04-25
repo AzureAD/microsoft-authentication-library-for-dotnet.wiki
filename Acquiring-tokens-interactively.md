@@ -38,8 +38,42 @@ Depending on the platforms, you will need to do a bit of extra work to use MSAL.
 - [UWP specificities](uwp-specificities) 
 
 ## How to get consent for several resources
-The Azure AD V2 endpoint does not allow you to get a token for several resources at once. Therefore the scopes parameter should only contain scopes for a single resource. However, you can ensure that the user pre-consents to several resources by using the `extraScopesToConsent` parameter. See [this](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/550#issuecomment-383572227) GitHub issue for an example.
+The Azure AD V2 endpoint does not allow you to get a token for several resources at once. Therefore the scopes parameter should only contain scopes for a single resource. However, you can ensure that the user pre-consents to several resources by using the `extraScopesToConsent` parameter.
 
+For instance if you have two resources, which have 2 scopes each:
+- `https://myb2c.onmicrosoft.com/customerapi` (with 2 scopes `customer.read` and `customer.write`)
+- `https://myb2c.onmicrosoft.com/vendorapi` (with 2 scopes `vendor.read` and `vendor.write`)
+
+you should use an override of AcquireTokenAsync which has the `extraScopesToConsent` parameter.
+
+For instance:
+```CSharp
+string[] scopesForCustomerApi = new string[]
+{
+  "https://myb2c.onmicrosoft.com/customerapi/customer.read",
+  "https://myb2c.onmicrosoft.com/customerapi/customer.write"
+};
+string[] scopesForVendorApi = new string[] 
+{
+ "https://myb2c.onmicrosoft.com/vendorapi/vendor.read", 
+ "https://myb2c.onmicrosoft.com/vendorapi/vendor.write" 
+};
+
+var result = await app.AcquireTokenAsync(scopesForCustomerApi, 
+                                         app.Users.FirstOrDefault(), 
+                                         uiBehavior, 
+                                         string.Empty, 
+                                         scopesForVendorApi); 
+```
+
+This will get you an access token for the first Web API.
+Then when you need to call the second one, you can call
+
+```CSharp
+AcquireTokenSilentAsync(scopesForVendorApi);
+```
+
+See [this](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/550#issuecomment-383572227) GitHub issue for more context.
 
 ## Samples illustrating acquiring tokens interactively with MSAL.NET
 Sample | Platform | Description 
