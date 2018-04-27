@@ -41,7 +41,10 @@ May 9th, 2017 | MSAL 1.1.0-preview | [Azure AD at Microsoft Build 2017](https://
 For previous, or intermediate releases, see [releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases). See also [Semantic versioning - API change management](Semantic-versioning.-API-change-management) to understand changes in MSAL.NET public API, and [ADAL Release Cadence](msal-release-cadence) to understand when MSAL.NET is released
 
 ## Samples
-At the bottom of each article for a give flow, you will find a table of samples relevant for this flow.
+
+At the bottom of each article for a given flow, you will find a table of samples relevant for this flow.
+
+See also [Azure AD V2 samples by scenario](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-code-samples). All the .NET | ASP.NET | .NET Core | ASP.NET Core samples which acquire tokens leverage MSAL.NET
 
 ## FAQ
 - How MSAL.NET uses [Web browsers](MSAL.NET-uses-web-browser) for interactive authentication
