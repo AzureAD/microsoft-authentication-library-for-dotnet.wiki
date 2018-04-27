@@ -36,6 +36,7 @@
 ### FAQ
 - [Usage of Web browsers](MSAL.NET-uses-web-browser)
 - Troubleshooting [Xamarin.Android issues with MSAL](./Troubleshooting-Xamarin.Android-issues-with-MSAL)
+- [Getting scopes / consent for several Web APIs](Acquiring-tokens-interactively#how-to-get-consent-for-several-resources)
 
 ### Other resources
 - [MSAL.NET reference documentation](https://docs.microsoft.com/active-directory/adal/microsoft.identity.client)
