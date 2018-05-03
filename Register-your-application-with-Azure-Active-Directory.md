@@ -3,7 +3,7 @@ Before using MSAL.NET you will have to [register you applications](https://docs.
 
 Azure AD currently supports several kinds of applications, depending on what type of users they target:
 - Azure AD v1 applications that allow users to sign-in with their work and school account use [ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki#documentation) and need to be registered in the Azure portal ([https://portal.azure.com](https://portal.azure.com/)). 
-- Azure AD v2 applications that allow users to sign-in with either their work and school accounts or their personal accounts use [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet), which is a different library currently in preview. At the moment, the applications need to be registered in a different portal https://dev.apps.microsoft.com, unless they are Azure AD B2C applications.
+- Azure AD v2 applications that allow users to sign-in with either their work and school accounts or their personal accounts use [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet), which is a different library currently in preview. At the moment, the applications need to be registered in a different portal https://apps.dev.microsoft.com, unless they are Azure AD B2C applications.
 
 #### More information about Azure AD V2 application registration
 If you are not familiar with v2 application registration, you might want to follow the following tutorials: 
