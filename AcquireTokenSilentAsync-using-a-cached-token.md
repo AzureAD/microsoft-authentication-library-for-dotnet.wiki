@@ -5,7 +5,7 @@ Once MSAL.NET has acquired a user token for a Web API, it caches it. Next time t
 Contrary to what happens in ADAL.NET, the design of MSAL.NET is such that ``AcquireTokenAsync`` never looks at the cache. This is your responsibility as an application developer to call ``AcquireTokenSilentAsync`` first.
 
 ### Recommended call pattern in public client applications
-The recommanded call pattern is to first try to call ``AcquireTokenSilentAsync``, and if it fails with a ``MsalUiRequiredException``, call ``AcquireTokenAsync``
+The recommended call pattern is to first try to call ``AcquireTokenSilentAsync``, and if it fails with a ``MsalUiRequiredException``, call ``AcquireTokenAsync``
 ```CSharp
 AuthenticationResult result = null;
 try
