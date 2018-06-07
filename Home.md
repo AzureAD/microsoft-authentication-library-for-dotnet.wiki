@@ -33,7 +33,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 ## Roadmap
 Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
-*future / (Not Started)* | *MSAL vNext* |  | Support for Username/Password (ROPCG)
+*future / (Not Started)* | *MSAL vNext* |  | Support for Username/Password (ROPCG), and Broker support for Xamarin iOS and Xamarin Android.
 *In Progress* | *MSAL vNext* |  | Common cache format for ADAL.NET and MSAL.NET so that you can upgrade your applications to MSAL.NET and keep the SSO state, and Support of embedded Web browser on iOS and Android, and Support for Windows Integrated Auth (WIA)
 Feb 2nd, 2018 | MSAL.NET 1.1.2-preview | [ADAL.NET 3.19.4 and MSAL 1.1.2-preview released](adalnet_3_19) | Fixes reference issues for Xamarin Android 
 Jan 6th, 2018 | MSAL.NET 1.1.1-preview| | Support for conditional access, full support for certificates on .NET 4.7, changes for GDPR and bug fixes
