@@ -140,6 +140,9 @@ There is one exception, which is the Azure Resource Manager API (https://managem
 
 ```CSharp
 var scopes = new[] {"https://management.core.windows.net//user_impersonation"};
+var result = await app.AcquireTokenAsync(scopes);
+
+// then call the API: https://management.azure.com/subscriptions?api-version=2016-09-01
 ```
 
 #### Scopes to request access to all the permissions of a V1 application
