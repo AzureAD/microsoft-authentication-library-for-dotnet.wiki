@@ -134,7 +134,7 @@ ResourceId = "https://graph.windows.net/";
 var scopes = new [] { ResourceId + “Directory.Read”, ResourceID + “Directory.Write”}
 ```
 
-##### Warning: Special case of management.core.windows.net
+##### Warning: Special case of Azure Resource Manager (management.core.windows.net)
 
 There is one exception, which is the Azure Resource Manager API (https://management.core.windows.net/) which expects a slash on the API name, and then there is a slash to separate it from the scope. Therefore it requires you to have two slashes:
 
@@ -151,9 +151,9 @@ ResourceId = "someAppIDURI";
 var scopes = new [] {  ResourceId+"/.default"};
 ```
 
-#### Scopes in the case of client credential flow / daemon app
+#### Scopes to request in the case of client credential flow / daemon app
 
-In the case of client credential flow, the scope to pass would also be `/.default`
+In the case of client credential flow, the scope to pass would also be `/.default`. This tells to Azure AD: "all the app-level permissions that the admin has consented to in the application registration.
 
 ### More information
 
