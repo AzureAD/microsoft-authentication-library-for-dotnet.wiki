@@ -134,11 +134,27 @@ ResourceId = "https://graph.windows.net/";
 var scopes = new [] { ResourceId + “Directory.Read”, ResourceID + “Directory.Write”}
 ```
 
+##### Warning: Special case of management.core.windows.net
+
+There is one exception, which is the Azure Resource Manager API (https://management.core.windows.net/) which expects a slash on the API name, and then there is a slash to separate it from the scope. Therefore it requires you to have two slashes:
+
+```CSharp
+var scopes = new[] {"https://management.core.windows.net//user_impersonation"};
+```
+
 #### Scopes to request access to all the permissions of a V1 application
 
-For instance, if you want to acquire a token for all the scopes of a V1 application, one would need to use
+For instance, if you want to acquire a token for all the static scopes of a V1 application, one would need to use
 
 ```CSharp
 ResourceId = "someAppIDURI";
 var scopes = new [] {  ResourceId+"/.default"};
 ```
+
+#### Scopes in the case of client credential flow / daemon app
+
+In the case of client credential flow, the scope to pass would also be `/.default`
+
+### More information
+
+you can find more information about the scopes in [Scopes, permissions, and consent in the Azure Active Directory v2.0 endpoint](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-scope)
