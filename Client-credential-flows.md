@@ -12,7 +12,14 @@ The ``ClientAssertionCertificate`` class passed as an argument to the Confidenti
 
 ![image](https://user-images.githubusercontent.com/13203188/37081953-048b0464-21e3-11e8-820b-4d49f28c6f8d.png)
 
+### Scopes to request
 
+The scope to request for a client credential flow is the name of the resource followed by /.default. This tells Azure AD to use the application level permissions declared during the application registration.
+
+```CSharp
+ResourceId = "someAppIDURI";
+var scopes = new [] {  ResourceId+"/.default"};
+```
 
 ## Samples illustrating acquiring tokens interactively with ADAL.NET
 Sample | Platform | Description 
