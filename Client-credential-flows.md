@@ -19,6 +19,8 @@ The scope to request for a client credential flow is the name of the resource fo
 ```CSharp
 ResourceId = "someAppIDURI";
 var scopes = new [] {  ResourceId+"/.default"};
+
+var result = app.AcquireTokenForClientAsync(scopes);
 ```
 
 ## Samples illustrating acquiring tokens interactively with ADAL.NET
