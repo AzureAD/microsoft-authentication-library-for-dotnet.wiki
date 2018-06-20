@@ -1,5 +1,5 @@
 ### Properties of PlatformParameter specific to WinRT and UWP (Corporate network)
-In the WinRT platform, `PublicClientApplication` has the following property ``UseCorporateNetwork`` is a boolean which enables the Win8.1 and UWP application to benefit from windows integrated authentication (and therefore SSO with the user signed-in with the operating system) if this user is signed-in with an account in a federated Azure AD tenant. This leverages WAB (Web Authentication Broker). 
+In the WinRT platform, `PublicClientApplication` has the following property ``UseCorporateNetwork``. This is a boolean which enables the Win8.1 and UWP application to benefit from windows integrated authentication (and therefore SSO with the user signed-in with the operating system) if this user is signed-in with an account in a federated Azure AD tenant. This leverages WAB (Web Authentication Broker). 
 
 **Important:**
 Setting this property to true assumes that the application developer has enabled Windows Integrated Authentication (WIA) in the application. For this:
