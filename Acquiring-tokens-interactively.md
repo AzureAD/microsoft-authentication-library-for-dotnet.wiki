@@ -12,7 +12,7 @@ The parameters are the following:
 - ``extraQueryParameters`` (optional) is the same as for ADAL.NET (a string with the following format "key1=value1&key2=value2", enabling developers to pass extra parameters to the STS endpoint. 
 - ``extraScopesToConsent`` (optional) enables application developers to specify additional scopes for which users will pre-consent.
                - This can be in order to avoid having them see incremental consent screens when the Web API require them. 
-               - This is also indispensable in the case where you want to provide scopes for several resources. See [the paragraph] (https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively#how-to-get-consent-for-several-resources) below for more details
+               - This is also indispensable in the case where you want to provide scopes for several resources. See [the paragraph on getting consent for several resources](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively#how-to-get-consent-for-several-resources) below for more details
 - ``parent`` (optional) enables, for some platform, to specify the parent UI (window in Windows, Activity in Android, .) which will be the parent of the dialog.
 
 ### Controlling the interactivity with the user with the behavior parameter (UIBehavior)
