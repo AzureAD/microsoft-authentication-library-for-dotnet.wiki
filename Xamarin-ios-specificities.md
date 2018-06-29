@@ -11,6 +11,9 @@ protected override void OpenUrl(UIApplication app, NSUrl url, NSDictionary optio
 ```
 you will also need to defined a URL scheme, require permissions for your app to call another app, have a specific form for the redirect URL, and register this redirect URL in the [Azure portal](https://portal.azure.com)
 
+## Enable KeyChain Groups
+On iOS, you will need to enable KeyChain Groups in the Entitlements.plist files, otherwise the tokens won't be persisted in the key chain.
+
 ## Sample illustrating Xamarin iOS specific properties
 More details are provided in the [iOS Specific Considerations](https://github.com/azure-samples/active-directory-xamarin-native-v2#ios-specific-considerations) paragraph of the following sample's readme.md file:
 
