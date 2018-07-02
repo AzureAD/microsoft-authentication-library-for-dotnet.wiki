@@ -31,7 +31,6 @@
 
 ### Contribute
 - [Build & test MSAL.NET](build-and-test)
-- [Visual Studio 2017 Required Components](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Visual-Studio-2017-Required-Components)
 
 ### FAQ
 - [Usage of Web browsers](MSAL.NET-uses-web-browser)
