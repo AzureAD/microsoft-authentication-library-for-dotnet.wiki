@@ -1,3 +1,10 @@
+### Repo Archived
+
+This repo is archived. MSAL.net is being released from the https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/ repository. Please read the contribution guide there https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL-.NET-Build-&-Run
+
+
+
+
 This is article explains how to build and test MSAL.Net. MSAL.NET is not just built and tested in visual studio as it's a multi-targeted project.
 
 ### Initial build of MSAL.Net
