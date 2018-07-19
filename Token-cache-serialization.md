@@ -80,7 +80,7 @@ static class TokenCacheHelper
 
 ### Token cache for a Web app (confidential client application)
 In the case of Web Apps or Web APIs, the cache can be very different, leveraging the session, or a Redis cache, or a database. 
-Below is an example of Session cache extracted from the [Models/MSALSesssionCache.cs](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/master/WebApp/Models/MSALSessionCache.cs) file in the [Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2 ](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2) code sample.
+Below is an example of Session cache extracted from the [Models/MSALSesssionCache.cs](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/master/WebApp/Models/MSALSessionCache.cs) file in the [Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2) code sample.
 
 The way to use it is illustrated in the [HomeController#L56](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/c2087374e849fd58b5bf75ffebef1ac0e106884d/WebApp/Controllers/HomeController.cs#L56)
 
