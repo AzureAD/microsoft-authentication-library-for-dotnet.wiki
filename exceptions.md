@@ -2,3 +2,14 @@
 The exceptions are a bit different in MSAL.NET distinguishing between client exceptions and service exceptions. Also, the error codes are, in MSAL.NET, directly static string members of the exception class itself  The "Ui Required" is proposed as a specialization of ``MsalServiceException`` named ``MsalUiRequiredException``. The corresponding class diagram is the following:
 
 ![image](https://user-images.githubusercontent.com/13203188/37082863-968a8892-21e5-11e8-981a-2b1000f45da4.png)
+
+### Handling Claim challenge exceptions in MSAL.NET
+
+In some cases, when the Azure AD tenant admin has enabled conditional access policies, your application will need to handle claim challenge exceptions. This will appear as an `MsalServiceException` which `Claims` property won't be empty. For instance if the conditional access policy is to have a managed device (Intune) the error will be something like `AADSTS53000: Your device is required to be managed to access this resource` or something similar.
+
+To handle the claim challenge, you will need you need to use one of the overrides of acquire token on the client, that accepts extra query parameters and encode the claims in this extra query parameters:
+- The Claims are already surfaced in the `MsalServiceException` (let's assume here that this exception was caught in the `msalServiceException` variable) 
+- Almost all the `AcquireTokenAsync` overrides in MSAL.NAET have an `extraQueryParameters` argument. 
+- The way to go today is to add `"&claims={msalServiceException.Claims}”`  to the current `extraQueryParameters`.
+ 
+
