@@ -93,7 +93,7 @@ class Program
 
 In ADAL V3, to disable logging:
 LoggerCallbackHandler.UseDefaultLogging = `false`;
-Note that in ADAL V2, to disable logging you used to use:
+Note that in ADAL v2.0, to disable logging you used to use:
 AdalTrace.LegacyTraceSwitch.Level = TraceLevel.Error;
 
 ### MSAL.NET now supports RSACng in .NET 4.7
