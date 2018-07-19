@@ -39,4 +39,4 @@
 
 ### Other resources
 - [MSAL.NET reference documentation](https://docs.microsoft.com/active-directory/adal/microsoft.identity.client)
-- [Azure AD V2 Developer guide](https://aka.ms/aadv2)
+- [Azure AD v2.0 Developer guide](https://aka.ms/aadv2)
