@@ -26,7 +26,7 @@ Contrary to ADAL.NET's Authentication context, the ``clientID`` (also named *app
 
 the application developer can also provide
 - the authority:
-	- The default value for authority is the value of the ``DefaultAuthority`` static member that is "https://login.microsoftonline.com/common/". v2.0 applications are multi-tenant by default. 
+	- The default value for authority is the value of the ``DefaultAuthority`` static member that is "https://login.microsoftonline.com/common/". Azure AD v2.0 applications are multi-tenant by default. 
 	- It's always possible for the application developer to target a specific tenant for a line of business application. 
 	- It's also possible to target a more specific category of users (such as only business or only personal accounts). For this, the authority will need to be
 		- https://login.microsoftonline.com/organizations/ for businesses (read Azure AD accounts). Interestingly using /organizations in MSAL targets the same accounts than using /common with ADAL (as the Azure AD v1.0 endpoint is only about Azure AD accounts)
