@@ -9,7 +9,7 @@ MSAL.NET defines ``IPublicClientApplication`` interfaces for public client and `
 It's immediately obvious that:
 - Both kinds of applications can acquire a token silently (in case the token is already in the token cache)
 - Public client applications have many ways of acquiring a token. Most involve a UI, which can be controlled by the application developer. 
-    > There are two special public client application flows, which don't present a UI in a web control but these flows are not yet implemented in MSAL / the V2 endpoint. These are:
+    > There are two special public client application flows, which don't present a UI in a web control but these flows are not yet implemented in MSAL / the v2.0 endpoint. These are:
 	> - Device Code Flow, which is for devices which are not capable of displaying a web page but are limited to displaying text
 	> - Username / password flow (where no UI is presented)
     
@@ -26,10 +26,10 @@ Contrary to ADAL.NET's Authentication context, the ``clientID`` (also named *app
 
 the application developer can also provide
 - the authority:
-	- The default value for authority is the value of the ``DefaultAuthority`` static member that is "https://login.microsoftonline.com/common/". V2 applications are multi-tenant by default. 
+	- The default value for authority is the value of the ``DefaultAuthority`` static member that is "https://login.microsoftonline.com/common/". v2.0 applications are multi-tenant by default. 
 	- It's always possible for the application developer to target a specific tenant for a line of business application. 
 	- It's also possible to target a more specific category of users (such as only business or only personal accounts). For this, the authority will need to be
-		- https://login.microsoftonline.com/organizations/ for businesses (read Azure AD accounts). Interestingly using /organizations in MSAL targets the same accounts than using /common with ADAL (as the Azure AD V1 endpoint is only about Azure AD accounts)
+		- https://login.microsoftonline.com/organizations/ for businesses (read Azure AD accounts). Interestingly using /organizations in MSAL targets the same accounts than using /common with ADAL (as the Azure AD v1.0 endpoint is only about Azure AD accounts)
 		- https://login.microsoftonline.com/consumers/ for personal accounts (read MSA)
 - a token cache that s/he would have de-serialized.
 
