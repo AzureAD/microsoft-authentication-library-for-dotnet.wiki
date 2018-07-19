@@ -1,12 +1,12 @@
 # Differences between ADAL.NET and MSAL.NET applications
 
-## Choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)
+## Choosing between ADAL.NET (Azure AD v1.0) and MSAL.NET (Azure AD v2.0)
 
-See [choosing between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2)](Register-your-application-with-Azure-Active-Directory#choosing-between-adalnet-azure-ad-v1-and-msalnet-azure-ad-v2) to understand why you might want to use MSAL.NET instead of ADAL.NET, and the current constraints.
+See [choosing between ADAL.NET (Azure AD v1.0) and MSAL.NET (Azure AD v2.0)](Register-your-application-with-Azure-Active-Directory#choosing-between-adalnet-azure-ad-v1-and-msalnet-azure-ad-v2) to understand why you might want to use MSAL.NET instead of ADAL.NET, and the current constraints.
 
-If you are already familiar with the V1 endpoint (and ADAL.NET), you might want to read [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
+If you are already familiar with the v1.0 endpoint (and ADAL.NET), you might want to read [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
 
-## Differences between ADAL.NET (Azure AD V1) and MSAL.NET (Azure AD V2) apps
+## Differences between ADAL.NET (Azure AD v1.0) and MSAL.NET (Azure AD v2.0) apps
 
 ### Overview of the differences
 
@@ -25,7 +25,7 @@ To use MSAL.NET you will need to add the [Microsoft.Identity.Client](https://www
 
 Whereas ADAL.NET acquires token for *resources*, MSAL.NET acquires them for **scopes**. A number of MSAL.NET AcquireToken overrides require a parameter called scopes(``IEnumerable<string> scopes``). This parameter is a simple list of strings that declare the desired permissions and resources that are requested. Well known scopes are the [Microsoft Graph's scopes](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference).
 
-It's also possible in MSAL.NET to access V1 resources. See details in [Scopes for a V1 application](#scopes-for-a-v1-application) below
+It's also possible in MSAL.NET to access v1.0 resources. See details in [Scopes for a v1.0 application](#scopes-for-a-v1-application) below
 
 #### Core classes
 
@@ -78,7 +78,7 @@ catch(MsalUiRequiredException exception)
 
 #### Supported grants
 
-Not all the grants are yet supported in MSAL.NET / V2. Here is a summary comparing ADAL.NET and MSAL.NET's supported grants
+Not all the grants are yet supported in MSAL.NET / the AAD v2.0 endpoint. Here is a summary comparing ADAL.NET and MSAL.NET's supported grants
 
 ##### Public client applications
 
@@ -89,7 +89,7 @@ Grant | ADAL.NET | MSAL.NET
 Interactive | [Interative Auth](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows) | [Acquiring tokens interactively in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively)
 Windows Integrated Authentication | [AcquireTokenSilentAsync using Integrated authentication on Windows (Kerberos)](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) | Not yet supported in MSAL.NET (work planned)
 Username / Password | [Acquiring tokens with username and password](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password)| Not yet supported in MSAL.NET (work planned)
-Device code flow | [Device profile for devices without web browsers](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) | Not yet supported by the AAD V2 endpoint
+Device code flow | [Device profile for devices without web browsers](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) | Not yet supported by the AAD v2.0 endpoint
 
 ##### Confidential client applications
 
@@ -109,19 +109,19 @@ MSAL.NET makes the token cache a sealed class, removing the ability to extend it
 
 ### Signification of the common authority
 
-In V1, if you use the https://logon.microsoftonline.com/common authority, you will allow users to sign in with any AAD account (for any organization). See [Authority Validation in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD#authority-validation)
+In v1.0, if you use the https://logon.microsoftonline.com/common authority, you will allow users to sign in with any AAD account (for any organization). See [Authority Validation in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD#authority-validation)
 
-If you use the https://logon.microsoftonline.com/common authority in V2, you will allow users to sign in with any AAD organization or a Microsoft personal account (MSA). In MSAL.NET, if you want to restrict login to any AAD account (same behavior as with ADAL.NET), you need to use https://logon.microsoftonline.com/organizations. For details, see the ``authority`` parameter in [public client application](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications#publicclientapplication).
+If you use the https://logon.microsoftonline.com/common authority in v2.0, you will allow users to sign in with any AAD organization or a Microsoft personal account (MSA). In MSAL.NET, if you want to restrict login to any AAD account (same behavior as with ADAL.NET), you need to use https://logon.microsoftonline.com/organizations. For details, see the ``authority`` parameter in [public client application](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications#publicclientapplication).
 
-### Scopes for a V1 application
+### Scopes for a v1.0 application
 
-OAuth2 permissions are  permission scopes that a V1 web API (resource) application exposes to client applications. These permission scopes may be granted to client applications during consent. See the section about oauth2Permissions in the [Azure Active Directory application manifest](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-application-manifest) article
+OAuth2 permissions are  permission scopes that a v1.0 web API (resource) application exposes to client applications. These permission scopes may be granted to client applications during consent. See the section about oauth2Permissions in the [Azure Active Directory application manifest](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-application-manifest) article
 
-#### Scopes to request access to specific OAuth2 permissions of a V1 application
+#### Scopes to request access to specific OAuth2 permissions of a v1.0 application
 
-if you want to acquire tokens for specific scopes of a V1 application (for instance the AAD graph, which is https://graph.windows.net), you'd need to create ``scopes`` by concatenating a desired resource identifier with a desired OAuth2 permission for that resource.
+if you want to acquire tokens for specific scopes of a v1.0 application (for instance the AAD graph, which is https://graph.windows.net), you'd need to create ``scopes`` by concatenating a desired resource identifier with a desired OAuth2 permission for that resource.
 
-For instance, to access, in the name of the user, a V1 Web API which App ID URI is `ResourceId`, you'd want to use:
+For instance, to access, in the name of the user, a v1.0 Web API which App ID URI is `ResourceId`, you'd want to use:
 
 ```CSharp
 var scopes = new [] {  ResourceId+"/user_impersonation"};
@@ -145,9 +145,9 @@ var result = await app.AcquireTokenAsync(scopes);
 // then call the API: https://management.azure.com/subscriptions?api-version=2016-09-01
 ```
 
-#### Scopes to request access to all the permissions of a V1 application
+#### Scopes to request access to all the permissions of a v1.0 application
 
-For instance, if you want to acquire a token for all the static scopes of a V1 application, one would need to use
+For instance, if you want to acquire a token for all the static scopes of a v1.0 application, one would need to use
 
 ```CSharp
 ResourceId = "someAppIDURI";
