@@ -45,7 +45,7 @@ For previous, or intermediate releases, see [releases](https://github.com/AzureA
 
 At the bottom of each article for a given flow, you will find a table of samples relevant for this flow.
 
-See also [Azure AD V2 samples by scenario](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-code-samples). All the .NET | ASP.NET | .NET Core | ASP.NET Core samples which acquire tokens leverage MSAL.NET
+See also [Azure AD v2.0 samples by scenario](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-code-samples). All the .NET | ASP.NET | .NET Core | ASP.NET Core samples which acquire tokens leverage MSAL.NET
 
 ## FAQ
 - How MSAL.NET uses [Web browsers](MSAL.NET-uses-web-browser) for interactive authentication
