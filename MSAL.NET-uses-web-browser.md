@@ -100,8 +100,8 @@ Based on the value returned by this method, and your requirements, as the develo
 The code below shows how you would do the later:
 
 ```CSharp
-bool useEmbeddedWebview = UIParent.IsSystemWebviewAvailable();
-if (useEmbeddedWebview)
+bool useSystemBrowser = UIParent.IsSystemWebviewAvailable();
+if (useSystemBrowser)
 {
     // Chrome present on device, use system browser
     App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
