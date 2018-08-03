@@ -104,13 +104,17 @@ bool useSystemBrowser = UIParent.IsSystemWebviewAvailable();
 if (useSystemBrowser)
 {
     // Chrome present on device, use system browser
-    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, true);
+    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
 }
 else
 {
     // Chrome not present on device, use embedded webview
-    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
+    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, true);
 }
+
+// Alternative:
+App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, !useSystemBrowser);
+
 ```
 
 ### Debugging issues with Chrome when using the system web view option
