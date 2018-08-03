@@ -7,37 +7,40 @@
 
 ## Web browsers in MSAL.NET
 
-One important understanding with authentication libraries and Azure AD is that, when acquiring a token interactively, the content of the dialog box is not provided by the library, but by the STS. The authentication endpoint sends back some HTML and JavaScript that control the interaction, and it's rendered in a web browser or web control. Delegating this dialog (this dance) to the STS has many advantages:
+One important understanding with authentication libraries and Azure AD is that, when acquiring a token interactively, the content of the dialog box is not provided by the library, but by the STS (Security Token Service). The authentication endpoint sends back some HTML and JavaScript that control the interaction, and it's rendered in a web browser or web control. Allowing the STS to handle the HTML interaction has many advantages:
 
-- Enabling redirections to other identity providers (for instance login-in with a work school account or a personal account with MSAL, or with a social account with Azure AD B2C)
-- Letting the STS control conditional access, for instance by having the user do multiple factor authentication (MFA) during this authentication phase (entering a Windows Hello pin, or being called on their phone, or on an authentication app on their phone). In cases where multi factor authentication is required and the user has not set it up yet, they can even set it up just in time in the same dialog: they enter their mobile phone number, and are guided to install an authentication application and scan a QR tag to add their account. This server driven interaction is an amazing experience!
-- Letting the user change their password in this same dialog when the password has expired (providing additional fields for the old password and the new password)
+- The password (if one was typed) is never stored by the application, nor the authentication library.
+- Enabling redirections to other identity providers (for instance login-in with a work school account or a personal account with MSAL, or with a social account with Azure AD B2C).
+- Letting the STS control conditional access, for instance by having the user do multiple factor authentication (MFA) during this authentication phase (entering a Windows Hello pin, or being called on their phone, or on an authentication app on their phone). In cases where multi factor authentication is required and the user has not set it up yet, they can even set it up just in time in the same dialog: they enter their mobile phone number, and are guided to install an authentication application and scan a QR tag to add their account. This server driven interaction is a great experience!
+- Letting the user change their password in this same dialog when the password has expired (providing additional fields for the old password and the new password).
 - Enabling branding of the tenant, or the application (images) controlled by the Azure AD tenant admin / application owner.
 - Enabling the users to consent to let the application access resources / scopes in their name just after the authentication.
-- Last, but not least, the password (if one was typed) is never stored by the application, nor the library.
+
 
 ## By default, MSAL.NET supports a system web browser on Xamarin.iOS and Xamarin.Android
 
-To host this interaction with the STS, ADAL.NET only uses an **embedded** web browser. For all the platforms that provide UI (read not .NET Core), a dialog is provided by the library embedding a Web browser control. MSAL.NET also uses an embedded web view for the .NET Desktop, and WAB for the UWP platforms and windows phone 8.1 applications. However, it leverages by default the **system web browser** for Xamarin iOS and Xamarin Android applications.
+To host this interaction with the STS, ADAL.NET only uses the **embedded** web browser. For all the platforms that provide UI (i.e. not .NET Core), a dialog is provided by the library embedding a Web browser control. MSAL.NET also uses an embedded web view for the .NET Desktop, and WAB for the UWP platform. However, it leverages by default the **system web browser** for Xamarin iOS and Xamarin Android applications.
 
-Using the system browser has the significant advantage of sharing the SSO state with other applications and with web applications without needing a broker (Company portal / Authenticator). The system browser was used, by default, in the MSAL.NET for the Xamarin iOS and Xamarin Android platforms because, on these platforms, the system web browser occupies the whole screen, and the user experience is positive. The system web view is not distinguishable from a dialog. On iOS, though, the user might have to give consent for the browser to call back the application, which can be annoying
+Using the system browser has the significant advantage of sharing the SSO state with other applications and with web applications without needing a broker (Company portal / Authenticator). The system browser was used, by default, in the MSAL.NET for the Xamarin iOS and Xamarin Android platforms because, on these platforms, the system web browser occupies the whole screen, and the user experience is better. The system web view is not distinguishable from a dialog. On iOS, though, the user might have to give consent for the browser to call back the application, which can be annoying.
 
-For desktop applications, however, launching a System web view leads to a weird user experience, as the user sees the browser, where they might already have other tabs opened. And when authentication has happened, the users gets a page asking them to close this window. If the user does not pay attention, they can close the whole browser (including other tabs, which are unrelated to the authentication). Leveraging the system browser on desktop would also require opening local ports and listening on them, which might require advanced permissions for the application You as a developer, users, or administrators might be reluctant about this requirement.
+### UWP does not use the System Webview
+
+For desktop applications, however, launching a System Webview leads to a sub-par user experience, as the user sees the browser, where they might already have other tabs opened. And when authentication has happened, the users gets a page asking them to close this window. If the user does not pay attention, they can close the entire process (including other tabs, which are unrelated to the authentication). Leveraging the system browser on desktop would also require opening local ports and listening on them, which might require advanced permissions for the application. You, as a developer, user, or administrator, might be reluctant about this requirement.
 
 ## You can also enable Embedded Webviews in Xamarin.iOS and Xamarin.Android apps
 
-To host the user interaction with the STS, MSAL.NET also supports an **embedded** webview option since MSAL.NET 2.0.0-preview. (For ADAL.NET, embedded webview is the only option supported).
+Starting with MSAL.NET 2.0.0-preview, MSAL.NET also supports using the **embedded** webview option. Note that for ADAL.NET, embedded webview is the only option supported.
 As a developer using MSAL.NET targeting Xamarin, you may choose to use either embedded webviews or system browsers. This is your choice depending on the user experience and security concerns you want to target.
 
 > Note that as of today, MSAL.NET does not yet support the Android and iOS brokers. Therefore if you need to provide Single Sign On (SSO), the system browser might still be a better option. Supporting brokers with the embedded web browser is on the MSAL.NET backlog.
 
 ### Visual Differences Between Embedded Webview and System Browser in MSAL.NET
 
-**Interactive sign-in with MSAL.NET using embedded webview:**
+**Interactive sign-in with MSAL.NET using the Embedded Webview:**
 
 ![embedded](https://user-images.githubusercontent.com/19942418/40319714-f5df7a36-5cdd-11e8-9efc-9f1b6661f4be.PNG)
 
-**Interactive sign-in with MSAL.NET using system browser:**
+**Interactive sign-in with MSAL.NET using the System Browser:**
 
 ![systemBrowser](https://user-images.githubusercontent.com/19942418/40319616-a563346c-5cdd-11e8-82d3-2328bef9c172.PNG)
 
