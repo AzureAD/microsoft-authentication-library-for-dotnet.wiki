@@ -46,6 +46,8 @@ As a developer using MSAL.NET targeting Xamarin, you may choose to use either em
 
 ### Developer Options
 
+    > Note: The way you chose between the system browser and the embedded webview will change some time in the near future (before official release).
+
 As a developer using MSAL.NET, you have several options for displaying the interactive dialog from STS:
 
 - **System browser.** The system browser is set by default in the library. Note that when using system browser in Android, the device must have Chrome or Chrome custom tabs installed, otherwise, authentication will fail. For more information about these issues, see the section below on [Debugging issues with Chrome](t#debugging-issues-with-chrome).
