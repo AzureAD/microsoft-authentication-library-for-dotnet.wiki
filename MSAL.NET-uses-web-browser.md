@@ -104,12 +104,12 @@ bool useSystemBrowser = UIParent.IsSystemWebviewAvailable();
 if (useSystemBrowser)
 {
     // Chrome present on device, use system browser
-    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
+    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, true);
 }
 else
 {
     // Chrome not present on device, use embedded webview
-    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, true);
+    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
 }
 ```
 
