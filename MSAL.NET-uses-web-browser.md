@@ -46,7 +46,7 @@ As a developer using MSAL.NET targeting Xamarin, you may choose to use either em
 
 ### Developer Options
 
-    > Note: The way you chose between the system browser and the embedded webview will change some time in the near future (before official release).
+> Note: The way you chose between the system browser and the embedded webview will change some time in the near future (before official release).
 
 As a developer using MSAL.NET, you have several options for displaying the interactive dialog from STS:
 
