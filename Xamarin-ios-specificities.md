@@ -17,6 +17,8 @@ On iOS, in order to make the token cache work and have the `AcquireTokenSilentAs
 2. In your project options, on iOS **Bundle Signing view**, select your `Entitlements.plist` file for the Custom Entitlements field.
 3. When signing a certificate, make sure XCode uses the same Apple Id.
 
+## Enable token cache sharing across iOS applications
+
 ## Sample illustrating Xamarin iOS specific properties
 More details are provided in the [iOS Specific Considerations](https://github.com/azure-samples/active-directory-xamarin-native-v2#ios-specific-considerations) paragraph of the following sample's readme.md file:
 
