@@ -7,7 +7,7 @@ In MSAL.NET, all the overrides of ``AcquireTokenAsync`` are interactive.
 The parameters are the following:
 - ``Scopes`` contains an enumeration of strings which define the scopes for which a token is required. If the token is for the Microsoft Graph, the required scopes can be found in api reference of each Microsoft graph API in the section named "Permissions". For instance, to [list the user's contacts](https://developer.microsoft.com/en-us/graph/docs/api-reference/v1.0/api/user_list_contacts), the scope "User.Read", "Contacts.Read" will need to be used. See also [Microsoft Graph permissions reference](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference). 
 - ``User`` (optional) of type ``IUser``, provides a hint to the STS about the user for which to get the token. This can be set from the User member of a previous AuthenticationResult, or one of the elements of the ``Users`` property of the ``PublicClientApplication``. 
-- ``loginHint`` (optional) offers an alternative to user. It's used like ``userIdentifyer`` in ADAL. Needs to be passed the `preferred_username` of the IDToken (contrary to ADAL which was requiring the UPN)
+- ``loginHint`` (optional) offers an alternative to user. It's used like ``userIdentifier`` in ADAL. Needs to be passed the `preferred_username` of the IDToken (contrary to ADAL which was requiring the UPN)
 - ``UIBehavior`` (optional) is the way to control, in MSAL.NET, the interaction between the user and the STS to enter credentials. It's different depending on the platform (See below)
 - ``extraQueryParameters`` (optional) is the same as for ADAL.NET (a string with the following format "key1=value1&key2=value2", enabling developers to pass extra parameters to the STS endpoint. 
 - ``extraScopesToConsent`` (optional) enables application developers to specify additional scopes for which users will pre-consent.
@@ -28,7 +28,7 @@ The public members are:
 
 ### Controlling the location of the dialog with the parent parameters (``UIParent``)
 ``UIParent`` is used, in the platforms allowing it, to specify the parent window for the authentication dialog. 
-- For .NET 4.5 and WinRT, it provides a constructor with an object: the ``OwerWindow`` parameter
+- For .NET 4.5 and WinRT, it provides a constructor with an object: the ``OwnerWindow`` parameter
 - For Android, it provides a constructor with the parent ``Activity``.
 
 ## More specificities depending on the platforms
