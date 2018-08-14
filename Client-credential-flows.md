@@ -31,4 +31,4 @@ var result = app.AcquireTokenForClientAsync(scopes);
 ## Samples illustrating acquiring tokens interactively with ADAL.NET
 Sample | Platform | Description 
 ------ | -------- | -----------
-[active-directory-dotnet-daemon-v2](https://github.com/Azure-Samples/active-directory-dotnet-daemon-v2) | ASP.NET MVC | A web application that sync's data from the Microsoft Graph using the identity of the application, instead of on behalf of a user.
+[active-directory-dotnet-daemon-v2](https://github.com/Azure-Samples/active-directory-dotnet-daemon-v2) | ASP.NET MVC | ![](https://github.com/Azure-Samples/active-directory-dotnet-daemon-v2/blob/master/ReadmeFiles/topology.png )A web application that sync's data from the Microsoft Graph using the identity of the application, instead of on behalf of a user.
