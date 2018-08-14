@@ -85,3 +85,6 @@ class Program
  }
 
 ```
+
+
+You can also disable the default logging by setting ``MsalLoggerSettings.DefaultLoggingEnabled`` to ``false``  
