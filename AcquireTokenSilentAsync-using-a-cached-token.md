@@ -4,8 +4,53 @@ Once MSAL.NET has acquired a user token for a Web API, it caches it. Next time t
 ### AcquireTokenAsync don't get token from the cache
 Contrary to what happens in ADAL.NET, the design of MSAL.NET is such that ``AcquireTokenAsync`` never looks at the cache. This is your responsibility as an application developer to call ``AcquireTokenSilentAsync`` first.
 
+
 ### Recommended call pattern in public client applications
+
 The recommended call pattern is to first try to call ``AcquireTokenSilentAsync``, and if it fails with a ``MsalUiRequiredException``, call ``AcquireTokenAsync``
+
+#### Recommended call pattern in public client applications with Msal 2.x
+
+```CSharp
+AuthenticationResult result = null;
+var accounts = await app.GetAccountsAsync();
+
+try
+{
+ result = await app.AcquireTokenSilentAsync(scopes, accounts.FirstOrDefault());
+}
+catch (MsalUiRequiredException ex)
+{
+ // A MsalUiRequiredException happened on AcquireTokenSilentAsync. 
+ // This indicates you need to call AcquireTokenAsync to acquire a token
+ System.Diagnostics.Debug.WriteLine($"MsalUiRequiredException: {ex.Message}");
+
+ try
+ {
+    result = await app.AcquireTokenAsync(scopes);
+ }
+ catch (MsalException msalex)
+ {
+    ResultText.Text = $"Error Acquiring Token:{System.Environment.NewLine}{msalex}";
+ }
+}
+catch (Exception ex)
+{
+ ResultText.Text = $"Error Acquiring Token Silently:{System.Environment.NewLine}{ex}";
+ return;
+}
+
+if (result != null)
+{
+ string accessToken = result.AccessToken;
+ // Use the token
+}
+```
+
+#### Recommended call pattern in public client applications with  Msal 1.x
+
+Previous versions of MSAL.NET were using `IUser` instead of `IAccount`. The code was the following:
+
 ```CSharp
 AuthenticationResult result = null;
 try
