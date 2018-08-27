@@ -33,6 +33,14 @@ It's also possible in MSAL.NET to access v1.0 resources. See details in [Scopes 
 
 - Acquiring Tokens: ADAL.NET and MSAL.NET have the same authentication calls (``AcquireTokenAsync`` and  ``AcquireTokenSilentAsync``) but with different parameters required. One difference is the fact that, in MSAL.NET, you no longer have to pass in the ``ClientID`` of your application in every AcquireTokenXX call. Indeed, the ``ClientID`` is set only  once when calling the constructor of the (``PublicClientApplication`` or ``ConfidentialClientApplication``.
 
+#### IAccount not IUser
+
+ADAL.NET manipulated users. However, a user is a human or a software agent, but it can possess/own/be responsible for one or more accounts in the Microsoft identity system (several Azure AD accounts, Azure AD B2C, Microsoft personal accounts). 
+
+MSAL.NET 2.x now defines the notion of Account (through the IAccount interface). This breaking change provides the right semantics: the fact that the same user can have several accounts, in different Azure AD directories. Also MSAL.NET provides better information in the case of guest scenarios, as home account information is provided.
+
+For more information about the differences between IUser and IAccount see https://aka.ms/msal-net-2-released
+
 #### Exceptions
 
 ##### Interaction required exceptions
