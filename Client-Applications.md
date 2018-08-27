@@ -6,7 +6,7 @@ Contrary to ADAL.NET (which proposes the notion of [AuthenticationContext](https
 
 MSAL.NET defines ``IPublicClientApplication`` interfaces for public client and ``IConfidentialClientApplication`` for confidential client applications, as well as a base interface ``IClientApplicationBase`` for the contract common to both types of applications.
 
-![image](https://user-images.githubusercontent.com/13203188/37057928-dbf8f4dc-2180-11e8-808b-75deb15b3b70.png)
+![image](https://user-images.githubusercontent.com/13203188/44658598-b26d5900-aa01-11e8-9c91-e40972c27e30.png)
 
 It's immediately obvious that:
 - Both kinds of applications can acquire a token silently (in case the token is already in the token cache)
@@ -24,7 +24,7 @@ Contrary to ADAL.NET's Authentication context, the ``clientID`` (also named *app
 
 #### PublicClientApplication
 
-![image](https://user-images.githubusercontent.com/13203188/37057957-f1369a16-2180-11e8-8381-794795520941.png)
+![image](https://user-images.githubusercontent.com/13203188/44658761-2ad41a00-aa02-11e8-9f6e-d8e8d5f0baaf.png)
 
 the application developer can also provide
 - the authority:
@@ -51,7 +51,7 @@ Finally, MSAL ``PublicClientApplication`` for WinRT have another boolean propert
 
 ####  ConfidentialClientApplication
 
-![image](https://user-images.githubusercontent.com/13203188/37057995-0a55a3d4-2181-11e8-89c5-e40b9cf4937a.png)
+![image](https://user-images.githubusercontent.com/13203188/44658812-5eaf3f80-aa02-11e8-9f4a-0f815d4af947.png)
 
 In addition to the ``ClientId``, confidential client application constructors also take:
 - A redirect URI (or Reply URI), which is the URI at which Azure AD will contact back the application with the token. This can be the URL of the Web application / Web API if the confidential is one of these. 
