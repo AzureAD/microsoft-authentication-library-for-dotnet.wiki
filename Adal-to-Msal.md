@@ -160,4 +160,4 @@ In the case of client credential flow, the scope to pass would also be `/.defaul
 
 ### More information
 
-you can find more information about the scopes in [Scopes, permissions, and consent in the Azure Active Directory v2.0 endpoint](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-scope)
+you can find more information about the scopes in [Scopes, permissions, and consent in the Azure Active Directory v2.0 endpoint](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#accessing-v10-resources)
