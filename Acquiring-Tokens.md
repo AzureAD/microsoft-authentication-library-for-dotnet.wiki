@@ -41,7 +41,7 @@ When the token is delivered in the name of a user, ``AuthenticationResult`` also
 - The ``Scopes`` for which the token was issued (See [Scopes not resources](Adal-to-Msal#scopes-not-resources))
 - The unique Id for the user.
 
-### IUser
+### IUser (MSAL 1.x)
 The information about the user is also simpler than in ADAL.NET:
 - The displayable id
 - The unique identifier (named Identifier)
@@ -50,4 +50,26 @@ The information about the user is also simpler than in ADAL.NET:
 
 ![image](https://user-images.githubusercontent.com/13203188/37058781-7a0914e8-2183-11e8-92cd-41d1ca94390c.png)
 
+### IAccount (MSAL 2.x)
+
+MSAL.NET 2.x now defines the notion of Account (through the `IAccount` interface). This breaking change provides the right semantics: the fact that the same user can have several accounts, in different Azure AD directories. Also MSAL.NET provides better information in the case of guest scenarios, as home account information is provided.
+The following diagram shows the structure of the `IAccount` interface:
+
+![image](https://user-images.githubusercontent.com/13203188/44657759-4f2df780-a9fe-11e8-97d1-1abbffade340.png)
+
+The `AccountId` class identifies an account in a specific tenant. It has the following properties:
+
+Property | Description
+-------- | -----------
+`TenantId` | A string representation for a GUID, which is the ID of the tenant where the account resides
+`ObjectId` | A string representation for a GUID which is the ID of the user who owns the account in the tenant
+`Identifier` | Unique identifier for the account (this is the concatenation of `ObjectId` and `TenantId` separated by a comma and are not base64 encoded)
+
+The `IAccount` interface represents information about a single account. The same user can be present in different tenants, that is, a user can have multiple accounts. Its members are:
+
+Property | Description
+--- | ----
+`Username` | A string containing the displayable value in UserPrincipalName (UPN) format, for example, john.doe@contoso.com. This can be null, whereas the HomeAccountId and HomeAccountId.Identifier won’t be null. This property replaces the `DisplayableId` property of `IUser` in previous versions of MSAL.NET.
+`Environment` | A string containing the identity provider for this account, for example, `login.microsoftonline.com`. This property replaces the `IdentityProvider` property of `IUser`, except that `IdentityProvider` also had information about the tenant (in addition to the cloud environment), whereas here this is only the host.
+`HomeAccountId` | AccountId of the home account for the user. This uniquely identifies the user across AAD tenants.
 
