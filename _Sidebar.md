@@ -27,6 +27,7 @@
 - [Using MSAL.NET with a proxy](proxy)
 
 ### News
+- **New** [MSAL.NET 2.0.0-preview](msal-net-2-released)
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)
 
 ### Contribute
