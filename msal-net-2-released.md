@@ -1,6 +1,6 @@
 ## Changes in MSAL.NET between 1.x and 2.x
 
-### Changes in MSAL.NET's structure
+### Modernization of the platforms supported by MSAL.NET
 
 #### Supported platforms
 
@@ -136,6 +136,13 @@ Finally as some methods are now asynchronous, if your application was interactin
 ```
 
 #### You can enable SSO between ADAL.NET 3.x applications, ADAL.NET 4.x applications, and MSAL on the same platform
+
+If you have applications leveraging ADAL.NET and running in production, when upgrading, you probably don't want to force your users to re-sign-in. To preserve the single-sign-on (SSO) state, ADAL 4.x and MSAL 2.x share the same token cache and are capable of both reading and writing the ADAL 3.x token cache, in addition to the new cache format (named unified cache). This means that:
+- You can convert an ADAL.NET 3.x or an ADAL.NET 4.x application to MSAL.NET 2.x and preserve the SSO state.
+- You can have your users run side by side the ADAL.NET 3.x and ADAL.NET 4.x or MSAL.NET 2.x applications and share the SSO state. This is especially important for Web App and Web API in a farm of servers that need to run without interruption: in that case, you'll upgrade your apps progressively, and they need to keep sharing the security tokens.
+Finally, on iOS, you can even have native iOS applications and Xamarin iOS ADAL and MSAL applications share the same token cache provided you set the key chain security group
+
+If your application is a UWP, Xamarin.iOS, or Xamarin.Android application, it will automatically share the token cache between ADAL 3.x, ADAL 4.x, and MSAL 2.x. If it's a .NET Framework or .NET Core application, as usual, you'll need to customize the token cache serialization. For details see [Dual token cache serialization (MSAL unified cache + ADAL V3)](https://aka.ms/msal-net-token-cache-serialization-unified)
 
 #### You can now enable SSO between ADAL and MSAL apps on Xamarin.iOS
 
