@@ -11,15 +11,17 @@ protected override void OpenUrl(UIApplication app, NSUrl url, NSDictionary optio
 ```
 you will also need to defined a URL scheme, require permissions for your app to call another app, have a specific form for the redirect URL, and register this redirect URL in the [Azure portal](https://portal.azure.com)
 
-## Enable KeyChain Groups
+### Enable KeyChain Groups
 On iOS, in order to make the token cache work and have the `AcquireTokenSilentAsync` work, multiple steps must be followed :
 1. Enable Keychain access in your `Entitlements.plist` file and specify in the **Keychain Groups** your bundle identifier.
 2. In your project options, on iOS **Bundle Signing view**, select your `Entitlements.plist` file for the Custom Entitlements field.
 3. When signing a certificate, make sure XCode uses the same Apple Id.
 
-## Enable token cache sharing across iOS applications
+### Enable token cache sharing across iOS applications
 
-## Sample illustrating Xamarin iOS specific properties
+From MSAL 2.x, you can specify the Keychain Security Group to use for persisting the token cache. This enables you to share the token cache between several applications having the same keychain security group ([ADAL.NET](https://aka.ms/adal-net) and MSAL.NET Xamarin.iOS applications as well as native iOS applications developed with [ADAL.objc](https://github.com/AzureAD/azure-activedirectory-library-for-objc) or [MSAL.objc](https://github.com/AzureAD/microsoft-authentication-library-for-objc)). For this, you need to set the `KeychainSecurityGroup` property of `PublicClientApplication` to the same value in all the applications.
+
+### Sample illustrating Xamarin iOS specific properties
 More details are provided in the [iOS Specific Considerations](https://github.com/azure-samples/active-directory-xamarin-native-v2#ios-specific-considerations) paragraph of the following sample's readme.md file:
 
 Sample | Platform | Description 
