@@ -216,3 +216,14 @@ We've started documenting what it will take you to migrate your ADAL.NET 3.x or 
 
 - when migrating a token cache from ADAL v3 or ADAL V4 to MSAL 2.0, the override of acquire token silent to use is the one with an authority (otherwise the cache is missed). For example in a single-account app you can use application.Authority (in multi-accounts apps you probably were already using that override). This is an issue that we are looking into
 - The TokenCacheExtensions.Deserialize now throws if a null array of bytes is passed as arguments. It used to silently not do anything. There is an easy workaround which is to test for `null`before calling `Deserialize`. We are already working on a fix [See #603](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/603)
+
+
+### What's coming next in MSAL.NET?
+
+This release is a first step. We'll release more features soon in MSAL.NET 2.x to bridge the gap with ADAL.NET, including:
+
+- Support for Windows Integrated Authentication.
+- Support for the Username / Password flow. Even if we don't recommend it, we recognize that this flow is still needed in a number of scenarios.
+- Support for the Device Code Flow, enabling users to sign-in on devices without a browser.
+
+To see the list of features we will be delivering, and their state, see [https://aka.ms/msal-net-feature-gap](https://aka.ms/msal-net-feature-gap).
