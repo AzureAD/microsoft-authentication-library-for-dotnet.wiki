@@ -29,7 +29,11 @@ The `netcoreapp1.0` platform is very similar to the .NET Standard 1.3 platform e
 
 #### Upgrading portable class libraries to .NET Standard 1.3
 
-MSAL v2.x does no longer support `netstandard1.1`, portable class libraries. This can impact you, in particular Xamarin Forms common project often were PCL at some point. You will need to upgrade your Xamarin PCL library to a `netstandard 1.3` or higher. Luckily, this is fairly simple (it took us only a few minutes to update this MSAL Xamarin sample: [https://github.com/Azure-Samples/active-directory-xamarin-native-v2](https://github.com/Azure-Samples/active-directory-xamarin-native-v2) from a PCL to a netstandard1.3 library). To make the switch, you can, for instance use the following blog post [https://montemagno.com/how-to-convert-a-pcl-library-to-net-standard-and-keep-git-history/](https://montemagno.com/how-to-convert-a-pcl-library-to-net-standard-and-keep-git-history/) (there is even a step by step video!). In the case of Xamarin.Forms, you might also have to update the `Microsoft.NETCore.UniversalWindowsPlatform` package if you were using the older UWP package. And that's it!
+MSAL v2.x does no longer support `netstandard1.1`, portable class libraries (PCL). 
+
+This can impact you, in particular Xamarin Forms common project often were PCL at some point. You will need to upgrade your Xamarin PCL library to a `netstandard 1.3` or higher. Luckily, this is fairly simple (it took us only a few minutes to update this MSAL Xamarin sample: [active-directory-xamarin-native-v2](https://github.com/Azure-Samples/active-directory-xamarin-native-v2) from a PCL to a netstandard1.3 library). To make the switch, you can, for instance use the following blog post [How to Convert a Portable Class Library to .NET Standard and Keep Git History](https://montemagno.com/how-to-convert-a-pcl-library-to-net-standard-and-keep-git-history/) (there is even a step by step video!). 
+
+In the case of Xamarin.Forms, you might also have to update the `Microsoft.NETCore.UniversalWindowsPlatform` package if you were using the older UWP package. And that's it!
 Of course, you'll also have to change some code because of changes to the public APIs. That's addressed in the next paragraph.
 
 ### Changes to MSAL.NET's public API
@@ -75,7 +79,7 @@ Property | Description
 `Environment` | A string containing the identity provider for this account, for example, login.microsoftonline.com. This property replaces the `IdentityProvider` property of `IUser`, except that `IdentityProvider` also had information about the tenant (in addition to the cloud environment), whereas here this is only the host.
 `HomeAccountId` | AccountId of the home account for the user. This uniquely identifies the user across AAD tenants.
 
-##### Getting an Account is now asynchronous
+#### Getting an Account is now asynchronous
 
 The methods and properties returning IAccount are now all asynchronous, as in some cases getting the information might require querying the identity provider.
 This means that in MSAL.NET 1.x you were writing:
@@ -112,7 +116,7 @@ firstAccount = accounts.FirstOrDefault();
 IAccount me = await app.GetAccountAsync(firstAccount.HomeAccountId.Identifier);
 ```
 
-##### Impact of this user -> account change on the public API
+#### Impact of this user -> account change on the public API
 
 The types that had fields or properties of type IUser in MSAL.NET 1.x now reference `IAccount`.
 
@@ -186,9 +190,17 @@ In advanced multi-account applications, where you were using the IUser.Identifie
 
 To help you migrate more easily from MSAL 1.x to MSAL 2.x, we have provided meaningful and actionable compiler errors that will tell you exactly what to do and will link to this article to help you migrate.
 
+### Migrating from ADAL.NET 3.x or 4.x to MSAL.NET 2.x
+
+We've started documenting what it will take you to migrate your ADAL.NET 3.x or ADAL.NET 4.x application to MSAL.NET 2.X. You can already find a page:
+
+- [Differences between ADAL.NET and MSAL.NET applications](http://aka.ms/adal-net-to-msal-net), 
+- the current state of the [features gap](https://aka.ms/msal-net-feature-gap) between ADAL.NET and MSAL.NET, especially in public client applications
+- a sample gathering solutions to help you migrate [active-directory-dotnet-v1-to-v2 ](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2)
+
 ## What's next?
 
 ### Known issues
 
 - when migrating a token cache from ADAL v3 or ADAL V4 to MSAL 2.0, the override of acquire token silent to use is the one with an authority (otherwise the cache is missed). For example in a single-account app you can use application.Authority (in multi-accounts apps you probably were already using that override). This is an issue that we are looking into
-- The TokenCacheExtensions.Deserialize now throws if a null array of bytes is passed as arguments. It used to silently not do anything.
+- The TokenCacheExtensions.Deserialize now throws if a null array of bytes is passed as arguments. It used to silently not do anything. There is an easy workaround which is to test for `null`before calling `Deserialize`. We are already working on a fix (See #603](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/603)
