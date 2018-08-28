@@ -5,12 +5,12 @@ MSAL.NET 2.x brings the following changes:
 - [you can now share the token cache](#you-can-enable-sso-between-adalnet-3x-applications-adalnet-4x-applications-and-msal-on-the-same-platform) between ADAL 3.x, ADAL 4.x, and MSAL 2.x applications, and also between Xamarin.iOS and native iOS
 - you can now decide to [use an embedded web browser](#you-can-now-leverage-the-embedded-web-browser-in-xamarinios-and-xamarinandroid) on Xamarin.iOS and Xamarin.Android applications instead of the system browser which is used by default.
 - [Modernization of the supported platforms](#modernization-of-the-platforms-supported-by-msalnet), dropping support for Windows and Windows Phone 8/8.1, and supporting .NET core explicitly
-- [`IUser` is replaced with `IAccount`](#iuser-is-replaced-by-iaccount) and the methods to get an `IAccount` are now [asynchronous](getting-an-account-is-now-asynchronous). These are breaking changes, but we provide you with guidance on the [impact](#impact-of-this-user---account-change-on-the-public-api) on your MSAL 1.x applications
+- [`IUser` is replaced with `IAccount`](#iuser-is-replaced-by-iaccount) and the methods to get an `IAccount` are now [asynchronous](#getting-an-account-is-now-asynchronous). These are breaking changes, but we provide you with guidance on the [impact](#impact-of-this-user---account-change-on-the-public-api) on your MSAL 1.x applications
 
 In this article, you will also find pointers on:
 
 - how to [migrate your applications from MSAL 1.x to MSAL 2.x](#migrating-from-msalnet-1x-to-msalnet-2x)
-- we've also started documenting how to [migrate your applications from ADAL 3.x or 4.x and MSAL 2.x(#migrating-from-adalnet-3x-or-4x-to-msalnet-2x)
+- we've also started documenting how to [migrate your applications from ADAL 3.x or 4.x and MSAL 2.x](#migrating-from-adalnet-3x-or-4x-to-msalnet-2x)
 
 ### Modernization of the platforms supported by MSAL.NET
 
