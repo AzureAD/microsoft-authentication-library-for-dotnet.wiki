@@ -147,6 +147,8 @@ And also:
 
 Finally as some methods are now asynchronous, if your application was interacting with UI based on the result of IUsers, you might need to update it to use the dispatcher
 
+Therefore clearing the cache is also a bit different (For details see [Clearing the cache in MSAL.NET](https://aka.ms/msal-net-clearing-cache))
+
 ```CSharp
  await Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal,
                            () => {  uiUser.Text = something from IACount});
