@@ -94,6 +94,7 @@ Property | Description
 #### Getting an Account is now asynchronous
 
 The methods and properties returning IAccount are now all asynchronous, as in some cases getting the information might require querying the identity provider.
+
 This means that in MSAL.NET 1.x you were writing:
 
 ```CSharp
