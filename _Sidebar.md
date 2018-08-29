@@ -22,6 +22,7 @@
 ### Advanced topics
 - [Exceptions in MSAL](exceptions)
 - [Token cache serialization](token-cache-serialization)
+- [Clearing the cache](clearing-token-cache)
 - [Logging](logging)
 - [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
 - [Using MSAL.NET with a proxy](proxy)
