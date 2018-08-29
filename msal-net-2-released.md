@@ -227,3 +227,5 @@ This release is a first step. We'll release more features soon in MSAL.NET 2.x t
 - Support for the Device Code Flow, enabling users to sign-in on devices without a browser.
 
 To see the list of features we will be delivering, and their state, see [https://aka.ms/msal-net-feature-gap](https://aka.ms/msal-net-feature-gap).
+
+For the roadmap see [MSAL.NET roadmap](https://aka.ms/msal-net-roadmap)
