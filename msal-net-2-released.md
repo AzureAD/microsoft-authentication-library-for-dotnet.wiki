@@ -164,7 +164,8 @@ If your application is a UWP, Xamarin.iOS, or Xamarin.Android application, it wi
 #### You can now enable SSO between ADAL and MSAL apps on Xamarin.iOS
 
 In the Xamarin.iOS platform, PublicClientApplication has a new property named **KeychainSecurityGroup**. This Xamarin iOS specific property enables you to direct the application to share the token cache with other applications sharing the same keychain security group. If you provide this key, you must add the capability to your Application Entitlement. For more info, see [https://aka.ms/msal-net-sharing-cache-on-ios](https://aka.ms/msal-net-sharing-cache-on-ios).
-**Note: **This API may change in a future release to align better with the  MSAL.iOS (native) library.
+
+**Note:** This API may change in a future release to align better with the  MSAL.iOS (native) library.
 
 #### You can now leverage the embedded web browser in Xamarin.iOS and Xamarin.Android
 
