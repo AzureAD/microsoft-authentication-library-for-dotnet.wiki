@@ -1,5 +1,3 @@
-# Scenarios
-
 ### Introduction
 
 The .NET authentication libraries support scenarios involving:
