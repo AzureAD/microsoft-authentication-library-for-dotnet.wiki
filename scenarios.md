@@ -15,7 +15,7 @@ MSAL.NET supports a number of **platforms** (.NET Framework, .NET Core, Windows 
 
 The picture below summarizes the supported scenarios and shows on which platform, and to which Azure AD protocol this corresponds:
 
-![image](https://user-images.githubusercontent.com/13203188/44849863-4e6caf80-ac10-11e8-8e4b-c59452d14ccf.png)
+![image](https://user-images.githubusercontent.com/13203188/44857925-ad88ef00-ac25-11e8-8ef1-b9fca3671323.png)
 
 #### Web Application signing in a user and calling a Web API in the name of the user
 
