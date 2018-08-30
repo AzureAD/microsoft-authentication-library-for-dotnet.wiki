@@ -91,6 +91,15 @@ Property | Description
 `Environment` | A string containing the identity provider for this account, for example, login.microsoftonline.com. This property replaces the `IdentityProvider` property of `IUser`, except that `IdentityProvider` also had information about the tenant (in addition to the cloud environment), whereas here this is only the host.
 `HomeAccountId` | AccountId of the home account for the user. This uniquely identifies the user across AAD tenants.
 
+##### Token cache index keys
+
+The MSAL.NET 2.x token cache is now indexed by two claims that are required to be present in the IDToken:
+
+- `tid`: the tenant ID
+- `preferred_username`: the preferred user name of the user.
+
+This works well in most cases, but Azure AD B2C does not yet provide the `tid` (they are working on it). And the notion of `preferred_username` does not exist given that different social identity providers have different claims. For the moment, if you are targeting B2C and really want to use MSAL 2.x, you will need to setup additional properties so that these claims are produced in the IDToken.
+
 #### Getting an Account is now asynchronous
 
 The methods and properties returning IAccount are now all asynchronous, as in some cases getting the information might require querying the identity provider.
