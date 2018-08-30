@@ -1,3 +1,6 @@
+
+> MSAL.NET 2.0.0-preview was released on August 28th, along with ADAL.NET 4.0.0-preview. See details in the [blog post](https://aka.ms/adal-4-msal-2-preview)
+
 ## Changes in MSAL.NET between 1.x and 2.x
 
 MSAL.NET 2.x brings the following changes:
