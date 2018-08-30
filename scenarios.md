@@ -25,26 +25,48 @@ The picture below summarizes the supported scenarios and shows on which platform
 
 #### Web Application signing in a user and calling a Web API in the name of the user
 
-To protected a Web App (signing in the user) you'll use ASP.NET or ASP.NET Core with the Azure AD security middleware. Under the hood. This involves validating the token which is done by the [IdentityModel extensions for .NET](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki) library, not MSAL.NET
+To protected a Web App (signing in the user) you'll use ASP.NET or ASP.NET Core with the ASP.NET Open ID Connect middleware. Under the hood. This involves validating the token which is done by the [IdentityModel extensions for .NET](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki) library, not MSAL.NET
 
 To call the Web API in the name of the user you'll use MSAL.NET ConfidentialClientApplication, leveraging the [Authorization code flow](Acquiring-tokens-with-authorization-codes-on-web-apps), then storing the acquired token in the token cache, and [acquiring silently a token](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-a-cached-token#recommended-call-pattern-in-web-apps-using-the-authorization-code-flow-to-authenticate-the-user) from the cache when needed. MSAL refreshes the token if needed.
 
 #### Mobile application calling a Web API in the name of the user who's signed-in interactively. 
 
 To call a Web API from a mobile application, you will use MSAL.NET's PublicClientApplication's [interactive](Acquiring-tokens-interactively) token acquisition methods. These interactive methods enable you to control the [sign-in UI experience](Acquiring-tokens-interactively#controlling-the-interactivity-with-the-user-with-the-behavior-parameter-uibehavior), as well as the [location](#controlling-the-location-of-the-dialog-with-the-parent-parameters-uiparent) of the interactive dialog on some platforms.
-To enable this interaction, MSAL.NET leverages a [web browser](MSAL.NET-uses-web-browser). There are specificities depending on the mobile platform (UWP](uwp-specificities), [iOS(Xamarin-ios-specificities), [Android](Xamarin-android-specificities)). On iOS and Android, you can even [choose](MSAL.NET-uses-web-browser#by-default-msalnet-supports-a-system-web-browser-on-xamarinios-and-xamarinandroid) if you want to leverage the system browser (the default), or an embedded web browser. You can enable some kind of token cache sharing on iOS
+To enable this interaction, MSAL.NET leverages a [web browser](MSAL.NET-uses-web-browser). There are specificities depending on the mobile platform [UWP](uwp-specificities), [iOS](Xamarin-ios-specificities), [Android](Xamarin-android-specificities)). On iOS and Android, you can even [choose](MSAL.NET-uses-web-browser#by-default-msalnet-supports-a-system-web-browser-on-xamarinios-and-xamarinandroid) if you want to leverage the system browser (the default), or an embedded web browser. You can enable some kind of token cache sharing on iOS
 
 > Some scenarios, involving conditional access related to a device being enrolled require a *broker* (Microsoft Company portal or Microsoft Authenticator) to be installed on a device. MSAL.NET is not yet capable of interacting with these brokers, but this is on the backlog
 
 #### Desktop/service daemon application calling Web API in without a user (in its own name)
-This uses MSAL.NET's ConfidentialClientApplication's client credentials acquisition methods
+
+You can write a daemon app acquiring a token for the app on top using MSAL.NET's ConfidentialClientApplication's [client credentials](Client-credential-flows) acquisition methods. These suppose that the app has previously registered a secret (application password or certificate) with Azure AD, which it then shares with this call.
 
 #### Desktop application calling a Web API in the name of the signed-in user
 
+Desktop applications can use the same [interactive authentication](Acquiring-tokens-interactively) as the [mobile applications](). 
+
+> But they will also more flows:
+> - for Windows hosted application, Windows Integrated Authentication (*work in progress*)
+> - Username/Password (although it's not recommended, it's still needed in some scenarios) - (*work in progress*).
+
 #### Application without a browser, or iOT application calling an API in the name of the user 
-after having the user sign-in on another device which has a Web browser
+
+> Applications running on a device without a browser will still be able to call an API in the name of a user, after having the user sign-in on another device which has a Web browser. For this you'll need to use the Device Code flow (on the backlog)
 
 #### Web API calling another downstream Web API in the name of the user for whom it was called
-#### Web API calling another API in its own name.
-like in the case of a desktop/service daemon application, a daemon Web API uses MSAL.NET's ConfidentialClientApplication's client credentials acquisition methods
 
+If you want your ASP.NET or ASP.NET Core protected Web API to call another Web API on behalf of the user represented by the access token was used to call you API, you will need to:
+- validate the token. For this you'll use the ASP.NET JWT middleware. Under the hood. This also involves validating the token which is done by the [IdentityModel extensions for .NET](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki) library, not MSAL.NET
+- then you will need to acquire a token for the downstream Web API by using the ConfidentialClientApplication's method Acquiring a token on [behalf of a user](on-behalf-of) in Service to Services calls.
+- Web APIs calling other web API will also need to provide a [custom cache serialization](token-cache-serialization#token-cache-for-a-web-app-confidential-client-application)
+
+#### Web API calling another API in its own name.
+
+like in the case of a desktop/service daemon application, a daemon Web API (or a daemon Web App) can use MSAL.NET's ConfidentialClientApplication's [client credentials](Client-credential-flows) acquisition methods
+
+### Transverse features
+
+In all the scenarios you might want to:
+
+- troubleshoot yourself by activating [logs](logging) or Telemetry
+- understand how to react to [exceptions](exceptions#exceptions-in-msalnet) due to the Azure AD service [MsalServiceException](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.msalserviceexception?view=azure-dotnet-preview#fields), or to something wrong happening in the client itself [MsalClientException](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.msalclientexception?view=azure-dotnet-preview#fields)
+- use MSAL.NET with a [proxy]()
