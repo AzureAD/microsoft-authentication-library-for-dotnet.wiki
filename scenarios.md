@@ -1,17 +1,13 @@
 ### Introduction
 
-The .NET authentication libraries support scenarios involving:
-1. Protecting a Web API 
-2. **Acquiring tokens** for a protected Web API.
-
-MSAL.NET is only about the later (2). 
+The .NET authentication libraries support scenarios involving Protecting a Web API ![image](https://user-images.githubusercontent.com/13203188/44856754-0c993480-ac23-11e8-82ef-e0eaa586b9c8.png) and **Acquiring tokens** for a protected Web API ![image](https://user-images.githubusercontent.com/13203188/44856748-060abd00-ac23-11e8-8b69-cbe928bec23c.png). MSAL.NET is only about the later. 
 
 The token can be acquired from a number of **application types**: Web applications, Mobile or Desktop applications, Web APIs, and application running on devices that don't have a browser (or iOT). Applications tend to be separated into two categories:
 
 - Public client applications (Desktop / Mobile) use the [PublicClientApplication](Client-Applications#publicclientapplication) class
 - Confidential client applications (Web apps, Web APIs, and daemon applications - desktop or Web). These type of apps use the [ConfidentialClientApplication](Client-Applications#confidentialclientapplication)
 
-MSAL.NET supports acquiring tokens either in the name of a **user**, or, (and only for confidential client applications), in the name of the application itself (for no user)
+MSAL.NET supports acquiring tokens either in the name of a **user** ![image](https://user-images.githubusercontent.com/13203188/44856646-c93ec600-ac22-11e8-85d0-12eaa505b123.png), or, (and only for confidential client applications), in the name of the application itself (for no user). In that case the confidential client application shares a secret with Azure AD ![image](https://user-images.githubusercontent.com/13203188/44856653-cd6ae380-ac22-11e8-95d7-52527361ff89.png)
 
 MSAL.NET supports a number of **platforms** (.NET Framework, .NET Core, Windows 10/UWP, Xamarin.iOS, Xamarin.Android). .NET Core apps can also run on different operating systems (Windows, but also Linux and MacOs). The scenarios can be different depending on the platforms
 
