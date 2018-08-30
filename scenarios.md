@@ -27,6 +27,8 @@ To protected a Web App (signing in the user) you'll use ASP.NET or ASP.NET Core 
 
 To call the Web API in the name of the user you'll use MSAL.NET ConfidentialClientApplication, leveraging the [Authorization code flow](Acquiring-tokens-with-authorization-codes-on-web-apps), then storing the acquired token in the token cache, and [acquiring silently a token](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-a-cached-token#recommended-call-pattern-in-web-apps-using-the-authorization-code-flow-to-authenticate-the-user) from the cache when needed. MSAL refreshes the token if needed.
 
+![image](https://user-images.githubusercontent.com/13203188/44856370-166e6800-ac22-11e8-90f9-65d31e86ae92.png)
+
 #### Mobile application calling a Web API in the name of the user who's signed-in interactively. 
 
 To call a Web API from a mobile application, you will use MSAL.NET's PublicClientApplication's [interactive](Acquiring-tokens-interactively) token acquisition methods. These interactive methods enable you to control the [sign-in UI experience](Acquiring-tokens-interactively#controlling-the-interactivity-with-the-user-with-the-behavior-parameter-uibehavior), as well as the [location](#controlling-the-location-of-the-dialog-with-the-parent-parameters-uiparent) of the interactive dialog on some platforms.
