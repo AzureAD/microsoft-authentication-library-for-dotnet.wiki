@@ -1,7 +1,7 @@
 ### Getting started with MSAL.NET
 - [Home](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki)
-- [scenarios](scenarios)
 - [Why use MSAL.NET?](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms)
+- [Scenarios](scenarios)
 - [Register your app with AAD](Register-your-application-with-Azure-Active-Directory)
 - [Client Applications](Client-Applications)
 - [Acquiring Tokens](Acquiring-Tokens)
