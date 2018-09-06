@@ -39,7 +39,7 @@ MonoAndroid8.1 | Xamarin Android applications
 
 The `netcoreapp1.0` platform is very similar to the .NET Standard 1.3 platform except for these differences:
 
-- It defines `IPublicClientApplication` / `PublicClientApplication`, but these don't have the methods to acquire tokens interactively as .NET Core does not provide a web browser control. In fact, it currently does not provide any method at all as we have not yet implemented the other public client application flows (Windows Integrated Authentication, Username/Password, and Device code flow). Those are our next priorities, so expect additions here.
+- It defines `IPublicClientApplication` / `PublicClientApplication`, but these don't have the methods to acquire tokens interactively as .NET Core does not provide a web browser control. In fact, it currently does not provide any method at all as we have not yet implemented the other public client application flows (Integrated Windows Authentication, Username/Password, and Device code flow). Those are our next priorities, so expect additions here.
 - It does not define the `UIBehavior` and `UIParent` classes as these are UI-related.
 
 #### Upgrading portable class libraries to .NET Standard 1.3
@@ -238,7 +238,7 @@ We've started documenting what it will take you to migrate your ADAL.NET 3.x or 
 
 This release is a first step. We'll release more features soon in MSAL.NET 2.x to bridge the gap with ADAL.NET, including:
 
-- Support for Windows Integrated Authentication.
+- Support for Integrated Windows Authentication.
 - Support for the Username / Password flow. Even if we don't recommend it, we recognize that this flow is still needed in a number of scenarios.
 - Support for the Device Code Flow, enabling users to sign-in on devices without a browser.
 
