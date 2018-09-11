@@ -62,16 +62,16 @@ static async Task CallApi()
    }
    catch (MsalServiceException ex)
    {
-   // Kind of errors you could have (in ex.Message)
+    // Kind of errors you could have (in ex.Message)
 
-   // MsalServiceException: AADSTS90010: The grant type is not supported over the /common or /consumers endpoints. Please use the /organizations or tenant-specific endpoint.
-   // you used common.
-   // Mitigation: as explained in the message from Azure AD, the authoriy needs to be tenanted or otherwise organizations
+    // MsalServiceException: AADSTS90010: The grant type is not supported over the /common or /consumers endpoints. Please use the /organizations or tenant-specific endpoint.
+    // you used common.
+    // Mitigation: as explained in the message from Azure AD, the authoriy needs to be tenanted or otherwise organizations
 
-   // MsalServiceException: AADSTS70002: The request body must contain the following parameter: 'client_secret or client_assertion'.
-   // Explanation: this can happen if your application was not registered as a public client application in Azure AD 
-   // Mitigation: in the Azure portal, `allowPublicClient` must be `true` in the application manifest
-  }
+    // MsalServiceException: AADSTS70002: The request body must contain the following parameter: 'client_secret or client_assertion'.
+    // Explanation: this can happen if your application was not registered as a public client application in Azure AD 
+    // Mitigation: in the Azure portal, `allowPublicClient` must be `true` in the application manifest
+   }
  }
 
  Console.WriteLine(result.Account.Username);
