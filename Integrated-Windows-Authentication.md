@@ -31,7 +31,7 @@ You should normally use the override having only one parameter (`scopes`). Howev
 The following sample presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
 
 ```CSharp
-static async Task CallApi()
+static async Task GetATokenForGraph()
 {
  string authority = "https://login.microsoftonline.com/contoso.com";
  string[] scopes = new string[] { "user.read" };
