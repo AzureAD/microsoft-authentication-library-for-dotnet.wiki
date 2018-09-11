@@ -21,6 +21,14 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
 
 ## How to use it?
 
+`PublicClientApplication`contains two overrides of `AcquireTokenByIntegratedWindowsAuthAsync`
+
+![image](https://user-images.githubusercontent.com/13203188/45366759-6dfec300-b594-11e8-914f-2e24de669e09.png)
+
+You should normally use the override having only scopes. However depending on the way your windows administrator has setup the policies, it can be possible that applications on your windows machine cannot lookup the logged-in user. In that case please use the second overrides which provides a hint (username of the logged in user)
+
+The following sample presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
+
 ```CSharp
 static async Task CallApi()
 {
