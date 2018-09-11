@@ -46,8 +46,9 @@ Desktop applications can use the same [interactive authentication](Acquiring-tok
 
 ![image](https://user-images.githubusercontent.com/13203188/44857519-d52b8780-ac24-11e8-943c-684b3e9114ce.png)
 
-> But they will also more flows:
-> - for Windows hosted application, Integrated Windows Authentication (*work in progress*)
+For Windows hosted applications, it's also possible for applications running on computers joined to a Windows domain or AAD joint to acquire a token silently by using [Integrated Windows Authentication](Integrated-Windows-Authentication)
+
+> Still in progress:
 > - Username/Password (although it's not recommended, it's still needed in some scenarios) - (*work in progress*).
 
 #### Application without a browser, or iOT application calling an API in the name of the user 
