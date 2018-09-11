@@ -13,7 +13,9 @@
 - [Acquiring a token interactively](Acquiring-tokens-interactively)
     - [Xamarin Android specificities](Xamarin-android-specificities)
     - [Xamarin iOS specificities](Xamarin-ios-specificities) 
-    - [UWP specificities](uwp-specificities) 
+    - [UWP specificities](uwp-specificities)
+
+- Acquiring token with [Integrated Windows Authentication]
 
 #### Web Apps / Web APIs / daemon apps
 - [Acquiring a token for the app](Client-credential-flows)
