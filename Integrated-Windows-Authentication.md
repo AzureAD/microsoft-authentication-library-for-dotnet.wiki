@@ -62,7 +62,7 @@ static async Task CallApi()
    }
    catch (MsalServiceException ex)
    {
-   // Kind of errors you could have:
+   // Kind of errors you could have (in ex.Message)
 
    // MsalServiceException: AADSTS90010: The grant type is not supported over the /common or /consumers endpoints. Please use the /organizations or tenant-specific endpoint.
    // you used common.
