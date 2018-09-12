@@ -19,7 +19,7 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
      - or you have provided a way for users to consent to the application (See user consent)
      - or you have provided a way for the tenant admin to consent for the application (See admin consent)
     
-    for more details on consent see [v2.0 persmissions and consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent)
+    for more details on consent see [v2.0 permissions and consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent)
 ## How to use it?
 
 `PublicClientApplication`contains two overrides of `AcquireTokenByIntegratedWindowsAuthAsync`
@@ -70,7 +70,7 @@ static async Task GetATokenForGraph()
 
     // MsalServiceException: AADSTS70002: The request body must contain the following parameter: 'client_secret or client_assertion'.
     // Explanation: this can happen if your application was not registered as a public client application in Azure AD 
-    // Mitigation: in the Azure portal, `allowPublicClient` must be `true` in the application manifest
+    // Mitigation: in the Azure portal, edit the manifest for your application and set the `allowPublicClient` to `true` 
    }
  }
 
