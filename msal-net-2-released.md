@@ -230,8 +230,8 @@ We've started documenting what it will take you to migrate your ADAL.NET 3.x or 
 
 ### Known issues
 
-- A number of issues in MSAL 2.0.0-preview where fixed in MSAL.NET 2.0.1. See details in [MSAL.NET 2.0.1 release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-V2.0.1)
-- PublicClientApplication's constructor throws a NullReferenceException when ran on an iPhone simulator in one of our samples. We are investigating (See #[611](MSAL: PublicClientApplication throws NullReferenceException in constructor on iPhone simulator))
+- A number of issues in MSAL 2.0.0-preview where fixed in MSAL.NET 2.0.1-preview. See details in [MSAL.NET 2.0.1-preview release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-V2.0.1)
+- PublicClientApplication's constructor throws a NullReferenceException when ran on an iPhone simulator in one of our samples. We have not reproduced it on other applications. We are investigating (For details see # [611](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/611))
 
 ### What's coming next in MSAL.NET?
 
