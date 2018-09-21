@@ -18,7 +18,7 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
      - or you have provided a way for users to consent to the application (See user consent)
      - or you have provided a way for the tenant admin to consent for the application (See admin consent)
     
-    for more details on consent see [v2.0 permissions and consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent)
+For more details on consent see [v2.0 permissions and consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent)
 ## How to use it?
 
 `PublicClientApplication`contains two overrides of `AcquireTokenByIntegratedWindowsAuthAsync`
