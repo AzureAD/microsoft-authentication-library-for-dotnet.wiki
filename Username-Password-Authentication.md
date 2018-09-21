@@ -1,0 +1,95 @@
+Note: this feature is not yet available in the public release of MSAL
+
+## Username / Password flow
+
+This flow is not recommended and should only be used as a last resort. The preferred flow for acquiring a token silently on Windows domain joined machines is [Integrated Windows Authentication](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication)
+
+If your desktop or mobile application runs on Windows, and on a machine connected to a Windows domain - AD or AAD joined - it is possible to use the Integrated Windows Authentication (IWA) to acquire a token silently. No UI is required when using the application.
+
+### Constraints
+
+- IWA is only available on public client applications
+- the authority passed to the constructor of `PublicClientApplication` needs to be:
+  - tenanted (of the form `https://login.microsoftonline.com/{tenant}/` where `tenant` is either the guid representing the tenant ID or a domain associated with the tenant.
+  - for any work and school accounts (`https://login.microsoftonline.com/organizations/`)
+  - Microsoft personal accounts are not supported (you cannot use /common or /consumers tenants)
+- Because Integrated Windows Authentication is a silent flow:
+  - the user of your application must have previously consented to use the application 
+  - or the tenant admin must have previously consented to all users in the tenant to use the application.
+    This means that:
+     - either you as a developer have pressed the **Grant** button on the Azure portal for yourself, 
+     - or a tenant admin has pressed the **Grant** button
+     - or you have provided a way for users to consent to the application (See user consent)
+     - or you have provided a way for the tenant admin to consent for the application (See admin consent)
+    
+For more details on consent see [v2.0 permissions and consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent)
+## How to use it?
+
+`PublicClientApplication`contains two overrides of `AcquireTokenByIntegratedWindowsAuthAsync`
+
+![image](https://user-images.githubusercontent.com/13203188/45366759-6dfec300-b594-11e8-914f-2e24de669e09.png)
+
+You should normally use the override having only one parameter (`scopes`). However depending on the way your Windows administrator has setup the policies, it can be possible that applications on your windows machine are not allowed to lookup the logged-in user. In that case, use the second overrides which provides a hint (username of the logged in user as a UPN format - `joe@contoso.com`)
+
+The following sample presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
+
+```CSharp
+static async Task GetATokenForGraph()
+{
+ string authority = "https://login.microsoftonline.com/contoso.com";
+ string[] scopes = new string[] { "user.read" };
+ PublicClientApplication app = new PublicClientApplication(clientId, authority);
+ var accounts = await app.GetAccountsAsync();
+
+ AuthenticationResult result=null;
+ if (accounts.Any())
+ {
+  result = await app.AcquireTokenSilentAsync(scopes, accounts.FirstOrDefault());
+ }
+ else
+ {
+  try
+  {
+   result = await app.AcquireTokenByIntegratedWindowsAuthAsync(scopes);
+  }
+  catch (MsalUiRequiredException ex) when (ex.Message.Contains("AADSTS90010"))
+  {
+   // MsalUiRequiredException: AADSTS65001: The user or administrator has not consented to use the application 
+   // with ID '{appId}' named '{appName}'.Send an interactive authorization request for this user and resource.
+
+   // you need to get user consent first. This can be done, if you are not using .NET Core (which does not have any Web UI)
+   // by doing (once only) an AcquireToken interactive.
+
+   // If you are using .NET core or don't want to do an AcquireTokenInteractive, you might want to suggest the user to navigate
+   // to a URL to consent: https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=user.read
+   }
+   catch (MsalServiceException ex)
+   {
+    // Kind of errors you could have (in ex.Message)
+
+    // MsalServiceException: AADSTS90010: The grant type is not supported over the /common or /consumers endpoints. Please use the /organizations or tenant-specific endpoint.
+    // you used common.
+    // Mitigation: as explained in the message from Azure AD, the authoriy needs to be tenanted or otherwise organizations
+
+    // MsalServiceException: AADSTS70002: The request body must contain the following parameter: 'client_secret or client_assertion'.
+    // Explanation: this can happen if your application was not registered as a public client application in Azure AD 
+    // Mitigation: in the Azure portal, edit the manifest for your application and set the `allowPublicClient` to `true` 
+   }
+   catch (MsalClientException ex)
+   {
+      // Error Code: unknown_user Message: Could not identify logged in user
+      // Explanation: the library was unable to query the current Windows logged-in user or this user is not AD or AAD 
+      // joined (work-place joined users are not supported). 
+
+      // Mitigation 1: on UWP, check that the application has the following capabilities: Enterprise Authentication, 
+      // Private Networks (Client and Server), User Account Information
+
+      // Mitigation 2: Implement your own logic to fetch the username (e.g. john@contoso.com) and use the 
+      // AcquireTokenByIntegratedWindowsAuthAsync overload that takes in the username
+   }
+ }
+
+ Console.WriteLine(result.Account.Username);
+}
+```
+
