@@ -2,34 +2,25 @@ Note: this feature is not yet available in the public release of MSAL
 
 ## Username / Password flow
 
-This flow is not recommended and should only be used as a last resort. The preferred flow for acquiring a token silently on Windows domain joined machines is [Integrated Windows Authentication](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication)
+If your desktop or mobile application runs on Windows, and on a machine connected to a Windows domain - AD or AAD joined - it is possible to use the Username/Password flow to acquire a token silently. No UI is required when using the application.
 
-If your desktop or mobile application runs on Windows, and on a machine connected to a Windows domain - AD or AAD joined - it is possible to use the Integrated Windows Authentication (IWA) to acquire a token silently. No UI is required when using the application.
+This flow is not recommended because asking users for their password is not secure. See [this article](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/) for more details. The preferred flow for acquiring a token silently on Windows domain joined machines is [Integrated Windows Authentication](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication). 
 
 ### Constraints
 
-- IWA is only available on public client applications
-- the authority passed to the constructor of `PublicClientApplication` needs to be:
-  - tenanted (of the form `https://login.microsoftonline.com/{tenant}/` where `tenant` is either the guid representing the tenant ID or a domain associated with the tenant.
-  - for any work and school accounts (`https://login.microsoftonline.com/organizations/`)
-  - Microsoft personal accounts are not supported (you cannot use /common or /consumers tenants)
-- Because Integrated Windows Authentication is a silent flow:
-  - the user of your application must have previously consented to use the application 
-  - or the tenant admin must have previously consented to all users in the tenant to use the application.
-    This means that:
-     - either you as a developer have pressed the **Grant** button on the Azure portal for yourself, 
-     - or a tenant admin has pressed the **Grant** button
-     - or you have provided a way for users to consent to the application (See user consent)
-     - or you have provided a way for the tenant admin to consent for the application (See admin consent)
-    
-For more details on consent see [v2.0 permissions and consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent)
+Apart from the [Integrated Windows Authentication constraints](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication#constraints), the following constraints also apply: 
+
+- The Username/Password flow is not compatible with conditional access and multi-factor authentication.
+- The flow is only available on .net desktop, i.e. it is not available on .net core nor on UWP
+
 ## How to use it?
 
-`PublicClientApplication`contains two overrides of `AcquireTokenByIntegratedWindowsAuthAsync`
+`PublicClientApplication`contains the method `AcquireTokenByUsernamePasswordAsync`
 
-![image](https://user-images.githubusercontent.com/13203188/45366759-6dfec300-b594-11e8-914f-2e24de669e09.png)
+You can use an empty username in which case the library will try to query Windows for the AD or AAD joined user. 
+However depending on the way your Windows administrator has setup the policies, it can be possible that applications on your windows machine are not allowed to lookup the logged-in user. 
 
-You should normally use the override having only one parameter (`scopes`). However depending on the way your Windows administrator has setup the policies, it can be possible that applications on your windows machine are not allowed to lookup the logged-in user. In that case, use the second overrides which provides a hint (username of the logged in user as a UPN format - `joe@contoso.com`)
+
 
 The following sample presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
 
@@ -50,7 +41,11 @@ static async Task GetATokenForGraph()
  {
   try
   {
-   result = await app.AcquireTokenByIntegratedWindowsAuthAsync(scopes);
+    var securePassword = new SecureString();
+    foreach (char c in "dummy") // you should fetch the password keystroke by keystroke
+        securePassword.AppendChar(c);
+
+   result = await app.AcquireTokenByUsernamePasswordAsync(scopes, "joe@contoso.com", securePassword);
   }
   catch (MsalUiRequiredException ex) when (ex.Message.Contains("AADSTS90010"))
   {
@@ -60,7 +55,7 @@ static async Task GetATokenForGraph()
    // you need to get user consent first. This can be done, if you are not using .NET Core (which does not have any Web UI)
    // by doing (once only) an AcquireToken interactive.
 
-   // If you are using .NET core or don't want to do an AcquireTokenInteractive, you might want to suggest the user to navigate
+   // If you are don't want to do an AcquireTokenInteractive, you might want to suggest the user to navigate
    // to a URL to consent: https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=user.read
    }
    catch (MsalServiceException ex)
@@ -78,7 +73,7 @@ static async Task GetATokenForGraph()
    catch (MsalClientException ex)
    {
       // Error Code: unknown_user Message: Could not identify logged in user
-      // Explanation: the library was unable to query the current Windows logged-in user or this user is not AD or AAD 
+      // Explanation: You passed in an empty username and the library was unable to query the current Windows logged-in user or this user is not AD or AAD 
       // joined (work-place joined users are not supported). 
 
       // Mitigation 1: on UWP, check that the application has the following capabilities: Enterprise Authentication, 
