@@ -19,7 +19,9 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
      - or a tenant admin has pressed the **Grant** button
      - or you have provided a way for users to consent to the application (See user consent)
      - or you have provided a way for the tenant admin to consent for the application (See admin consent)
-    
+
+- This flow is enabled for .net desktop, .net core and Windows Universal Apps. On .net core the only the overload taking the username is available. 
+  
 For more details on consent see [v2.0 permissions and consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent)
 ## How to use it?
 
