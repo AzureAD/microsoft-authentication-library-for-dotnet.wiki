@@ -71,6 +71,16 @@ static async Task GetATokenForGraph()
     // Explanation: this can happen if your application was not registered as a public client application in Azure AD 
     // Mitigation: in the Azure portal, edit the manifest for your application and set the `allowPublicClient` to `true` 
    }
+   catch (MsalClientException ex)
+   {
+      // Error Code: unknown_user Message: Could not identify logged in user
+      // Explanation: the library was unable to query the current Windows logged-in user or this user is not AD or AAD 
+      // joined (work-place joined users are not supported). 
+      // Mitigation 1: on UWP, check that the application has the following capabilities: Enterprise Authentication, 
+      // Private Networks (Client and Server), User Account Information
+      // Mitigation 2: Implement your own logic to fetch the username (e.g. john@contoso.com) and use the 
+      // AcquireTokenByIntegratedWindowsAuthAsync overload that takes in the username
+   }
  }
 
  Console.WriteLine(result.Account.Username);
