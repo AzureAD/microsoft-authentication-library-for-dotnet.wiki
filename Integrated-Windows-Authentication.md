@@ -76,8 +76,10 @@ static async Task GetATokenForGraph()
       // Error Code: unknown_user Message: Could not identify logged in user
       // Explanation: the library was unable to query the current Windows logged-in user or this user is not AD or AAD 
       // joined (work-place joined users are not supported). 
+
       // Mitigation 1: on UWP, check that the application has the following capabilities: Enterprise Authentication, 
       // Private Networks (Client and Server), User Account Information
+
       // Mitigation 2: Implement your own logic to fetch the username (e.g. john@contoso.com) and use the 
       // AcquireTokenByIntegratedWindowsAuthAsync overload that takes in the username
    }
