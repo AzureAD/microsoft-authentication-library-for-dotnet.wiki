@@ -8,7 +8,7 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
 - the authority passed to the constructor of `PublicClientApplication` needs to be:
   - tenanted (of the form `https://login.microsoftonline.com/{tenant}/` where `tenant` is either the guid representing the tenant ID or a domain associated with the tenant.
   - for any work and school accounts (`https://login.microsoftonline.com/organizations/`)
-  - it **cannot** enable Microsoft personal accounts (you cannot use common or consumers)
+  - Microsoft personal accounts are not supported (you cannot use /common or /consumers tenants)
 - Because Integrated Windows Authentication is a silent flow:
   - the user of your application must have previously consented to use the application 
   - or the tenant admin must have previously consented to all users in the tenant to use the application.
