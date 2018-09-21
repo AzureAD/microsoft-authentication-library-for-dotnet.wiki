@@ -25,7 +25,7 @@ For more details on consent see [v2.0 permissions and consent](https://docs.micr
 
 ![image](https://user-images.githubusercontent.com/13203188/45366759-6dfec300-b594-11e8-914f-2e24de669e09.png)
 
-You should normally use the override having only one parameter (`scopes`). However depending on the way your windows administrator has setup the policies, it can be possible that applications on your windows machine are not allowed to lookup the logged-in user. In that case, use the second overrides which provides a hint (username of the logged in user as a UPN format - `joe@contoso.com`)
+You should normally use the override having only one parameter (`scopes`). However depending on the way your Windows administrator has setup the policies, it can be possible that applications on your windows machine are not allowed to lookup the logged-in user. In that case, use the second overrides which provides a hint (username of the logged in user as a UPN format - `joe@contoso.com`)
 
 The following sample presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
 
