@@ -69,6 +69,12 @@ static async Task GetATokenForGraph()
     // MsalServiceException: AADSTS70002: The request body must contain the following parameter: 'client_secret or client_assertion'.
     // Explanation: this can happen if your application was not registered as a public client application in Azure AD 
     // Mitigation: in the Azure portal, edit the manifest for your application and set the `allowPublicClient` to `true` 
+
+    // MsalServiceException: AADSTS50079: The user is required to use multi-factor authentication.
+
+    // Explanation: as explained in the constraints section, U/P auth flow does not deal with conditional access
+    // Mitigation: use Integrated Windows Authentication or revert to ADAL
+
    }
    catch (MsalClientException ex)
    {
