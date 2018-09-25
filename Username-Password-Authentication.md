@@ -47,7 +47,7 @@ static async Task GetATokenForGraph()
 
    result = await app.AcquireTokenByUsernamePasswordAsync(scopes, "joe@contoso.com", securePassword);
   }
-  catch (MsalUiRequiredException ex) when (ex.Message.Contains("AADSTS90010"))
+  catch (MsalUiRequiredException ex)
   {
    // MsalUiRequiredException: AADSTS65001: The user or administrator has not consented to use the application 
    // with ID '{appId}' named '{appName}'.Send an interactive authorization request for this user and resource.
@@ -57,6 +57,11 @@ static async Task GetATokenForGraph()
 
    // If you are don't want to do an AcquireTokenInteractive, you might want to suggest the user to navigate
    // to a URL to consent: https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=user.read
+
+    // MsalUiRequiredException AADSTS50079: The user is required to use multi-factor authentication.
+
+    // Explanation: as explained in the constraints section, U/P auth flow does not deal with conditional access
+    // Mitigation: use Integrated Windows Authentication or revert to ADAL
    }
    catch (MsalServiceException ex)
    {
