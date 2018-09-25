@@ -25,7 +25,7 @@ However depending on the way your Windows administrator has setup the policies, 
 The following sample presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
 
 ```CSharp
- static async Task GetATokenForGraph()
+static async Task GetATokenForGraph()
 {
     string authority = "https://login.microsoftonline.com/contoso.com";
     string[] scopes = new string[] { "user.read" };
