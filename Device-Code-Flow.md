@@ -1,1 +1,1 @@
-This feature is not yet available in the current MSAL release.
+Note: this feature is not yet available in the public release of MSAL
