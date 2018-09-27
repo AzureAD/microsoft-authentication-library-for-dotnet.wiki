@@ -3,7 +3,7 @@
 - [Web browsers](#web-browsers-in-msalnet) are required for interactive authentication
 - By default, MSAL.NET supports the [system web browser](#by-default-msalnet-supports-a-system-web-browser-on-xamarinios-and-xamarinandroid) on Xamarin.iOS and Xamarin.Android
 - But [you can also enable the Embedded Web browser](#you-can-also-enable-embedded-webviews-in-xamarinios-and-xamarinandroid-apps) depending on your requirements (UX, need for SSO, security)  in [Xamarin.iOS](#choosing-between-embedded-web-browser-or-system-browser-on-xamarinios) and [Xamarin.Android](#choosing-between-embedded-web-browser-or-system-browser-on-xamarinandroid) apps.
-- And you can even [choose dynamically](#detecting-the-presence-of-chrome--chrome-tabs-on-xamarinandroid) which web browser to use based on the presence of Chrome or a browser supporting Chrome tabs in Android.
+- And you can even [choose dynamically](#detecting-the-presence-of-chrome--chrome-tabs-on-xamarinandroid) which web browser to use based on the presence of Chrome or a browser supporting Chrome custom tabs in Android.
 
 ## Web browsers in MSAL.NET
 
