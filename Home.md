@@ -33,7 +33,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 ## Roadmap
 Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
-*future / (Not Started)* | *MSAL vNext* |  | Broker support for Xamarin iOS and Xamarin Android. Then afterwards, support for WAM on Windows 10, Optional Claims
+*future / (Not Started)* | *MSAL vNext* |  | Improved WebView for iOS 12, Broker support for Xamarin iOS and Xamarin Android. Support for WAM on Windows 10, Claims Challenge, Optional Claims, easier migration from ADAL v2 to MSAL, improved error handling
 *Oct 2018 / (In progress)* | *MSAL 2.2.0-preview* |  | Device Code Flow
 *Sept 2018 / (In progress)* | *MSAL 2.1.0-preview* |  | Support for Integrated Windows Auth (IWA) and Username/password ROPCG)
 Aug 28th, 2018 | MSAL v2.0.0-preview | [Blog post about ADAL.NET 4.0.0-preview and MSAL.NET 2.0.0-preview](https://aka.ms/adal-4-msal-2-preview) | Common cache format for ADAL.NET and MSAL.NET so that you can upgrade your ADAL V3. or ADAL V4. applications to MSAL.NET and keep the SSO state. See [Changes in MSAL.NET from 1.x to 2.x](msal-net-2-released)
