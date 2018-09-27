@@ -1,0 +1,1 @@
+This feature is not yet available in the current MSAL release.
