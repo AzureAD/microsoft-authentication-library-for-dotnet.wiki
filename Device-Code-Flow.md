@@ -18,6 +18,16 @@ static async Task GetATokenForGraph()
     {
         AuthenticationResult result = await app.AcquireTokenWithDeviceCodeAsync(scopes, deviceCodeCallback =>
             {
+                // This will print the message on the console which tells the user where to go sign-in using 
+                // a separate browser and the code to enter once they sign in.
+                // The AcquireTokenWithDeviceCodeAsync() method will poll the server after firing this
+                // device code callback to look for the successful login of the user via that browser.
+                // This background polling (whose interval and timeout data is also provided as fields in the 
+                // deviceCodeCallback class) will occur until:
+                // * The user has successfully logged in via browser and entered the proper code
+                // * The timeout specified by the server for the lifetime of this code (typically ~15 minutes) has been reached
+                // * The developing application calls the Cancel() method on a CancellationToken sent into the method.
+                //   If this occurs, an OperationCanceledException will be thrown (see catch below for more details).
                 Console.WriteLine(deviceCodeCallback.Message);
             },
             CancellationToken.None);
@@ -32,20 +42,12 @@ static async Task GetATokenForGraph()
         // you used common.
         // Mitigation: as explained in the message from Azure AD, the authoriy needs to be tenanted or otherwise organizations
     }
-    catch (MsalClientException ex)
-    {
-        // Error Code: unknown_user Message: Could not identify logged in user
-        // Explanation: You passed in an empty username and the library was unable to query the current Windows logged-in user or this user is not AD or AAD 
-        // joined (work-place joined users are not supported). 
-
-        // Mitigation 1: on UWP, check that the application has the following capabilities: Enterprise Authentication, 
-        // Private Networks (Client and Server), User Account Information
-
-        // Mitigation 2: Implement your own logic to fetch the username (e.g. john@contoso.com) and use the 
-        // AcquireTokenByIntegratedWindowsAuthAsync overload that takes in the username
-    }
     catch (OperationCanceledException ex)
     {
+        // If you use a CancellationToken, and call the Cancel() method on it, then this may be triggered
+        // to indicate that the operation was cancelled. 
+        // See https://docs.microsoft.com/en-us/dotnet/standard/threading/cancellation-in-managed-threads 
+        // for more detailed information on how C# supports cancellation in managed threads.
     }    
 }
 ```
