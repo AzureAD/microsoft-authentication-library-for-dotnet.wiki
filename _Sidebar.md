@@ -16,6 +16,7 @@
     - [UWP specificities](uwp-specificities)
 
 - Acquiring a token with [Integrated Windows Authentication](Integrated-Windows-Authentication)
+- Acquiring a token with [Username / Password](Username-Password-Authentication)
 
 #### Web Apps / Web APIs / daemon apps
 - [Acquiring a token for the app](Client-credential-flows)
