@@ -10,6 +10,10 @@ The following sample presents the most current case, with explanations of the ki
 ```CSharp
 static async Task GetATokenForGraph()
 {
+    // This code should be in your application startup / main function.
+    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+    // 
+
     string authority = "https://login.microsoftonline.com/contoso.com";
     string[] scopes = new string[] { "user.read" };
     PublicClientApplication app = new PublicClientApplication(clientId, authority);
