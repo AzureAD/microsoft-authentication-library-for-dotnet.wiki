@@ -31,10 +31,10 @@ Platform | Usage
 -------- | ------
 net45 | .NET Framework for Desktop / Web apps
 netcoreapp1.0 | .NET Core (for portable desktop and web apps)
-Netstandard1.3 | Portable libraries
 uap10.0 | Windows 10 applications
 Xamarin.iOS10 | Xamarin iOS applications
 MonoAndroid8.1 | Xamarin Android applications
+Netstandard1.3 | Everything else
 
 #### Details on the new netcoreapp1.0 platform
 
