@@ -4,6 +4,7 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
 
 ### Constraints
 
+- MSAL 2.1.0 and above
 - IWA is only available on public client applications
 - the authority passed to the constructor of `PublicClientApplication` needs to be:
   - tenanted (of the form `https://login.microsoftonline.com/{tenant}/` where `tenant` is either the guid representing the tenant ID or a domain associated with the tenant.
