@@ -1,5 +1,3 @@
-Note: this feature is not yet available in the public release of MSAL
-
 ## Username / Password flow
 
 If your desktop or mobile application runs on Windows, and on a machine connected to a Windows domain - AD or AAD joined - it is possible to use the Username/Password flow to acquire a token silently. No UI is required when using the application.
@@ -10,6 +8,7 @@ This flow is not recommended because your application asking users for their pas
 
 Apart from the [Integrated Windows Authentication constraints](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication#constraints), the following constraints also apply: 
 
+- Available starting with MSAL 2.1.0
 - The Username/Password flow is not compatible with conditional access and multi-factor authentication.
 - The flow is only available on .net desktop, i.e. it is not available on .net core nor on UWP
 
