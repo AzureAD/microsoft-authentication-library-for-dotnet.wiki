@@ -1,0 +1,1 @@
+See [MSAL .NET 2.1 released](MSAL-.NET-2.1-released)
