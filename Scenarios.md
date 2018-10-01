@@ -48,8 +48,7 @@ Desktop applications can use the same [interactive authentication](Acquiring-tok
 
 For Windows hosted applications, it's also possible for applications running on computers joined to a Windows domain or AAD joint to acquire a token silently by using [Integrated Windows Authentication](Integrated-Windows-Authentication)
 
-> Still in progress:
-> - Username/Password (although it's not recommended, it's still needed in some scenarios) - (*work in progress*).
+Although it's not recommended, developers can use [Username/Password](https://aka.ms/msal-net-up) in public client applications; It's still needed in some scenarios, but is not usable in some cases (like conditional access)
 
 #### Application without a browser, or iOT application calling an API in the name of the user 
 
