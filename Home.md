@@ -7,7 +7,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 
 ## Conceptual documentation
 ### Getting started with MSAL.NET
-1. What are the authentication [scenarios](scenarios), [Why use MSAL.NET](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms)? for which application architectures?, and which platforms / target OS?
+1. What are the authentication [scenarios](scenarios), [why use MSAL.NET](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms)? for which application architectures?, and which platforms / target OS?
 1. Pre-requisite: you need to [Register your app](Register-your-application-with-Azure-Active-Directory) with Azure Active Directory
 1. Type of [Client Applications](Client-Applications): public client applications and confidential client applications
 1. [Acquiring Tokens](Acquiring-Tokens) to access a protected API
