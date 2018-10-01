@@ -5,11 +5,11 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
 ### Constraints
 
 - MSAL 2.1.0 and above
-- IWA is only available on public client applications
+- IWA is only available on public client applications, for the .NET Framework, .NET Core and UWP platforms
 - the authority passed to the constructor of `PublicClientApplication` needs to be:
   - tenanted (of the form `https://login.microsoftonline.com/{tenant}/` where `tenant` is either the guid representing the tenant ID or a domain associated with the tenant.
   - for any work and school accounts (`https://login.microsoftonline.com/organizations/`)
-  - Microsoft personal accounts are not supported (you cannot use /common or /consumers tenants)
+  > Microsoft personal accounts are not supported (you cannot use /common or /consumers tenants)
 - Because Integrated Windows Authentication is a silent flow:
   - the user of your application must have previously consented to use the application 
   - or the tenant admin must have previously consented to all users in the tenant to use the application.
@@ -19,9 +19,10 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
      - or you have provided a way for users to consent to the application (See user consent)
      - or you have provided a way for the tenant admin to consent for the application (See admin consent)
 
-- This flow is enabled for .net desktop, .net core and Windows Universal Apps. On .net core the only the overload taking the username is available. 
+- This flow is enabled for .net desktop, .net core and Windows Universal Apps. On .net core the only the overload taking the username is available as the .NET Core platform cannot ask the username to the OS.
   
 For more details on consent see [v2.0 permissions and consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent)
+
 ## How to use it?
 
 `PublicClientApplication`contains two overrides of `AcquireTokenByIntegratedWindowsAuthAsync`
