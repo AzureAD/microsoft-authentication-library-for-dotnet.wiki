@@ -1,6 +1,6 @@
-> MSAL.NET 2.1.0-preview was release on Sept 27th. This release adds support for [Integrated Windows Auth](https://aka.ms/msal-net-iwa) and [Username/Password](https://aka.ms/msal-net-up)
-
 > MSAL.NET 2.0.0-preview was released on August 28th, along with ADAL.NET 4.0.0-preview. See details in the [blog post](https://aka.ms/adal-4-msal-2-preview)
+
+> MSAL.NET 2.1.0-preview was released on Sept 27th. This release adds support for [Integrated Windows Auth](https://aka.ms/msal-net-iwa) and [Username/Password](https://aka.ms/msal-net-up)
 
 ## Changes in MSAL.NET between 1.x and 2.x
 
