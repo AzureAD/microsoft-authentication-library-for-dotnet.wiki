@@ -14,8 +14,9 @@
     - [Xamarin Android specificities](Xamarin-android-specificities)
     - [Xamarin iOS specificities](Xamarin-ios-specificities) 
     - [UWP specificities](uwp-specificities)
-- [Integrated Windows Authentication](Integrated-Windows-Authentication)
+- [Integrated Windows Authentication](Integrated-Windows-Authentication) for domain or AAD joint machines
 - [Username / Password](Username-Password-Authentication)
+- [Device Code Flow](Device-Code-Flow) for devices without a Web browser
 
 #### Web Apps / Web APIs / daemon apps
 - [Acquiring a token for the app](Client-credential-flows)
