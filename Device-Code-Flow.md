@@ -10,13 +10,17 @@ Interactive authentication with Azure AD requires a web browser (for details see
 
 ## How to use it?
 
-`PublicClientApplication`contains the method `AcquireTokenWithDeviceCodeAsync`. This method contains:
+`PublicClientApplication`contains two overrides of `AcquireTokenWithDeviceCodeAsync`. The second is like the first but enables cancellation of the call.
 
-- the scopes to request an access token for
-- a string enabling passing extra query parameters. This can be useful for globalization (see below). you can pass string.Empty
+![image](https://user-images.githubusercontent.com/13203188/46328474-4364c080-c5bc-11e8-8865-582d1933eb2d.png)
+
+These methods take as parameters:
+- the `scopes` to request an access token for
+- a string enabling passing extra query parameters. This can be useful to target test environments, or for globalization (see below). you can pass string.Empty.
 - a callback that will receive the `DeviceCodeResult`
-- an optional CancellationToken in case you want the enable the application to cancel the call.
+- an optional `CancellationToken` in case you want the enable the application to cancel the call.
 
+## Code snippet
 
 The following sample code presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
 
@@ -73,6 +77,12 @@ static async Task GetATokenForGraph()
   // to indicate that the operation was cancelled. 
   // See https://docs.microsoft.com/en-us/dotnet/standard/threading/cancellation-in-managed-threads 
   // for more detailed information on how C# supports cancellation in managed threads.
+ }
+ catch (MsalClientException ex)
+ {
+  // Verification code expired before contacting the server
+  // This exception will occur if the user does not manage to sign-in before a time out (15 mins) and the
+  // call to `AcquireTokenWithDeviceCodeAsync` is not cancelled in between
  }
 }
 ```
