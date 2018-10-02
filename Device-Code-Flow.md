@@ -1,9 +1,22 @@
 Note: this feature is not yet available in the public release of MSAL
 
+## Principle of Device Code Flow
+
+The application obtains tokens through a two steps process especially designed for devices and operating systems that do not provide a Web browser (See []()). Examples of such applications are applications running on iOT, or Command-Line tools (CLI). The idea is that:
+
+1. Whenever a user authentication is required, the app provides a code and asks the user to use another device (such as an internet-connected smartphone) to navigate to a URL (for instance http://microsoft.com/devicelogin), where the user will be prompted to enter the code. That done, the web page will lead the user through a normal authentication experience, including consent prompts and multi factor authentication if necessary.
+
+2. Upon successful authentication, the command-line app will receive the required tokens through a back channel and will use it to perform the web API calls it needs.
 
 ## How to use it?
 
-`PublicClientApplication`contains the method `AcquireTokenWithDeviceCodeAsync`
+`PublicClientApplication`contains the method `AcquireTokenWithDeviceCodeAsync`. This method contains:
+
+- the scopes to request an access token for
+- a string enabling passing extra query parameters. This can be useful for globalization (see below). you can pass string.Empty
+- a callback that will receive the `DeviceCodeResult`
+- an optional CancellationToken in case you want the enable the application to cancel the call.
+
 
 The following sample presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
 
