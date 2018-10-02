@@ -52,7 +52,7 @@ Although it's not recommended, developers can use [Username/Password](https://ak
 
 #### Application without a browser, or iOT application calling an API in the name of the user 
 
-> Applications running on a device without a browser will still be able to call an API in the name of a user, after having the user sign-in on another device which has a Web browser. For this you'll need to use the Device Code flow (on the backlog)
+Applications running on a device without a browser will still be able to call an API in the name of a user, after having the user sign-in on another device which has a Web browser. For this you'll need to use the [Device Code flow](Device-Code-Flow)
 
 ![image](https://user-images.githubusercontent.com/13203188/44857536-dbb9ff00-ac24-11e8-9d03-37b06bd36a5b.png)
 
