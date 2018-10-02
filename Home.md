@@ -51,4 +51,4 @@ See also [Azure AD v2.0 samples by scenario](https://docs.microsoft.com/en-us/az
 
 ## FAQ
 - How MSAL.NET uses [Web browsers](MSAL.NET-uses-web-browser) for interactive authentication
-- if you have issues with Xamarin.Forms applications leveraging MSAL.NEt please read [Troubleshooting-Xamarin.Android-issues-with-MSAL](./Troubleshooting-Xamarin.Android-issues-with-MSAL)
+- if you have issues with Xamarin.Forms applications leveraging MSAL.NET please read [Troubleshooting-Xamarin.Android-issues-with-MSAL](./Troubleshooting-Xamarin.Android-issues-with-MSAL)
