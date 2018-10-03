@@ -33,7 +33,8 @@ From MSAL 2.x and ADAL 4.x, the TeamId is used to access the keychain. What is t
 - **Rebuild** the project.
 
 This is _in addition_ to enabling keychain access in the `Entitlements.plist` file, using either the below access group or your own:
-```<?xml version="1.0" encoding="UTF-8" ?>
+```Xml
+<?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
