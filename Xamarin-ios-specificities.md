@@ -23,7 +23,7 @@ From MSAL 2.x, you can specify the Keychain Security Group to use for persisting
 
 ### Enable keychain access
 From MSAL 2.x and ADAL 4.x, the TeamId is used to access the keychain, this enables the authentication libraries to provide SSO between applications of the same publisher. What is the [TeamIdentifierPrefix](https://docs.microsoft.com/en-us/xamarin/ios/deploy-test/provisioning/entitlements?tabs=vsmac) (TeamId)? It is a unique identifier (company or personal) in the App Store. The AppId is unique for an app. If you have more than one app, the TeamId for all of them will be the same, but the AppId will be different. The keychain access group is prefixed by TeamId automatically for each group by the system. It's how the OS enforces that apps from the same publisher can access the shared keychain. If the TeamId is null, you will need to do the following in the iOS Xamarin app:
-- In VS, under Debug tab, got to  nameOfMyApp.iOS Properties...
+- In VS, under Debug tab, go to  nameOfMyApp.iOS Properties...
 - Then go to iOS Bundle Signing 
 - Under Custom Entitlements, click the ... and select the Entitlements.plist file from your app
 
