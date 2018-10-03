@@ -21,6 +21,30 @@ On iOS, in order to make the token cache work and have the `AcquireTokenSilentAs
 
 From MSAL 2.x, you can specify the Keychain Security Group to use for persisting the token cache. This enables you to share the token cache between several applications having the same keychain security group ([ADAL.NET](https://aka.ms/adal-net) and MSAL.NET Xamarin.iOS applications as well as native iOS applications developed with [ADAL.objc](https://github.com/AzureAD/azure-activedirectory-library-for-objc) or [MSAL.objc](https://github.com/AzureAD/microsoft-authentication-library-for-objc)). For this, you need to set the `KeychainSecurityGroup` property of `PublicClientApplication` to the same value in all the applications.
 
+### Enable TeamId for keychain access
+From MSAL 2.x and ADAL 4.x, the TeamId is used for access the keychain. What is the [TeamIdentifierPrefix](https://docs.microsoft.com/en-us/xamarin/ios/deploy-test/provisioning/entitlements?tabs=vsmac) (TeamId)? It is a unique identifier (company or personal) in the App Store. The AppId is unique for an app. If you have more than one app, the TeamId for all of them will be the same, but the AppId will be different. The keychain access group is prefixed by TeamId automatically for each group by the system. It's how the OS enforces that apps from the same publisher can access the shared keychain. If the TeamId is null, you will need to do the following in the iOS Xamarin app:
+- In VS, under Debug tab, got to  nameOfMyApp.iOS Properties...
+- Then go to iOS Bundle Signing 
+- Under Custom Entitlements, click the ... and select the Entitlements.plist file from your app
+
+- In the csproj file of the iOS app, you should have this line now included:
+``` <CodesignEntitlements>Entitlements.plist</CodesignEntitlements> ```
+
+- **Rebuild** the project.
+
+This is _in addition_ to enabling keychain access in the `Entitlements.plist` file, using either the below access group or your own:
+```<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>keychain-access-groups</key>
+  <array>
+    <string>$(AppIdentifierPrefix)com.microsoft.adalcache</string>
+  </array>
+</dict>
+</plist>
+```
+
 ### Sample illustrating Xamarin iOS specific properties
 More details are provided in the [iOS Specific Considerations](https://github.com/azure-samples/active-directory-xamarin-native-v2#ios-specific-considerations) paragraph of the following sample's readme.md file:
 
