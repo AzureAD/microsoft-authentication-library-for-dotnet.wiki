@@ -18,6 +18,8 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 
 #### Acquiring tokens in Desktop/Mobile apps (public client applications)
 - [Acquiring a token interactively](Acquiring-tokens-interactively) enables the application to acquire a token after authenticating the user through an interactive sign-in. There are specificities, though depending on the platforms ([Xamarin Android](Xamarin-android-specificities), [Xamarin iOS](Xamarin-ios-specificities), or [UWP](uwp-specificities))
+- Acquiring a token silently, on a Windows domain or AAD joint machine with [Integrated Windows Authentication](https://aka.ms/msal-net-iwa), or by using [Username/passwords](https://aka.ms/msal-net-up) (not recommended)
+- Acquiring a token on a text only device, by directing the user to sign-in on another device, by leveraging the [Device Code Flow](https://aka.ms/msal-net-device-code-flow)
 
 #### Acquiring tokens in Web Apps / Web APIs / daemon apps (confidential client applications)
 - Acquiring a token for the app (without a user) with [client credential flows](Client-credential-flows) 
