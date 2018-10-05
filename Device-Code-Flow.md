@@ -14,7 +14,7 @@ Interactive authentication with Azure AD requires a web browser (for details see
 - Device Code Flow is only available on public client applications
 - The authority passed to the constructor of `PublicClientApplication` needs to be:
   - tenanted (of the form `https://login.microsoftonline.com/{tenant}/` where `tenant` is either the guid representing the tenant ID or a domain associated with the tenant.
-  - for any work and school accounts (`https://login.microsoftonline.com/organizations/`)
+  - or any work and school accounts (`https://login.microsoftonline.com/organizations/`)
 
   > Microsoft personal accounts are not yet supported by the Azure AD v2.0 endpoint (you cannot use /common or /consumers tenants)
 
