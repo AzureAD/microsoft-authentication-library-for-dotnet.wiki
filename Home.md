@@ -36,7 +36,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *future / (Not Started)* | *MSAL vNext* |  | , Broker support for Xamarin iOS and Xamarin Android. Support for WAM on Windows 10, Claims Challenge, Optional Claims, easier migration from ADAL v2 to MSAL, improved error handling
-*5? Oct 2018 / (In progress)* | *MSAL 2.2.0-preview* |  | Support for [Device Code Flow](Device-Code-Flow), Improved WebView for iOS 12 and iOS11, support du Retry-After (and generally exposition of the HttpResponseHeaders in MsalServiceException, and bug fixes for UWP and Xamarin.iOS apps.
+*5? Oct 2018 / (In progress)* | *MSAL 2.2.0-preview* |  | Support for [Device Code Flow](Device-Code-Flow), Improved WebView for iOS 12 and iOS11, support du Retry-After (and generally exposition of the HttpResponseHeaders in MsalServiceException), and bug fixes for UWP and Xamarin.iOS apps.
 Sept 27th, 2018 | MSAL 2.1.0-preview | [Blog post](MSAL-.NET-2.1-released) | Adds support for [Integrated Windows Authentication](https://aka.ms/msal-net-iwa) and [Username/Password](https://aka.ms/msal-net-up) in the .NET Framework and .NET Core platforms.
 Aug 28th, 2018 | MSAL v2.0.0-preview | [Blog post about ADAL.NET 4.0.0-preview and MSAL.NET 2.0.0-preview](https://aka.ms/adal-4-msal-2-preview) | Common cache format for ADAL.NET and MSAL.NET so that you can upgrade your ADAL V3. or ADAL V4. applications to MSAL.NET and keep the SSO state. See [Changes in MSAL.NET from 1.x to 2.x](msal-net-2-released)
 Feb 2nd, 2018 | MSAL.NET 1.1.2-preview | [ADAL.NET 3.19.4 and MSAL 1.1.2-preview released](adalnet_3_19) | Fixes reference issues for Xamarin Android 
