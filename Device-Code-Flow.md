@@ -1,4 +1,4 @@
-Note: this feature is not yet available in the public release of MSAL
+> Note: this feature is not yet available in the public release of MSAL.NET. you can try it out our nightly builds from MyGet. The feed is https://www.myget.org/F/aad-clients-nightly/api/v3/index.json
 
 ## Why would you use Device Code Flow?
 
@@ -7,6 +7,16 @@ Interactive authentication with Azure AD requires a web browser (for details see
 1. Whenever a user authentication is required, the app provides a code and asks the user to use another device (such as an internet-connected smartphone) to navigate to a URL (for instance http://microsoft.com/devicelogin), where the user will be prompted to enter the code. That done, the web page will lead the user through a normal authentication experience, including consent prompts and multi-factor authentication if necessary.
 
 2. Upon successful authentication, the command-line app will receive the required tokens through a back channel and will use it to perform the web API calls it needs.
+
+## Constraints
+
+- MSAL.NET 2.2.0 and above
+- Device Code Flow is only available on public client applications
+- The authority passed to the constructor of `PublicClientApplication` needs to be:
+  - tenanted (of the form `https://login.microsoftonline.com/{tenant}/` where `tenant` is either the guid representing the tenant ID or a domain associated with the tenant.
+  - for any work and school accounts (`https://login.microsoftonline.com/organizations/`)
+
+  > Microsoft personal accounts are not yet supported by the Azure AD v2.0 endpoint (you cannot use /common or /consumers tenants)
 
 ## How to use it?
 
@@ -83,6 +93,11 @@ static async Task GetATokenForGraph()
  }
 }
 ```
+
+## Sample illustrating acquiring tokens through the Device Code Flow with MSAL.NET
+Sample | Platform | Description 
+------ | -------- | -----------
+[active-directory-dotnetcore-devicecodeflow-v2](https://github.com/Azure-Samples/active-directory-dotnetcore-devicecodeflow-v2) | Console (.NET Core) | .NET Core 2.1 console application letting a user acquire, with the Azure AD v2.0 endpoint, a token for the Microsoft Graph by singing in through another device having a Web browser ![](https://github.com/Azure-Samples/active-directory-dotnetcore-devicecodeflow-v2/blob/master/ReadmeFiles/Topology.png)
 
 ## Additional information
 
