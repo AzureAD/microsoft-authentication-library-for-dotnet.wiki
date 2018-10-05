@@ -57,6 +57,7 @@ static async Task GetATokenForGraph()
        // * The developing application calls the Cancel() method on a CancellationToken sent into the method.
        //   If this occurs, an OperationCanceledException will be thrown (see catch below for more details).
        Console.WriteLine(deviceCodeCallback.Message);
+       return Task.FromResult(0);
   }, CancellationToken.None);
 
   Console.WriteLine(result.Account.Username);
