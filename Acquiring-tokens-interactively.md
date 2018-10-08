@@ -30,7 +30,8 @@ The public members are:
 ### Controlling the location of the dialog with the parent parameters (``UIParent``)
 ``UIParent`` is used, in the platforms allowing it, to specify the parent window for the authentication dialog. 
 - For .NET 4.5 and WinRT, it provides a constructor with an object: the ``OwnerWindow`` parameter
-- For Android, it provides a constructor with the parent ``Activity``.
+- For Android, it provides a constructor with the parent ``Activity``. [Here's an example for Android.](https://github.com/Azure-Samples/active-directory-xamarin-native-v2/blob/master/UserDetailsClient/UserDetailsClient.Droid/MainActivity.cs#L23)
+- For iOS, use the default constructor of `UIParent`. Create the `UIParent` in the `AppDelegate` class. [Here's an example for iOS.](https://github.com/Azure-Samples/active-directory-xamarin-native-v2/blob/master/UserDetailsClient/UserDetailsClient.iOS/AppDelegate.cs#L28)
 
 ## More specificities depending on the platforms
 Depending on the platforms, you will need to do a bit of extra work to use MSAL.NET. For more details on each platform, see:
