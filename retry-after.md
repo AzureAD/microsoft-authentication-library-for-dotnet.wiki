@@ -11,7 +11,7 @@ do
  TimeSpan ?delay;
  try
  {
-  result = await authContext.AcquireTokenForClientAsync(scopes);
+  result = await publicClientApplication.AcquireTokenForClientAsync(scopes);
  }
  catch (MsalServiceException serviceException)
  {
