@@ -1,8 +1,8 @@
 ## Username / Password flow
 
-If your desktop or mobile application runs on Windows, and on a machine connected to a Windows domain - AD or AAD joined - it is possible to use the Username/Password flow to acquire a token silently. No UI is required when using the application.
+In your desktop application you can use the Username/Password flow to acquire a token silently. No UI is required when using the application.
 
-This flow is not recommended because your application asking users for their password is not secure. See [this article](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/) for more details. The preferred flow for acquiring a token silently on Windows domain joined machines is [Integrated Windows Authentication](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication). 
+This flow is **not recommended** because your application asking users for their password is not secure. See [this article](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/) for more details. The preferred flow for acquiring a token silently on Windows domain joined machines is [Integrated Windows Authentication](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication). 
 
 ### Constraints
 
