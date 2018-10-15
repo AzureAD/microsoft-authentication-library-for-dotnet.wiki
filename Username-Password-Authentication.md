@@ -10,6 +10,7 @@ Apart from the [Integrated Windows Authentication constraints](https://github.co
 
 - Available starting with MSAL 2.1.0
 - The Username/Password flow is not compatible with conditional access and multi-factor authentication.
+- It works only for Work and school accounts (not MSA)
 - The flow is available on .net desktop and .net core, but not on UWP
 
 ## How to use it?
