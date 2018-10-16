@@ -40,7 +40,8 @@ static async Task GetATokenForGraph()
             foreach (char c in "dummy") // you should fetch the password keystroke by keystroke
                 securePassword.AppendChar(c);
 
-            result = await app.AcquireTokenByUsernamePasswordAsync(scopes, "joe@contoso.com", securePassword);
+            result = await app.AcquireTokenByUsernamePasswordAsync(scopes, "joe@contoso.com",
+                                                                   securePassword);
         }
         catch(MsalException)
         {
@@ -71,29 +72,36 @@ static async Task GetATokenForGraph()
         try
         {
             var securePassword = new SecureString();
-            foreach (char c in "dummy") // you should fetch the password keystroke by keystroke
-                securePassword.AppendChar(c);
+            foreach (char c in "dummy")        // you should fetch the password keystroke
+                securePassword.AppendChar(c);  // by keystroke
 
             result = await app.AcquireTokenByUsernamePasswordAsync(scopes, "joe@contoso.com", securePassword);
         }
         catch (MsalUiRequiredException ex) when (ex.Message.Contains("AADSTS65001"))
         {
-            // MsalUiRequiredException: AADSTS65001: The user or administrator has not consented to use the application 
-            // with ID '{appId}' named '{appName}'. Send an interactive authorization request for this user and resource.
+            // MsalUiRequiredException: AADSTS65001: The user or administrator has not
+            // consented to use the application with ID '{appId}' named '{appName}'. 
+            // Send an interactive authorization request for this user and resource.
 
-            // Mitigation: you need to get user consent first. This can be done either statically (through the portal), or dynamically (but this
-            // requires an interaction with Azure AD, which is not possible with the username/password flow)
+            // Mitigation: you need to get user consent first. This can be done either
+            // statically (through the portal), or dynamically (but this requires an 
+            // interaction with Azure AD, which is not possible with the username/password flow)
 
-            // Statically: in the portal by doing the following in the "API permissions" tab of the application registration: 
-            // 1. Click "Add a permission" and add all the delegated permissions corresponding to the scopes you want (for instance
-            // User.Read and User.ReadBasic.All)
+            // Statically: in the portal by doing the following in the "API permissions"
+            // tab of the application registration: 
+            // 1. Click "Add a permission" and add all the delegated permissions 
+            // corresponding to the scopes you want (for instance User.Read and User.ReadBasic.All)
             // 2. Click "Grant/revoke admin consent for <tenant>") and click "yes".
 
-            // Dynamically, if you are not using .NET Core (which does not have any Web UI) by calling (once only) AcquireTokenAsync interactive. 
-            // remember that Username/password is for public client applications that is desktop/mobile applications.
-            // If you are using .NET core or don't want to call AcquireTokenAsync, you might want to:
+            // Dynamically, if you are not using .NET Core (which does not have any Web UI)
+            // by calling (once only) AcquireTokenAsync interactive. 
+            // remember that Username/password is for public client applications 
+            // that is desktop/mobile applications.
+            // If you are using .NET core or don't want to call AcquireTokenAsync, 
+            // you might want to:
             // - use device code flow (See https://aka.ms/msal-net-device-code-flow)
-            // - or suggest the user to navigate to a URL to consent: https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=user.read
+            // - or suggest the user to navigate to a URL to consent:
+            // https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=user.read
             throw;
         }
         catch (MsalUiRequiredException ex) when (ex.Message.Contains("AADSTS50079"))
@@ -102,7 +110,8 @@ static async Task GetATokenForGraph()
             // The tenant admin for your organization has chosen to oblige users to perform multi-factor authentication. 
             // Mitigation: none
             // Your application cannot use the Username/Password grant. 
-            // Like in the previous case, you might want to use an interactive flow (AcquireTokenAsync()), or Device Code Flow instead.
+            // Like in the previous case, you might want to use an interactive flow 
+            // (AcquireTokenAsync()), or Device Code Flow instead.
 
             // Note this is one of the reason why using username/password is not recommanded;
             throw;
@@ -110,8 +119,9 @@ static async Task GetATokenForGraph()
         catch (MsalUiRequiredException ex) when (ex.Message.Contains("AADSTS70002") || ex.Message.Contains("AADSTS50126"))
         {
             // Message = "AADSTS70002: Error validating credentials. AADSTS50126: Invalid username or password
-            // In the case of a managed user (user from an Azure AD tenant opposed to a federated user, which would be owned
-            // in another IdP through ADFS), the user has entered the wrong password
+            // In the case of a managed user (user from an Azure AD tenant opposed to a 
+            // federated user, which would be owned in another IdP through ADFS), the user has 
+            // entered the wrong password
 
             // Mitigation: ask the user to re-enter the password
             throw new ArgumentException("U/P: Wrong password", ex);
@@ -127,16 +137,22 @@ static async Task GetATokenForGraph()
         {
             // MsalServiceException: AADSTS90010: The grant type is not supported over the /common or /consumers endpoints. Please use the /organizations or tenant-specific endpoint.
             // you used common.
-            // Mitigation: as explained in the message from Azure AD, the authoriy you use in the application needs to be tenanted or otherwise "organizations". change the 
-            // "Tenant": property in the appsettings.json to be a GUID (tenant Id), or domain name (contoso.com) if such a domain is registered with your tenant
-            // or "organizations", if you want this application to sign-in users in any Work and School accounts.
+            // Mitigation: as explained in the message from Azure AD, the authoriy you use 
+            // in the application needs to be tenanted or otherwise "organizations". change the 
+            // "Tenant": property in the appsettings.json to be a GUID (tenant Id), 
+            // or domain name (contoso.com) if such a domain is registered with your tenant
+            // or "organizations", if you want this application to sign-in users in any Work 
+            // and School accounts.
             throw;
         }
         catch (MsalServiceException ex) when (ex.Message.Contains("AADSTS70002"))
         {
-            // MsalServiceException: AADSTS70002: The request body must contain the following parameter: 'client_secret or client_assertion'.
-            // Explanation: this can happen if your application was not registered as a public client application in Azure AD 
-            // Mitigation: in the Azure portal, edit the manifest for your application and set the `allowPublicClient` to `true` 
+            // MsalServiceException: AADSTS70002: The request body must contain the following 
+            // parameter: 'client_secret or client_assertion'.
+            // Explanation: this can happen if your application was not registered as a public 
+            // client application in Azure AD 
+            // Mitigation: in the Azure portal, edit the manifest for your application and 
+            // set the `allowPublicClient` to `true` 
             throw;
         }
         catch (MsalServiceException ex) when (ex.Message.Contains("ADSTS50034"))
