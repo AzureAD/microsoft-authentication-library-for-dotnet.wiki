@@ -8,7 +8,7 @@ For both Public client and confidential client applications, MSAL.NET maintains 
 #### Public client application:
 - will often [acquire token interactively](Acquiring-tokens-interactively), having the user sign-in.
   > Remember that this is not possible yet in .NET Core as .NET core does not provide UI capabilities and this is required for interactive authentication 
- > the other non-interactive public client applications flows/grants are not yet supported in MSAL.NET / the AAD v2.0 endpoint (these are integrated windows authentication on domain or AAD joint windows machines, username passwords, or device code, for apps running on devices which don't have a Web browser). For more details see [supported grants](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Adal-to-Msal#supported-grants) in the article comparing ADAL.NET and MSAL.NET
+ > the other non-interactive public client applications flows/grants are not yet supported in MSAL.NET / the AAD v2.0 endpoint (these are integrated windows authentication on domain or AAD joined windows machines, username passwords, or device code, for apps running on devices which don't have a Web browser). For more details see [supported grants](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Adal-to-Msal#supported-grants) in the article comparing ADAL.NET and MSAL.NET
 
 #### Confidential client applications will rather:
 - Acquire token **for the application itself**, not for a user, using [client credentials](Client-credential-flows), which can be an application secret or a certificate. This can be used for syncing tools, or tools which process users in general, not a particular user. 
