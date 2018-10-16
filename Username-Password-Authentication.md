@@ -80,7 +80,10 @@ static async Task GetATokenForGraph()
         }
         catch (MsalClientException ex)
         {
-
+            string message = ex.Message;
+            string errorCode = ex.ErrorCode;
+            // message = "Unsupported User Type 'Unknown'. Please see https://aka.ms/msal-net-up
+            // the user is not known from Azure AD.
         }
     }
 
