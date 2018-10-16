@@ -9,7 +9,7 @@ This flow is **not recommended** because your application asking users for their
 Apart from the [Integrated Windows Authentication constraints](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication#constraints), the following constraints also apply: 
 
 - Available starting with MSAL 2.1.0
-- The Username/Password flow is not compatible with conditional access and multi-factor authentication.
+- The Username/Password flow is not compatible with conditional access and multi-factor authentication. This means that if your app runs in an Azure AD tenant where the tenant admin requires multi-factor authentication, you cannot use this flow (many organization do that)
 - It works only for Work and school accounts (not MSA)
 - The flow is available on .net desktop and .net core, but not on UWP
 
@@ -63,7 +63,8 @@ static async Task GetATokenForGraph()
             // MsalUiRequiredException AADSTS50079: The user is required to use multi-factor authentication.
 
             // Explanation: as detailed in the constraints section, U/P auth flow does not deal with conditional access
-            // Mitigation: use Integrated Windows Authentication or revert to ADAL
+            // Mitigation: use Integrated Windows Authentication if the app runs on domain joined / AAD joined machines
+            // or Interactive authentication on .NET framework, or Device Code flow otherwise
         }
         catch (MsalServiceException ex)
         {
