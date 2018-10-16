@@ -37,8 +37,8 @@ static async Task GetATokenForGraph()
         try
         {
             var securePassword = new SecureString();
-            foreach (char c in "dummy") // you should fetch the password keystroke by keystroke
-                securePassword.AppendChar(c);
+            foreach (char c in "dummy")        // you should fetch the password
+                securePassword.AppendChar(c);  // keystroke by keystroke
 
             result = await app.AcquireTokenByUsernamePasswordAsync(scopes, "joe@contoso.com",
                                                                    securePassword);
@@ -75,7 +75,8 @@ static async Task GetATokenForGraph()
             foreach (char c in "dummy")        // you should fetch the password keystroke
                 securePassword.AppendChar(c);  // by keystroke
 
-            result = await app.AcquireTokenByUsernamePasswordAsync(scopes, "joe@contoso.com", securePassword);
+            result = await app.AcquireTokenByUsernamePasswordAsync(scopes, "joe@contoso.com",
+                                                                   securePassword);
         }
         catch (MsalUiRequiredException ex) when (ex.Message.Contains("AADSTS65001"))
         {
@@ -90,7 +91,8 @@ static async Task GetATokenForGraph()
             // Statically: in the portal by doing the following in the "API permissions"
             // tab of the application registration: 
             // 1. Click "Add a permission" and add all the delegated permissions 
-            // corresponding to the scopes you want (for instance User.Read and User.ReadBasic.All)
+            // corresponding to the scopes you want (for instance User.Read 
+            // and User.ReadBasic.All)
             // 2. Click "Grant/revoke admin consent for <tenant>") and click "yes".
 
             // Dynamically, if you are not using .NET Core (which does not have any Web UI)
@@ -128,7 +130,8 @@ static async Task GetATokenForGraph()
         }
         catch (MsalClientException ex) when (ex.Message.Contains("ID3242"))
         {
-            // In the case of a Federated user (that is owned by a federated IdP, as opposed to a managed user owned in an Azure AD tenant) 
+            // In the case of a Federated user (that is owned by a federated IdP, as opposed 
+            // to a managed user owned in an Azure AD tenant) 
             // ID3242: The security token could not be authenticated or authorized.
             // The user does not exist or has entered the wrong password
             throw new ArgumentException("U/P: Wrong username or password", ex);
