@@ -46,7 +46,7 @@ Desktop applications can use the same [interactive authentication](Acquiring-tok
 
 ![image](https://user-images.githubusercontent.com/13203188/44857519-d52b8780-ac24-11e8-943c-684b3e9114ce.png)
 
-For Windows hosted applications, it's also possible for applications running on computers joined to a Windows domain or AAD joint to acquire a token silently by using [Integrated Windows Authentication](Integrated-Windows-Authentication)
+For Windows hosted applications, it's also possible for applications running on computers joined to a Windows domain or AAD joined to acquire a token silently by using [Integrated Windows Authentication](Integrated-Windows-Authentication)
 
 Although it's not recommended, developers can use [Username/Password](https://aka.ms/msal-net-up) in public client applications; It's still needed in some scenarios, but is not usable in some cases (like conditional access)
 
