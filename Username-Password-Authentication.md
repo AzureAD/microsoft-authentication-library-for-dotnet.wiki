@@ -182,3 +182,7 @@ static async Task GetATokenForGraph()
 }
 ```
 
+## Sample illustrating acquiring tokens through Username/Password with MSAL.NET
+Sample | Platform | Description 
+------ | -------- | -----------
+[active-directory-dotnet-iwa-v2](https://github.com/Azure-Samples/active-directory-dotnetcore-console-up-v2) | Console (.NET Core) | .NET Core console application letting a user signed-in with with the Azure AD v2.0 endpoint using username/password to acquire a token for the Microsoft Graph ![](https://github.com/Azure-Samples/active-directory-dotnetcore-console-up-v2/blob/master/ReadmeFiles/Topology.png)
