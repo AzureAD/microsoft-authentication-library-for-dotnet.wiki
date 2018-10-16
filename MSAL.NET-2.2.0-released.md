@@ -3,7 +3,7 @@ MSAL.NET 2.2.0 released on October 2018 on top of [MSAL.NET 2.1](MSAL-.NET-2.1-r
 ## MSAL.NET 2.2.0 now supports Device Code Flow. 
 
 When your desktop/mobile app needs to run on a device which does not have a web browser (text-only device), or if it's a .NET Core application (as .NET core does not provide a browser control), you have the following option:
-- if this is running on a domain joint, or AAD joint Windows machine, you can user the integrated windows authentication, which is a silent flow that will request a token for the user signed-in in Windows.
+- if this is running on a domain joined, or AAD joined Windows machine, you can user the integrated windows authentication, which is a silent flow that will request a token for the user signed-in in Windows.
 - if however, you want the user to sign-in with a different account, this is more complex. You could use the username/password flow, but this is not recommended as this obliges the application to manipulate passwords, and also if the tenant admin has enabled multiple factor authentication, which requires an interaction in a web browser, this is not possible.
 
 There is a third option which is good for command line tools, or apps running on iOT, which is the device code flow. The application displays a text containing a URL and a code, and the user will navigate to the URL on a browser (on the same machine if this is a desktop, but this could be on a mobile device), and will enter the code there. Then the user will sign-in normally, doing multiple factor authentication if necessary. When that's done the application, which was polling Azure AD will receive the access token.
