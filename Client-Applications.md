@@ -10,10 +10,10 @@ MSAL.NET defines ``IPublicClientApplication`` interfaces for public client and `
 
 It's immediately obvious that:
 - Both kinds of applications can acquire a token silently (in case the token is already in the token cache)
-- Public client applications have many ways of acquiring a token. Most involve a UI, which can be controlled by the application developer. 
-    > There are two special public client application flows, which don't present a UI in a web control but these flows are not yet implemented in MSAL / the v2.0 endpoint. These are:
-	> - Device Code Flow, which is for devices which are not capable of displaying a web page but are limited to displaying text
-	> - Username / password flow (where no UI is presented)
+- Public client applications have many ways of acquiring a token. Most involve a UI, which can be controlled by the application developer. But there are three special public client application flows, which don't present a UI in a web control 
+  - Integrated Windows Authentication, for apps running on windows domain joined or AAD joined machines, 
+  - Device Code Flow, which is for devices which are not capable of displaying a web page but are limited to displaying text
+  - Username / password flow (where no UI is presented) and therefore have several restrictions, especially related to conditional access not being supported.
     
 - Confidential client applications, on the other hand, don't have methods to acquire tokens interactively. Instead, they support the following grants:
 	- Client credential, which is used when the service wants to call another service with no user - here it's important to understand that the client is the application. It's not a user
