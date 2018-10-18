@@ -19,7 +19,7 @@ In the case of UWP, Xamarin iOS and Xamarin Android, the token cache serializati
 ##### Summary for public client applications
 The following table summarizes the ways available to acquire tokens in public client applications depending on the Operating system, and therefore the chosen platform, and the kind of application.
 
-Operating System | Library Platform | Kind of App | [Interactive Auth](Acquiring-tokens-interactively) | [WIA](https://aka.ms/msal-net-iwa) | [U/P](https://aka.ms/msal-net-up) | [Device Code](https://aka.ms/msal-net-device-code-flow)
+Operating System | Library Platform | Kind of App | [Interactive Auth](Acquiring-tokens-interactively) | [IWA](https://aka.ms/msal-net-iwa) | [U/P](https://aka.ms/msal-net-up) | [Device Code](https://aka.ms/msal-net-device-code-flow)
 -- | -------- | --- | ----------  | --- | --- | ----------------- 
 Windows desktop	| .NET Framework | Desktop (WPF, Windows.Forms, Console) | Y | Y | Y | (Y)
 Windows 10	| UWP	| Store app	| Y	| Y	| 	
