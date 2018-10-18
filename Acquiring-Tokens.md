@@ -23,7 +23,6 @@ Operating System | Library Platform | Kind of App | [Interactive Auth](Acquiring
 -- | -------- | --- | ----------  | --- | --- | ----------------- 
 Windows desktop	| .NET Framework | Desktop (WPF, Windows.Forms, Console) | Y | Y | Y | (Y)
 Windows 10	| UWP	| Store app	| Y	| Y	| 	
-Windows 8.1	| WinRT | Win 8.1 Store App | Y	| Y	| 	
 Android	| Xamarin Android	| Mobile	| Y	| 	| 	
 iOS	| Xamarin iOS	| Mobile	| Y	| 	| 	| Y (iOT)
 Mac OS, Linux, Windows	| .NET Core	| Console	| N/C	| 	| 	| Y
