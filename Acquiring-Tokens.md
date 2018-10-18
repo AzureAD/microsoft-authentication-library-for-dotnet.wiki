@@ -3,12 +3,18 @@ There are many ways of acquiring a token. They are detailed in the next topics. 
 In general the way to acquire a token is different depending on if the application is a public client application (Desktop / Mobile) or a confidential client application (Web App, Web API, daemon application like a windows service)
 
 #### MSAL.NET caches tokens
-For both Public client and confidential client applications, MSAL.NET maintains a token cache (or two caches in the case of confidential client applications), and applications should [try to get a token from the cache](AcquireTokenSilentAsync-using-a-cached-token) first before any other means. In the case of UWP, Xamarin iOS and Xamarin Android, the token cache serialization to an isolated storage is provided by MSAL.NET. In the case of .NET Desktop (.NET Framework and .NET Core) platforms, though, the application needs to customize the [token cache serialization](token-cache-serialization).
+For both Public client and confidential client applications, MSAL.NET maintains a token cache (or two caches in the case of confidential client applications), and applications should [try to get a token from the cache](AcquireTokenSilentAsync-using-a-cached-token) first before any other means, except in the case of [Client Credentials](https://aka.ms/msal-net-client-credentials), which does look at the application cache. 
+
+In the case of UWP, Xamarin iOS and Xamarin Android, the token cache serialization to an isolated storage is provided by MSAL.NET. In the case of .NET Desktop (.NET Framework and .NET Core) platforms, though, the application needs to customize the [token cache serialization](token-cache-serialization).
 
 #### Public client application:
+
 - will often [acquire token interactively](Acquiring-tokens-interactively), having the user sign-in.
   > Remember that this is not possible yet in .NET Core as .NET core does not provide UI capabilities and this is required for interactive authentication 
- > the other non-interactive public client applications flows/grants are not yet supported in MSAL.NET / the AAD v2.0 endpoint (these are integrated windows authentication on domain or AAD joined windows machines, username passwords, or device code, for apps running on devices which don't have a Web browser). For more details see [supported grants](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Adal-to-Msal#supported-grants) in the article comparing ADAL.NET and MSAL.NET
+- But it's also possible for a desktop application running on a Windows machine which is joined to a domain or to Azure AD, to [get a token silently for the user signed-in on the machine](https://aka.ms/msal-net-iwa), leveraging Windows Integrated Authentication (WIA/Kerberos). 
+- On .NET framework desktop client applications , it's also possible (but not recommended) to [get a token with a username and password](https://aka.ms/msal-net-up) (U/P).
+  > Note that you should not use username/password in confidential client applications
+- Finally, for applications running on devices which don't have a Web browser, it's possible to acquire a token through the [device code flow](https://aka.ms/msal-net-devicecodeflow) mechanism, which provides the user with a URL and a code. The user goes to a web browser on another device, enters the code and signs-in, which has Azure AD get them a token back on the browser-less device.
 
 #### Confidential client applications will rather:
 - Acquire token **for the application itself**, not for a user, using [client credentials](Client-credential-flows), which can be an application secret or a certificate. This can be used for syncing tools, or tools which process users in general, not a particular user. 
