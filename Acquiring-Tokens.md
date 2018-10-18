@@ -24,8 +24,8 @@ Operating System | Library Platform | Kind of App | [Interactive Auth](Acquiring
 Windows desktop	| .NET Framework | Desktop (WPF, Windows.Forms, Console) | Y | Y | Y | (Y)
 Windows 10	| UWP	| Store app	| Y	| Y	| 	
 Android	| Xamarin Android	| Mobile	| Y	| 	| 	
-iOS	| Xamarin iOS	| Mobile	| Y	| 	| 	| Y (iOT)
-Mac OS, Linux, Windows	| .NET Core	| Console	| N/C	| 	| 	| Y
+iOS	| Xamarin iOS	| Mobile	| Y	| 	| 	| 
+Mac OS, Linux, Windows	| .NET Core	| Console	| N/A see [1](https://aka.ms/msal-net-uses-web-browser)	| 	| 	| Y
 
 #### Confidential client applications will rather:
 - Acquire token **for the application itself**, not for a user, using [client credentials](Client-credential-flows), which can be an application secret or a certificate. This can be used for syncing tools, or tools which process users in general, not a particular user. 
