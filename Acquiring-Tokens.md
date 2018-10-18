@@ -16,6 +16,18 @@ In the case of UWP, Xamarin iOS and Xamarin Android, the token cache serializati
   > Note that you should not use username/password in confidential client applications
 - Finally, for applications running on devices which don't have a Web browser, it's possible to acquire a token through the [device code flow](https://aka.ms/msal-net-devicecodeflow) mechanism, which provides the user with a URL and a code. The user goes to a web browser on another device, enters the code and signs-in, which has Azure AD get them a token back on the browser-less device.
 
+##### Summary for public client applications
+The following table summarizes the ways available to acquire tokens in public client applications depending on the Operating system, and therefore the chosen platform, and the kind of application.
+
+Operating System | Library Platform | Kind of App | [Interactive Auth](Acquiring-tokens-interactively) | [WIA](https://aka.ms/msal-net-iwa) | [U/P](https://aka.ms/msal-net-up) | [Device Code](https://aka.ms/msal-net-devicecodeflow)
+-- | -------- | --- | ----------  | --- | --- | ----------------- 
+Windows desktop	| .NET Framework | Desktop (WPF, Windows.Forms, Console) | Y | Y | Y | (Y)
+Windows 10	| UWP	| Store app	| Y	| Y	| 	
+Windows 8.1	| WinRT | Win 8.1 Store App | Y	| Y	| 	
+Android	| Xamarin Android	| Mobile	| Y	| 	| 	
+iOS	| Xamarin iOS	| Mobile	| Y	| 	| 	| Y (iOT)
+Mac OS, Linux, Windows	| .NET Core	| Console	| N/C	| 	| 	| Y
+
 #### Confidential client applications will rather:
 - Acquire token **for the application itself**, not for a user, using [client credentials](Client-credential-flows), which can be an application secret or a certificate. This can be used for syncing tools, or tools which process users in general, not a particular user. 
 - In the case of Web Apps or Web APIs **calling the Microsoft Graph in the name of the user** (and, in the future, calling another Web API in the name of the user), using the [On Behalf Of flow](on-behalf-of) and still identifying the application itself with client credentials to acquire a token based on some User assertion (SAML for instance, or a JWT token). This can be used for applications which need to access resources of a particular user in service to service calls.
