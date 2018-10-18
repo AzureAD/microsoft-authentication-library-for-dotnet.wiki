@@ -35,6 +35,7 @@
 ### News
 - **New** [MSAL.NET 2.0.0-preview](msal-net-2-released)
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)
+- [iOS12 Security Advisory](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/iOS12)
 
 ### Contribute
 - [Build & test MSAL.NET](build-and-test)
