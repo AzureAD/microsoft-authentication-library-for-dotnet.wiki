@@ -1,6 +1,12 @@
 MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client)) is an authentication library which enables you to acquire tokens from Azure AD, to access protected Web APIs (Microsoft APIs or applications registered with Azure Active Directory). MSAL.NET is available on several .NET platforms (Desktop, Universal Windows Platform, Xamarin Android, Xamarin iOS, Windows 8.1, and .NET Core).
 
 - [Conceptual documentation](#conceptual-documentation)
+    - [Getting started with MSAL.NET](#getting-started-with-msalnet)
+    - [Details on the ways to acquire tokens](#details-on-the-ways-to-acquire-tokens)
+        - [Acquring tokens from cache in any app](#acquring-tokens-from-cache-in-any-app)
+        - [Acquiring tokens in Desktop/Mobile apps (public client applications)](#acquiring-tokens-in-desktopmobile-apps-public-client-applications)
+        - [Acquiring tokens in Web Apps / Web APIs / daemon apps (confidential client applications)](#acquiring-tokens-in-web-apps--web-apis--daemon-apps-confidential-client-applications)
+    - [Advanced topics.](#advanced-topics)
 - [Roadmap](#roadmap)
 - [Samples](#samples)
 - [FAQ](#faq)
@@ -36,8 +42,9 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 ## Roadmap
 Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
-*future / (Not Started)* | *MSAL vNext* |  | Broker support for Xamarin iOS and Xamarin Android. Support for WAM on Windows 10, Optional Claims, easier migration from ADAL v2 to MSAL, improved error handling
-*Nov 2018?* | *MSAL 2.3* |  | Claims Challenge, Support for resiliency, easier migration from ADAL v2 to MSAL, improved error handling
+*(Not Started)* | *MSAL vFuture* |  | Broker support for Xamarin iOS and Xamarin Android. Support for WAM on Windows 10, Optional Claims, easier migration from ADAL v2 to MSAL, improved error handling
+*In Progress* | *MSAL vNext* |  | Claims Challenge, Support for resiliency, easier migration from ADAL v2 to MSAL, improved error handling
+Oct 19th 2018   | MSAL 2.3.0-preview | See [2.3.0-preview release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.3.0) | Bug fixes (e.g. [#1277](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1277)), Exposed Error codes in the public API, Device Code Flow support to iOS and Android
 Oct 17th 2018   | MSAL 2.2.1-preview | See [2.2.1-preview release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.2.1) | Bug fixes on top of MSAL 2.2.0, improvement of error messages
 Oct 5th 2018 | *MSAL 2.2.0-preview* | [Blog post](MSAL.NET-2.2.0-released) | Support for [Device Code Flow](Device-Code-Flow), Improved [WebView for iOS 12 and iOS11](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/MSAL.NET-uses-web-browser#by-default-msalnet-supports-a-system-web-browser-on-xamarinios-and-xamarinandroid), support for [Retry-After](retry-after) (and generally exposing `HttpResponseHeaders` in `MsalServiceException`), and bug fixes for UWP and Xamarin.iOS apps.
 Sept 27th, 2018 | MSAL 2.1.0-preview | [Blog post](MSAL-.NET-2.1-released) | Adds support for [Integrated Windows Authentication](https://aka.ms/msal-net-iwa) and [Username/Password](https://aka.ms/msal-net-up) in the .NET Framework and .NET Core platforms.
