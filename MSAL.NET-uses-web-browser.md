@@ -1,7 +1,7 @@
 ## Summary
 
 - [Web browsers](#web-browsers-in-msalnet) are required for interactive authentication
-- By default, MSAL.NET supports the [system web browser](#by-default-msalnet-supports-a-system-web-browser-on-xamarinios-and-xamarinandroid) on Xamarin.iOS and Xamarin.Android
+- By default, MSAL.NET supports the [system web browser](#by-default-msalnet-supports-a-system-web-browser-on-xamarinios-and-xamarinandroid) on Xamarin.iOS and [Xamarin.Android](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/system-browser)
 - But [you can also enable the Embedded Web browser](#you-can-also-enable-embedded-webviews-in-xamarinios-and-xamarinandroid-apps) depending on your requirements (UX, need for SSO, security)  in [Xamarin.iOS](#choosing-between-embedded-web-browser-or-system-browser-on-xamarinios) and [Xamarin.Android](#choosing-between-embedded-web-browser-or-system-browser-on-xamarinandroid) apps.
 - And you can even [choose dynamically](#detecting-the-presence-of-chrome--chrome-tabs-on-xamarinandroid) which web browser to use based on the presence of Chrome or a browser supporting Chrome custom tabs in Android.
 
@@ -50,7 +50,7 @@ As a developer using MSAL.NET targeting Xamarin, you may choose to use either em
 
 As a developer using MSAL.NET, you have several options for displaying the interactive dialog from STS:
 
-- **System browser.** The system browser is set by default in the library. Note that when using system browser in Android, the device must have Chrome or Chrome custom tabs installed, otherwise, authentication will fail. For more information about these issues, see the section below on [Debugging issues with Chrome](t#debugging-issues-with-chrome).
+- **System browser.** The system browser is set by default in the library. If using Android, please see [system browsers](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/system-browser) with specific information about which browsers are supported for authentication. Note that when using system browser in Android, we recommend the device have a browser which supports Chrome custom tabs, otherwise, authentication may fail. For more information about these issues, read the section on [Android system browsers](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/system-browser).
 - **Embedded webview.** To use only embedded webview in MSAL.NET, there are overloads of the `UIParent()` constructor available for Android and iOS.
 
     > iOS:
@@ -90,9 +90,9 @@ App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, true);
 App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
 ```
 
-#### Detecting the presence of Chrome / Chrome tabs on Xamarin.Android
+#### Detecting the presence of custom tabs on Xamarin.Android
 
-If you want to use the system web browser to enable SSO with the apps running in the browser, but are worried about the user experience for Android devices not having Chrome, you have the option to decide by calling the `IsSystemWebViewAvailable()` method in `UIParent`. This method returns `true` if the PackageManager detects Chrome or Chrome custom tabs and `false` if they are not detected on the device.
+If you want to use the system web browser to enable SSO with the apps running in the browser, but are worried about the user experience for Android devices not having a browser with custom tab support, you have the option to decide by calling the `IsSystemWebViewAvailable()` method in `UIParent`. This method returns `true` if the PackageManager detects custom tabs and `false` if they are not detected on the device.
 
 Based on the value returned by this method, and your requirements, as the developer, you can make a decision:
 
@@ -105,12 +105,12 @@ The code below shows how you would do the later:
 bool useSystemBrowser = UIParent.IsSystemWebviewAvailable();
 if (useSystemBrowser)
 {
-    // Chrome present on device, use system browser
+    // A browser with custom tabs is present on device, use system browser
     App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
 }
 else
 {
-    // Chrome not present on device, use embedded webview
+    // A browser with custom tabs is not present on device, use embedded webview
     App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, true);
 }
 
@@ -118,16 +118,6 @@ else
 App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, !useSystemBrowser);
 
 ```
-
-### Debugging issues with Chrome when using the system web view option
-
-System browser in MSAL.NET can only launch with Chrome or Chrome custom tabs available on the device. If they are not installed on the device, authentication will fail with one of the following errors:
-
-```No Activity found to handle Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://login.microsoftonline.com/... pkg=com.android.chrome launchParam=MultiScreenLaunchParams { mDisplayId=0 mFlags=0 }```
-
-Based on the error message, `pkg=com.android.chrome`, Chrome is not installed on the device.
-
-You might also get an `ActivityNotFoundException` related to Chrome not being installed on the device
 
 ## .NET Core does not support interactive authentication
 
