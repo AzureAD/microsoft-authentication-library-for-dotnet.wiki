@@ -8,7 +8,7 @@ Here is an example for a daemon application (using the client credentials flow),
 do
 {
  retry = false;
- TimeSpan ?delay;
+ TimeSpan? delay;
  try
  {
   result = await publicClientApplication.AcquireTokenForClientAsync(scopes);
@@ -17,14 +17,14 @@ do
  {
   if (ex.ErrorCode == "temporarily_unavailable")
   {
-   RetryConditionHeaderValue retry= serviceException.Headers.RetryAfter;
-   if (retry.Delta.HasValue)
+   RetryConditionHeaderValue retryAfter = serviceException.Headers.RetryAfter;
+   if (retryAfter.Delta.HasValue)
    {
-    delay = retry.Delta;
+    delay = retryAfter.Delta;
    }
-   else if (retry.Date.HasValue)
+   else if (retryAfter.Date.HasValue)
    {
-    delay = retry.Date.Value.Offset;
+    delay = retryAfter.Date.Value.Offset;
    }
   }
  }
@@ -32,7 +32,7 @@ do
     …
  if (delay.HasValue)
  {
-  Thread.Sleep((int)delay.Value.TotalSeconds); // sleep or other
+  Thread.Sleep((int)delay.Value.TotalMilliseconds); // sleep or other
   retry = true;
  }
 } while (retry); 
