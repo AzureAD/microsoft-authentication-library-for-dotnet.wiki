@@ -1,5 +1,5 @@
 ### Registering your application with the Azure AD v2.0 endpoint
-Before using MSAL.NET you will have to [register you applications](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-glossary#application-registration) with Azure AD. 
+Before using MSAL.NET you will have to [register your applications](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-glossary#application-registration) with Azure AD. 
 
 Azure AD currently supports several kinds of applications, depending on what type of users they target:
 - Azure AD v1.0 applications that allow users to sign-in with their work and school account use [ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki#documentation) and need to be registered in the Azure portal ([https://portal.azure.com](https://portal.azure.com/)). 
