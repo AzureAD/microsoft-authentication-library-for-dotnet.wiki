@@ -12,7 +12,7 @@
 #### Desktop/Mobile apps
 - [Acquiring a token interactively](Acquiring-tokens-interactively)
     - [Xamarin Android specificities](Xamarin-android-specificities)
-      - [System Browser on Android](system-browser)
+      - [System Browser on Android](Android-system-browser)
     - [Xamarin iOS specificities](Xamarin-ios-specificities) 
     - [UWP specificities](uwp-specificities)
 - [Integrated Windows Authentication](Integrated-Windows-Authentication) for domain or AAD joined machines
