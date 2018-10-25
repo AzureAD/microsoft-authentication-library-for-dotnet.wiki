@@ -16,7 +16,7 @@ In addition to browsers with custom tabs support, based on our testing, a few br
 ## Known Issues
 
 - If the user has no browser enabled on the device, MSAL.NET will throw an `AndroidActivityNotFound` Exception. 
-  - **Mitigation**: The user should enable a browser (preferably one with custom tab support) on their device.
+  - **Mitigation**: The user should enable a browser (preferably one with custom tabs support) on their device.
 
 - If authentication fails (ex. authentication launches with DuckDuckGo and we know this will fail), MSAL.NET will return an `AuthenticationCanceled MsalClientException`. 
   - **Problem**: A browser with custom tabs support was not enabled on the device. Authentication launched with an alternate browser, which was not able to complete authentication. 
@@ -44,4 +44,4 @@ In addition to browsers with custom tabs support, based on our testing, a few br
 > Supports Custom Tabs*
 
 ## Getting started
-See this [guide](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/MSAL.NET-uses-web-browser#choosing-between-embedded-web-browser-or-system-browser-on-xamarinandroid) with code snippets and additional information on using system browser with Xamarin Android.
+See this [guide](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/MSAL.NET-uses-web-browser#choosing-between-embedded-web-browser-or-system-browser-on-xamarinandroid) with code snippets and additional information on using system browser with Xamarin Android. 
