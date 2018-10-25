@@ -20,7 +20,7 @@ In addition to browsers with custom tabs support, based on our testing, a few br
 
 - If authentication fails (ex. authentication launches with DuckDuckGo), MSAL.NET will return an `AuthenticationCanceled MsalClientException`. 
   - **Root Problem**: A browser with custom tabs support was not enabled on the device. Authentication launched with an alternate browser, which was not able to complete authentication. 
-  - **Mitigation**: The user should install a browser (preferably one with custom tab support) on their device.
+  - **Mitigation**: You need to inform the user that they should install a browser (preferably one with custom tab support) on their device.
 
 ## Devices and browsers tested
 
