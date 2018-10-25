@@ -15,7 +15,7 @@ In addition to browsers with custom tabs support, based on our testing, a few br
 
 ## Known Issues
 
-- If the user has no browser enabled on the device, MSAL.NET will throw an `ActivityNotFoundException`. 
+- If the user has no browser enabled on the device, MSAL.NET will throw an `AndroidActivityNotFound` Exception. 
   - **Mitigation**: The user should enable a browser (preferably one with custom tab support) on their device.
 
 - If authentication fails (ex. authentication launches with DuckDuckGo and we know this will fail), MSAL.NET will return an `AuthenticationCanceled MsalClientException`. 
