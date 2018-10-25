@@ -50,7 +50,7 @@ As a developer using MSAL.NET targeting Xamarin, you may choose to use either em
 
 As a developer using MSAL.NET, you have several options for displaying the interactive dialog from STS:
 
-- **System browser.** The system browser is set by default in the library. If using Android, please see [system browsers](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/system-browser) with specific information about which browsers are supported for authentication. Note that when using system browser in Android, we recommend the device have a browser which supports Chrome custom tabs, otherwise, authentication may fail. For more information about these issues, read the section on [Android system browsers](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/system-browser).
+- **System browser.** The system browser is set by default in the library. If using Android, please see [system browsers](Android-system-browser) with specific information about which browsers are supported for authentication. Note that when using system browser in Android, we recommend the device have a browser which supports Chrome custom tabs, otherwise, authentication may fail. For more information about these issues, read the section on [Android system browsers](Android-system-browser).
 - **Embedded webview.** To use only embedded webview in MSAL.NET, there are overloads of the `UIParent()` constructor available for Android and iOS.
 
     > iOS:
