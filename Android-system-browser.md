@@ -26,6 +26,7 @@ In addition to browsers with custom tabs support, based on our testing, a few br
 
 | | Browser*     |  Result  | 
 | ------------- |:-------------:|:-----:|
+| Huawei/One+ | Chrome* | Pass
 | Huawei/One+ | Edge* | Pass
 | Huawei/One+ | Firefox* | Pass
 | Huawei/One+ | Brave* | Pass
