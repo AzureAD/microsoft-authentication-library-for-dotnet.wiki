@@ -39,7 +39,7 @@ In addition to browsers with custom tabs support, based on our testing, a few br
 | Huawei/One+ | UC Browser | User cancelled auth
 | One+ | Dolphin | User cancelled auth
 | One+ | CM browser | User cancelled auth
-| Hauwei/One+ | none installed | AndroidActivityNotFound ex
+| Huawei/One+ | none installed | AndroidActivityNotFound ex
 ---
 > Supports Custom Tabs*
 
