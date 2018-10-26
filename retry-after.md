@@ -1,4 +1,5 @@
-## Simple retry or errors with HTTP error codes 500-600
+## Simple retry for errors with HTTP error codes 500-600
+
 MSAL.NET implements a simple retry-once mechanism for errors with HTTP error codes 500-600
 
 ## Http 429 (Retry After)
