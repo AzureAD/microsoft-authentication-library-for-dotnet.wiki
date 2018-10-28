@@ -74,7 +74,7 @@ In your iOS app, in `AppDelegate.cs` you can use either system browser or embedd
 App.UIParent = new UIParent(true);
 
 // Use only system browser
-LoadApplication(new App());
+App.UIParent = new UIParent();
 ```
 
 #### Choosing between embedded web browser or system browser on Xamarin.Android
