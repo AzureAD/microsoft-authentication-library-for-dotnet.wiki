@@ -28,7 +28,7 @@ var scopes = new [] {  ResourceId+"/.default"};
 var result = app.AcquireTokenForClientAsync(scopes);
 ```
 
-## Samples illustrating acquiring tokens interactively with ADAL.NET
+## Samples illustrating acquiring tokens interactively with MSAL.NET
 Sample | Platform | Description 
 ------ | -------- | -----------
 [active-directory-dotnetcore-daemon-v2](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2) | .NET Core 2.1 Console | ![](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/blob/master/ReadmeFiles/topology.png ) A simple .NET Core application that displays the users of a tenant querying the Microsoft Graph using the identity of the application, instead of on behalf of a user.
