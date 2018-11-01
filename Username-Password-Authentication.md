@@ -6,7 +6,8 @@ In your desktop application you can use the Username/Password flow to acquire a 
 This flow is **not recommended** because your application asking users for their password is not secure. See [this article](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/) for more details. The preferred flow for acquiring a token silently on Windows domain joined machines is [Integrated Windows Authentication](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication). 
 
 > If you want to use Username/password, you should really think about how to move away from it. By using username/password you are giving-up a number of things:
-> - core tenants of modern identity: password get fished, replayed. Because we have this concept of a share secret that can be intercepted, this is incompatible with passwordless.
+> - core tenants of modern identity: password get fished, replayed. Because we have this concept of a share secret that can be intercepted.
+> This is incompatible with passwordless.
 > - users who need to do MFA won't be able to sign-in (as there is no interaction)
 > - Users won't be able to do single sign-on
 
