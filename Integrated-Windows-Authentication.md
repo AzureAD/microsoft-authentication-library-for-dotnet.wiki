@@ -54,7 +54,7 @@ static async Task GetATokenForGraph()
   {
    result = await app.AcquireTokenByIntegratedWindowsAuthAsync(scopes);
   }
-  catch (MsalUiRequiredException ex) when (ex.Message.Contains("AADSTS90010"))
+  catch (MsalUiRequiredException ex)
   {
    // MsalUiRequiredException: AADSTS65001: The user or administrator has not consented to use the application 
    // with ID '{appId}' named '{appName}'.Send an interactive authorization request for this user and resource.
