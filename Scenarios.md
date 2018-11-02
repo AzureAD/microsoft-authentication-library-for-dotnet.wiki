@@ -42,16 +42,17 @@ You can write a daemon app acquiring a token for the app on top using MSAL.NET's
 
 #### Desktop application calling a Web API in the name of the signed-in user
 
-Desktop applications can use the same [interactive authentication](Acquiring-tokens-interactively) as the [mobile applications](#mobile-application-calling-a-web-api-in-the-name-of-the-user-whos-signed-in-interactively). 
+Desktop applications can use the same [interactive authentication](https://aka.ms/msal-net-acquire-token-interactively) as the [mobile applications](#mobile-application-calling-a-web-api-in-the-name-of-the-user-whos-signed-in-interactively). 
 
 ![image](https://user-images.githubusercontent.com/13203188/44857519-d52b8780-ac24-11e8-943c-684b3e9114ce.png)
 
-For Windows hosted applications, it's also possible for applications running on computers joined to a Windows domain or AAD joined to acquire a token silently by using [Integrated Windows Authentication](Integrated-Windows-Authentication)
+For Windows hosted applications, it's also possible for applications running on computers joined to a Windows domain or AAD joined to acquire a token silently by using [Integrated Windows Authentication](https://aka.ms/msal-net-iwa)
 
-If your desktop application is a .NET Core application running on Linux or Mac, you will be able to use neither the interactive authentication (as .NET Core does not provide a browser), nor Integrated Windows Authentication. The best option in that case is to use device code flow (See [Application without a browser, or iOT application calling an API in the name of the user](#application-without-a-browser-or-iot-application-calling-an-api-in-the-name-of-the-user)) below
+If your desktop application is a .NET Core application running on Linux or Mac, you will be able to use neither the interactive authentication (as .NET Core does not provide a [Web browser](https://aka.ms/msal-net-uses-web-browser)), nor Integrated Windows Authentication. The best option in that case is to use device code flow (See [Application without a browser, or iOT application calling an API in the name of the user](#application-without-a-browser-or-iot-application-calling-an-api-in-the-name-of-the-user)) below
 
 Finally, and although it's not recommended, you can use [Username/Password](https://aka.ms/msal-net-up) in public client applications; It's still needed in some scenarios (like DevOps), but beware that using it will impose constraints on your application. For instance it won't be able to sign-in user who need to perform Multi Factor Authentication (conditional access) and it won't enable your application to benefit from Sigle Sign On. It's also against the principles of modern authentication and is only provided for legacy reasons.
 
+In desktop applications, if you want the token cache to be persistent, you will need to [customize the token cache serialization](https://aka.ms/msal-net-token-cache-serialization)
 
 #### Application without a browser, or iOT application calling an API in the name of the user 
 
