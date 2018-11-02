@@ -52,7 +52,7 @@ If your desktop application is a .NET Core application running on Linux or Mac, 
 
 Finally, and although it's not recommended, you can use [Username/Password](https://aka.ms/msal-net-up) in public client applications; It's still needed in some scenarios (like DevOps), but beware that using it will impose constraints on your application. For instance it won't be able to sign-in user who need to perform Multi Factor Authentication (conditional access) and it won't enable your application to benefit from Sigle Sign On. It's also against the principles of modern authentication and is only provided for legacy reasons.
 
-In desktop applications, if you want the token cache to be persistent, you will need to [customize the token cache serialization](https://aka.ms/msal-net-token-cache-serialization)
+In desktop applications, if you want the token cache to be persistent, you will need to [customize the token cache serialization](https://aka.ms/msal-net-token-cache-serialization). You enable backward and forward compatible token caches with ADAL.NET 3.x and 4.x by implementing [Dual token cache serialization](https://aka.ms/msal-net-dual-cache-serialization).
 
 #### Application without a browser, or iOT application calling an API in the name of the user 
 
