@@ -18,8 +18,8 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
     This means that:
      - either you as a developer have pressed the **Grant** button on the Azure portal for yourself, 
      - or a tenant admin has pressed the **Grant** button
-     - or you have provided a way for users to consent to the application (See user consent)
-     - or you have provided a way for the tenant admin to consent for the application (See admin consent)
+     - or you have provided a way for users to consent to the application (See [Requesting individual user consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#requesting-individual-user-consent))
+     - or you have provided a way for the tenant admin to consent for the application (See [admin consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#requesting-consent-for-an-entire-tenant))
 
 - This flow is enabled for .net desktop, .net core and Windows Universal Apps. On .net core the only the overload taking the username is available as the .NET Core platform cannot ask the username to the OS.
   
@@ -27,11 +27,11 @@ For more details on consent see [v2.0 permissions and consent](https://docs.micr
 
 ## How to use it?
 
-`PublicClientApplication`contains two overrides of `AcquireTokenByIntegratedWindowsAuthAsync`
+`PublicClientApplication`contains two overloads of [AcquireTokenByIntegratedWindowsAuthAsync](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet)
 
 ![image](https://user-images.githubusercontent.com/13203188/45366759-6dfec300-b594-11e8-914f-2e24de669e09.png)
 
-You should normally use the override having only one parameter (`scopes`). However depending on the way your Windows administrator has setup the policies, it can be possible that applications on your windows machine are not allowed to lookup the logged-in user. In that case, use the second overrides which provides a hint (username of the logged in user as a UPN format - `joe@contoso.com`)
+You should normally use the overload having only one parameter (`scopes`). However depending on the way your Windows administrator has setup the policies, it can be possible that applications on your windows machine are not allowed to lookup the logged-in user. In that case, use the second overrides which provides a hint (username of the logged in user as a UPN format - `joe@contoso.com`)
 
 The following sample presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
 
