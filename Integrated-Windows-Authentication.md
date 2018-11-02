@@ -29,7 +29,7 @@ For more details on consent see [v2.0 permissions and consent](https://docs.micr
 
 `PublicClientApplication`contains two overloads of [AcquireTokenByIntegratedWindowsAuthAsync](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet)
 
-![image](https://user-images.githubusercontent.com/13203188/45366759-6dfec300-b594-11e8-914f-2e24de669e09.png)
+[![image](https://user-images.githubusercontent.com/13203188/45366759-6dfec300-b594-11e8-914f-2e24de669e09.png)](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet)
 
 You should normally use the overload having only one parameter (`scopes`). However depending on the way your Windows administrator has setup the policies, it can be possible that applications on your windows machine are not allowed to lookup the logged-in user. In that case, use the second overrides which provides a hint (username of the logged in user as a UPN format - `joe@contoso.com`)
 
