@@ -2,12 +2,15 @@
 On iOS, you need to override the OpenUrl method of the FormsApplicationDelegate derived class and call the SetAuthenticationAgentContinuationEventArgs method of the `AuthenticationAgentContinuationHelper` MSAL class.
 
 ```CSharp
-protected override void OpenUrl(UIApplication app, NSUrl url, NSDictionary options)
+public override bool OpenUrl(UIApplication app, NSUrl url, NSDictionary options)
 {
- AuthenticationContinuationHelper.SetBrokerContinuationEventArgs(url);
- return true;
-}
+    if (!AuthenticationContinuationHelper.SetAuthenticationContinuationEventArgs(url))
+    {
+         return false;
+    }
 
+    return true;
+}
 ```
 you will also need to defined a URL scheme, require permissions for your app to call another app, have a specific form for the redirect URL, and register this redirect URL in the [Azure portal](https://portal.azure.com)
 
