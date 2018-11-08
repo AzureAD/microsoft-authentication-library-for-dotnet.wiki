@@ -7,7 +7,7 @@ You can use MSAL.NET to sign-in users with social identities by leveraging [Azur
 
 ### Authority for a B2C tenant and policy
 
-The authority to use will be $"https://login.microsoftonline.com/tfp/{tenant}/{policyName}" where tenant is the name of the Azure AD B2C tenant, and `policyName` the name of the policy to apply (for instance "b2c_1_susi" for sign-in/sing-up)
+The authority to use will be "https://login.microsoftonline.com/tfp/{tenant}/{policyName}" where tenant is the name of the Azure AD B2C tenant, and `policyName` the name of the policy to apply (for instance "b2c_1_susi" for sign-in/sing-up)
 
 ```CSharp
 // Azure AD B2C Coordinates
