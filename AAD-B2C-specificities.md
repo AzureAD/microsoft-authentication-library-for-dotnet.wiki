@@ -1,6 +1,6 @@
 ## Use MSAL.NET to sign-in users with social identities
 
-You can use MSAL.NET to sign-in users with social identities by leveraging [Azure AD B2C](https://aka.ms/aadb2C). AAD B2C is built around the notion of policies, and this translates, in MSAL.NET, in providing an authority.
+You can use MSAL.NET to sign-in users with social identities by leveraging [Azure AD B2C](https://aka.ms/aadb2C). AAD B2C is built around the notion of policies. In MSAL.NET this translates in providing an authority.
 
 - when you instantiate the Public client application, you need to specify the policy in authority
 - when you want to apply a policy, you need to call an override of `AcquireTokenAsync` containing an `authority` parameter
