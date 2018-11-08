@@ -24,3 +24,42 @@ public static string AuthorityPasswordReset = $"{AuthorityBase}{PolicyResetPassw
 ```
 
 ### Instanciating the application
+
+When building the application, you need to provide, as usual, the authority, built as above
+
+```CSharp
+application = new PublicClientApplication(ClientID, Authority);
+```
+
+### Acquiring a token, or applying a policy
+
+Acquiring a token for an Azure AD B2C protected API in a public client application requires you to use the overrides with an authority:
+
+```CSharp
+IEnumerable<IAccount> accounts = await application.GetAccountsAsync();
+AuthenticationResult ar = await application .AcquireTokenAsync(scopes, GetAccountByPolicy(accounts, policy), uiParent);
+```
+
+with:
+- `policy` being one of the strings above (for instance PolicySignUpSignIn)
+- GetAccountByPolicy(IEnumerable<IAccount>, string) is a method that finds an account for a given policy. For instance:
+
+  ```CSharp
+   private IAccount GetAccountByPolicy(IEnumerable<IAccount> accounts, string policy)
+   {
+    foreach (var account in accounts)
+    {
+     string userIdentifier = account.HomeAccountId.ObjectId.Split('.')[0];
+     if (userIdentifier.EndsWith(policy.ToLower())) return account;
+    }
+    return null;
+   }
+  ```
+
+Applying a policy (for instance letting the end-user edit their profile or reset their password) is currently done by calling `AcquireTokenAsync` (even if in this case you don't use the returned token / authentication result)
+
+
+## Samples illustrating acquiring tokens interactively with MSAL.NET for B2C applications
+Sample | Platform | Description 
+------ | -------- | -----------
+[active-directory-b2c-xamarin-native](https://github.com/Azure-Samples/active-directory-b2c-xamarin-native) | Xamarin iOS, Xamarin Android, UWP | A simple Xamarin Forms app showcasing how to use MSAL.NET to authenticate users via Azure Active Directory B2C, and access a Web API with the resulting tokens. 
