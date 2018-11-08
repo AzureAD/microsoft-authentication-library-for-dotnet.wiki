@@ -15,7 +15,7 @@
       - [System Browser on Android](Android-system-browser)
     - [Xamarin iOS specificities](Xamarin-ios-specificities) 
     - [UWP specificities](uwp-specificities)
-    - Applying an [AAD B2C policy](AAD B2C specificities)
+    - Applying an [AAD B2C policy](AAD-B2C-specificities)
 - [Integrated Windows Authentication](Integrated-Windows-Authentication) for domain or AAD joined machines
 - [Username / Password](Username-Password-Authentication)
 - [Device Code Flow](Device-Code-Flow) for devices without a Web browser
