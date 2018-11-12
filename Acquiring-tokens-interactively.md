@@ -41,7 +41,7 @@ Depending on the platforms, you will need to do a bit of extra work to use MSAL.
 
 ## How to get consent for several resources
 
-> Note: Getting consent for several resources works for Azure AD v2.0, but not for Azure AD B2C
+> Note: Getting consent for several resources works for Azure AD v2.0, but not for Azure AD B2C. B2C supports only admin consent, not user consent.
 
 The Azure AD v2.0 endpoint does not allow you to get a token for several resources at once. Therefore the scopes parameter should only contain scopes for a single resource. However, you can ensure that the user pre-consents to several resources by using the `extraScopesToConsent` parameter.
 
