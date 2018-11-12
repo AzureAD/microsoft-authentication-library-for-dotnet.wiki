@@ -44,7 +44,7 @@ class Program
   static void Main(string[] args)
   {
     PublicClientApplication application = new PublicClientApplication("<clientID>");
-    Logger .LogCallback = Log;
+    Logger.LogCallback = Log;
     Logger.Level = Logger.LogLevel.Info;
     Logger.PiiLoggingEnabled = true;
     AuthenticationResult result = application.AcquireTokenAsync(
