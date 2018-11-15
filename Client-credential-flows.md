@@ -28,6 +28,10 @@ var scopes = new [] {  ResourceId+"/.default"};
 var result = app.AcquireTokenForClientAsync(scopes);
 ```
 
+### The Reply URL passed in the constructor is not used
+
+The reply URL passed in the constructor is not used. It can be anything except null. (See issue [#426](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/426))
+
 ## Samples illustrating acquiring tokens interactively with MSAL.NET
 Sample | Platform | Description 
 ------ | -------- | -----------
