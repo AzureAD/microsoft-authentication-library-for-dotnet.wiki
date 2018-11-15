@@ -30,7 +30,7 @@ var result = app.AcquireTokenForClientAsync(scopes);
 
 ### The Reply URL passed in the constructor is not used
 
-The reply URL passed in the constructor is not used. It can be anything except null. (See issue [#426](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/426))
+In the case where your confidential client application uses only client credentials flow, the reply URL passed in the constructor can be anything except null. It's not used. (In the future, null would be allowed: See issue [#426](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/426))
 
 ## Samples illustrating acquiring tokens interactively with MSAL.NET
 Sample | Platform | Description 
