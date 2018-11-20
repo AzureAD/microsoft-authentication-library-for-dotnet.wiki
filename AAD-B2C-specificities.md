@@ -60,6 +60,10 @@ with:
 
 Applying a policy (for instance letting the end-user edit their profile or reset their password) is currently done by calling `AcquireTokenAsync` (even if in this case you don't use the returned token / authentication result)
 
+### Google Auth and Embedded Webview
+B2C developers using Google as an identity provider are recommended to use system browser, as Google does not allow [authentication from embedded webviews](https://developers.googleblog.com/2016/08/modernizing-oauth-interactions-in-native-apps.html). Currently, `login.microsoftonline.com` is a trusted authority with Google, so using this authority will work with embedded webview, however using `b2clogin.com` is not, so users will not be able to authenticate.
+
+Therefore, if including Google as an identity provider, we **recommend using system browser** to have the best user experience possible. We will provide an update to the wiki and this [issue](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/688) if things change.
 
 ## Samples illustrating acquiring tokens interactively with MSAL.NET for B2C applications
 Sample | Platform | Description 
