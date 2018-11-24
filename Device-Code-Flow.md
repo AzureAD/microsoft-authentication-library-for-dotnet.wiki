@@ -39,9 +39,24 @@ static async Task GetATokenForGraph()
  string[] scopes = new string[] { "user.read" };
  PublicClientApplication app = new PublicClientApplication(clientId, authority);
 
+AuthenticationResult result = null;
+var accounts = await app.GetAccountsAsync();
+
+// All AcquireToken* methods store the tokens in the cache, so check the cache first
+try
+{
+ result = await app.AcquireTokenSilentAsync(scopes, accounts.FirstOrDefault());
+}
+catch (MsalUiRequiredException ex)
+{
+ // A MsalUiRequiredException happened on AcquireTokenSilentAsync. 
+ // This indicates you need to call AcquireTokenAsync to acquire a token
+ System.Diagnostics.Debug.WriteLine($"MsalUiRequiredException: {ex.Message}");
+}
+
  try
  {
-  AuthenticationResult result = await app.AcquireTokenWithDeviceCodeAsync(scopes,
+  result = await app.AcquireTokenWithDeviceCodeAsync(scopes,
       string.Empty, deviceCodeCallback =>
   {
        // This will print the message on the console which tells the user where to go sign-in using 
