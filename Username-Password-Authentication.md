@@ -3,6 +3,7 @@
 In your desktop application you can use the Username/Password flow to acquire a token silently. No UI is required when using the application.
 
 ### This flow is not recommended
+
 This flow is **not recommended** because your application asking users for their password is not secure. See [this article](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/) for more details. The preferred flow for acquiring a token silently on Windows domain joined machines is [Integrated Windows Authentication](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication). 
 
 > If you want to use Username/password, you should really think about how to move away from it. By using username/password you are giving-up a number of things:
@@ -207,6 +208,9 @@ static async Task GetATokenForGraph()
     Console.WriteLine(result.Account.Username);
 }
 ```
+## Protocol documentation
+
+See [Azure Active Directory v2.0 and the OAuth 2.0 resource owner password credential](https://review.docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth-ropc) to learn more about the underlying protocol
 
 ## Sample illustrating acquiring tokens through Username/Password with MSAL.NET
 Sample | Platform | Description 
