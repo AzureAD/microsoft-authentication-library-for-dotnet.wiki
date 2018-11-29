@@ -44,6 +44,8 @@ Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *(Not Started)* | *MSAL vFuture* |  | Broker support for Xamarin iOS and Xamarin Android. Support for WAM on Windows 10, Optional Claims, easier migration from ADAL v2 to MSAL, improved error handling
 *In Progress* | *MSAL vNext* |  | Claims Challenge, Support for resiliency, easier migration from ADAL v2 to MSAL, improved error handling
+Nov 20th 2018   | MSAL 2.5.0-preview | [MSAL 2.5.0-preview]https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.5.0) | Improved testability for apps, improved support Azure AD, including b2clogin.com, improved used in disconnected mode.
+Nov 9th 2018   | MSAL 2.4.0-preview | [MSAL 2.4.0-preview](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.4.0) | Bug fixes, support for more browsers on Android.iOS
 Oct 26th 2018   | MSAL 2.3.1-preview | [Hotfix release 2.3.1-preview](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.3.1) | Fix for device code flow where server is now expecting device_code as the body parameter
 Oct 19th 2018   | MSAL 2.3.0-preview | See [2.3.0-preview release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.3.0) | Bug fixes (e.g. [#1277](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1277)), Exposed Error codes in the public API, Device Code Flow support to iOS and Android
 Oct 17th 2018   | MSAL 2.2.1-preview | See [2.2.1-preview release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.2.1) | Bug fixes on top of MSAL 2.2.0, improvement of error messages
