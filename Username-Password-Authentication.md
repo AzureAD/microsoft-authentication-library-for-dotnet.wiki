@@ -1,7 +1,3 @@
-<--
-Vanity URL: https://aka.ms/msal-net-up
--->
-
 ## Username / Password flow
 
 In your desktop application, you can use the Username/Password flow to acquire a token silently. No UI is required when using the application.
@@ -220,3 +216,5 @@ See [Azure Active Directory v2.0 and the OAuth 2.0 resource owner password crede
 Sample | Platform | Description
 ------ | -------- | -----------
 [active-directory-dotnetcore-console-up-v2](https://github.com/Azure-Samples/active-directory-dotnetcore-console-up-v2) | Console (.NET Core) | .NET Core console application letting a user signed-in with the Azure AD v2.0 endpoint using username/password to acquire a token for the Microsoft Graph ![topology](https://github.com/Azure-Samples/active-directory-dotnetcore-console-up-v2/blob/master/ReadmeFiles/Topology.png)
+
+> Vanity URL: https://aka.ms/msal-net-up
