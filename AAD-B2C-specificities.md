@@ -1,15 +1,18 @@
 ## Use MSAL.NET to sign-in users with social identities
 
-You can use MSAL.NET to sign-in users with social identities by leveraging [Azure AD B2C](https://aka.ms/aadb2C). AAD B2C is built around the notion of policies. In MSAL.NET this translates to providing an authority.
+You can use MSAL.NET to sign-in users with social identities by using [Azure AD B2C](https://aka.ms/aadb2c). AAD B2C is built around the notion of policies. In MSAL.NET, specifying a policy translates to providing an authority.
 
 - when you instantiate the Public client application, you need to specify the policy in authority
 - when you want to apply a policy, you need to call an override of `AcquireTokenAsync` containing an `authority` parameter
 
 ### Authority for a B2C tenant and policy
 
-Previously, the authority to use was "https://login.microsoftonline.com/tfp/{tenant}/{policyName}" where tenant is the name of the Azure AD B2C tenant, and `policyName` the name of the policy to apply (for instance "b2c_1_susi" for sign-in/sing-up).
+Previously, the authority to use was `https://login.microsoftonline.com/tfp/{tenant}/{policyName}` where:
 
-Current guidance from B2C is to use `b2clogin.com` as the authority. For example `$"https://{your-tenant-name}.b2clogin.com/tfp/{your-tenant-ID}/{policyname}"`. Please see this [documentation](https://docs.microsoft.com/en-us/azure/active-directory-b2c/b2clogin) for more information. 
+- `tenant` is the name of the Azure AD B2C tenant, 
+- `policyName` the name of the policy to apply (for instance "b2c_1_susi" for sign-in/sing-up).
+
+The current guidance from B2C is to use `b2clogin.com` as the authority. For example, `$"https://{your-tenant-name}.b2clogin.com/tfp/{your-tenant-ID}/{policyname}"`. For more information, see this [documentation](https://docs.microsoft.com/en-us/azure/active-directory-b2c/b2clogin).
 
 ```CSharp
 // Azure AD B2C Coordinates
@@ -43,8 +46,9 @@ AuthenticationResult ar = await application .AcquireTokenAsync(scopes, GetAccoun
 ```
 
 with:
+
 - `policy` being one of the strings above (for instance PolicySignUpSignIn)
-- GetAccountByPolicy(IEnumerable<IAccount>, string) is a method that finds an account for a given policy. For instance:
+- `GetAccountByPolicy(IEnumerable<IAccount>, string)` is a method that finds an account for a given policy. For instance:
 
   ```CSharp
    private IAccount GetAccountByPolicy(IEnumerable<IAccount> accounts, string policy)
@@ -58,14 +62,18 @@ with:
    }
   ```
 
-Applying a policy (for instance letting the end-user edit their profile or reset their password) is currently done by calling `AcquireTokenAsync` (even if in this case you don't use the returned token / authentication result)
+Applying a policy (for instance letting the end user edit their profile or reset their password) is currently done by calling `AcquireTokenAsync`.
+
+> Note that in the case of these two policies you don't use the returned token / authentication result.
 
 ### Google Auth and Embedded Webview
-B2C developers using Google as an identity provider are recommended to use system browser, as Google does not allow [authentication from embedded webviews](https://developers.googleblog.com/2016/08/modernizing-oauth-interactions-in-native-apps.html). Currently, `login.microsoftonline.com` is a trusted authority with Google, so using this authority will work with embedded webview, however using `b2clogin.com` is not, so users will not be able to authenticate.
 
-Therefore, if including Google as an identity provider, we **recommend using system browser** to have the best user experience possible. We will provide an update to the wiki and this [issue](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/688) if things change.
+If you are a B2C developer using Google as an identity provider we recommand you use the system browser, as Google does not allow [authentication from embedded webviews](https://developers.googleblog.com/2016/08/modernizing-oauth-interactions-in-native-apps.html). Currently, `login.microsoftonline.com` is a trusted authority with Google. Using this authority will work with embedded webview. However using `b2clogin.com` is not, so users will not be able to authenticate.
+
+We will provide an update to the wiki and this [issue](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/688) if things change.
 
 ## Samples illustrating acquiring tokens interactively with MSAL.NET for B2C applications
-Sample | Platform | Description 
+
+Sample | Platform | Description
 ------ | -------- | -----------
-[active-directory-b2c-xamarin-native](https://github.com/Azure-Samples/active-directory-b2c-xamarin-native) | Xamarin iOS, Xamarin Android, UWP | A simple Xamarin Forms app showcasing how to use MSAL.NET to authenticate users via Azure Active Directory B2C, and access a Web API with the resulting tokens. 
+[active-directory-b2c-xamarin-native](https://github.com/Azure-Samples/active-directory-b2c-xamarin-native) | Xamarin iOS, Xamarin Android, UWP | A simple Xamarin Forms app showcasing how to use MSAL.NET to authenticate users via Azure Active Directory B2C, and access a Web API with the resulting tokens.
