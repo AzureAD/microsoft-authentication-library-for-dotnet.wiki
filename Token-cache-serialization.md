@@ -7,6 +7,8 @@ In the case of .NET Framework and .NET core, libraries also provide a default ca
 
 ## Custom token cache serialization in MSAL.NET
 
+This feature is not available on mobile platforms (UWP, Xamarin.iOS, Xamarin.Android) because MSAL already defines a secure and performant serialization mechanism. Net desktop and .Net core applications, on the other hand, have varied architectures, and MSAL cannot implement a serialization mechanism that fits all purposes (e.g. web sites may choose to store tokens in a Redis cache, desktop apps in an encrypted file etc. )
+
 The classes involved in TokenCache serialization are the following:
 - ``TokenCache``. MSAL.NET exposes for this class way less public methods and properties than ADAL.NET. Also it's a sealed class and the token cache "events" delegates (as in the case of ADAL.NET) are not available directly in TokenCache, but are defined in an extension class: ``TokenCacheExtensions`` (see below)
 - ``TokenCacheNotification`` and the associated even args ``TokenCacheNotificationArgs``. Here again the ``TokenCacheNotificationArgs`` only provides the ``ClientId`` of the application and a reference to the user for which the token is available
