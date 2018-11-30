@@ -1,3 +1,7 @@
+<--
+Vanity URL: https://aka.ms/msal-net-up
+-->
+
 ## Username / Password flow
 
 In your desktop application, you can use the Username/Password flow to acquire a token silently. No UI is required when using the application.
