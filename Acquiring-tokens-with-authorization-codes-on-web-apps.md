@@ -36,7 +36,16 @@ private async Task OnAuthorization(AuthorizationCodeReceivedNotification context
  string[] scopes = { "Mail.Read" };
  try
  {
+   // As AcquireTokenByAuthorizationCodeAsync is asynchronous we want to tell ASP.NET that we are handing the code
+   // even if it's not done yet, so that it does not concurrently call the Token endpoint, otherwise you'll get
+   // a  'OAuth2 Authorization code was already redeemed' error message
+   context.HandleCodeRedemption();
+ 
+  // Redeem the code
   AuthenticationResult result = await cca.AcquireTokenByAuthorizationCodeAsync(code, scopes);
+
+  // Share the result with ASP.NET
+  context.HandleCodeRedemption(result.AccessToken, result.IdToken);
  }
  catch (Exception eee)
  {
@@ -45,7 +54,10 @@ private async Task OnAuthorization(AuthorizationCodeReceivedNotification context
 }
 ```
 
-> Note that the code is usable only once to redeem a token. `AcquireTokenByAuthorizationCodeAsyncshould` should not be called several times with the same authorization code (it's explicitly prohibited by the protocol standard spec)
+> Note that the code is usable only once to redeem a token. `AcquireTokenByAuthorizationCodeAsyncshould` should not be called several times with the same authorization code (it's explicitly prohibited by the protocol standard spec). If you redeem the code several times, you'll get an error:
+>   `'invalid_grant', 'AADSTS70002: Error validating credentials. AADSTS54005: OAuth2 Authorization code was already redeemed, please retry with a new valid code or use an existing refresh token`
+
+> If you are writing an ASP.NET / ASP.NET Core application, this might happen if you don't tell the ASP.NET/Core framework that you have already redeemed the code.
 
 This very operation has the side effect of adding the token to the token cache, and therefore the controllers that will need a token later will be able to acquire a token silently, as does the SendMail() method of the [HomeController.cs#L55-L76](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/c2087374e849fd58b5bf75ffebef1ac0e106884d/WebApp/Controllers/HomeController.cs#L56-L76)
 
