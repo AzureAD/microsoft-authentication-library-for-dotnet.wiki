@@ -44,8 +44,10 @@ private async Task OnAuthorization(AuthorizationCodeReceivedNotification context
   // Redeem the code
   AuthenticationResult result = await cca.AcquireTokenByAuthorizationCodeAsync(code, scopes);
 
-  // Share the result with ASP.NET
-  context.HandleCodeRedemption(result.AccessToken, result.IdToken);
+  // Share the ID Token with ASP.NET, but not the Access Token, otherwise ASP.NET could prevent a further call
+  // to AcquireTokenByAuthorizationCodeAsync to really get to AAD in the case of incremental consent (when the
+  // Web app requires more scopes)
+  context.HandleCodeRedemption(null, result.IdToken);
  }
  catch (Exception eee)
  {
