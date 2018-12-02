@@ -7,11 +7,12 @@ When users login to Web applications (web sites) using Open Id connect, the web 
 
 The principle is exactly the same for MSAL.NET as [for ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps), and is illustrated in the active-directory-dotnet-webapp-openidconnect-v2 sample, in [Startup.Auth.cs, Lines 70 to 87](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/master/WebApp/App_Start/Startup.Auth.cs#L76-L93). ASP.NET triggers an authentication code flow because the scopes [App_Start/Startup.Auth.cs#L53](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/c2087374e849fd58b5bf75ffebef1ac0e106884d/WebApp/App_Start/Startup.Auth.cs#L53) contains `open_id`
 
-```C#
+```CSharp
 Scope = "openid profile offline_access Mail.Read Mail.Send",
 ```
 and the application subscribes to the notification when the authorization code get received [App_Start/Startup.Auth.cs#L67-L72](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/c2087374e849fd58b5bf75ffebef1ac0e106884d/WebApp/App_Start/Startup.Auth.cs#L67-L72)
-```C#
+
+```CSharp
 Notifications = new OpenIdConnectAuthenticationNotifications
 {
  AuthorizationCodeReceived = OnAuthorization,
@@ -21,32 +22,33 @@ Notifications = new OpenIdConnectAuthenticationNotifications
 
 When this notification is processed it acquires a token from the authorization code by calling `AcquireTokenByAuthorizationCodeAsync`.
 
-```C#
+```CSharp
 private async Task OnAuthorization(AuthorizationCodeReceivedNotification context)
 {
  var code = context.Code;
  string signedInUserID = context.AuthenticationTicket.Identity.FindFirst(ClaimTypes.NameIdentifier).Value;
  TokenCache userTokenCache = new MSALSessionCache(signedInUserID,
                                                    context.OwinContext.Environment["System.Web.HttpContextBase"] as HttpContextBase).GetMsalCacheInstance();
-  ConfidentialClientApplication cca = new ConfidentialClientApplication(clientId, 
-                                                                        redirectUri,
-                                                                        new ClientCredential(appKey), 
-                                                                        userTokenCache, 
-                                                                        null);
+ var cca = new ConfidentialClientApplication(clientId, 
+                                             redirectUri,
+                                             new ClientCredential(appKey), 
+                                             userTokenCache, 
+                                             null);
  string[] scopes = { "Mail.Read" };
  try
  {
-   // As AcquireTokenByAuthorizationCodeAsync is asynchronous we want to tell ASP.NET that we are handing the code
-   // even if it's not done yet, so that it does not concurrently call the Token endpoint, otherwise you'll get
-   // a  'OAuth2 Authorization code was already redeemed' error message
+   // As AcquireTokenByAuthorizationCodeAsync is asynchronous we want to tell ASP.NET that
+   // we are handing the code even if it's not done yet, so that it does not concurrently
+   // call the Token endpoint itself, otherwise you'll get an error message:
+   //    'OAuth2 Authorization code was already redeemed' error message
    context.HandleCodeRedemption();
  
   // Redeem the code
   AuthenticationResult result = await cca.AcquireTokenByAuthorizationCodeAsync(code, scopes);
 
-  // Share the ID Token with ASP.NET, but not the Access Token, otherwise ASP.NET could prevent a further call
-  // to AcquireTokenByAuthorizationCodeAsync to really get to AAD in the case of incremental consent (when the
-  // Web app requires more scopes)
+  // Share the ID Token with ASP.NET, but not the Access Token, otherwise ASP.NET 
+  // middleware could prevent a further call to AcquireTokenByAuthorizationCodeAsync to
+  // really get to AAD in the case of incremental consent (when the Web app requires more scopes)
   context.HandleCodeRedemption(null, result.IdToken);
  }
  catch (Exception eee)
@@ -58,8 +60,8 @@ private async Task OnAuthorization(AuthorizationCodeReceivedNotification context
 
 > Note that the code is usable only once to redeem a token. `AcquireTokenByAuthorizationCodeAsyncshould` should not be called several times with the same authorization code (it's explicitly prohibited by the protocol standard spec). If you redeem the code several times, you'll get an error:
 >   `'invalid_grant', 'AADSTS70002: Error validating credentials. AADSTS54005: OAuth2 Authorization code was already redeemed, please retry with a new valid code or use an existing refresh token`
-
 > If you are writing an ASP.NET / ASP.NET Core application, this might happen if you don't tell the ASP.NET/Core framework that you have already redeemed the code.
+> Finally, avoid sharing the access token with ASP.NET otherwise this might prevent incremental consent happening correctly (for details see issue #[693](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/693))
 
 This very operation has the side effect of adding the token to the token cache, and therefore the controllers that will need a token later will be able to acquire a token silently, as does the SendMail() method of the [HomeController.cs#L55-L76](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/c2087374e849fd58b5bf75ffebef1ac0e106884d/WebApp/Controllers/HomeController.cs#L56-L76)
 
