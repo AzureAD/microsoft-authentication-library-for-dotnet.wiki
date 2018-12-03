@@ -3,7 +3,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 - [Conceptual documentation](#conceptual-documentation)
     - [Getting started with MSAL.NET](#getting-started-with-msalnet)
     - [Details on the ways to acquire tokens](#details-on-the-ways-to-acquire-tokens)
-        - [Acquring tokens from cache in any app](#acquring-tokens-from-cache-in-any-app)
+        - [Acquiring tokens from cache in any app](#acquring-tokens-from-cache-in-any-app)
         - [Acquiring tokens in Desktop/Mobile apps (public client applications)](#acquiring-tokens-in-desktopmobile-apps-public-client-applications)
         - [Acquiring tokens in Web Apps / Web APIs / daemon apps (confidential client applications)](#acquiring-tokens-in-web-apps--web-apis--daemon-apps-confidential-client-applications)
     - [Advanced topics.](#advanced-topics)
@@ -19,7 +19,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 1. [Acquiring Tokens](Acquiring-Tokens) to access a protected API
 
 ### Details on the ways to acquire tokens
-#### Acquring tokens from cache in any app
+#### Acquiring tokens from cache in any app
 - [AcquireTokenSilentAsync](AcquireTokenSilentAsync-using-a-cached-token) enables you to get a previously cached token
 
 #### Acquiring tokens in Desktop/Mobile apps (public client applications)
