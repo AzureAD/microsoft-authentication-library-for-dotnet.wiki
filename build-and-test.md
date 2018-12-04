@@ -1,7 +1,4 @@
-### Repo Archived
+### Repo Re-activated
+The repo is now again used for active MSAL development. For now pls. see main instructions for builds in the ADAL Wiki. The MSAL wiki will be updated soon.
 
-This repo is archived and used only for this wiki and to report issues. 
-MSAL.net will now be released from the [ADAL.net](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/) repository, as the two are sharing code.
-
-Please read the "[How to contribute](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL-.NET-Build-&-Run)" guide from the ADAL repository. 
-
+Please read the "[ADAL: How to contribute](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL-.NET-Build-&-Run)" guide from the ADAL repository as the steps are the same/similar. 
