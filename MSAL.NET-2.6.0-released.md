@@ -6,7 +6,7 @@ Since [MSAL.NET 2.2.0 released](MSAL.NET-2.2.0-released), there were a number of
 
 #### Building a reusable library supporting several platforms is not easy
 
-MSAL.NET [supports multiple platforms](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms#msalnet-supports-multiple-platforms). When you want to write applications working on several platforms, you will probably create a library targeting the MSAL.NET **.NET Standard** platform. The problem is that, in the case of multi-target projects, the assembly actually used by .NET is different:
+MSAL.NET [supports multiple platforms](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms#msalnet-supports-multiple-platforms). When you want to write applications working on several platforms, you will probably create a library targeting the MSAL.NET **.NET Standard 1.3** platform. The problem is that, in the case of multi-target projects, the assembly actually used by .NET is different:
 - at coding or build time (IDE, msbuild)
 - and at runtime (CLR). 
 
