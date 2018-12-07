@@ -18,8 +18,9 @@ If you are interested in learning more about what is .NET standard, how .NET res
 
 #### Before MSAL.NET 2.6.0
 
-Until MSAL.NET 2.6.0, there were differences between the public API surface exposed in the .NET Standard. There were two issues:
-- The platforms could have more APIs than .NET standard, which was making your life difficult: You basically had to create multi-platform projects yourself, and use conditional compilation. 
+Until MSAL.NET 2.6.0, there were differences between the public API surface exposed in different platforms (that is fine), but also with the public API of the .NET standard platform. When you were developing shared code libraries, you were hit by two kind of issues:
+
+- The concrete platforms could have more APIs than .NET standard, which was making your life difficult: You basically had to create multi-platform projects yourself, and use conditional compilation. 
 - Also because the edit/build time and runtime assembly resolution is different, and the public API was different, you could get, at runtime, and on some platforms only, a `MethodNotImplementedException`, whereas your code was building fine. Debugging these exceptions was also difficult as the exceptions were not actionable
  
 #### MSAL.NET 2.6.0 brings a more rational .NET standard public API, actionable exceptions.
