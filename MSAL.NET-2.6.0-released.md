@@ -40,16 +40,18 @@ The overload of  [IWA*](https://docs.microsoft.com/en-us/dotnet/api/microsoft.id
 The constructor of [PublicClientApplication](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.-ctor?view=azure-dotnet#Microsoft_Identity_Client_PublicClientApplication__ctor_System_String_System_String_Microsoft_Identity_Client_TokenCache_) taking a TokenCache parameter | Xamarin.iOS, Xamarin.Android, UWP | You should not use this constructor that takes in a TokenCache object on mobile platforms. This constructor is meant to allow applications to define their own storage strategy on .net desktop and .net core. On mobile platforms, a secure and performant storage mechanism is implemeted by MSAL. For more details about custom token cache serialization, visit https://aka.ms/msal-net-serialization
 The [methods](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.tokencacheextensions?view=azure-dotnet) enabling customization of token cache serialization | Xamarin.iOS, Xamarin.Android, UWP | You should not use these TokenCache methods object on mobile platforms. They meant to allow applications to define their own storage strategy on .net desktop and .net core. On mobile platforms, a secure and performant storage mechanism is implemeted by MSAL. For more details about custom token cache serialization, visit https://aka.ms/msal-net-serialization
 Any constructor of UIParent | .NET Core | Interactive Authentication flows are not supported on .net core. Consider using Device Code Flow https://aka.ms/msal-device-code-flow or Integrated Windows Auth https://aka.ms/msal-net-iwa
+AcquireTokenAsync | .NET Core | On .NET Core, interactive authentication is not supported. Consider using Device Code Flow https://aka.ms/msal-net-device-code-flow or Integrated Windows Auth https://aka.ms/msal-net-iwa
+overloads of AcquireTokenAsync without UIParent | Xamarin.Android | To enable interactive authentication on Android, please call an overload of AcquireTokenAsync that takes in an UIParent object, which you should initialize to an Activity. See https://aka.ms/msal-interactive-android for details.
 
+(*) IWA = AcquireTokenByIntegratedWindowsAuthAsync (abbreviated so that the table keeps being readable)
 
-In some cases, the .NET standard 1.3 assembly can also be used at runtime. This is for instance the case if the application you are building is for a platform that MSAL.NET does not support explicitly.
-In that case things will mostly work fine except for this API:
+In some cases, the .NET standard 1.3 assembly can also be used at runtime. This is for instance the case if the application you are building is for a platform that MSAL.NET does not support explicitly (Xamarin.Mac, Unity, Mono), or old frameworks (Windows Phone, Windows Phone Silverlight). In that case things should mostly work fine except that we are not testing them. We also give you a meaningfull explanation if you use this API:
 
 If you attempt to use at runtime | in an app of non-explicitly supported platform (therefore defaulting to .NET Standard 1.3 runtime) | you'll get a PlatformNotSupportedException with the following message
 --- | --- | ---
  Constructor of UIParent | .NET Core | Interactive Authentication flows are not supported on .net core. Consider using Device Code Flow https://aka.ms/msal-device-code-flow or Integrated Windows Auth https://aka.ms/msal-net-iwa"
 
-(*) IWA = AcquireTokenByIntegratedWindowsAuthAsync (abbreviated so that the table keeps being readable)
+There are also cases where your .NET Standard 1.3 common code library calls AcquireTokenSync (interactive). This is allowed, however, in that particular case, you also need to reference MSAL.NET from the application assembly itself (referencing it from the common code library is not enough). In that case you'll get a meaningfull PlatformNotSupportedException with the following text: Possible Cause: If you are using an XForms app, or generally a netstandard assembly make sure you add a reference to Microsoft.Identity.Client.dll from each platform assembly (e.g. UWP, Android, iOS), not just from the common netstandard assembly.
 
 #### MSAL.NET 2.6.0 brings reference assemblies.
 
