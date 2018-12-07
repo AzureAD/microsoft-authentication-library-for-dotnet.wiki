@@ -1,71 +1,159 @@
 ## MSAL.NET 2.6.0-preview released
 
-Since [MSAL.NET 2.2.0 released](MSAL.NET-2.2.0-released), there were a number of releases improving MSAL.NET based on your feedback but the changes were mainly communicated with the release notes. With MSAL.NET 2.6.0, we are getting one step further to our goal of removing the -preview tag on MSAL.NET. We thought it was useful to update you on the progress made.
+Since [MSAL.NET 2.2.0 released](MSAL.NET-2.2.0-released), we shipped several versions of MSAL.NET. These releases brought bug fixes, and a few features based on your feedback. However we only communicated the changes through the release notes.
+
+With MSAL.NET 2.6.0, we are getting one step further towards our goal of removing the -preview tag on MSAL.NET. We thought it would be useful to update you on the progress made.
+
+This blog post covers:
+
+- [MSAL.NET helps you build multi-platform applications more easily](#msalnet-helps-you-build-multi-platform-applications-more-easily)
+- [Better support for Azure AD B2C](#better-support-for-azure-ad-b2c)
+- [Notable bug fixes](#Notable-bug-fixes)
+- [Next steps](#Next-steps)
 
 ### MSAL.NET helps you build multi-platform applications more easily
 
-#### Building a reusable library supporting several platforms is not easy
+#### Building a reusable library supporting several platforms isn't easy
 
-MSAL.NET [supports multiple platforms](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms#msalnet-supports-multiple-platforms). When you want to write applications working on several platforms, you will probably create a library targeting the MSAL.NET **.NET Standard 1.3** platform. The problem is that, in the case of multi-target projects, the assembly actually used by .NET is different:
+MSAL.NET [supports multiple platforms](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms#msalnet-supports-multiple-platforms). When you want to write applications working on several platforms, you'll probably create a library targeting the MSAL.NET **.NET Standard 1.3** platform. The problem is that, in the case of multi-target projects, the assembly actually used by .NET is different:
+
 - at coding or build time (IDE, msbuild)
-- and at runtime (CLR). 
+- and at runtime (CLR).
 
-The picture below shows the case of a .NET Core application and an Android application which reference a shared code library targeting the .NET standard platform.
+The picture below shows the case of a .NET Core application and an Android application that reference a shared code library targeting the .NET standard platform.
 
-![](https://github.com/bgavrilMS/Test/blob/master/netstandard.png?raw=true)
+![shared code resolution](https://github.com/bgavrilMS/Test/blob/master/netstandard.png?raw=true)
 
-If you are interested in learning more about what is .NET standard, how .NET resolves platforms, what it means to build against .NET standard and what happens at runtime, read [Understanding multi targetting and NetStandard](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Understanding-multi-targetting-and-NetStandard).
+If you're interested in learning more about what is .NET standard, how .NET resolves platforms, what it means to build against .NET standard and what happens at runtime, read [Understanding multi targeting and NetStandard](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Understanding-multi-targetting-and-NetStandard).
 
 #### Before MSAL.NET 2.6.0
 
-Until MSAL.NET 2.6.0, there were differences between the public API surface exposed in different platforms (that is fine), but also with the public API of the .NET standard platform. When you were developing shared code libraries, you were hit by two kind of issues:
+Until MSAL.NET 2.6.0, there were differences between the public API surface exposed in different platforms (that is fine), but these differences were not always consistent with the public API of the .NET standard platform. Because of these inconsistencies, when you were developing shared code libraries, you could hit two kinds of issues:
 
-- The concrete platforms could have more APIs than .NET standard, which was making your life difficult: You basically had to create multi-platform projects yourself, and use conditional compilation. 
-- Also because the edit/build time and runtime assembly resolution is different, and the public API was different, you could get, at runtime, and on some platforms only, a `MethodNotImplementedException`, whereas your code was building fine. Debugging these exceptions was also difficult as the exceptions were not actionable
- 
-#### MSAL.NET 2.6.0 brings a more rational .NET standard public API, actionable exceptions.
+- The concrete platforms could have more APIs than .NET standard, which was making your life difficult: You basically had to create multi-platform projects yourself, and use conditional compilation.
+- Also, because the edit/build time and runtime assemblies are different, and the public API is different, you could get, at runtime, and on some platforms only, a `MethodNotImplementedException`, whereas your code was building fine. Debugging these exceptions was also difficult as the exceptions were not actionable.
 
-With MSAL.NET 2.6.0, the public API of the .NET Standard platform was re-thought so that you can more easily build cross-platform libraries:
+#### MSAL.NET 2.6.0 brings a more rational .NET standard public API, with a few actionable PlatformNotSupportedException
+
+With MSAL.NET 2.6.0, the public API of the .NET Standard platform was rethought so that you can more easily build cross-platform libraries:
 
 - The public API was introduced each time it made sense for you to use it in the .NET standard assembly.
-- In the case of methods that do not make sense in some platforms, either they do nothing, or they throw a meaningful and actionable `PlatformNotSupportedException`, which has an aka.ms link to MSAL.NET conceptual documentation.
+- For methods that do not make sense in some platforms, we chose to provide them in the .NET Standard platform: Either they do nothing, or they throw a meaningful and actionable `PlatformNotSupportedException`, which has an aka.ms link to MSAL.NET conceptual documentation.
 
-The following table summarizes the cases when you can have a PlatformNotSupportedException if you have use a particular API in a .NET standard 1.3 application, depending on the actual platform for the app.
+Part of this rationalization, `UIParent` is now availabe on all platforms and `UIParent` gets a new constructor taking as parameters (`object parent, bool useEmbeddedWebview`).
 
-If you attempt to use at runtime | in an app of the following plaforms | you'll get a PlatformNotSupportedException with the following message
+The following table summarizes the cases when you can get a `PlatformNotSupportedException` when using a particular API in a .NET standard 1.3 library, depending on the actual platform of the app using this library.
+
+If you attempt to use this API at runtime | in an app of the following platforms | you'll get a PlatformNotSupportedException with the following message
 --- | --- | ---
-any confidential client API ([ConfidentialClientApplication](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.confidentialclientapplication?view=azure-dotnet), [ClientCredential](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientcredential?view=azure-dotnet), [ClientAssertionCertificate](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientassertioncertificate?view=azure-dotnet) | Xamarin.iOS, Xamarin.Android, UWP | Confidential Client flows are not available on mobile platforms. See https://aka.ms/msal-net-confidential-availability for details
-[IWA*](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.ipublicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet) | non-Windows platforms (iOS, Android) | Integrated Windows Authentication is not supported on this platform. For details about this authentication flow, please see https://aka.ms/msal-net-iwa"
-The overload of  [IWA*](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.ipublicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet) without username | .NET Core | This overload of AcquireTokenByIntegratedWindowsAuthAsync is not suppored on .net core because MSAL cannot determine the username (UPN) of the currently logged in user. Please use the overload where you pass in a username (UPN). For more details see https://aka.ms/msal-net-iwa
-The constructor of [PublicClientApplication](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.-ctor?view=azure-dotnet#Microsoft_Identity_Client_PublicClientApplication__ctor_System_String_System_String_Microsoft_Identity_Client_TokenCache_) taking a TokenCache parameter | Xamarin.iOS, Xamarin.Android, UWP | You should not use this constructor that takes in a TokenCache object on mobile platforms. This constructor is meant to allow applications to define their own storage strategy on .net desktop and .net core. On mobile platforms, a secure and performant storage mechanism is implemeted by MSAL. For more details about custom token cache serialization, visit https://aka.ms/msal-net-serialization
-The [methods](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.tokencacheextensions?view=azure-dotnet) enabling customization of token cache serialization | Xamarin.iOS, Xamarin.Android, UWP | You should not use these TokenCache methods object on mobile platforms. They meant to allow applications to define their own storage strategy on .net desktop and .net core. On mobile platforms, a secure and performant storage mechanism is implemeted by MSAL. For more details about custom token cache serialization, visit https://aka.ms/msal-net-serialization
+Any confidential client API [ConfidentialClientApplication](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.confidentialclientapplication?view=azure-dotnet), [ClientCredential](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientcredential?view=azure-dotnet), [ClientAssertionCertificate](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientassertioncertificate?view=azure-dotnet) | Xamarin.iOS, Xamarin.Android, UWP | Confidential Client flows are not available on mobile platforms. See https://aka.ms/msal-net-confidential-availability for details
+[Username password](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyusernamepasswordasync?view=azure-dotnet) | Xamarin.iOS, Xamarin.Android, UWP | The Username / Password flow is not supported on Xamarin.Android, Xamarin.iOS and UWP. For more details see https://aka.ms/msal-net-up
+[IWA*](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.ipublicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet) | non-Windows platforms (iOS, Android) | Integrated Windows Authentication is not supported on this platform. For details about this authentication flow, see https://aka.ms/msal-net-iwa"
+The overload of  [IWA*](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.ipublicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet) without username | .NET Core | This overload of AcquireTokenByIntegratedWindowsAuthAsync is not supported on .net core because MSAL cannot determine the username (UPN) of the currently logged in user. Use the overload where you pass in a username (UPN). For more information, see https://aka.ms/msal-net-iwa
+The constructor of [PublicClientApplication](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.-ctor?view=azure-dotnet#Microsoft_Identity_Client_PublicClientApplication__ctor_System_String_System_String_Microsoft_Identity_Client_TokenCache_) taking a TokenCache parameter | Xamarin.iOS, Xamarin.Android, UWP | You shouldn't use this constructor that takes in a TokenCache object on mobile platforms. This constructor is meant to allow applications to define their own storage strategy on .net desktop and .net core. On mobile platforms, a secure and performant storage mechanism is implemented by MSAL. For more details about custom token cache serialization, visit https://aka.ms/msal-net-serialization
+The [methods](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.tokencacheextensions?view=azure-dotnet) enabling customization of token cache serialization | Xamarin.iOS, Xamarin.Android, UWP | You should not use these TokenCache methods object on mobile platforms. They meant to allow applications to define their own storage strategy on .net desktop and .net core. On mobile platforms, a secure and performant storage mechanism is implemented by MSAL. For more details about custom token cache serialization, visit https://aka.ms/msal-net-serialization
 Any constructor of UIParent | .NET Core | Interactive Authentication flows are not supported on .net core. Consider using Device Code Flow https://aka.ms/msal-device-code-flow or Integrated Windows Auth https://aka.ms/msal-net-iwa
 AcquireTokenAsync | .NET Core | On .NET Core, interactive authentication is not supported. Consider using Device Code Flow https://aka.ms/msal-net-device-code-flow or Integrated Windows Auth https://aka.ms/msal-net-iwa
-overloads of AcquireTokenAsync without UIParent | Xamarin.Android | To enable interactive authentication on Android, please call an overload of AcquireTokenAsync that takes in an UIParent object, which you should initialize to an Activity. See https://aka.ms/msal-interactive-android for details.
+overloads of AcquireTokenAsync without UIParent | Xamarin.Android | To enable interactive authentication on Android, please call an overload of AcquireTokenAsync that takes in a UIParent object, which you should initialize to an Activity. See https://aka.ms/msal-interactive-android for details.
 
 (*) IWA = AcquireTokenByIntegratedWindowsAuthAsync (abbreviated so that the table keeps being readable)
 
-In some cases, the .NET standard 1.3 assembly can also be used at runtime. This is for instance the case if the application you are building is for a platform that MSAL.NET does not support explicitly (Xamarin.Mac, Unity, Mono), or old frameworks (Windows Phone, Windows Phone Silverlight). In that case things should mostly work fine except that we are not testing them. We also give you a meaningfull explanation if you use this API:
+In some cases, the .NET standard 1.3 assembly can also be used at runtime. That's, for instance, the case if the application you are building is for a platform that MSAL.NET does not support explicitly. Examples of such platforms are Xamarin.Mac, Unity, Mono, or old frameworks such as Windows Phone, Windows Phone Silverlight. In that case, things should work correctly (disclaimer: we are not testing them). But for the methods that would not really make sense, MSAL.NET also provides a meaningful explanation if you use this API:
 
 If you attempt to use at runtime | in an app of non-explicitly supported platform (therefore defaulting to .NET Standard 1.3 runtime) | you'll get a PlatformNotSupportedException with the following message
 --- | --- | ---
  Constructor of UIParent | .NET Core | Interactive Authentication flows are not supported on .net core. Consider using Device Code Flow https://aka.ms/msal-device-code-flow or Integrated Windows Auth https://aka.ms/msal-net-iwa"
 
-There are also cases where your .NET Standard 1.3 common code library calls AcquireTokenSync (interactive). This is allowed, however, in that particular case, you also need to reference MSAL.NET from the application assembly itself (referencing it from the common code library is not enough). In that case you'll get a meaningfull PlatformNotSupportedException with the following text: Possible Cause: If you are using an XForms app, or generally a netstandard assembly make sure you add a reference to Microsoft.Identity.Client.dll from each platform assembly (e.g. UWP, Android, iOS), not just from the common netstandard assembly.
+Finally, there are cases where your .NET Standard 1.3 common code library calls AcquireTokenSync (interactive). You can do it, however, in that particular case, you also need to reference MSAL.NET from the application assembly itself (referencing it from the common code library is not enough). A meaningful PlatformNotSupportedException will help you figuring it out. Its message is the following: "Possible Cause: If you are using an XForms app, or generally a NetStandard assembly, make sure you add a reference to Microsoft.Identity.Client.dll from each platform assembly (e.g. UWP, Android, iOS), not just from the common netstandard assembly."
 
-#### MSAL.NET 2.6.0 brings reference assemblies.
+#### MSAL.NET 2.6.0 brings reference assemblies
 
-The MSAL.NET nuget package also now contains, in addition to platform assemblies (let's say implementation assemblies, the ones used at runtime) a set of corresponding reference assemblies, which are used at edit and build time. Think of reference assemblies as kind of interface assemblies: they have the .NET metadata, but not the IL body.
+The MSAL.NET NuGet package now contains reference assemblies in addition to platform assemblies.
+Platform assemblies are implementation assemblies. They are the ones used at runtime.
+They have a matching set of reference assemblies, which are used at edit and build time. Think of a reference assembly as sort of "interface assembly": it has the .NET metadata, but not the IL body.
 
+By adding references assemblies in the MSAL.NET NuGet package, MSAL.NET offers you the best of both world:
+
+- the power of a complete .NET Standard public API when you want to write a common-code library reused on different platforms (see above)
+- the IntelliSense when using MSAL.NET directly from a platform.
+
+Reference assemblies, because they contain only metadata (no implementation), are tiny, and therefore their impact on the size of the NuGet package can be neglected.
+
+A big thanks to Oren, for his help on improving our .NET Standard story!
+
+> In case you want to know how reference assemblies are geenerated, checkout Oren's post [Create and pack reference assemblies (made easy)](https://oren.codes/2018/07/09/create-and-pack-reference-assemblies-made-easy/)
+
+#### MSAL.NET 2.6.0 no longer references Newtonsoft.Json
+
+MSAL.NET 2.6.0 no longer references `Newtonsoft.Json`. This means that you won't get diamond dependencies issues any longer with that library because of the Microsoft.Identity.Client NuGet package.
 
 ### Better support for Azure AD B2C
 
-#### MSAL.NET now supports b2clogin.com (from 2.5.0)
+The next area where you pushed us to improve is the support for Azure AD B2C.
+Until MSAL.NET 2.5, you had two significant issues:
 
-#### Improved experience with EditProfile, ResetPassword and other policies where the user should not re-sign-in
+- Azure AD B2C have released a new authority (b2clogin.com) and are recommending that you now use `https://{your-tenant-name}.b2clogin.com/tfp/{your-tenant-ID}/{policyname}`  instead of the legacy `https://login.microsoftonline.com/tfp/{tenant}/{policyName}`. For more information, see this [documentation](https://docs.microsoft.com/en-us/azure/active-directory-b2c/b2clogin).
+- When you applied certain policy such as EditProfile, or ResetPassword, which apply for the user currently signed-in in your MSAL.NET public client application, your end users were forced to re-select the account on which to apply this policy. The user experience was confusing, as the user is known.
 
-### Improved support for non-connected mode
+We fixed both:
 
-### Improved error messages
+#### MSAL.NET now supports b2clogin.com in system web view (from 2.5.0)
 
-### Notable bug fixes (HasStateChanged)
+This is well illustrated by a quick code snippet, which used to throw an exception. this now works
+
+```CSharp
+// Azure AD B2C Coordinates
+public static string Tenant = "fabrikamb2c.onmicrosoft.com";
+public static string ClientID = "90c0fe63-xxxx-yyyy-zzzz-b8bbc0b29dc6";
+public static string PolicySignUpSignIn = "b2c_1_susi";
+public static string PolicyEditProfile = "b2c_1_edit_profile";
+public static string PolicyResetPassword = "b2c_1_reset";
+public static string AuthorityBase = $"https://fabrikamb2c.b2clogin.com/tfp/{Tenant}/";
+
+public static string Authority = $"{AuthorityBase}{PolicySignUpSignIn}";
+public static string AuthorityEditProfile = $"{AuthorityBase}{PolicyEditProfile}";
+public static string AuthorityPasswordReset = $"{AuthorityBase}{PolicyResetPassword}"
+
+var application = new PublicClientApplication(ClientID, Authority);
+```
+
+Note that when you use an authority based on b2cloging and you want to use Google as an identity provider, you need to use the system browser, (which is the default on Xamarin.iOS and Xamarin.Android), as Google does not allow authentication from embedded webview other than `login.microsoftonline.com`). For more details see [Google Auth and Embedded Webview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/AAD-B2C-specificities#google-auth-and-embedded-webview)
+
+#### Improved experience with EditProfile, ResetPassword
+
+When you want to provide an experience where your end users sign-in with a social authority, and then edit their profile you want to apply the B2C EditProfile policy. The way to do this, is by calling `AcquireTokenAsync` with
+the specific authority for that policy.
+Unfortunately, until recently, `AcquireTokenAsync` was always sending a prompt parameter to the B2C service and the UIBehavior did not offer the possibliy of not prompting. As a result the users, even if they were signed-in, in the application, had to re-select the identity for which they wanted to edit the profile, which was a confusing experience.
+
+MSAL.NET 5.6.0-preview brings a new constant named `UIBehavior.NoPrompt` to use for the behavior parameter in this case of applying B2C polices not requiring an account selection
+
+```CSharp
+private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
+{
+ IEnumerable<IAccount> accounts = await app.GetAccountsAsync();
+ try
+ {
+  var authResult = await app.AcquireTokenAsync(scopes:App.ApiScopes,
+                                               acount:GetUserByPolicy(accounts, App.PolicyEditProfile),
+                                               behavior:UIBehavior.NoPrompt,
+                                               extraQueryParameters:string.Empty,
+                                               extraScopesToConsent:null,
+                                               authority:App.AuthorityEditProfile);
+  DisplayBasicTokenInfo(authResult);
+ }
+ catch
+ {
+  . . .
+}
+```
+
+> You can find more information about MSAL.NET specificities for B2C in https://aka.ms/msal-net-b2c-specificities
+
+### Notable bug fixes
+
+We also fixed a number of bugs:
+
+- **Support for non-connected mode**: To our surprize, several of you asked us to support the non-connected mode on Xamarin.Android and Xamarin.iOS: if the user is already signed-in to the app, but the phone is not connected to the Internet, you wanted to be able to still access the the IAccount. We also fixed that.
+- **Token cache custom serialization**: In some cases where your custom cache serialization logic was using the `Count` method of the cache, you were getting an exception (See [#1398]()). We fixed it, and on the way deprecated the 
+
+### Next steps
