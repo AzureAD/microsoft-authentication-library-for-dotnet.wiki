@@ -10,8 +10,9 @@ MSAL.NET [supports multiple platforms](MSAL.NET-supports-multiple-application-ar
 
 If you are interested in learning more about what is .NET standard, how .NET resolves platforms, what it means to build against .NET standard and what happens at runtime, read [Understanding multi targetting and NetStandard](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Understanding-multi-targetting-and-NetStandard).
 
-Until MSAL.NET 2.6.0, there were differences between the public API surface exposed in the .NET Standard: the platforms could have more APIs than .NET standard, which was making your life difficult. You basically had to create multi-platform projects yourself, and use conditional compilation
+Until MSAL.NET 2.6.0, there were differences between the public API surface exposed in the .NET Standard: the platforms could have more APIs than .NET standard, which was making your life difficult. You basically had to create multi-platform projects yourself, and use conditional compilation. Also because the edit/build time and runtime assembly resolution is different, and the public API was different, you could get some `MethodNotImplemented` exceptions.
 
+With MSAL.NET 2.6.0, the public API of the .NET Standard platform was re-thought so that you can more easily build cross-platform libraries.
 
 
 #### MSAL.NET provides a better .NET Standard platform
