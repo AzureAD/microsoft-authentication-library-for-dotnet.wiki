@@ -33,7 +33,7 @@ These methods take as parameters:
 The following sample code presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
 
 ```CSharp
-static async Task GetATokenForGraph()
+static async Task<AuthenticationResult> GetATokenForGraph()
 {
  string authority = "https://login.microsoftonline.com/contoso.com";
  string[] scopes = new string[] { "user.read" };
@@ -46,6 +46,7 @@ static async Task GetATokenForGraph()
  try
  {
   result = await app.AcquireTokenSilentAsync(scopes, accounts.FirstOrDefault());
+  return result;
  }
  catch (MsalUiRequiredException ex)
  {
@@ -57,7 +58,7 @@ static async Task GetATokenForGraph()
  try
  {
   result = await app.AcquireTokenWithDeviceCodeAsync(scopes,
-      string.Empty, deviceCodeCallback =>
+      string.Empty, deviceCodeResult =>
   {
        // This will print the message on the console which tells the user where to go sign-in using 
        // a separate browser and the code to enter once they sign in.
@@ -69,11 +70,12 @@ static async Task GetATokenForGraph()
        // * The timeout specified by the server for the lifetime of this code (typically ~15 minutes) has been reached
        // * The developing application calls the Cancel() method on a CancellationToken sent into the method.
        //   If this occurs, an OperationCanceledException will be thrown (see catch below for more details).
-       Console.WriteLine(deviceCodeCallback.Message);
+       Console.WriteLine(deviceCodeResult.Message);
        return Task.FromResult(0);
   }, CancellationToken.None);
 
   Console.WriteLine(result.Account.Username);
+  return result;
  }
  catch (MsalServiceException ex)
  {
