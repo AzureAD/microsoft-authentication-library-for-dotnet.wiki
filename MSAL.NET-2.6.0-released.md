@@ -40,21 +40,21 @@ With MSAL.NET 2.6.0, the public API of the .NET Standard platform was rethought 
 - The public API was introduced each time it made sense for you to use it in the .NET standard assembly.
 - For methods that do not make sense in some platforms, we chose to provide them in the .NET Standard platform: Either they do nothing, or they throw a meaningful and actionable `PlatformNotSupportedException`, which has an aka.ms link to MSAL.NET conceptual documentation.
 
-Part of this rationalization, `UIParent` is now availabe on all platforms and `UIParent` gets a new constructor taking as parameters (`object parent, bool useEmbeddedWebview`).
+Part of this rationalization, `UIParent` is now available on all platforms and `UIParent` gets a new constructor taking as parameters (`object parent, bool useEmbeddedWebview`).
 
 The following table summarizes the cases when you can get a `PlatformNotSupportedException` when using a particular API in a .NET standard 1.3 library, depending on the actual platform of the app using this library.
 
 If you attempt to use this API at runtime | in an app of the following platforms | you'll get a PlatformNotSupportedException with the following message
 --- | --- | ---
 Any confidential client API [ConfidentialClientApplication](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.confidentialclientapplication?view=azure-dotnet), [ClientCredential](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientcredential?view=azure-dotnet), [ClientAssertionCertificate](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientassertioncertificate?view=azure-dotnet) | Xamarin.iOS, Xamarin.Android, UWP | Confidential Client flows are not available on mobile platforms. See https://aka.ms/msal-net-confidential-availability for details
-[Username password](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyusernamepasswordasync?view=azure-dotnet) | Xamarin.iOS, Xamarin.Android, UWP | The Username / Password flow is not supported on Xamarin.Android, Xamarin.iOS and UWP. For more details see https://aka.ms/msal-net-up
+[Username password](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyusernamepasswordasync?view=azure-dotnet) | Xamarin.iOS, Xamarin.Android, UWP | The Username / Password flow is not supported on Xamarin.Android, Xamarin.iOS, and UWP. For more information, see https://aka.ms/msal-net-up
 [IWA*](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.ipublicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet) | non-Windows platforms (iOS, Android) | Integrated Windows Authentication is not supported on this platform. For details about this authentication flow, see https://aka.ms/msal-net-iwa"
 The overload of  [IWA*](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.ipublicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet) without username | .NET Core | This overload of AcquireTokenByIntegratedWindowsAuthAsync is not supported on .net core because MSAL cannot determine the username (UPN) of the currently logged in user. Use the overload where you pass in a username (UPN). For more information, see https://aka.ms/msal-net-iwa
-The constructor of [PublicClientApplication](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.-ctor?view=azure-dotnet#Microsoft_Identity_Client_PublicClientApplication__ctor_System_String_System_String_Microsoft_Identity_Client_TokenCache_) taking a TokenCache parameter | Xamarin.iOS, Xamarin.Android, UWP | You shouldn't use this constructor that takes in a TokenCache object on mobile platforms. This constructor is meant to allow applications to define their own storage strategy on .net desktop and .net core. On mobile platforms, a secure and performant storage mechanism is implemented by MSAL. For more details about custom token cache serialization, visit https://aka.ms/msal-net-serialization
+The constructor of [PublicClientApplication](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.-ctor?view=azure-dotnet#Microsoft_Identity_Client_PublicClientApplication__ctor_System_String_System_String_Microsoft_Identity_Client_TokenCache_) taking a TokenCache parameter | Xamarin.iOS, Xamarin.Android, UWP | Don't use this constructor that takes in a TokenCache object on mobile platforms. This constructor is meant to allow applications to define their own storage strategy on .net desktop and .net core. On mobile platforms, a secure and performant storage mechanism is implemented by MSAL. For more details about custom token cache serialization, visit https://aka.ms/msal-net-serialization
 The [methods](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.tokencacheextensions?view=azure-dotnet) enabling customization of token cache serialization | Xamarin.iOS, Xamarin.Android, UWP | You should not use these TokenCache methods object on mobile platforms. They meant to allow applications to define their own storage strategy on .net desktop and .net core. On mobile platforms, a secure and performant storage mechanism is implemented by MSAL. For more details about custom token cache serialization, visit https://aka.ms/msal-net-serialization
 Any constructor of UIParent | .NET Core | Interactive Authentication flows are not supported on .net core. Consider using Device Code Flow https://aka.ms/msal-device-code-flow or Integrated Windows Auth https://aka.ms/msal-net-iwa
 AcquireTokenAsync | .NET Core | On .NET Core, interactive authentication is not supported. Consider using Device Code Flow https://aka.ms/msal-net-device-code-flow or Integrated Windows Auth https://aka.ms/msal-net-iwa
-overloads of AcquireTokenAsync without UIParent | Xamarin.Android | To enable interactive authentication on Android, please call an overload of AcquireTokenAsync that takes in a UIParent object, which you should initialize to an Activity. See https://aka.ms/msal-interactive-android for details.
+overloads of AcquireTokenAsync without UIParent | Xamarin.Android | To enable interactive authentication on Android, please call an overload of `AcquireTokenAsync` that takes in a UIParent object, which you should initialize to an Activity. See https://aka.ms/msal-interactive-android for details.
 
 (*) IWA = AcquireTokenByIntegratedWindowsAuthAsync (abbreviated so that the table keeps being readable)
 
@@ -64,7 +64,7 @@ If you attempt to use at runtime | in an app of non-explicitly supported platfor
 --- | --- | ---
  Constructor of UIParent | .NET Core | Interactive Authentication flows are not supported on .net core. Consider using Device Code Flow https://aka.ms/msal-device-code-flow or Integrated Windows Auth https://aka.ms/msal-net-iwa"
 
-Finally, there are cases where your .NET Standard 1.3 common code library calls AcquireTokenSync (interactive). You can do it, however, in that particular case, you also need to reference MSAL.NET from the application assembly itself (referencing it from the common code library is not enough). A meaningful PlatformNotSupportedException will help you figuring it out. Its message is the following: "Possible Cause: If you are using an XForms app, or generally a NetStandard assembly, make sure you add a reference to Microsoft.Identity.Client.dll from each platform assembly (e.g. UWP, Android, iOS), not just from the common netstandard assembly."
+Finally, there are cases where your .NET Standard 1.3 common code library calls AcquireTokenSync (interactive). You can do it, however, in that particular case, you also need to reference MSAL.NET from the application assembly itself (referencing it from the common code library is not enough). A meaningful PlatformNotSupportedException will help you figuring it out. Its message is: "Possible Cause: If you are using an XForms app, or generally a NetStandard assembly, make sure you add a reference to Microsoft.Identity.Client.dll from each platform assembly (e.g. UWP, Android, iOS), not just from the common net standard assembly."
 
 #### MSAL.NET 2.6.0 brings reference assemblies
 
@@ -92,8 +92,8 @@ MSAL.NET 2.6.0 no longer references `Newtonsoft.Json`. This means that you won't
 The next area where you pushed us to improve is the support for Azure AD B2C.
 Until MSAL.NET 2.5, you had two significant issues:
 
-- Azure AD B2C have released a new authority (b2clogin.com) and are recommending that you now use `https://{your-tenant-name}.b2clogin.com/tfp/{your-tenant-ID}/{policyname}`  instead of the legacy `https://login.microsoftonline.com/tfp/{tenant}/{policyName}`. For more information, see this [documentation](https://docs.microsoft.com/en-us/azure/active-directory-b2c/b2clogin).
-- When you applied certain policy such as EditProfile, or ResetPassword, which apply for the user currently signed-in in your MSAL.NET public client application, your end users were forced to re-select the account on which to apply this policy. The user experience was confusing, as the user is known.
+- Azure AD B2C has released a new authority (b2clogin.com) and is recommending that you now use `https://{your-tenant-name}.b2clogin.com/tfp/{your-tenant-ID}/{policyname}`  instead of the legacy `https://login.microsoftonline.com/tfp/{tenant}/{policyName}`. For more information, see this [documentation](https://docs.microsoft.com/en-us/azure/active-directory-b2c/b2clogin).
+- When you applied certain policy such as EditProfile, or ResetPassword, which apply for the user currently signed-in in your MSAL.NET public client application, your end users were forced to reselect the account on which to apply this policy. The user experience was confusing, as the user is known.
 
 We fixed both:
 
@@ -117,15 +117,15 @@ public static string AuthorityPasswordReset = $"{AuthorityBase}{PolicyResetPassw
 var application = new PublicClientApplication(ClientID, Authority);
 ```
 
-Note that when you use an authority based on b2cloging and you want to use Google as an identity provider, you need to use the system browser, (which is the default on Xamarin.iOS and Xamarin.Android), as Google does not allow authentication from embedded webview other than `login.microsoftonline.com`). For more details see [Google Auth and Embedded Webview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/AAD-B2C-specificities#google-auth-and-embedded-webview)
+Note that when you use an authority based on b2cloging and you want to use Google as an identity provider, you need to use the system browser, (which is the default on Xamarin.iOS and Xamarin.Android), as Google does not allow authentication from embedded webview other than `login.microsoftonline.com`). For more information, see [Google Auth and Embedded Webview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/AAD-B2C-specificities#google-auth-and-embedded-webview)
 
 #### Improved experience with EditProfile, ResetPassword
 
-When you want to provide an experience where your end users sign-in with a social authority, and then edit their profile you want to apply the B2C EditProfile policy. The way to do this, is by calling `AcquireTokenAsync` with
+When you want to provide an experience where your end-users sign in with a social authority, and then edit their profile you want to apply the B2C EditProfile policy. The way to do this, is by calling `AcquireTokenAsync` with
 the specific authority for that policy.
-Unfortunately, until recently, `AcquireTokenAsync` was always sending a prompt parameter to the B2C service and the UIBehavior did not offer the possibliy of not prompting. As a result the users, even if they were signed-in, in the application, had to re-select the identity for which they wanted to edit the profile, which was a confusing experience.
+Unfortunately, until recently, `AcquireTokenAsync` was always sending a prompt parameter to the B2C service and the UIBehavior did not offer the possibility of not prompting. As a result the users, even if they were signed-in, in the application, had to reselect the identity for which they wanted to edit the profile, which was a confusing experience.
 
-MSAL.NET 5.6.0-preview brings a new constant named `UIBehavior.NoPrompt` to use for the behavior parameter in this case of applying B2C polices not requiring an account selection
+MSAL.NET 5.6.0-preview brings a new constant named `UIBehavior.NoPrompt` to use for the behavior parameter in this case of applying B2C policies not requiring an account selection
 
 ```CSharp
 private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
@@ -153,7 +153,15 @@ private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
 
 We also fixed a number of bugs:
 
-- **Support for non-connected mode**: To our surprize, several of you asked us to support the non-connected mode on Xamarin.Android and Xamarin.iOS: if the user is already signed-in to the app, but the phone is not connected to the Internet, you wanted to be able to still access the the IAccount. We also fixed that.
-- **Token cache custom serialization**: In some cases where your custom cache serialization logic was using the `Count` method of the cache, you were getting an exception (See [#1398]()). We fixed it, and on the way deprecated the 
+- **Support for non-connected mode**: To our surprise, several of you asked us to support the non-connected mode on Xamarin.Android and Xamarin.iOS: if the user is already signed-in to the app, but the phone is not connected to the Internet, you wanted to be able to still access the `IAccount`. We also fixed that.
+- **Token cache custom serialization**: In some cases where your custom cache serialization logic was using the `Count` method of the cache, you were getting an exception (See [ADAL issue #1186](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1186)). We fixed it in MSAL.NET as well as ADAL.NET, and on the way, deprecated the `HasStateChanged` member of `TokenCache` which was not used by MSAL.NET, moving a flag
+- **Obsoleting types from internal namespaces**. We obsoleted the public `WebUI` net45 types from the Internal.UI namespace. They should never have been exposed in the first place, and will be hidden in the next major version of MSAL.NET
 
 ### Next steps
+
+The next steps will be about:
+
+- facilitating the migration of ADAL v2.0 application (for which the refresh token was exposed) to MSAL.NET: we'll offer a new method to AcquireTokenFromRefreshToken.
+- facilitating the initialization of PublicClientApplication and ConfidentialClientApplication from configuration files
+- facilitating the acquisition of token interactively in platform supporting it: PubliClientApplication currently has 14 overloads of AcquireTokenAsync, and we'd need more parameters to handle conditional access nicely, therefore we'll propose another approach with one overload taking parameters. More about that soon ...
+- enabling Xamarin.iOS and Xamarin.Android application to leverage a new version of the broker (Company portal, Microsoft Authenticator) supporting the Azure AD v2.0 endpoint. This will enable your mobile applications to benefit from Device identification, which can be a pre-requisite for some Azure AD conditional access policies.
