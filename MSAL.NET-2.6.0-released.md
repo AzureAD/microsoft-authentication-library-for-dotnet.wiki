@@ -2,7 +2,7 @@
 
 Since [MSAL.NET 2.2.0 released](MSAL.NET-2.2.0-released), we shipped several versions of MSAL.NET. These releases brought bug fixes, and a few features based on your feedback. However we only communicated the changes through the release notes.
 
-With MSAL.NET 2.6.0, we are getting one step further towards our goal of removing the -preview tag on MSAL.NET. We thought it would be useful to update you on the progress made.
+With MSAL.NET 2.6.0, we are getting one step closer to our goal of removing the -preview tag on MSAL.NET. We thought it would be useful to update you on the progress made.
 
 This blog post covers:
 
@@ -15,7 +15,7 @@ This blog post covers:
 
 #### Building a reusable library supporting several platforms isn't easy
 
-MSAL.NET [supports multiple platforms](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms#msalnet-supports-multiple-platforms). When you want to write applications working on several platforms, you'll probably create a library targeting the MSAL.NET **.NET Standard 1.3** platform. The problem is that, in the case of multi-target projects, the assembly actually used by .NET is different:
+MSAL.NET [supports multiple platforms](MSAL.NET-supports-multiple-application-architectures-and-multiple-platforms#msalnet-supports-multiple-platforms). When you want to write applications working on several platforms, you'll probably create a library targeting the MSAL.NET **.NET Standard 1.3** platform. However, the problem is in the case of multi-target projects, the assembly actually used by .NET is different:
 
 - at coding or build time (IDE, msbuild)
 - and at runtime (CLR).
@@ -58,13 +58,13 @@ overloads of AcquireTokenAsync without UIParent | Xamarin.Android | To enable in
 
 (*) IWA = AcquireTokenByIntegratedWindowsAuthAsync (abbreviated so that the table keeps being readable)
 
-In some cases, the .NET standard 1.3 assembly can also be used at runtime. That's, for instance, the case if the application you are building is for a platform that MSAL.NET does not support explicitly. Examples of such platforms are Xamarin.Mac, Unity, Mono, or old frameworks such as Windows Phone, Windows Phone Silverlight. In that case, things should work correctly (disclaimer: we are not testing them). But for the methods that would not really make sense, MSAL.NET also provides a meaningful explanation if you use this API:
+In some cases, the .NET standard 1.3 assembly can also be used at runtime. That is, for instance, the case if the application you are building is for a platform that MSAL.NET does not support explicitly. Examples of such platforms are Xamarin.Mac, Unity, Mono, or old frameworks such as Windows Phone, Windows Phone Silverlight. In that case, things should work correctly (disclaimer: we are not testing them). But for the methods that would not really make sense, MSAL.NET also provides a meaningful explanation if you use this API:
 
 If you attempt to use at runtime | in an app of non-explicitly supported platform (therefore defaulting to .NET Standard 1.3 runtime) | you'll get a PlatformNotSupportedException with the following message
 --- | --- | ---
  Constructor of UIParent | .NET Core | Interactive Authentication flows are not supported on .net core. Consider using Device Code Flow https://aka.ms/msal-device-code-flow or Integrated Windows Auth https://aka.ms/msal-net-iwa"
 
-Finally, there are cases where your .NET Standard 1.3 common code library calls AcquireTokenSync (interactive). You can do it, however, in that particular case, you also need to reference MSAL.NET from the application assembly itself (referencing it from the common code library is not enough). A meaningful PlatformNotSupportedException will help you figuring it out. Its message is: "Possible Cause: If you are using an XForms app, or generally a NetStandard assembly, make sure you add a reference to Microsoft.Identity.Client.dll from each platform assembly (e.g. UWP, Android, iOS), not just from the common net standard assembly."
+Finally, there are cases where your .NET Standard 1.3 common code library calls AcquireTokenAsync (interactive). You can do it, however, in that particular case, you also need to reference MSAL.NET from the application assembly itself (referencing it from the common code library is not enough). A meaningful PlatformNotSupportedException will help you figure it out. Its message is: "Possible Cause: If you are using an XForms app, or generally a NetStandard assembly, make sure you add a reference to Microsoft.Identity.Client.dll from each platform assembly (e.g. UWP, Android, iOS), not just from the common net standard assembly."
 
 #### MSAL.NET 2.6.0 brings reference assemblies
 
@@ -72,20 +72,20 @@ The MSAL.NET NuGet package now contains reference assemblies in addition to plat
 Platform assemblies are implementation assemblies. They are the ones used at runtime.
 They have a matching set of reference assemblies, which are used at edit and build time. Think of a reference assembly as sort of "interface assembly": it has the .NET metadata, but not the IL body.
 
-By adding references assemblies in the MSAL.NET NuGet package, MSAL.NET offers you the best of both world:
+By adding references assemblies in the MSAL.NET NuGet package, MSAL.NET offers you the best of both worlds:
 
-- the power of a complete .NET Standard public API when you want to write a common-code library reused on different platforms (see above)
-- the IntelliSense when using MSAL.NET directly from a platform.
+- The power of a complete .NET Standard public API when you want to write a common-code library reused on different platforms (see above)
+- The IntelliSense when using MSAL.NET directly from a platform.
 
 Reference assemblies, because they contain only metadata (no implementation), are tiny, and therefore their impact on the size of the NuGet package can be neglected.
 
 A big thanks to Oren, for his help on improving our .NET Standard story!
 
-> In case you want to know how reference assemblies are geenerated, checkout Oren's post [Create and pack reference assemblies (made easy)](https://oren.codes/2018/07/09/create-and-pack-reference-assemblies-made-easy/)
+> In case you want to know how reference assemblies are generated, checkout Oren's post [Create and pack reference assemblies (made easy)](https://oren.codes/2018/07/09/create-and-pack-reference-assemblies-made-easy/)
 
 #### MSAL.NET 2.6.0 no longer references Newtonsoft.Json
 
-MSAL.NET 2.6.0 no longer references `Newtonsoft.Json`. This means that you won't get diamond dependencies issues any longer with that library because of the Microsoft.Identity.Client NuGet package.
+MSAL.NET 2.6.0 no longer references `Newtonsoft.Json`. This means that you won't get diamond dependency issues any longer with that library because of the Microsoft.Identity.Client NuGet package.
 
 ### Better support for Azure AD B2C
 
@@ -93,13 +93,13 @@ The next area where you pushed us to improve is the support for Azure AD B2C.
 Until MSAL.NET 2.5, you had two significant issues:
 
 - Azure AD B2C has released a new authority (b2clogin.com) and is recommending that you now use `https://{your-tenant-name}.b2clogin.com/tfp/{your-tenant-ID}/{policyname}`  instead of the legacy `https://login.microsoftonline.com/tfp/{tenant}/{policyName}`. For more information, see this [documentation](https://docs.microsoft.com/en-us/azure/active-directory-b2c/b2clogin).
-- When you applied certain policy such as EditProfile, or ResetPassword, which apply for the user currently signed-in in your MSAL.NET public client application, your end users were forced to reselect the account on which to apply this policy. The user experience was confusing, as the user is known.
+- When you applied certain policies such as EditProfile, or ResetPassword, which apply to the user currently signed-in in your MSAL.NET public client application, your end users were forced to reselect the account on which to apply this policy. The user experience was confusing, as the user is known.
 
 We fixed both:
 
-#### MSAL.NET now supports b2clogin.com in system web view (from 2.5.0)
+#### MSAL.NET now supports b2clogin.com (from 2.5.0)
 
-This is well illustrated by a quick code snippet, which used to throw an exception. this now works
+This is well illustrated by a quick code snippet, which previously threw an exception. This now works.
 
 ```CSharp
 // Azure AD B2C Coordinates
@@ -117,15 +117,15 @@ public static string AuthorityPasswordReset = $"{AuthorityBase}{PolicyResetPassw
 var application = new PublicClientApplication(ClientID, Authority);
 ```
 
-Note that when you use an authority based on b2cloging and you want to use Google as an identity provider, you need to use the system browser, (which is the default on Xamarin.iOS and Xamarin.Android), as Google does not allow authentication from embedded webview other than `login.microsoftonline.com`). For more information, see [Google Auth and Embedded Webview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/AAD-B2C-specificities#google-auth-and-embedded-webview)
+Note that when you use an authority based on b2clogin.com and you want to use Google as an identity provider, you need to use the system browser, (which is the default on Xamarin.iOS and Xamarin.Android), as Google does not allow authentication from embedded webview other than `login.microsoftonline.com`). For more information, see [Google Auth and Embedded Webview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/AAD-B2C-specificities#google-auth-and-embedded-webview)
 
 #### Improved experience with EditProfile, ResetPassword
 
-When you want to provide an experience where your end-users sign in with a social authority, and then edit their profile you want to apply the B2C EditProfile policy. The way to do this, is by calling `AcquireTokenAsync` with
+When you want to provide an experience where your end-users sign in with a social authority, and then edit their profile, you want to apply the B2C EditProfile policy. The way to do this, is by calling `AcquireTokenAsync` with
 the specific authority for that policy.
 Unfortunately, until recently, `AcquireTokenAsync` was always sending a prompt parameter to the B2C service and the UIBehavior did not offer the possibility of not prompting. As a result the users, even if they were signed-in, in the application, had to reselect the identity for which they wanted to edit the profile, which was a confusing experience.
 
-MSAL.NET 5.6.0-preview brings a new constant named `UIBehavior.NoPrompt` to use for the behavior parameter in this case of applying B2C policies not requiring an account selection
+MSAL.NET 2.6.0-preview brings a new constant named `UIBehavior.NoPrompt` to use for the behavior parameter in this case of applying B2C policies not requiring an account selection.
 
 ```CSharp
 private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
@@ -154,14 +154,14 @@ private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
 We also fixed a number of bugs:
 
 - **Support for non-connected mode**: To our surprise, several of you asked us to support the non-connected mode on Xamarin.Android and Xamarin.iOS: if the user is already signed-in to the app, but the phone is not connected to the Internet, you wanted to be able to still access the `IAccount`. We also fixed that.
-- **Token cache custom serialization**: In some cases where your custom cache serialization logic was using the `Count` method of the cache, you were getting an exception (See [ADAL issue #1186](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1186)). We fixed it in MSAL.NET as well as ADAL.NET, and on the way, deprecated the `HasStateChanged` member of `TokenCache` which was not used by MSAL.NET, moving a flag
+- **Token cache custom serialization**: In some cases where your custom cache serialization logic was using the `Count` method of the cache, you were getting an exception (See [ADAL issue #1186](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1186)). We fixed it in MSAL.NET, as well as ADAL.NET, and on the way, we deprecated the `HasStateChanged` member of `TokenCache` which was not used by MSAL.NET, removing a flag
 - **Obsoleting types from internal namespaces**. We obsoleted the public `WebUI` net45 types from the Internal.UI namespace. They should never have been exposed in the first place, and will be hidden in the next major version of MSAL.NET
 
 ### Next steps
 
 The next steps will be about:
 
-- facilitating the migration of ADAL v2.0 application (for which the refresh token was exposed) to MSAL.NET: we'll offer a new method to AcquireTokenFromRefreshToken.
-- facilitating the initialization of PublicClientApplication and ConfidentialClientApplication from configuration files
-- facilitating the acquisition of token interactively in platform supporting it: PubliClientApplication currently has 14 overloads of AcquireTokenAsync, and we'd need more parameters to handle conditional access nicely, therefore we'll propose another approach with one overload taking parameters. More about that soon ...
-- enabling Xamarin.iOS and Xamarin.Android application to leverage a new version of the broker (Company portal, Microsoft Authenticator) supporting the Azure AD v2.0 endpoint. This will enable your mobile applications to benefit from Device identification, which can be a pre-requisite for some Azure AD conditional access policies.
+- Facilitating the migration of ADAL v2.0 application (for which the refresh token was exposed) to MSAL.NET: we'll offer a new method to AcquireTokenFromRefreshToken.
+- Facilitating the initialization of PublicClientApplication and ConfidentialClientApplication from configuration files.
+- Facilitating the acquisition of tokens interactively in platforms supporting it: PubliClientApplication currently has 14 overloads of AcquireTokenAsync, and we'd need more parameters to handle conditional access nicely, therefore we'll propose another approach with one overload taking parameters. More about that soon ...
+- Enabling Xamarin.iOS and Xamarin.Android applications to leverage a new version of the broker (Company portal, Microsoft Authenticator) supporting the Azure AD v2.0 endpoint. This will enable your mobile applications to benefit from Device identification, which can be a pre-requisite for some Azure AD conditional access policies.
