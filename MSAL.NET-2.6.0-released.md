@@ -28,7 +28,15 @@ Until MSAL.NET 2.6.0, there were differences between the public API surface expo
 With MSAL.NET 2.6.0, the public API of the .NET Standard platform was re-thought so that you can more easily build cross-platform libraries:
 
 - The public API was introduced each time it made sense for you to use it in the .NET standard assembly.
-- In the case of methods that do not make sense in some platforms, either they do nothing, or they throw a meaningful and actionable `PlatformNotImplementedException`, which has an aka.ms link to MSAL.NET conceptual documentation
+- In the case of methods that do not make sense in some platforms, either they do nothing, or they throw a meaningful and actionable `PlatformNotSupportedException`, which has an aka.ms link to MSAL.NET conceptual documentation.
+
+The following table summarizes the cases when you can have a PlatformNotSupportedException if you have use a particular API in a .NET standard 1.3 application, depending on the actual platform for the app.
+
+If you attempt to use at runtime | in an app of the following plaforms | you'll get a PlatformNotSupportedException with the following message
+--- | --- | ---
+any confidential client API ([ConfidentialClientApplication](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.confidentialclientapplication?view=azure-dotnet), [ClientCredential](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientcredential?view=azure-dotnet), [ClientAssertionCertificate](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientassertioncertificate?view=azure-dotnet) | Xamarin.iOS, Xamarin.Android, UWP | Confidential Client flows are not available on mobile platforms. See https://aka.ms/msal-net-confidential-availability for details
+IWA ([AcquireTokenByIntegratedWindowsAuthAsync](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.ipublicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet)) | non-Windows platforms (iOS, Android) | Integrated Windows Authentication is not supported on this platform. For details about this authentication flow, please see https://aka.ms/msal-net-iwa"
+The overload of AcquireTokenByIntegratedWindowsAuthAsync without username | .NET Core | This overload of AcquireTokenByIntegratedWindowsAuthAsync is not suppored on .net core because MSAL cannot determine the username (UPN) of the currently logged in user. Please use the overload where you pass in a username (UPN). For more details see https://aka.ms/msal-net-iwa
 
 #### MSAL.NET 2.6.0 brings reference assemblies.
 
