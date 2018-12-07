@@ -79,7 +79,7 @@ By adding references assemblies in the MSAL.NET NuGet package, MSAL.NET offers y
 
 Reference assemblies, because they contain only metadata (no implementation), are tiny, and therefore their impact on the size of the NuGet package can be neglected.
 
-A big thanks to Oren, for his help on improving our .NET Standard story!
+A big thanks to Oren (@onovotny), for his help on improving our .NET Standard story!
 
 > In case you want to know how reference assemblies are generated, checkout Oren's post [Create and pack reference assemblies (made easy)](https://oren.codes/2018/07/09/create-and-pack-reference-assemblies-made-easy/)
 
