@@ -36,7 +36,7 @@ When building the application, you need to provide, as usual, the authority, bui
 application = new PublicClientApplication(ClientID, Authority);
 ```
 
-### Acquiring a token, or applying a policy
+### Acquiring a token to apply a policy
 
 Acquiring a token for an Azure AD B2C protected API in a public client application requires you to use the overrides with an authority:
 
@@ -65,6 +65,31 @@ with:
 Applying a policy (for instance letting the end user edit their profile or reset their password) is currently done by calling `AcquireTokenAsync`.
 
 > Note that in the case of these two policies you don't use the returned token / authentication result.
+
+### Special case of EditProfile and ResetPassword policies
+
+When you want to provide an experience where your end users sign-in with a social authority, and then edit their profile you want to apply the B2C EditProfile policy. The way to do this, is by calling `AcquireTokenAsync` with
+the specific authority for that policy and a UIBehavior set to `UIBehavior.NoPrompt` to avoid the account selection dialog to be displayed (as the user is already signed-in)
+
+```CSharp
+private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
+{
+ IEnumerable<IAccount> accounts = await app.GetAccountsAsync();
+ try
+ {
+  var authResult = await app.AcquireTokenAsync(scopes:App.ApiScopes,
+                                               acount:GetUserByPolicy(accounts, App.PolicyEditProfile),
+                                               behavior:UIBehavior.NoPrompt,
+                                               extraQueryParameters:string.Empty,
+                                               extraScopesToConsent:null,
+                                               authority:App.AuthorityEditProfile);
+  DisplayBasicTokenInfo(authResult);
+ }
+ catch
+ {
+  . . .
+}
+```
 
 ### Google Auth and Embedded Webview
 
