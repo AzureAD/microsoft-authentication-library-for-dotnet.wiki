@@ -83,10 +83,6 @@ A big thanks to Oren @onovotny, for his help on improving our .NET Standard stor
 
 > In case you want to know how reference assemblies are generated, checkout Oren's post [Create and pack reference assemblies (made easy)](https://oren.codes/2018/07/09/create-and-pack-reference-assemblies-made-easy/)
 
-#### MSAL.NET 2.6.0 no longer references Newtonsoft.Json
-
-MSAL.NET 2.6.0 no longer references `Newtonsoft.Json`. This means that you won't get diamond dependency issues any longer with that library because of the Microsoft.Identity.Client NuGet package.
-
 ### Better support for Azure AD B2C
 
 The next area where you pushed us to improve is the support for Azure AD B2C.
