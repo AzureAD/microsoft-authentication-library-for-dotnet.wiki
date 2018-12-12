@@ -13,7 +13,7 @@ With the exception of:
 > Note that calling your own Web API is a work in progress
 
 ### MSAL.NET Supports multiple platforms
-ADAL.NET supports several platforms:
+
 - .NET Framework,
 - [.NET Core](https://www.microsoft.com/net/learn/get-started/windows), 
 - [Xamarin](https://www.xamarin.com/) Android, 
