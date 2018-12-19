@@ -1,4 +1,4 @@
-Starting with MSAL.NET 2.4.0-preview (not yet released), MSAL.NET supports browsers other than Chrome and no longer requires Chrome be installed on the Android device for authentication.
+Starting with MSAL.NET 2.4.0-preview, MSAL.NET supports browsers other than Chrome and no longer requires Chrome be installed on the Android device for authentication.
 
 It is recommended to use browsers which support custom tabs, such as the following browsers:
 
