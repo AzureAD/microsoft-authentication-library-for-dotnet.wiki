@@ -2,7 +2,7 @@
 
 Since [MSAL.NET 2.2.0 released](MSAL.NET-2.2.0-released), we shipped several versions of MSAL.NET. These releases brought bug fixes, and a few features based on your feedback. However we only communicated the changes through the release notes.
 
-With MSAL.NET 2.6.0, we are getting one step closer to our goal of removing the -preview tag on MSAL.NET. We thought it would be useful to update you on the progress made.
+With MSAL.NET 2.6.1 (which  lost the "-preview" in its name), we thought it would be useful to update you on the progress made.
 
 This blog post covers:
 
