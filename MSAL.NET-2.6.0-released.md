@@ -1,4 +1,4 @@
-## MSAL.NET 2.6.0-preview released
+## MSAL.NET 2.6.1 released
 
 Since [MSAL.NET 2.2.0 released](MSAL.NET-2.2.0-released), we shipped several versions of MSAL.NET. These releases brought bug fixes, and a few features based on your feedback. However we only communicated the changes through the release notes.
 
@@ -149,6 +149,7 @@ private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
 
 We also fixed a number of bugs:
 
+- **AcquireTokenSilentAsync** now correctly handles resources in different tenants, and honors the force refresh parameter correctly (See [MSAL issue #695](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/695) and [MSAL issue #694](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/694))
 - **Support for non-connected mode**: To our surprise, several of you asked us to support the non-connected mode on Xamarin.Android and Xamarin.iOS: if the user is already signed-in to the app, but the phone is not connected to the Internet, you wanted to be able to still access the `IAccount`. We also fixed that.
 - **Token cache custom serialization**: In some cases where your custom cache serialization logic was using the `Count` method of the cache, you were getting an exception (See [ADAL issue #1186](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1186)). We fixed it in MSAL.NET, as well as ADAL.NET, and on the way, we deprecated the `HasStateChanged` member of `TokenCache` which was not used by MSAL.NET, removing a flag
 - **Obsoleting types from internal namespaces**. We obsoleted the public `WebUI` net45 types from the Internal.UI namespace. They should never have been exposed in the first place, and will be hidden in the next major version of MSAL.NET
