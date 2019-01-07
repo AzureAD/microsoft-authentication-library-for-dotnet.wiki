@@ -1,5 +1,20 @@
+## At a glance
+
+```CSharp
+Logger.LogCallback = (lvl, msg, pii)=>
+    {
+        Console.WriteLine($"MSAL {level} {pii} {message}");
+        Console.ResetColor();    
+    };
+    
+    // In production, consider setting verbosity to Info and pii to 
+    Logger.Level = LogLevel.Verbose;
+    Logger.PiiLoggingEnabled = true; 
+```
+
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to turn this on (See ``PiiLoggingEnabled`` below). By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements and in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
+
 
 ## Logging in MSAL.NET
 
@@ -24,36 +39,7 @@ You can set the following properties on the static class named ``Logger``:
 
 ### Example
 
-#### Sample for Logging in MSAL 1.x
 
-Here is an example of logging code for MSAL 1.x:
-
-```CSharp
-class Program
- {
-  private static void Log(Logger.LogLevel level, string message, bool containsPii)
-  {
-     if (containsPii)
-     {
-        Console.ForegroundColor = ConsoleColor.Red;
-     }
-     Console.WriteLine($"{level} {message}");
-     Console.ResetColor();
-  }
-
-  static void Main(string[] args)
-  {
-    PublicClientApplication application = new PublicClientApplication("<clientID>");
-    Logger.LogCallback = Log;
-    Logger.Level = Logger.LogLevel.Info;
-    Logger.PiiLoggingEnabled = true;
-    AuthenticationResult result = application.AcquireTokenAsync(
-                                                 new string[] { "User.Read" })
-      .Result;
-  }
- }
-
-```
 #### Sample for Logging in MSAL 2.x
 
 Here is the same code in MSAL.2.x
@@ -76,6 +62,36 @@ class Program
     PublicClientApplication application = new PublicClientApplication("<clientID>");
     Logger.LogCallback = Log;
     Logger.Level = LogLevel.Info;
+    Logger.PiiLoggingEnabled = true;
+    AuthenticationResult result = application.AcquireTokenAsync(
+                                                 new string[] { "User.Read" })
+      .Result;
+  }
+ }
+
+```
+#### Sample for Logging in MSAL 1.x
+
+Here is an example of logging code for MSAL 1.x:
+
+```CSharp
+class Program
+ {
+  private static void Log(Logger.LogLevel level, string message, bool containsPii)
+  {
+     if (containsPii)
+     {
+        Console.ForegroundColor = ConsoleColor.Red;
+     }
+     Console.WriteLine($"{level} {message}");
+     Console.ResetColor();
+  }
+
+  static void Main(string[] args)
+  {
+    PublicClientApplication application = new PublicClientApplication("<clientID>");
+    Logger.LogCallback = Log;
+    Logger.Level = Logger.LogLevel.Info;
     Logger.PiiLoggingEnabled = true;
     AuthenticationResult result = application.AcquireTokenAsync(
                                                  new string[] { "User.Read" })
