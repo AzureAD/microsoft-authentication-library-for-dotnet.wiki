@@ -8,7 +8,7 @@
         Console.ResetColor();    
     };
     
-    // In production, consider setting verbosity to Info and pii to 
+    // In production, consider setting verbosity to Info and PiiLoggingEnabled to false
     Logger.Level = LogLevel.Verbose;
     Logger.PiiLoggingEnabled = true; 
 ```
