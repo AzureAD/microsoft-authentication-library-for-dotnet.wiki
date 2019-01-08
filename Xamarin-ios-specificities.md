@@ -27,7 +27,7 @@ From MSAL 2.x, you can specify the Keychain Security Group to use for persisting
 #### Use `iOSKeychainSecurityGroup` Property
 
 
-Previously, from MSAL 2.x, developers were forced to provide a TeamId, which will change between dogfood and development time. Now, from MSAL 2.7.x, MSAL will resolve the TeamId during runtime. Use the new `iOSKeychainSecurityGroup` property, as the previous `KeychainSecurityGroup` property is now obsolete. 
+Previously, from MSAL 2.x, developers were forced to include the TeamId prefix, which will change between dogfood and development time. Now, from MSAL 2.7.x, MSAL will resolve the TeamId prefix during runtime. When using this property, the value should not contain the TeamId prefix. Use the new `iOSKeychainSecurityGroup` property, which does not require developers to provide the TeamId, as the previous `KeychainSecurityGroup` property is now obsolete. 
 
 
 ### Enable keychain access
