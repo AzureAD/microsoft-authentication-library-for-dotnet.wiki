@@ -4,7 +4,7 @@
     Logger.LogCallback = (lvl, msg, pii)=>
     {
         // Use your own logging mechanism, although Console.WriteLine works well inside VS
-        Console.WriteLine($"MSAL {level} {pii} {message}");
+        Console.WriteLine($"MSAL {lvl} {pii} {msg}");
         Console.ResetColor();    
     };
     
