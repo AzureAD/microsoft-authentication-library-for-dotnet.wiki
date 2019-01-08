@@ -24,6 +24,12 @@ On iOS, in order to make the token cache work and have the `AcquireTokenSilentAs
 
 From MSAL 2.x, you can specify the Keychain Security Group to use for persisting the token cache. This enables you to share the token cache between several applications having the same keychain security group ([ADAL.NET](https://aka.ms/adal-net) and MSAL.NET Xamarin.iOS applications as well as native iOS applications developed with [ADAL.objc](https://github.com/AzureAD/azure-activedirectory-library-for-objc) or [MSAL.objc](https://github.com/AzureAD/microsoft-authentication-library-for-objc)). For this, you need to set the `KeychainSecurityGroup` property of `PublicClientApplication` to the same value in all the applications.
 
+#### Use `iOSKeychainSecurityGroup` Property
+
+
+Previously, from MSAL 2.x, developers were forced to provide a TeamId, which will change between dogfood and development time. Now, from MSAL 2.7.x, MSAL will resolve the TeamId during runtime. Use the new `iOSKeychainSecurityGroup` property, as the previous `KeychainSecurityGroup` property is now obsolete. 
+
+
 ### Enable keychain access
 From MSAL 2.x and ADAL 4.x, the TeamId is used to access the keychain, this enables the authentication libraries to provide SSO between applications of the same publisher. 
 
