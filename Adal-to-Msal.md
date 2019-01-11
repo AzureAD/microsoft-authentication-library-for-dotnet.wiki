@@ -193,7 +193,7 @@ Fortunately, MSAL now has an API that allows you to migrate your previous refres
  
 With this method, you can provide the previously used refresh token along with any scopes (resources) you desire. The refresh token will be exchanged for a new one and cached into your application.  
 
-As this method is intended for ADAL 2.x to MSAL 2.x migration scenarios, it is not readily accessible with the ConfidentialClientApplication without first casting it to IByRefreshToken.
+As this method is intended for scenarios that are not typical, it is not readily accessible with the ConfidentialClientApplication without first casting it to IByRefreshToken.
 
 For Example:
 ```CSharp
