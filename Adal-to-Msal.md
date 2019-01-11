@@ -205,6 +205,8 @@ AuthenticationResult result = await (app as IByRefreshToken).AcquireTokenByRefre
 ```
 You will see an access token and ID token returned in your AuthenticationResult while your new refresh token is stored in the cache.
 
+Note: You can also use this method for various integration scenarios where you have a refresh token available.
+
 ### More information
 
 you can find more information about the scopes in [Scopes, permissions, and consent in the Azure Active Directory v2.0 endpoint](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#accessing-v10-resources)
