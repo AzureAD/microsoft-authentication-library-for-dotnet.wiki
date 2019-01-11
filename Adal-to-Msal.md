@@ -168,7 +168,7 @@ In the case of client credential flow, the scope to pass would also be `/.defaul
 
 ### ADAL.NET v2.x migration to MSAL.NET 2.x.
 
-In ADAL.NET v2.X, the refresh tokens were exposed allowing you to develop solutions around the use of the refresh tokens by caching the refresh token and using the AcquireTokenByRefreshToken methods provided by ADAL 2.x. 
+In ADAL.NET v2.X, the refresh tokens were exposed allowing you to develop solutions around the use of these tokens by caching them and using the AcquireTokenByRefreshToken methods provided by ADAL 2.x. 
 Some of those solutions were used in scenarios such as:
 * Long running services that do actions including refreshing dashboards on behalf of the users whereas the users are no longer connected. 
 * WebFarm scenarios for enabling the client to bring the RT to the web service (caching is done client side, encrypted cookie, and not server side)
