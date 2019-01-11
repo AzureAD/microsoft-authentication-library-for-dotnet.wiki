@@ -180,7 +180,7 @@ Fortunately, MSAL now has an API that allows you to migrate your previous refres
 ```CSharp
 /// <summary>
 /// Acquires an access token from an existing refresh token and stores it and the refresh token into 
-// the application user token cache, where it will be available for further AcquireTokenSilentAsync calls.
+/// the application user token cache, where it will be available for further AcquireTokenSilentAsync calls.
 /// This method can be used in migration to MSAL from ADAL v2 and in various integration 
 /// scenarios where you have a RefreshToken available. 
 /// (see https://aka.ms/msal-net-migration-adal2-msal2)
