@@ -179,11 +179,11 @@ Fortunately, MSAL now has an API that allows you to migrate your previous refres
 
 ```CSharp
 /// <summary>
+/// Acquires an access token from an existing refresh token and stores it and the refresh token into 
+// the application user token cache, where it will be available for further AcquireTokenSilentAsync calls.
 /// This method can be used in migration to MSAL from ADAL v2 and in various integration 
-/// scenarios where you have a RefreshToken available. MSAL doesn't expose the RT and thus 
-/// you have to use the standard MSAL cache to persist SSO state of your application. 
-/// AcquireTokenByRefreshTokenAsync() which will renew all the RT, the AT and the IDT which will 
-/// be stored in the cache and will therefore be available for silent calls. (see https://aka.ms/msal-net-migration-adal2-msal2)
+/// scenarios where you have a RefreshToken available. 
+/// (see https://aka.ms/msal-net-migration-adal2-msal2)
 /// </summary>
 /// <param name="scopes">Scope to request from the token endpoint. 
 /// Setting this to null or empty will request an access token, refresh token and ID token with default scopes</param>
@@ -195,13 +195,15 @@ With this method, you can provide the previously used refresh token along with a
 
 As this method is intended for scenarios that are not typical, it is not readily accessible with the ConfidentialClientApplication without first casting it to IByRefreshToken.
 
-For Example:
+This code snippet shows some migration code in a confidential client application. `GetCachedRefreshTokenForSignedInUser` retrieve the refresh token that was stored in some storage by a previous version of the application that used to leverage ADAL 2.x. `GetTokenCacheForSignedInUser` deserializes a cache for the signed-in user (as confidential client applications should have one cache per user)
+
 ```CSharp
-TokenCache userCache = new TokenCache();
+TokenCache userCache = GetTokenCacheForSignedInUser();
+string rt = GetCachedRefreshTokenForSignedInUser();
 ClientCredential cc = new ClientCredential(ClientSecret);
-ConfidentialClientApplication app = new ConfidentialClientApplication(serviceBundle, ClientId, Authority, RedirectUri, cc, userCache, new TokenCache());
+ConfidentialClientApplication app = new ConfidentialClientApplication(serviceBundle, ClientId, Authority, RedirectUri, cc, userCache, null);
          
-AuthenticationResult result = await (app as IByRefreshToken).AcquireTokenByRefreshTokenAsync(null, "ADAL 2.x Refresh token ").ConfigureAwait(false);
+AuthenticationResult result = await (app as IByRefreshToken).AcquireTokenByRefreshTokenAsync(null, rt).ConfigureAwait(false);
 ```
 You will see an access token and ID token returned in your AuthenticationResult while your new refresh token is stored in the cache.
 
