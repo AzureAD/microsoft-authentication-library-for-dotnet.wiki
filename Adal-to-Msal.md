@@ -166,7 +166,7 @@ var scopes = new [] {  ResourceId+"/.default"};
 
 In the case of client credential flow, the scope to pass would also be `/.default`. This tells to Azure AD: "all the app-level permissions that the admin has consented to in the application registration.
 
-### ADAL.NET v2.x migration to MSAL.NET 2.x.
+### ADAL.NET v2.x migration to MSAL.NET v2.x.
 
 In ADAL.NET v2.X, the refresh tokens were exposed allowing you to develop solutions around the use of these tokens by caching them and using the AcquireTokenByRefreshToken methods provided by ADAL 2.x. 
 Some of those solutions were used in scenarios such as:
@@ -178,17 +178,17 @@ This is not the case with MSAL 2.x however as we no longer recommend utilizing r
 Fortunately, MSAL now has an API that allows you to migrate your previous refresh tokens into the ConfidentialClientApplication. 
 
 ```CSharp
-        /// <summary>
-        /// This method can be used in migration to MSAL from ADAL v2 and in various integration 
-        /// scenarios where you have a RefreshToken available. MSAL doesn't expose the RT and thus 
-        /// you have to use the standard MSAL cache to persist SSO state of your application. 
-        /// AcquireTokenByRefreshTokenAsync() which will renew all the RT, the AT and the IDT which will 
-        /// be stored in the cache and will therefore be available for silent calls. (see https://aka.ms/msal-net-migration-adal2-msal2)
-        /// </summary>
-        /// <param name="scopes">Scope to request from the token endpoint. 
-        /// Setting this to null or empty will request an access token, refresh token and ID token with default scopes</param>
-        /// <param name="refreshToken">The refresh token from ADAL 2.x</param>
-        async Task<AuthenticationResult> IByRefreshToken.AcquireTokenByRefreshTokenAsync(IEnumerable<string> scopes, string refreshToken);
+/// <summary>
+/// This method can be used in migration to MSAL from ADAL v2 and in various integration 
+/// scenarios where you have a RefreshToken available. MSAL doesn't expose the RT and thus 
+/// you have to use the standard MSAL cache to persist SSO state of your application. 
+/// AcquireTokenByRefreshTokenAsync() which will renew all the RT, the AT and the IDT which will 
+/// be stored in the cache and will therefore be available for silent calls. (see https://aka.ms/msal-net-migration-adal2-msal2)
+/// </summary>
+/// <param name="scopes">Scope to request from the token endpoint. 
+/// Setting this to null or empty will request an access token, refresh token and ID token with default scopes</param>
+/// <param name="refreshToken">The refresh token from ADAL 2.x</param>
+async Task<AuthenticationResult> IByRefreshToken.AcquireTokenByRefreshTokenAsync(IEnumerable<string> scopes, string refreshToken);
 ```
  
 With this method, you can provide the previously used refresh token along with any scopes (resources) you desire. The refresh token will be exchanged for a new one and cached into your application.  
