@@ -166,6 +166,46 @@ var scopes = new [] {  ResourceId+"/.default"};
 
 In the case of client credential flow, the scope to pass would also be `/.default`. This tells to Azure AD: "all the app-level permissions that the admin has consented to in the application registration.
 
+### ADAL.NET v2.x migration to MSAL.NET 2.x.
+
+In ADAL.NET v2.X, the refresh tokens were exposed allowing you to develop solutions around the use of the refresh tokens by caching the refresh token and using the AcquireTokenByRefreshToken methods provided by ADAL 2.x. 
+Some of those solutions were used in scenarios such as:
+* Long running services that do actions including refreshing dashboards on behalf of the users whereas the users are no longer connected. 
+* WebFarm scenarios for enabling the client to bring the RT to the web service (caching is done client side, encrypted cookie, and not server side)
+
+This is not the case with MSAL 2.x however as we no longer recommend utilizing refresh tokens in this manner for security reasons. This would make it difficult to migrate to MSAL 2.x as the API does not provide a way to pass in previously acquired refresh tokens. 
+
+Fortunately, MSAL now has an API that allows you to migrate your previous refresh tokens into the ConfidentialClientApplication. 
+
+```CSharp
+        /// <summary>
+        /// This method should be used when you have a solution using ADAL 2.x that is
+        /// caching a refresh token, and you want to migrate to MSAL.NET.
+        /// During the migration process, it enables you to store in the MSAL.NET token
+        /// cache an access token and refresh token corresponding to <paramref name="refreshToken"/>.
+        /// From there you will be able to use the new MSAL.NET API, in particular
+        /// AcquireTokenSilentAsync() which will renew the access token.
+        /// </summary>
+        /// <param name="scopes">Scope to request from the token endpoint. 
+        /// Setting this to null or empty will request an access token, refresh token and ID token with default scopes</param>
+        /// <param name="refreshToken">The refresh token from ADAL 2.x</param>
+        async Task<AuthenticationResult> IByRefreshToken.AcquireTokenByRefreshTokenAsync(IEnumerable<string> scopes, string refreshToken);
+```
+ 
+With this method, you can provide the previously used refresh token along with any scopes (resources) you desire. The refresh token will be exchanged for a new one and cached into your application.  
+
+As this method is intended for ADAL 2.x to MSAL 2.x migration scenarios, it is not readily accessible with the ConfidentialClientApplication without first casting it to IByRefreshToken.
+
+For Example:
+```CSharp
+TokenCache userCache = new TokenCache();
+ClientCredential cc = new ClientCredential(ClientSecret);
+ConfidentialClientApplication app = new ConfidentialClientApplication(serviceBundle, ClientId, Authority, RedirectUri, cc, userCache, new TokenCache());
+         
+AuthenticationResult result = await (app as IByRefreshToken).AcquireTokenByRefreshTokenAsync(null, "ADAL 2.x Refresh token ").ConfigureAwait(false);
+```
+You will see an access token and ID token returned in your AuthenticationResult while your new refresh token is stored in the cache.
+
 ### More information
 
 you can find more information about the scopes in [Scopes, permissions, and consent in the Azure Active Directory v2.0 endpoint](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#accessing-v10-resources)
