@@ -2,9 +2,9 @@
 
 MSAL.NET 3.x brings a new way to instantiate an application from code, and it enables you to directly take information from configuration files to instantiate an application. 
 
-### Confidential client application
+### Configuration of an ASP.NET Core Web App or Web API
 
-#### Reading an appsettings.json file
+#### Configuring the application straight from the configuration file
 
 ASP.NET Core applications propose to describe the application configuration in appsettings.json files like the following:
 
@@ -49,3 +49,26 @@ configuration.Bind("AzureAD", _applicationOptions);
 This enables the content of the "AzureAD" section of the appsettings.json to be bound to the corresponding properties of the `ConfidentialClientApplicationOptions`
 
 From there, you can build a ConfidentialClientApplication 
+
+```CSharp
+IConfidentialClientApplication app;
+app = ConfidentialClientApplicationBuilder.CreateWithApplicationOptions(_applicationOptions)
+        .Build();
+```
+
+#### Adding runtime configuration
+
+Now, in a Confidential client application, you usually have a cache per user, therefore you will need to get the cache associated with the user, and inform the application builder that you want to use it. In the same way, you might have a dynamically computed redirectUri. In this case the code is the following:
+
+```CSharp
+IConfidentialClientApplication app;
+var request = httpContext.Request;
+var currentUri = UriHelper.BuildAbsolute(request.Scheme, request.Host, request.PathBase, _azureAdOptions.CallbackPath ?? string.Empty);
+
+TokenCache userTokenCache = _tokenCacheProvider.GetCache(httpContext, claimsPrincipal);
+app = ConfidentialClientApplicationBuilder.CreateWithApplicationOptions(_applicationOptions)
+       .WithUserTokenCache(userTokenCache)
+       .WithRedirectUri(currentUri)
+       .Build();
+```
+
