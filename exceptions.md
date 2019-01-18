@@ -1,5 +1,14 @@
-#### Exceptions in MSAL.NET
-The exceptions are a bit different in MSAL.NET distinguishing between client exceptions and service exceptions (Click [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/reference-aadsts-error-codes) for a list of known service exceptions). Also, the error codes are, in MSAL.NET, directly static string members of the exception class itself  The "Ui Required" is proposed as a specialization of ``MsalServiceException`` named ``MsalUiRequiredException``. The corresponding class diagram is the following:
+### Exceptions in MSAL.NET
+
+Exceptions in MSAL.NET are intended for app developers to troubleshoot and not for displaying to end-users. Exception messages are not localized. 
+
+When showing exceptions to the user, you can use the exception type and the ErrorCode to distinguish between exceptions. You will find most error codes are constants of CoreErrorMessages or MsalErrorMessage. Click [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/reference-aadsts-error-codes) for a list of known service exceptions.
+
+#### MsalUiRequiredException
+
+The "Ui Required" is proposed as a specialization of ``MsalServiceException`` named ``MsalUiRequiredException``. This means you have attempted to use a non-interactive method of acquiring a token (e.g. AcquireTokenSilent), but MSAL could not do it silently. 
+
+### Exception types
 
 ![image](https://user-images.githubusercontent.com/13203188/37082863-968a8892-21e5-11e8-981a-2b1000f45da4.png)
 
