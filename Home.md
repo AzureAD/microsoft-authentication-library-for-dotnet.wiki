@@ -42,8 +42,10 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 ## Roadmap
 Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
-*(Not Started)* | *MSAL vFuture* |  | Broker support for Xamarin iOS and Xamarin Android. Support for WAM on Windows 10, Optional Claims, easier migration from ADAL v2 to MSAL, improved error handling
-*In Progress* | MSAL 2.6.1-preview |  | Bug fix in the case of multi-authorities
+*(Not Started)* | *MSAL vFuture* |  | Broker support for Xamarin iOS and Xamarin Android. Support for WAM on Windows 10, Optional Claims, improved error handling
+*In Progress* | MSAL 3.0.0 |  | Simplified API using the builder pattern enables more control at object construction (HttpClientFactory), and when acquiring a token
+Jan 16th 2019 | MSAL 2.7.0| [Release notes](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)  | Adding support for Xamarin.MacOS, easier migration from ADAL v2 to MSAL (AcquireTokenFromRefreshTokenAsync), 3 bug fixes on Xamarin, Support for SourceLink for easy debugging including into MSAL's code.
+Dec 18th 2019 | MSAL 2.6.1-preview | [Release notes](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/2.6.1)  | Bug fix in the case of multi-authorities
 Dec 13th 2018 | MSAL 2.6.0-preview | [Blog post MSAL.NET 2.6.0 released](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/MSAL.NET-2.6.0-released) | MSAL.NET helps building multi-platforms apps, improved experience for B2C policies that should not require selecting the account: EditProfile and ResetPassword, bug fixes
 Nov 20th 2018   | MSAL 2.5.0-preview | [MSAL 2.5.0-preview](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.5.0) | Improved testability for apps, improved support Azure AD, including b2clogin.com, improved used in disconnected mode.
 Nov 9th 2018   | MSAL 2.4.0-preview | [MSAL 2.4.0-preview](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.4.0) | Bug fixes, support for more browsers on Android.iOS
