@@ -121,7 +121,18 @@ In v1.0, if you use the https://login.microsoftonline.com/common authority, you 
 
 If you use the https://login.microsoftonline.com/common authority in v2.0, you will allow users to sign in with any AAD organization or a Microsoft personal account (MSA). In MSAL.NET, if you want to restrict login to any AAD account (same behavior as with ADAL.NET), you need to use https://login.microsoftonline.com/organizations. For details, see the ``authority`` parameter in [public client application](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications#publicclientapplication).
 
-### Scopes for a v1.0 application
+### v1.0 and v2.0 Tokens
+
+There are two versions of tokens
+- v1.0 tokens
+- v2.0 tokens 
+
+the v1.0 endpoint (used by ADAL) only emits v1.0 tokens.
+However the v2.0 endpoints (used by MSAL) emits the version of the token that the Web API accepts. A property of the application manifest of the Web API enables developers to choose which version of token is accepted. See `` in []()
+
+For more information about v1.0 and v2.0 tokens see [Azure Active Directory access tokens](https://docs.microsoft.com/en-us/azure/active-directory/develop/access-tokens)
+
+### Scopes for a Web API accepting v1.0 tokens
 
 OAuth2 permissions are  permission scopes that a v1.0 web API (resource) application exposes to client applications. These permission scopes may be granted to client applications during consent. See the section about oauth2Permissions in the [Azure Active Directory application manifest](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-application-manifest) article
 
