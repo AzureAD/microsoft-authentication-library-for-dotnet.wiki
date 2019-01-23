@@ -123,12 +123,12 @@ If you use the https://login.microsoftonline.com/common authority in v2.0, you w
 
 ### v1.0 and v2.0 Tokens
 
-There are two versions of tokens
+There are two versions of tokens:
 - v1.0 tokens
 - v2.0 tokens 
 
 the v1.0 endpoint (used by ADAL) only emits v1.0 tokens.
-However the v2.0 endpoints (used by MSAL) emits the version of the token that the Web API accepts. A property of the application manifest of the Web API enables developers to choose which version of token is accepted. See `` in []()
+However the v2.0 endpoints (used by MSAL) emits the version of the token that the Web API accepts. A property of the application manifest of the Web API enables developers to choose which version of token is accepted. See `accessTokenAcceptedVersion` in the [Application manifest](https://docs.microsoft.com/en-us/azure/active-directory/develop/reference-app-manifest) reference documentation.
 
 For more information about v1.0 and v2.0 tokens see [Azure Active Directory access tokens](https://docs.microsoft.com/en-us/azure/active-directory/develop/access-tokens)
 
