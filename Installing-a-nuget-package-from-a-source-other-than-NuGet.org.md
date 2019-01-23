@@ -13,4 +13,10 @@ You can also [configure the package manager](https://docs.microsoft.com/en-gb/nu
 ## What not to do 
 
 - do not unzip the nupkg file (yes, it's just a zip) and take a reference to the MSAL.dll; chances are that you do not know which package you need 
-- do not try to copy-paste and rename the new package over an existing package in the NuGet cache - you'll 
+- do not try to copy-paste and rename the new package over an existing package in the NuGet cache - you'll have problems moving away from the non-official version back to an official version
+
+## Check the signatures
+
+You should always check that a package is signed, in this case MSAL has to be signed by Microsoft. NuGet and MyGet will display this, and you can always check a package with [this tool](https://www.microsoft.com/en-us/p/nuget-package-explorer/9wzdncrdmdm3?activetab=pivot%3Aoverviewtab). Microsoft will always sign both packages and DLLs inside packages, even for non-official releases. 
+
+
