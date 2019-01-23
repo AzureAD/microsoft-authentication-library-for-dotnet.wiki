@@ -13,6 +13,8 @@ Some of the sample apps will require extra components, such as Windows SDKs, .Ne
 
 MSAL is a multi-target library and at the time of writing, VS for Mac is not able to understand and layout this project correctly. You can still build from the command line. 
 
+
+
 ### Build 
 
 1. Load LibsAndSamples.sln for a bigger solution with lots of apps that exercise MSAL. Load LibsNoSamples.sln for a small solution that has the library and the tests. 
@@ -34,5 +36,11 @@ Run the unit tests from the assemblies:
 From VS or from the command line if you wish to control the versioning:
 
 `msbuild <msal>.csproj /t:pack /p:MsalClientSemVer=1.2.3-preview`
+
+#### Command Line
+
+MSAL is a multi-target library. To enable us to target Xamarin as well as .Net core, we took a dependency on the MsBuild SDK extras - https://github.com/onovotny/MSBuildSdkExtras 
+
+Unfortunately `dotnet` commands do not work with MSBuildExtras, except `dotnet test`. However, `dotnet restore` and `dotnet build` don't do much except shelling out msbuild, so please use `msbuild /t:restore` and `msbuild` if you wish to build from the command line.
 
 
