@@ -39,8 +39,9 @@ From VS or from the command line if you wish to control the versioning:
 
 #### Command Line
 
-MSAL is a multi-target library. To enable us to target Xamarin as well as .Net core, we took a dependency on the MsBuild SDK extras - https://github.com/onovotny/MSBuildSdkExtras 
+Use `msbuild` commands - `msbuild /t:restore` and `msbuild`. Do not rely on `dotnet` command line because it is only for .Net Core, but this library has many other targets.
 
-Unfortunately `dotnet` commands do not work with MSBuildExtras, except `dotnet test`. However, `dotnet restore` and `dotnet build` don't do much except shelling out msbuild, so please use `msbuild /t:restore` and `msbuild` if you wish to build from the command line.
+Note: To enable us to target Xamarin as well as .Net core, we took a dependency on the MsBuild SDK extras - https://github.com/onovotny/MSBuildSdkExtras See this issue about using `dotnet` https://github.com/onovotny/MSBuildSdkExtras/issues/102
+
 
 
