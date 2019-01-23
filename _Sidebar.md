@@ -45,6 +45,7 @@
 ### FAQ
 - [Usage of Web browsers](MSAL.NET-uses-web-browser)
 - Troubleshooting [Xamarin.Android issues with MSAL](./Troubleshooting-Xamarin.Android-issues-with-MSAL)
+- [Install NuGet package from other sources] (./Installing-a-nuget-package-from-a-source-other-than-NuGet.org)
 - [Getting scopes / consent for several Web APIs](Acquiring-tokens-interactively#how-to-get-consent-for-several-resources)
 - [TLS issues](tls-issues)
 
