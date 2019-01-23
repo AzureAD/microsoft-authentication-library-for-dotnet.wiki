@@ -41,7 +41,7 @@ From VS or from the command line if you wish to control the versioning:
 
 Use `msbuild` commands - `msbuild /t:restore` and `msbuild`. Do not rely on `dotnet` command line because it is only for .Net Core, but this library has many other targets.
 
-Note: To enable us to target Xamarin as well as .Net core, we took a dependency on the MsBuild SDK extras - https://github.com/onovotny/MSBuildSdkExtras See this issue about using `dotnet` https://github.com/onovotny/MSBuildSdkExtras/issues/102
+Note: To enable us to target Xamarin as well as .Net core, we took a dependency on the MsBuild SDK extras - https://github.com/onovotny/MSBuildSdkExtras See this [https://github.com/onovotny/MSBuildSdkExtras/issues/102](issue)about using `dotnet` 
 
 
 
