@@ -33,6 +33,6 @@ Run the unit tests from the assemblies:
 
 From VS or from the command line if you wish to control the versioning:
 
-`msbuild <msal>.csproj /t:pack /p:MsalClientSemVer=1.2.3-preview
+`msbuild <msal>.csproj /t:pack /p:MsalClientSemVer=1.2.3-preview`
 
 
