@@ -7,7 +7,7 @@ Make sure you install VS with the following workloads:
 - Mobile Development with .Net
 - .Net Core cross-platform development
 
-Some of the sample apps will require extra components, such as Windows SDKs, .Net Framework SDKs etc. You can either ignore those projects (unload them) or install the extra components. 
+Some of the sample apps will require extra components, such as Windows SDKs, .Net Framework SDKs etc. You can either ignore those projects (unload them) or follow the instructions / error messages to install the extra components.
 
 ### Visual Studio for Mac
 
