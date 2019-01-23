@@ -12,7 +12,7 @@ You can also [configure the package manager](https://docs.microsoft.com/en-gb/nu
 
 ## What not to do 
 
-- do not unzip the nupkg file (yes, it's just a zip) and take a reference to the MSAL.dll; chances are that you do not know which package you need 
+- do not unzip the nupkg file (yes, it's just a zip) and take a reference to the MSAL.dll; you might reference the wrong one as there lots of frameworks and the framework matching algorithms are complicated.
 - do not try to copy-paste and rename the new package over an existing package in the NuGet cache - you'll have problems moving away from the non-official version back to an official version
 
 ## Check the signatures
