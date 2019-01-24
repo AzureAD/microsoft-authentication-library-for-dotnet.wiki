@@ -6,7 +6,8 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
 
 - MSAL 2.1.0 and above
 - **Federated** users only, i.e. those created in an Active Directory and backed by Azure Active Directory. Users created directly in AAD, without AD backing - **managed** users - cannot use this auth flow. This limitation does not affect the Username/Password flow.
-- IWA is only available on public client applications, for the .NET Framework, .NET Core and UWP platforms
+- IWA is for apps written for .NET Framework, .NET Core and UWP platforms
+- IWA does NOT bypass MFA (multi factor authentication). If MFA is configured, IWA might fail if an MFA challenge is required, because MFA requires user interaction. 
 - The authority passed to the constructor of `PublicClientApplication` needs to be:
   - tenanted (of the form `https://login.microsoftonline.com/{tenant}/` where `tenant` is either the guid representing the tenant ID or a domain associated with the tenant.
   - for any work and school accounts (`https://login.microsoftonline.com/organizations/`)
@@ -65,6 +66,10 @@ static async Task GetATokenForGraph()
 
    // If you are using .NET core or don't want to do an AcquireTokenInteractive, you might want to suggest the user to navigate
    // to a URL to consent: https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=user.read
+
+   // AADSTS50079: The user is required to use multi-factor authentication.
+   // There is no mitigation - if MFA is configured for your tenant and AAD decides to enforce it, 
+   // you need to fallback to an interactive flows such as AcquireTokenAsync or AcquireTokenByDeviceCode
    }
    catch (MsalServiceException ex)
    {
@@ -97,6 +102,7 @@ static async Task GetATokenForGraph()
       // Mitigation: Use interactive authentication
    }
  }
+
 
  Console.WriteLine(result.Account.Username);
 }
