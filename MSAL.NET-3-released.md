@@ -88,7 +88,7 @@ var app = PublicClientApplicationBuilder.CreateWithApplicationOptions(options)
 .Build();
 ```
 
-##### Case of a public client application
+##### Example for a .NET or .NET core desktop app (public client application)
 
 Imagine a .NET Core console application which has the following appsettings.json configuration file:
 
@@ -156,13 +156,26 @@ var app = PublicClientApplicationBuilder.CreateWithApplicationOptions(config.Pub
            .Build();
 ```
 
+and of course, you understand that before the .Build(), you can override your configuration with calls to .WithXXX as seen previously.
+
 ##### Case of ASP.NET Core applications
 
-> TODO
+The case of an ASP.NET Core application is similar, except that this time you will use `ConfidentialClientApplicationOptions` (which holds client secrets in addition to the options you've seen so far.
+
+We made sure that the name of the properties of the Options in MSAL match the name of the properties of the AzureADOptions in ASP.NET Core so that you don't need to write any glue code.
 
 ### Calling an AcquireToken method got simpler as well
 
-> TODO
+Once you have your application, you want to acquire tokens. The same kind of pattern was used where you call 
+```CSharp
+app.AcquireTokenXXX()
+   .WithProperty(property).
+   .ExecuteAsync();
+```
+
+This means you no longer have plenty of overrides, can choose the parameters you want to set. Finally all the ExecuteAsync methods can have a CancellationToken argument, making them cancellation.
+
+> TODO: elaborate
 
 ### Breaking changes in MSAL.NET 3.x
 
