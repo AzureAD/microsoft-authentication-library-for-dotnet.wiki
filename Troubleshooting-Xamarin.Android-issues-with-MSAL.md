@@ -7,4 +7,8 @@ To troubleshoot these issues you should:
 - Check that Xamarin.Android.Support.v4 automatically updated to version 25.4.0.2 (if not, update to this version)
 - All the Xamarin.Android.Support packages should be targetting version 25.4.0.2
 - Clean/Rebuild
+- Try setting the max parallel builds to 1 in Visual Studio (Options->Projects and Solutions->Build and Run-> Maximum number of parallel projects builds)
+- If you are building from the command line, try removing /m from you command if you are using it.
+
+
 
