@@ -81,11 +81,90 @@ Parameter | Description
 
 #### You can now configure your application more easily through config files
 
-> TODO
+Now, chances are that you probably have the application configuration in a file, rather than in the code. This is also possible as the application builder can create an application from Options. Here is how:
+
+```CSharp
+var app = PublicClientApplicationBuilder.CreateWithApplicationOptions(options)
+.Build();
+```
 
 ##### Case of a public client application
 
-> TODO
+Imagine a .NET Core console application which has the following appsettings.json configuration file:
+
+```JSon
+{
+  "Authentication": {
+    // Azure Cloud instance among: AzurePublic, AzureChina, AzureGermany, AzureUsGovernment
+    "AzureCloudInstance": "AzurePublic",
+
+    // Azure AD Audience among:
+    // - AzureAdMyOrg (single tenant: you need to also provide the TenantId
+    // - AzureAdMultipleOrgs (multi-tenant): Any work and school accounts
+    // - AzureAdAndPersonalMicrosoftAccount (any work and school account or Microsoft personal account)
+    // - PersonalMicrosoftAccount (Microsoft personal account only)
+    "AadAuthorityAudience": "AzureAdMultipleOrgs",
+
+    // ClientId (ApplicationId) as copied from the application registration
+    // portal: https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredAppsPreview
+    "ClientId": "ebe2ab4d-12b3-4446-8480-5c3828d04c50"
+  },
+
+  "WebAPI": {
+    "MicrosoftGraphBaseEndpoint": "https://graph.microsoft.com"
+  }
+}
+```
+
+You have very little code to read this file using the .NET provided configuration framework;
+
+```CSharp
+    public class SampleConfiguration
+    {
+        /// <summary>
+        /// Authentication options
+        /// </summary>
+        public PublicClientApplicationOptions PublicClientApplicationOptions { get; set; }
+
+        /// <summary>
+        /// Base URL for Microsoft Graph (it varies depending on whether the application is ran
+        /// in Microsoft Azure public clouds or national / sovereign clouds
+        /// </summary>
+        public string MicrosoftGraphBaseEndpoint { get; set; }
+
+        /// <summary>
+        /// Reads the configuration from a json file
+        /// </summary>
+        /// <param name="path">Path to the configuration json file</param>
+        /// <returns>SampleConfiguration as read from the json file</returns>
+        public static SampleConfiguration ReadFromJsonFile(string path)
+        {
+            // .NET configuration
+            IConfigurationRoot Configuration;
+            var builder = new ConfigurationBuilder()
+             .SetBasePath(Directory.GetCurrentDirectory())
+            .AddJsonFile(path);
+            Configuration = builder.Build();
+
+            // Read the auth and graph endpoint config
+            SampleConfiguration config = new SampleConfiguration()
+            {
+                PublicClientApplicationOptions = new PublicClientApplicationOptions()
+            };
+            Configuration.Bind("Authentication", config.PublicClientApplicationOptions);
+            config.MicrosoftGraphBaseEndpoint = Configuration.GetValue<string>("WebAPI:MicrosoftGraphBaseEndpoint");
+            return config;
+        }
+    }
+```
+
+Now to create your application, you will just need to write the following code:
+
+```CSharp
+SampleConfiguration config = SampleConfiguration.ReadFromJsonFile("appsettings.json");
+var app = PublicClientApplicationBuilder.CreateWithApplicationOptions(config.PublicClientApplicationOptions)
+           .Build();
+```
 
 ##### Case of ASP.NET Core applications
 
