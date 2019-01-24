@@ -4,7 +4,90 @@
 
 ## Changes in MSAL.NET 3.x
 
+### What could be improved in the MSAL.NET 2.x API
+
+> TODO: discussion about the many overloads, the needs for more, the difficulty to, for instance handle claims 
+challenge (through extraQueryParameter, present in one overload, and last parameter, whereas you have no idea
+what to set for the previous ones.
+> TODO: discussion about the naming
+> TODO: discussion about how to configure the app, the confustion authority/endpoint, the need for a doc
+ to target sovereign clouds or change the audience
+
+
 ### Application configuration got simpler
+
+With MSAL.NET 3.x, we made it much simpler to configure your application. You don't need to choose an override. There is one constructor for PublicClientApplication, and one for ConfidentialClientApplication. They both return a builder, to which you can chain properties. When you have all your properties, you call Build() and that's it.
+
+#### Simple scenarios are simple. Complex scenarios remain simple.
+
+If you want to create a desktop application you can do it with the minimum information.
+
+```CSharp
+IPublicClientApplication app;
+app = PublicClientApplicationBuilder.Create(clientId)
+        .Build();
+```
+
+By default this application will target Work and School Accounts and Microsoft personal accounts from the Microsoft Azure public cloud
+
+Now let's assume that your application is a line of business application which is only for your organization, then you can write:
+```CSharp
+IPublicClientApplication app;
+app = PublicClientApplicationBuilder.Create(clientId)
+        .WithAadAuthority(AzureCloudInstance.AzurePublic, tenantId)
+        .Build();
+```
+
+Where it becomes interesting is that programming for national clouds has now become simple: if you want you application to be a multi-tenant application in a national or sovereign cloud, you could write for instance:
+write:
+
+```CSharp
+IPublicClientApplication app;
+app = PublicClientApplicationBuilder.Create(clientId)
+        .WithB2CAuthority("")
+        .Build();
+```
+
+Finally, if you are an Azure AD B2C developer, you can specify your tenant like this:
+
+```CSharp
+IPublicClientApplication app;
+app = PublicClientApplicationBuilder.Create(clientId)
+        .WithB2CAuthority("https://fabrikamb2c.b2clogin.com/tfp/{tenant}/{PolicySignInSignUp}")
+        .Build();
+```
+
+Of course there are several overloads of .WithAadAuthority with many different cases. For more information see https://aka.ms/msal-net-application-configuration
+
+The parameters you can set on a public client application builder are:
+
+Parameter | Description
+--------- | --------- 
+.WithAadAuthority() 7 overrides | Sets the application default authority to an Azure AD authority, with the possibility of choosing the Azure Cloud, the audience, the tenant (tenant ID or domain name), or providing directly the authority URI.
+.WithAdfsAuthority(string) | Sets the application default authority to be an ADFS authority
+.WithB2CAuthority() | Sets the application default authority to be an Azure AD B2C authority.
+.WithClientId(string) | overrides the clientID
+.WithComponent(string) | Sets the name of the library using MSAL.NET (for telemetry reasons)
+.WithDebugLoggingCallback() | If called, the application will call Debug.Write simply enabling debugging traces 
+.WithDefaultPlatformLoggingEnabled(bool enabled) | Enables the logging using the default platform mechanism (different on .NET Framework, Android, iOS, …)
+.WithEnablePiiLogging(bool enablePiiLogging) | lets you decide if you want to log Personally Identifiable Information.
+.WithHttpClientFactory(IMsalHttpClientFactory httpClientFactory) | Enables advanced scenarios such as configuring for an HTTP proxy
+.WithLoggingCallback(LogCallback loggingCallback) | Sets the delegate that will be called for logging for this application
+.WithLoggingLevel(LogLevel logLevel) | Sets the log level for this application.
+.WithRedirectUri(string redirectUri) | Overrides the default redirect Uri. In the case of public client applications, this will be useful for scenarios involving the broker
+.WithTelemetryCallback(TelemetryCallback telemetryCallback) | Sets the delegate used to send telemetry.
+.WithTenantId(string tenantId) | Overrides the tenant ID.
+
+
+#### You can now configure your application more easily through config files
+
+> TODO
+
+##### Case of a public client application
+
+> TODO
+
+##### Case of ASP.NET Core applications
 
 > TODO
 
@@ -63,3 +146,7 @@ AcquireTokenByUsernamePasswordAsync(IEnumerable<string> scopes,
 The UIBehavior was used until MSAL.NET 3.x to specify, in AcquireTokenAsync (interactive) which prompt the application developer wanted to expose to the user. The class was renamed to `Prompt`.
 
 `UIBehavior.Never` was also removed as the recommended pattern is to use AcquireTokenSilent and then, if you get an MsalUiRequiredException, call AcquireTokenAsync (MSAL 2.x API) or AcquireTokenInteractive() from MSAL 3.x
+
+#### Logger and Telemetry are now set per application, and during its construction
+
+Until MSAL.NET 3.0, you used to set the logger 
