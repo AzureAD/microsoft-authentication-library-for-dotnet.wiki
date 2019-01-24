@@ -22,7 +22,13 @@ In order to leave you time to migrate to the new API, here is the plan that we p
 - then in the next major version of MSAL.NET, the old V2.0 style APIs would disappear leaving a very simple shape for the
 API: in the class diagram below, we've hidden the V2.0 style APIs, and therefore that give you an idea of what the public API could be in the next major release.
 
-However, as we were cleaning-up the public API, and simplifying it, some properties did not make sense, and we renamed a type (UIBehavior), and removed one of its constant (which usage was ambigious). We introduced a small number of breaking changes which, we'd expect, should not affect you too much for most of the scenarios. 
+![image](https://user-images.githubusercontent.com/13203188/51684356-28471200-1fec-11e9-937a-009f02268aae.png)
+
+However, as we were cleaning-up the public API, and simplifying it:
+- Some properties of **IClientApplicationBase** and **ClientApplicationBase** did not make sense any longer
+- we renamed a type (UIBehavior), and removed one of its constant (which usage was ambigious)
+
+We introduced a small number of breaking changes which, we'd expect, should not affect you too much for most of the scenarios. 
 
 #### Some properties on Applications now need to be set by builders, and read through the configuration
 
@@ -30,7 +36,7 @@ Some properties in the V2.0 API style were settable after the application constr
 - set them when you are building the application (that is with .With clauses on the application builder)
 - read them from the application's configuration
 
-Here is the detail. They all are held by **IClientApplicationBase** and **ClientApplicationBase**
+Here is the detail. They all are held by 
 
 | Property | Description | Which method of the application builder to user | How to read it?
  --------- | ---------   | ---------   | ---------  
