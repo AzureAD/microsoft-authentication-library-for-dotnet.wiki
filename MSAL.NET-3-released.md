@@ -16,7 +16,7 @@ what to set for the previous ones.
 
 ### Application configuration got simpler
 
-With MSAL.NET 3.x, we made it much simpler to configure your application. You don't need to choose an override. There is one constructor for PublicClientApplication, and one for ConfidentialClientApplication. They both return a builder, to which you can chain properties. When you have all your properties, you call Build() and that's it.
+With MSAL.NET 3.x, we made it much simpler to configure your application. You don't need to choose an override. There is one constructor for PublicClientApplication, and one for ConfidentialClientApplication. They both return a builder, to which you chain properties. When you have all your properties, you call Build() and that's it.
 
 #### Simple scenarios are simple. Complex scenarios remain simple.
 
@@ -28,7 +28,7 @@ app = PublicClientApplicationBuilder.Create(clientId)
         .Build();
 ```
 
-By default this application will target Work and School Accounts and Microsoft personal accounts from the Microsoft Azure public cloud
+By default this application will target Work and School Accounts and Microsoft personal accounts from the Microsoft Azure public cloud.
 
 Now let's assume that your application is a line of business application which is only for your organization, then you can write:
 ```CSharp
@@ -38,8 +38,7 @@ app = PublicClientApplicationBuilder.Create(clientId)
         .Build();
 ```
 
-Where it becomes interesting is that programming for national clouds has now become simple: if you want you application to be a multi-tenant application in a national or sovereign cloud, you could write for instance:
-write:
+Where it becomes interesting is that programming for national clouds has now become simple: if you want you application to be a multi-tenant application in a national or sovereign cloud, you could write for instance, write:
 
 ```CSharp
 IPublicClientApplication app;
@@ -65,7 +64,7 @@ Parameter | Description
 --------- | --------- 
 .WithAadAuthority() 7 overrides | Sets the application default authority to an Azure AD authority, with the possibility of choosing the Azure Cloud, the audience, the tenant (tenant ID or domain name), or providing directly the authority URI.
 .WithAdfsAuthority(string) | Sets the application default authority to be an ADFS authority
-.WithB2CAuthority() | Sets the application default authority to be an Azure AD B2C authority.
+.WithB2CAuthority(string) | Sets the application default authority to be an Azure AD B2C authority.
 .WithClientId(string) | overrides the clientID
 .WithComponent(string) | Sets the name of the library using MSAL.NET (for telemetry reasons)
 .WithDebugLoggingCallback() | If called, the application will call Debug.Write simply enabling debugging traces 
@@ -160,20 +159,20 @@ and of course, you understand that before the .Build(), you can override your co
 
 ##### Case of ASP.NET Core applications
 
-The case of an ASP.NET Core application is similar, except that this time you will use `ConfidentialClientApplicationOptions` (which holds client secrets in addition to the options you've seen so far.
+The case of an ASP.NET Core application is similar, except that this time you will use `ConfidentialClientApplicationOptions`, which holds client secrets, in addition to the options you've seen so far.
 
 We made sure that the name of the properties of the Options in MSAL match the name of the properties of the AzureADOptions in ASP.NET Core so that you don't need to write any glue code.
 
 ### Calling an AcquireToken method got simpler as well
 
-Once you have your application, you want to acquire tokens. The same kind of pattern was used where you call 
+Once you have your application, you want to acquire tokens. The same kind of pattern was used where you call: 
 ```CSharp
 app.AcquireTokenXXX()
    .WithProperty(property).
    .ExecuteAsync();
 ```
 
-This means you no longer have plenty of overrides, can choose the parameters you want to set. Finally all the ExecuteAsync methods can have a CancellationToken argument, making them cancellation.
+This means you no longer have plenty of overrides, you can choose the parameters you want to set. Finally all the ExecuteAsync methods can have a CancellationToken argument, making them cancellation.
 
 > TODO: elaborate
 
@@ -182,26 +181,25 @@ This means you no longer have plenty of overrides, can choose the parameters you
 As seen above, we are proposing the new V3.0 API based on builders side by side with the previous V2.0 APIs (having AcquireTokenXXXAsync, and many overrides of these)
 
 In order to leave you time to migrate to the new API, here is the plan that we propose:
-- for the moment they are still both exposed, and we'd like to get your feedback on these.
-- in 3 months, supposing that, like us, you love the new APIs, we'd want to deprecate the old V2.0 API. At that point if you still use them you'll see warnings encouraging you to move to the new API
-- then in the next major version of MSAL.NET, the old V2.0 style APIs would disappear leaving a very simple shape for the
-API: in the class diagram below, we've hidden the V2.0 style APIs, and therefore that give you an idea of what the public API could be in the next major release.
+- For the moment both APIs are exposed, and we'd like to get your feedback on them.
+- In 3 months, supposing that, like us, you love the new APIs, we'd want to deprecate the old V2.0 API. At that point, if you still use them you'll see warnings encouraging you to move to the new API.
+- Then in the next major version of MSAL.NET, the old V2.0 style APIs would disappear, leaving a very simple shape for the API. In the class diagram below, we've hidden the V2.0 style APIs, and that gives you an idea of what the public API could be in the next major release.
 
 ![image](https://user-images.githubusercontent.com/13203188/51684356-28471200-1fec-11e9-937a-009f02268aae.png)
 
 However, as we were cleaning-up the public API, and simplifying it:
 - Some properties of **IClientApplicationBase** and **ClientApplicationBase** did not make sense any longer
-- we renamed a type (UIBehavior), and removed one of its constant (which usage was ambigious)
+- We renamed a type (UIBehavior)
 
 We introduced a small number of breaking changes which, we'd expect, should not affect you too much for most of the scenarios. 
 
 #### Some properties on Applications now need to be set by builders, and read through the configuration
 
 Some properties in the V2.0 API style were settable after the application construction. The V3 builder style makes the application properties immutable. From MSAL.NET 3.x, if you need to use these properties, you now need to:
-- set them when you are building the application (that is with .With clauses on the application builder)
-- read them from the application's configuration
+- Set them when you are building the application (that is with .With clauses on the application builder)
+- Read them from the application's configuration
 
-Here is the detail. They all are held by 
+Here is the detail. They all are held by: 
 
 | Property | Description | Which method of the application builder to user | How to read it?
  --------- | ---------   | ---------   | ---------  
@@ -223,11 +221,9 @@ AcquireTokenByUsernamePasswordAsync(IEnumerable<string> scopes,
                                     string password)
 ```
 
-#### UIBehavior renamed to Prompt and UIBehavior.Never obsoleted
+#### UIBehavior renamed to Prompt
 
 The UIBehavior was used until MSAL.NET 3.x to specify, in AcquireTokenAsync (interactive) which prompt the application developer wanted to expose to the user. The class was renamed to `Prompt`.
-
-`UIBehavior.Never` was also removed as the recommended pattern is to use AcquireTokenSilent and then, if you get an MsalUiRequiredException, call AcquireTokenAsync (MSAL 2.x API) or AcquireTokenInteractive() from MSAL 3.x
 
 #### Logger and Telemetry are now set per application, and during its construction
 
