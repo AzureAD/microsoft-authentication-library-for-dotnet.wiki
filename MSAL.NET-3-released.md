@@ -30,6 +30,13 @@ DE0001: SecureString shouldn't be used](https://github.com/dotnet/platform-compa
 Therefore we are changing the signature of `AcquireTokenByUsernamePasswordAsync` so that the password is now a plain string.
 
 ```CSharp
-AcquireTokenByUsernamePasswordAsync(IEnumerable<string> scopes, string username, string password)
+AcquireTokenByUsernamePasswordAsync(IEnumerable<string> scopes,
+                                    string username,
+                                    string password)
 ```
 
+### UIBehavior renamed to Prompt and UIBehavior.Never obsoleted
+
+The UIBehavior was used until MSAL.NET 3.x to specify, in AcquireTokenAsync (interactive) which prompt the application developer wanted to expose to the user. The class was renamed to `Prompt`.
+
+`UIBehavior.Never` was also removed as the recommended pattern is to use AcquireTokenSilent and then, if you get an MsalUiRequiredException, call AcquireTokenAsync (MSAL 2.x API) or AcquireTokenInteractive() from MSAL 3.x
