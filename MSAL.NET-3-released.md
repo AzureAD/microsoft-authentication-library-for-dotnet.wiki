@@ -95,18 +95,8 @@ Imagine a .NET Core console application which has the following appsettings.json
 ```JSon
 {
   "Authentication": {
-    // Azure Cloud instance among: AzurePublic, AzureChina, AzureGermany, AzureUsGovernment
     "AzureCloudInstance": "AzurePublic",
-
-    // Azure AD Audience among:
-    // - AzureAdMyOrg (single tenant: you need to also provide the TenantId
-    // - AzureAdMultipleOrgs (multi-tenant): Any work and school accounts
-    // - AzureAdAndPersonalMicrosoftAccount (any work and school account or Microsoft personal account)
-    // - PersonalMicrosoftAccount (Microsoft personal account only)
     "AadAuthorityAudience": "AzureAdMultipleOrgs",
-
-    // ClientId (ApplicationId) as copied from the application registration
-    // portal: https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredAppsPreview
     "ClientId": "ebe2ab4d-12b3-4446-8480-5c3828d04c50"
   },
 
