@@ -7,6 +7,9 @@ Make sure you install VS with the following workloads:
 - Mobile Development with .Net
 - .Net Core cross-platform development
 
+Make sure you install VS with following individual component:
+- `Windows 10 SDK (10.0.17134.0)`
+
 Some of the sample apps will require extra components, such as Windows SDKs, .Net Framework SDKs etc. You can either ignore those projects (unload them) or follow the instructions / error messages to install the extra components.
 
 #### Visual Studio for Mac
