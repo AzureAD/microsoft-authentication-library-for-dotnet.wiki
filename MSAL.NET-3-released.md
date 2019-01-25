@@ -43,9 +43,20 @@ Where it becomes interesting is that programming for national clouds has now bec
 ```CSharp
 IPublicClientApplication app;
 app = PublicClientApplicationBuilder.Create(clientId)
-        .WithB2CAuthority("")
+        .WithAadAuthority(AzureCloudInstance.AzureUsGovernment, AadAuthorityAudience.AzureAdMultipleOrgs)
         .Build();
 ```
+
+<!--
+There is also an override for ADFS
+```CSharp
+IPublicClientApplication app;
+app = PublicClientApplicationBuilder.Create(clientId)
+        .WithAdfsAuthority("https://consoso.com/adfs")
+        .Build();
+```
+
+-->
 
 Finally, if you are an Azure AD B2C developer, you can specify your tenant like this:
 
@@ -76,7 +87,7 @@ Parameter | Description
 .WithRedirectUri(string redirectUri) | Overrides the default redirect Uri. In the case of public client applications, this will be useful for scenarios involving the broker
 .WithTelemetryCallback(TelemetryCallback telemetryCallback) | Sets the delegate used to send telemetry.
 .WithTenantId(string tenantId) | Overrides the tenant ID.
-
+.WithExtraQueryParameters(IDictionary<string,string> eqp) | Set the application level extra query parameters that will be sent in all authentication request. This is overridable at each token acquisition method level (with the same .WithExtraQueryParameters pattern).
 
 #### You can now configure your application more easily through config files
 
