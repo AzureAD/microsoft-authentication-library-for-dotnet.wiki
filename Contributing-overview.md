@@ -1,5 +1,3 @@
-# CONTRIBUTING
-
 Microsoft Authentication Library (MSAL) for .NET welcomes new contributors.  This document will guide you
 through the process.
 
