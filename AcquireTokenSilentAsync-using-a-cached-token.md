@@ -7,7 +7,7 @@ Once MSAL.NET has acquired a user token to call  a Web API, it caches it. Next t
 
 ### AcquireTokenAsync don't get token from the cache
 
-Contrary to what happens in ADAL.NET, the design of MSAL.NET is such that ``AcquireTokenAsync`` never looks at the cache. As an application developer, you need to call ``AcquireTokenSilentAsync`` first. ``AcquireTokenSilentAsync`` is capable, in many cases, of silently getting another token with more scopes, based on a token in tha cache. It's also capable or refreshing a token when it's getting close to expiration (as the token cache also contains a refresh token)
+Contrary to what happens in ADAL.NET, the design of MSAL.NET is such that ``AcquireTokenAsync`` never looks at the cache. As an application developer, you need to call ``AcquireTokenSilentAsync`` first. ``AcquireTokenSilentAsync`` is capable, in many cases, of silently getting another token with more scopes, based on a token in the cache. It's also capable of refreshing a token when it's getting close to expiration (as the token cache also contains a refresh token)
 
 ### Recommended call pattern in public client applications
 
