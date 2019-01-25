@@ -40,7 +40,8 @@
 - [iOS12 Security Advisory](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/iOS12)
 
 ### Contribute
-- [Build & test MSAL.NET](build-and-test)
+- [Overview](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/Contributing-overview)
+  - [Build & test MSAL.NET](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/build-and-test)
 
 ### FAQ
 - [Usage of Web browsers](MSAL.NET-uses-web-browser)
