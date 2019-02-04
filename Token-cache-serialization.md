@@ -64,36 +64,26 @@ static class TokenCacheHelper
     /// </summary>
     public static readonly string CacheFilePath = System.Reflection.Assembly.GetExecutingAssembly().Location + ".msalcache.bin";
 
-    private static readonly object FileLock = new object();
-
     public static void BeforeAccessNotification(TokenCacheNotificationArgs args)
     {
-        lock (FileLock)
-        {
-            args.TokenCache.Deserialize(File.Exists(CacheFilePath)
-                ? ProtectedData.Unprotect(File.ReadAllBytes(CacheFilePath),
-                                          null,
-                                          DataProtectionScope.CurrentUser)
-                : null);
-        }
+     args.TokenCache.Deserialize(File.Exists(CacheFilePath)
+        ? ProtectedData.Unprotect(File.ReadAllBytes(CacheFilePath),
+                                  null,
+                                  DataProtectionScope.CurrentUser)
+        : null);
     }
 
     public static void AfterAccessNotification(TokenCacheNotificationArgs args)
     {
         // if the access operation resulted in a cache update
-        if (args.TokenCache.HasStateChanged)
+        if (args.HasStateChanged)
         {
-            lock (FileLock)
-            {
-                // reflect changesgs in the persistent store
-                File.WriteAllBytes(CacheFilePath,
-                                   ProtectedData.Protect(args.TokenCache.Serialize(),
-                                                         null,
-                                                         DataProtectionScope.CurrentUser)
-                                  );
-                // once the write operationtakes place restore the HasStateChanged bit to filse
-                args.TokenCache.HasStateChanged = false;
-            }
+         // reflect changesgs in the persistent store
+         File.WriteAllBytes(CacheFilePath,
+                            ProtectedData.Protect(args.TokenCache.Serialize(),
+                                                  null,
+                                                  DataProtectionScope.CurrentUser)
+                           );
         }
     }
 }
@@ -162,8 +152,6 @@ namespace CommonCacheMsal2
         /// </summary>
         public static string AdalV3CacheFileName { get; private set; }
 
-        private static readonly object FileLock = new object();
-
         public static void BeforeAccessNotification(TokenCacheNotificationArgs args)
         {
             lock (FileLock)
@@ -180,10 +168,8 @@ namespace CommonCacheMsal2
         public static void AfterAccessNotification(TokenCacheNotificationArgs args)
         {
             // if the access operation resulted in a cache update
-            if (args.TokenCache.HasStateChanged)
+            if (args.HasStateChanged)
             {
-                lock (FileLock)
-                {
                     CacheData cacheData = args.TokenCache.SerializeUnifiedAndAdalCache();
 
                     // reflect changesgs in the persistent store
@@ -192,10 +178,6 @@ namespace CommonCacheMsal2
                     {
                         WriteToFileIfNotNull(AdalV3CacheFileName, cacheData.AdalV3State);
                     }
-
-                    // once the write operationtakes place restore the HasStateChanged bit to false
-                    args.TokenCache.HasStateChanged = false;
-                }
             }
         }
 
@@ -311,8 +293,6 @@ namespace WebApp_OpenIDConnect_DotNet.Models
             SessionLock.EnterWriteLock();
 
             // Optimistically set HasStateChanged to false. We need to do it early to avoid losing changes made by a concurrent thread.
-            cache.HasStateChanged = false;
-
             // Reflect changes in the persistent store
             httpContext.Session[CacheId] = cache.Serialize();
             SessionLock.ExitWriteLock();
@@ -329,7 +309,7 @@ namespace WebApp_OpenIDConnect_DotNet.Models
         void AfterAccessNotification(TokenCacheNotificationArgs args)
         {
             // if the access operation resulted in a cache update
-            if (cache.HasStateChanged)
+            if (args.HasStateChanged)
             {
                 Persist();
             }
