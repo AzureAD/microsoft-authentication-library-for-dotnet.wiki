@@ -154,15 +154,12 @@ namespace CommonCacheMsal2
 
         public static void BeforeAccessNotification(TokenCacheNotificationArgs args)
         {
-            lock (FileLock)
-            {
                 CacheData cacheData = new CacheData
                 {
                     UnifiedState = ReadFromFileIfExists(UnifiedCacheFileName),
                     AdalV3State = ReadFromFileIfExists(AdalV3CacheFileName)
                 };
                 args.TokenCache.DeserializeUnifiedAndAdalCache(cacheData);
-            }
         }
 
         public static void AfterAccessNotification(TokenCacheNotificationArgs args)
