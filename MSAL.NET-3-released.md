@@ -187,7 +187,7 @@ This means you no longer have plenty of overrides, you can choose the parameters
 
 > TODO: elaborate
 
-### Breaking changes in MSAL.NET 3.x
+### Changes in MSAL.NET 3.x
 
 As seen above, we are proposing the new V3.0 API based on builders side by side with the previous V2.0 APIs (having AcquireTokenXXXAsync, and many overrides of these)
 
@@ -198,11 +198,13 @@ In order to leave you time to migrate to the new API, here is the plan that we p
 
 ![image](https://user-images.githubusercontent.com/13203188/51684356-28471200-1fec-11e9-937a-009f02268aae.png)
 
+### Breaking changes in MSAL.NET 3.x
+
 However, as we were cleaning-up the public API, and simplifying it:
 - Some properties of **IClientApplicationBase** and **ClientApplicationBase** did not make sense any longer
 - We renamed a type (UIBehavior)
 
-We introduced a small number of breaking changes which, we'd expect, should not affect you too much for most of the scenarios. 
+We introduced a small number of breaking changes which, we'd expect, should not affect you too much for most of the scenarios if you use the MSAL 2.x type API.
 
 #### Some properties on Applications now need to be set by builders, and read through the configuration
 
