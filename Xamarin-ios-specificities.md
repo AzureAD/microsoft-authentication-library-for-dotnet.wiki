@@ -4,15 +4,11 @@ On iOS, you need to override the OpenUrl method of the FormsApplicationDelegate 
 ```CSharp
 public override bool OpenUrl(UIApplication app, NSUrl url, NSDictionary options)
 {
-    if (!AuthenticationContinuationHelper.SetAuthenticationContinuationEventArgs(url))
-    {
-         return false;
-    }
-
+    AuthenticationContinuationHelper.SetAuthenticationContinuationEventArgs(url);
     return true;
 }
 ```
-you will also need to defined a URL scheme, require permissions for your app to call another app, have a specific form for the redirect URL, and register this redirect URL in the [Azure portal](https://portal.azure.com)
+You will also need to define a URL scheme, require permissions for your app to call another app, have a specific form for the redirect URL, and register this redirect URL in the [Azure portal](https://portal.azure.com)
 
 ### Enable KeyChain Groups
 On iOS, in order to make the token cache work and have the `AcquireTokenSilentAsync` work, multiple steps must be followed :
