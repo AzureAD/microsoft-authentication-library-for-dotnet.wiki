@@ -24,7 +24,20 @@ protected override void OnActivityResult(int requestCode,
 ```
 That line ensures that the control goes back to MSAL once the interactive portion of the authentication flow ended.
 
+### Update the Android Manifest
+The `AndroidManifest.xml` should contain the below values:
+```CSharp
+<activity android:name="microsoft.identity.client.BrowserTabActivity">
+	<intent-filter>
+		<action android:name="android.intent.action.VIEW" />
+		<category android:name="android.intent.category.DEFAULT" />
+		<category android:name="android.intent.category.BROWSABLE" />
+		<data android:scheme="msal{client_id}" android:host="auth" />
+         </intent-filter>
+</activity>
+```
 
+For more information on [`android:scheme`](https://developer.android.com/guide/topics/manifest/data-element) and the [intent category](https://developer.android.com/reference/android/content/Intent)
 
 ## Sample illustrating Android specific properties
 More details are provided in the [Android Specific Considerations](https://github.com/azure-samples/active-directory-xamarin-native-v2#android-specific-considerations) paragraph of the following sample's readme.md file:
