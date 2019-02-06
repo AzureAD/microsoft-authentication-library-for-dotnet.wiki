@@ -11,11 +11,11 @@
 
 #### Desktop/Mobile apps
 - [Acquiring a token interactively](Acquiring-tokens-interactively)
-    - [Xamarin Android specifics](Xamarin-android-specifics)
+    - [Xamarin Android specificities](Xamarin-android-specificities)
       - [System Browser on Android](Android-system-browser)
-    - [Xamarin iOS specifics](Xamarin-ios-specifics) 
-    - [UWP specifics](uwp-specifics)
-    - Applying an [AAD B2C policy](AAD-B2C-specifics)
+    - [Xamarin iOS specificities](Xamarin-ios-specificities) 
+    - [UWP specificities](uwp-specificities)
+    - Applying an [AAD B2C policy](AAD-B2C-specificities)
 - [Integrated Windows Authentication](Integrated-Windows-Authentication) for domain or AAD joined machines
 - [Username / Password](Username-Password-Authentication)
 - [Device Code Flow](Device-Code-Flow) for devices without a Web browser
