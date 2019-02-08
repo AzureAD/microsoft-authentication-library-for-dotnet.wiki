@@ -15,7 +15,7 @@
   * Android SDK setup (API level 27)
   * Windows 10 SDK (10.0.17134.0)
 
-* Android SDK level 24 and 26 are also required. These are not installed through the VS Installer, so instead use the Android SDK Manager (Visual Studio > Tools > Android > Android SDK Manager…)
+* Android SDK level 27 (oreo) and 28 (pie), and Android SDK build tools 27.0.3 are also required. These are not installed through the VS Installer, so instead use the Android SDK Manager (Visual Studio > Tools > Android > Android SDK Manager…)
 
 ### Visual Studio for Mac
 
