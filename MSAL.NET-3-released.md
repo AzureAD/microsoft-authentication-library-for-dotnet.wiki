@@ -2,7 +2,62 @@
 
 > This page is not complete yet. This is Work in Progress
 
-## Changes in MSAL.NET 3.x
+We are excited to announce the release of MSAL.NET 3.0, which has a number of changes, which, we hope, you'll love.
+
+### Overview
+- Why did MSAL moved to MSAL 3.x?
+- changes in MSAL 3.x
+- Introduction of fluent APIs to build the applications and acquire tokens
+- detailed list of changes
+  - `UIBehavior` was renamed to `Prompt` (breaking change)
+  - `ClientApplicationBase` now implements `IClientApplicationBase` and has new members:
+    - `AppConfig` of new type `IAppConfig` contains the configuration of the application
+    - `UserTokenCache` of new type `ITokenCache` contains the user token cache (for both public and confidential client applications for all flows, but `AcquireTokenForClient`)
+    - New fluent API `AcquireTokenSilent` 
+  - `ConfidentialClientApplication` has new members:
+    - `AppTokenCache` used by `AcquireTokenForClient`
+    - five new fluent APIs: `AcquireTokenByAuthorizationCode`, `AcquireTokenForClient`, `AcquireTokenOnBehalfOf`, `GetAuthorizationRequestUrl`, `IByRefreshToken.AcquireTokenByRefreshToken`
+  - `PublicClientApplication` and `IPublicClientApplication` have four new fluent APIs: `AcquireTokenByIntegratedWindowsAuth`, `AcquireTokenByUsernamePassword`, `AcquireTokenInteractive`, `AcquireTokenWithDeviceCode`, 
+  - New interface `ITokenCache` contains primitives to serialize and deserialize the token cache and set the delegates to react to cache changes:
+    ```CSharp
+      public interface ITokenCache {
+          void Deserialize(byte[] unifiedState);                      // MSAL V2.0 format
+          void DeserializeUnifiedAndAdalCache(CacheData cacheData);   // ADAL V3.0 and MSAL V3.0 format
+          void DeserializeV3(byte[] bytes);                           // MSAL V3.0 unified cache format
+          byte[] Serialize();                                         // MSAL V2.0 format
+          CacheData SerializeUnifiedAndAdalCache();                   // ADAL V3.0 and MSAL V3.0 format
+          byte[] SerializeV3();                                       // MSAL V3.0 unified cache format
+          void SetAfterAccess(TokenCacheCallback afterAccess);
+          void SetBeforeAccess(TokenCacheCallback beforeAccess);
+          void SetBeforeWrite(TokenCacheCallback beforeWrite);
+      }
+    ```
+  - `MsalServiceException` now surfaces two new properties:
+    - `CorrelationId` which can be useful when you interact with Microsoft support.
+    - `SubError` which indicates more details about why the error happened, including hints on how to communicate with the end user.
+  - `TokenCacheExtensions` was removed (should not be code breaking)
+  - New delegates `TelemetryCallback` and `TokenCacheCallback`
+  - `TokenCacheNotificationArgs` now surfaces an `ITokenCache` instead of a `TokenCache`. This will allow us to provide various token cache implementations in the future
+  - New enumerations `AadAuthorityAudience` and `AzureCloudInstance`
+  - New class `ApplicationOptions` to build an application, for instance from a configuration file
+    ```CSharp
+     public abstract class ApplicationOptions {
+          protected ApplicationOptions();
+          public AadAuthorityAudience AadAuthorityAudience { get; set; }
+          public AzureCloudInstance AzureCloudInstance { get; set; }
+          public string ClientId { get; set; }
+          public string Component { get; set; }
+          public bool EnablePiiLogging { get; set; }
+          public string Instance { get; set; }
+          public bool IsDefaultPlatformLoggingEnabled { get; set; }
+          public LogLevel LogLevel { get; set; }
+          public string RedirectUri { get; set; }
+          public string TenantId { get; set; }
+      }
+    ```
+  - New classes `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder` propose a fluent API to instanciate respectively `PublicClientApplication` and `ConfidentialClientApplication` including from configuration files.
+  - New interface `IMsalHttpClientFactory` to pass-in the HttpClient to use by MSAL.NET to communicate with Azure AD.
+  - New extensibility mechanism to enable public client applications to provide, in a secure way, their own browsing experience to let the user interact with the Azure AD authorize endpoint (advanced). Applications need to implement the `ICustomWebUi` interface and throw `MsalCustomWebUiFailedException` exceptions in case of failure. This can be useful in the case of platforms which don't have yet a Web browser. For instance the Visual Studio Feedback tool is an Electron application which uses this mechanism.
 
 ### What could be improved in the MSAL.NET 2.x API
 
@@ -189,57 +244,6 @@ This means you no longer have plenty of overrides, you can choose the parameters
 
 ### Changes in MSAL.NET 3.x
 
-#### Summary of the changes
-
-- `UIBehavior` was renamed to `Prompt` (breaking change)
-- `ClientApplicationBase` now implements `IClientApplicationBase` and has new members:
-  - `AppConfig` of new type `IAppConfig` contains the configuration of the application
-  - `UserTokenCache` of new type `ITokenCache` contains the user token cache (for both public and confidential client applications for all flows, but `AcquireTokenForClient`)
-  - New fluent API `AcquireTokenSilent` 
-- `ConfidentialClientApplication` has new members:
-  - `AppTokenCache` used by `AcquireTokenForClient`
-  - five new fluent APIs: `AcquireTokenByAuthorizationCode`, `AcquireTokenForClient`, `AcquireTokenOnBehalfOf`, `GetAuthorizationRequestUrl`, `IByRefreshToken.AcquireTokenByRefreshToken`
-- `PublicClientApplication` and `IPublicClientApplication` have four new fluent APIs: `AcquireTokenByIntegratedWindowsAuth`, `AcquireTokenByUsernamePassword`, `AcquireTokenInteractive`, `AcquireTokenWithDeviceCode`, 
-- New interface `ITokenCache` contains primitives to serialize and deserialize the token cache and set the delegates to react to cache changes:
-  ```CSharp
-    public interface ITokenCache {
-        void Deserialize(byte[] unifiedState);                      // MSAL V2.0 format
-        void DeserializeUnifiedAndAdalCache(CacheData cacheData);   // ADAL V3.0 and MSAL V3.0 format
-        void DeserializeV3(byte[] bytes);                           // MSAL V3.0 unified cache format
-        byte[] Serialize();                                         // MSAL V2.0 format
-        CacheData SerializeUnifiedAndAdalCache();                   // ADAL V3.0 and MSAL V3.0 format
-        byte[] SerializeV3();                                       // MSAL V3.0 unified cache format
-        void SetAfterAccess(TokenCacheCallback afterAccess);
-        void SetBeforeAccess(TokenCacheCallback beforeAccess);
-        void SetBeforeWrite(TokenCacheCallback beforeWrite);
-    }
-  ```
-- `MsalServiceException` now surfaces two new properties:
-  - `CorrelationId` which can be useful when you interact with Microsoft support.
-  - `SubError` which indicates more details about why the error happened, including hints on how to communicate with the end user.
-- `TokenCacheExtensions` was removed (should not be code breaking)
-- New delegates `TelemetryCallback` and `TokenCacheCallback`
-- `TokenCacheNotificationArgs` now surfaces an `ITokenCache` instead of a `TokenCache`. This will allow us to provide various token cache implementations in the future
-- New enumerations `AadAuthorityAudience` and `AzureCloudInstance`
-- New class `ApplicationOptions` to build an application, for instance from a configuration file
-  ```CSharp
-   public abstract class ApplicationOptions {
-        protected ApplicationOptions();
-        public AadAuthorityAudience AadAuthorityAudience { get; set; }
-        public AzureCloudInstance AzureCloudInstance { get; set; }
-        public string ClientId { get; set; }
-        public string Component { get; set; }
-        public bool EnablePiiLogging { get; set; }
-        public string Instance { get; set; }
-        public bool IsDefaultPlatformLoggingEnabled { get; set; }
-        public LogLevel LogLevel { get; set; }
-        public string RedirectUri { get; set; }
-        public string TenantId { get; set; }
-    }
-  ```
-- New classes `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder` propose a fluent API to instanciate respectively `PublicClientApplication` and `ConfidentialClientApplication` including from configuration files.
-- New interface `IMsalHttpClientFactory` to pass-in the HttpClient to use by MSAL.NET to communicate with Azure AD.
-- New extensibility mechanism to enable public client applications to provide, in a secure way, their own browsing experience to let the user interact with the Azure AD authorize endpoint (advanced). Applications need to implement the `ICustomWebUi` interface and throw `MsalCustomWebUiFailedException` exceptions in case of failure. This can be useful in the case of platforms which don't have yet a Web browser. For instance the Visual Studio Feedback tool is an Electron application which uses this mechanism.
 
 As seen above, we are proposing the new V3.0 API based on builders side by side with the previous V2.0 APIs (having AcquireTokenXXXAsync, and many overrides of these)
 
