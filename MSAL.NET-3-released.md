@@ -5,7 +5,11 @@
 ### Overview
 We are excited to announce the release of MSAL.NET 3.0, which has a number of changes, which, we hope, you'll love. This section provides an overview of this article.
 
-- Why did MSAL move from MSAL 2.x to MSAL 3.x?
+- [Why did MSAL move from MSAL 2.x to MSAL 3.x?](#why-did-msal-move-from-2x-to-3x)
+  - need for more parameters to construct applications or acquire tokens
+  - we heard your feedback. Logger per application.
+  - need for extensibility.
+  - slight change in the unified cache format to harmonize MSAL's across langages on Windows, Linux and Mac.
 - changes in MSAL 3.x
 - Introduction of fluent APIs to build the applications and acquire tokens
 - detailed list of changes
