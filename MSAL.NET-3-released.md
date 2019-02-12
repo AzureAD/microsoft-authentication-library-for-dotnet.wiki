@@ -5,7 +5,7 @@
 We are excited to announce the release of MSAL.NET 3.0, which has a number of changes, which, we hope, you'll love.
 
 ### Overview
-- Why did MSAL moved to MSAL 3.x?
+- Why did MSAL move from MSAL 2.x to MSAL 3.x?
 - changes in MSAL 3.x
 - Introduction of fluent APIs to build the applications and acquire tokens
 - detailed list of changes
@@ -58,6 +58,8 @@ We are excited to announce the release of MSAL.NET 3.0, which has a number of ch
   - New classes `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder` propose a fluent API to instanciate respectively `PublicClientApplication` and `ConfidentialClientApplication` including from configuration files.
   - New interface `IMsalHttpClientFactory` to pass-in the HttpClient to use by MSAL.NET to communicate with Azure AD.
   - New extensibility mechanism to enable public client applications to provide, in a secure way, their own browsing experience to let the user interact with the Azure AD authorize endpoint (advanced). Applications need to implement the `ICustomWebUi` interface and throw `MsalCustomWebUiFailedException` exceptions in case of failure. This can be useful in the case of platforms which don't have yet a Web browser. For instance the Visual Studio Feedback tool is an Electron application which uses this mechanism.
+
+## Why did MSAL move from 2.x to 3.x
 
 ### What could be improved in the MSAL.NET 2.x API
 
