@@ -37,6 +37,8 @@ We are excited to announce the release of MSAL.NET 3.0, which has a number of ch
 
 ## Why did MSAL move from 2.x to 3.x
 
+This paragraph explains why MSAL.NET's major version number was bumped-up from 2 to 3. If you are new to MSAL.NET or are not interested in the reasons for changing the API, you might want to skip to the new paragraph which explains the changes.
+
 ### What could be improved in the MSAL.NET 2.x API
 
 > TODO: discussion about the many overloads, the needs for more, the difficulty to, for instance handle claims 
@@ -46,6 +48,11 @@ what to set for the previous ones.
 > TODO: discussion about how to configure the app, the confustion authority/endpoint, the need for a doc
  to target sovereign clouds or change the audience
 
+### Need for extensibility
+
+### Unified cache layout format change
+
+The schema of the Unified cache has not changed between MSAL 2.x and MSAL 3.x. This is work which was done between MSAL 1.x and MSAL 2.0 to enable sharing token caches between ADAL and MSAL on the platforms supported by ADAL, and also between MSAL libraries on the platforms. However, we slightly changed the layout format of the token cache on disk to harmonize the file format of MSAL.NET, and MSAL Python and MSAL.Java
 
 ### Application configuration got simpler
 
