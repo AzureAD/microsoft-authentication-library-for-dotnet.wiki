@@ -10,7 +10,7 @@ To enable one of these features, application developers need to set the `WithBro
 
 ### Brokered Authentication for iOS
 
-Follow the steps below to enabled your Xamarin.iOS app to talk with the [Microsoft Authenticator](https://itunes.apple.com/us/app/microsoft-authenticator/id983156458) app.
+Follow the steps below to enable your Xamarin.iOS app to talk with the [Microsoft Authenticator](https://itunes.apple.com/us/app/microsoft-authenticator/id983156458) app.
 
 ### Step One: Enable broker support
 Broker support is enabled on a per-PublicClientApplication basis. It is disabled by default. You must set the `WithBroker()` parameter to true when creating the PublicClientApplication through the PublicClientApplicationBuilder.
