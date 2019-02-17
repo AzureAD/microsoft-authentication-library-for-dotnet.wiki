@@ -19,6 +19,7 @@
 - [Integrated Windows Authentication](Integrated-Windows-Authentication) for domain or AAD joined machines
 - [Username / Password](Username-Password-Authentication)
 - [Device Code Flow](Device-Code-Flow) for devices without a Web browser
+- [Leveraging the Broker on iOS](Leveraging-the-broker-on-iOS)
 
 #### Web Apps / Web APIs / daemon apps
 - [Acquiring a token for the app](Client-credential-flows)
