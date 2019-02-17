@@ -6,7 +6,7 @@ On Android and iOS, brokers enable:
 - Device identification. By accessing the device certificate which was created on the device when it was workplace joined.
 - Application identification verification. When an application calls the broker, it passes its redirect url, and the broker verifies it.
 
-To enable one of these features, application developers need to set the `WithBroker()` parameter to true when creating the PublicClientApplicationBuilder, and follow the steps below for [iOS]() or [Android]() applications.
+To enable one of these features, application developers need to set the `WithBroker()` parameter to true when creating the PublicClientApplicationBuilder, and follow the steps below for [iOS](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS#brokered-authentication-for-ios) or [Android]() applications.
 
 ### Brokered Authentication for iOS
 
