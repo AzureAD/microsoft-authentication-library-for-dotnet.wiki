@@ -31,18 +31,18 @@ public override bool OpenUrl(UIApplication app, NSUrl url,
                              string sourceApplication,
                              NSObject annotation)
 {
- if(AuthenticationContinuationHelper.IsBrokerResponse(sourceApplication))
- {
-  AuthenticationContinuationHelper.SetBrokerContinuationEventArgs(url);
-  return true;
- }
+    if(AuthenticationContinuationHelper.IsBrokerResponse(sourceApplication))
+    {
+       AuthenticationContinuationHelper.SetBrokerContinuationEventArgs(url);
+       return true;
+    }
     
- else if (!AuthenticationContinuationHelper.SetAuthenticationContinuationEventArgs(url))
- {	            
-  return false;	              
- }
+    else if (!AuthenticationContinuationHelper.SetAuthenticationContinuationEventArgs(url))
+    {	            
+       return false;	              
+    }
 	
- return true;	 
+    return true;	 
 }	        
 ```
 
