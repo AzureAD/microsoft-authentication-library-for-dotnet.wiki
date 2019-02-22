@@ -1,8 +1,28 @@
 ## ADFS support in MSAL.NET
 
-MSAL.Net supports the [OpenID Connect Standard](https://openid.net/connect). Therefore:
+There are two cases:
+- MSAL.NET talks to Azure Active Directory, which itself is **federated** with other identity providers (IdPs). In the case we are interested in the federation happens through ADFS.
+- MSAL.NET talks **directly** to an ADFS authority. This can only happen if ADFS is OIDC compliant (from ADFS 2019). One of the scenarios this highlights is [Azure Stack](https://azure.microsoft.com/en-us/overview/azure-stack/) support
 
-- MSAL.NET supports talking to Azure AD, whether for managed users (users managed in Azure AD), or federated users (users managed by another identity provider, federated with Azure AD). In the case of federated users, the federation can happen through ADFS, but MSAL.NET does not know about this, as far as it’s concerned, it talks to ADFS.
-- MSAL.NET will soon support ADFS 2019 (PR is [ADFS Compatability with MSAL #834](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/834)), which is/will be Open ID Connect compliant after a service pack is applied to Windows Server.
+### Cases where IdPs are federated with Azure AD
 
-MSAL.NET **does not** support a direct connection to ADFS 2016 (which is not OIDC compliant), whereas ADAL.NET was supporting it.
+MSAL.NET supports talking to Azure AD, which itself signs-in managed users (users managed in Azure AD), or federated users (users managed by another identity provider, which, in the case we are interested is federated through ADFS). MSAL.NET does not know about the fact that users are federated. As far as it’s concerned, it talks to Azure AD.
+
+#### Acquiring a token interactively
+
+When you call `AcquireTokenAsync()`, in term of user experience:
+- the user enter their upn (or the account or loginHint is provided part of the call to AcquireTokenAsync)
+- Azure AD displays briefly "Taking you to your organization's page", 
+- and then redirects the user is to the sign-in page of the identity provider (usually customized with the logo of the organization)
+
+Supported ADFS versions in this federated scenario are ADFS v2 , ADFS v3 (Windows Server 2012 R2) and ADFS v4 (ADFS 2016)
+
+#### Acquiring a token using AcquireTokenByIntegratedAuthentication or AcquireTokenByUsernamePassword
+
+*Needs to be described*
+
+### Case where MSAL connects directly to ADFS
+ 
+MSAL.NET will soon support ADFS 2019 (PR is [ADFS Compatibility with MSAL #834](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/834)), which is/will be Open ID Connect compliant after a service pack is applied to Windows Server.
+
+However MSAL.NET **does not** support, and **will not** support, a direct connection to ADFS 2016 or ADFS v2 (which are not OIDC compliant). If you need to support scenarios needing a direct connection to ADFS 2016, please use the latest version of ADAL.
