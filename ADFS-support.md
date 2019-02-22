@@ -29,4 +29,4 @@ In that case the authority you'll want to use to build your application is somet
  
 MSAL.NET will support ADFS 2019 (PR is [ADFS Compatibility with MSAL #834](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/834)), which is/will be Open ID Connect compliant after a service pack is applied to Windows Server.
 
-However MSAL.NET **does not** support, and **will not** support, a direct connection to ADFS 2016 or ADFS v2 (which are not OIDC compliant). If you need to support scenarios needing a direct connection to ADFS 2016, please use the latest version of ADAL.
+However MSAL.NET **does not** support, and **will not** support, a direct connection to ADFS 2016 or ADFS v2 (which are not OIDC compliant). If you need to support today scenarios requiring a direct connection to ADFS 2016, please use the latest version of ADAL. When you have upgraded your on-premise system to ADFS 2019, you'll be able to use MSAL.NET
