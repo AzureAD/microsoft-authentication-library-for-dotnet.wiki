@@ -20,6 +20,7 @@
 - [Username / Password](Username-Password-Authentication)
 - [Device Code Flow](Device-Code-Flow) for devices without a Web browser
 - [Leveraging the Broker on iOS](Leveraging-the-broker-on-iOS)
+- [MSAL.NET and ADFS](MSAL-net-and-ADFS)
 
 #### Web Apps / Web APIs / daemon apps
 - [Acquiring a token for the app](Client-credential-flows)
