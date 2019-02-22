@@ -4,7 +4,7 @@ There are two cases:
 - MSAL.NET talks to Azure Active Directory, which itself is **federated** with other identity providers (IdPs). In the case we are interested in the federation happens through ADFS.
 - MSAL.NET talks **directly** to an ADFS authority. This can only happen if ADFS is OIDC compliant (from ADFS 2019). One of the scenarios this highlights is [Azure Stack](https://azure.microsoft.com/en-us/overview/azure-stack/) support
 
-### Cases where IdPs are federated with Azure AD
+### Cases where identity providers are federated with Azure AD
 
 MSAL.NET supports talking to Azure AD, which itself signs-in managed users (users managed in Azure AD), or federated users (users managed by another identity provider, which, in the case we are interested is federated through ADFS). MSAL.NET does not know about the fact that users are federated. As far as it’s concerned, it talks to Azure AD.
 
@@ -17,9 +17,9 @@ When you call `AcquireTokenAsync()`, in term of user experience:
 
 Supported ADFS versions in this federated scenario are ADFS v2 , ADFS v3 (Windows Server 2012 R2) and ADFS v4 (ADFS 2016)
 
-#### Acquiring a token using AcquireTokenByIntegratedAuthentication or AcquireTokenByUsernamePassword
+#### Acquiring a token using `AcquireTokenByIntegratedAuthentication` or `AcquireTokenByUsernamePassword`
 
-*Needs to be described*
+TODO
 
 ### Case where MSAL connects directly to ADFS
  
