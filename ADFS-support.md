@@ -21,7 +21,7 @@ Supported ADFS versions in this federated scenario are ADFS v2 , ADFS v3 (Window
 
 #### Acquiring a token using `AcquireTokenByIntegratedAuthentication` or `AcquireTokenByUsernamePassword`
 
-TODO
+In that case, from the username, MSAL.NET goes to Azure Active Directory (userrealm endpoint) passing the username, and it gets information about the IdP to contact. It does, passing the username (and the password in the case of AcquireTokenByUsernamePassword) and receives a SAML 1.1 token, which it provides to Azure Active Directory as a user assertion (similar to the [on-behalf-of](https://aka.ms/msal-net-on-behalf-of) flow) to get back a JWT.
 
 ### Case where MSAL connects directly to ADFS
 
