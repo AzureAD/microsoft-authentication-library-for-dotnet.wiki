@@ -8,6 +8,8 @@ There are two cases:
 
 MSAL.NET supports talking to Azure AD, which itself signs-in managed users (users managed in Azure AD), or federated users (users managed by another identity provider, which, in the case we are interested is federated through ADFS). MSAL.NET does not know about the fact that users are federated. As far as it’s concerned, it talks to Azure AD.
 
+The [authority](Client-Applications#authority) you'll use in the case is the usual authority (common, or organizations, or tenanted)
+
 #### Acquiring a token interactively
 
 When you call `AcquireTokenAsync()`, in term of user experience:
@@ -22,7 +24,9 @@ Supported ADFS versions in this federated scenario are ADFS v2 , ADFS v3 (Window
 TODO
 
 ### Case where MSAL connects directly to ADFS
+
+In that case the authority you'll want to use to build your application is something like `https://somesite.contoso.com/adfs/`
  
-MSAL.NET will soon support ADFS 2019 (PR is [ADFS Compatibility with MSAL #834](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/834)), which is/will be Open ID Connect compliant after a service pack is applied to Windows Server.
+MSAL.NET will support ADFS 2019 (PR is [ADFS Compatibility with MSAL #834](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/834)), which is/will be Open ID Connect compliant after a service pack is applied to Windows Server.
 
 However MSAL.NET **does not** support, and **will not** support, a direct connection to ADFS 2016 or ADFS v2 (which are not OIDC compliant). If you need to support scenarios needing a direct connection to ADFS 2016, please use the latest version of ADAL.
