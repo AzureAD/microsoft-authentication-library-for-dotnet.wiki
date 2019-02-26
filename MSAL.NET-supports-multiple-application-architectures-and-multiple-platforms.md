@@ -1,4 +1,4 @@
-### Why use MSAL.NET ?
+## Why use MSAL.NET ?
 MSAL.NET ([Microsoft Authentication Library for .NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet)) enables developers of .NET applications to **acquire [tokens](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-glossary#security-token) in order to call secured Web APIs**. These Web APIs can be the Microsoft Graph, other Microsoft APIS, or 3rd party Web APIs. 
 
 ### MSAL.NET Supports multiple application architectures
@@ -28,7 +28,7 @@ Not all the authentication features are available in all platforms, mostly becau
 
 Most of the pages in the wiki describe the most complete platform (.NET Framework), but, topic by topic, it occasionally calls out differences between platforms.
 
-## Why you'd want to use MSAL.NET and not go directly to the protocol?
+### Added value compared to coding against the protocol?
 MSAL.NET is a token acquisition library. Depending on your scenario it provides you with various way of getting a token, with a consistent API for a number of platforms.
 It also adds value by:
 - maintaining a token cache and refreshes tokens for you when they are close to expire. 
