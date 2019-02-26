@@ -41,9 +41,9 @@ Operating System | Library Platform | Kind of App | [Client Credential](Client-c
 Windows	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_net.svg" width="40"/> <br/> .NET Framework | ![image](https://user-images.githubusercontent.com/13203188/53402109-60f25680-39b1-11e9-868a-0dcad865cb31.png) | Y | | Y
 Windows, MacOS, Linux | <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /> <br/> ASP.NET Core  | ![image](https://user-images.githubusercontent.com/13203188/53425607-a6c91200-39e5-11e9-9a1d-c533bf546156.png) | Y | | Y | 	
 Windows | <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_net.svg" width="40"/> <br/> .NET Framework | ![image](https://user-images.githubusercontent.com/13203188/53402132-6ea7dc00-39b1-11e9-8c59-79d39e38f6bd.png) | Y | Y | 	
-Windows, MacOS, Linux | <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /><br/> ASP.NET Core | ![image](https://user-images.githubusercontent.com/13203188/53402132-6ea7dc00-39b1-11e9-8c59-79d39e38f6bd.png) | Y | Y | 	
+Windows, MacOS, Linux | <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /><br/> ASP.NET Core | ![image](https://user-images.githubusercontent.com/13203188/53425997-6f0e9a00-39e6-11e9-9517-18dfdd359e37.png) | Y | Y | 	
 Windows	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_net.svg" width="40"/> <br/> .NET Framework | ![image](https://user-images.githubusercontent.com/13203188/53402143-74052680-39b1-11e9-9c8e-57cdca0a9c1d.png) <br/> (windows service) | Y | |
-Windows, MacOS, Linux | <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /> <br/> .NET Core | ![image](https://user-images.githubusercontent.com/13203188/53402143-74052680-39b1-11e9-9c8e-57cdca0a9c1d.png)| Y | | 	
+Windows, MacOS, Linux | <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /> <br/> .NET Core | ![image](https://user-images.githubusercontent.com/13203188/53426315-0bd13780-39e7-11e9-8ac2-0ae9f6746370.png)| Y | | 	
 
 
 
