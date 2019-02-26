@@ -42,7 +42,9 @@ WithPrompt(Prompt) | is the way to control, in MSAL.NET, the interaction between
 WithExtraQueryParameters(dictionary) | A dictionary of keys / values.
 WithExtraScopesToConsent(extraScopes) | enables application developers to specify additional scopes for which users will pre-consent. This can be in order to avoid having them see incremental consent screens when the Web API require them. This is also indispensable in the case where you want to provide scopes for several resources. See [the paragraph on getting consent for several resources](#how-to-get-consent-for-several-resources) below for more details
 
-### Controlling the interactivity with the user with Prompt
+## How to?
+
+### Control the interactivity with the user with Prompt
 
 <img src="https://user-images.githubusercontent.com/13203188/53438042-3fb85700-39ff-11e9-9a9e-1ff9874197b3.png" width="25%" />
 
@@ -53,19 +55,13 @@ The public members are:
 - ``SelectAccount``: will force the STS to present the account selection dialog containing accounts for which the user has a session. This is useful when applications developers want to let user choose among different identities. This is done by sending ``prompt=select_account`` to the identity provider
 - ``NoPrompt``: Won't send any prompt to the identity provider. This is actually only useful in the case of B2C edit profile policies (See [B2C specifics](AAD-B2C-specifics))
 
-### Controlling the location of the dialog with the parent parameter (``object``)
+### Control the location of the dialog with the parent parameter (``object``)
 ``UIParent`` is used, in the platforms allowing it, to specify the parent window for the authentication dialog. 
 - For .NET 4.5 and WinRT, it provides a constructor with an object: the ``OwnerWindow`` parameter
 - For Android, it provides a constructor with the parent ``Activity``. [Here's an example for Android.](https://github.com/Azure-Samples/active-directory-xamarin-native-v2/blob/master/UserDetailsClient/UserDetailsClient.Droid/MainActivity.cs#L23)
 - For iOS, use the default constructor of `UIParent`. Create the `UIParent` in the `AppDelegate` class. [Here's an example for iOS.](https://github.com/Azure-Samples/active-directory-xamarin-native-v2/blob/master/UserDetailsClient/UserDetailsClient.iOS/AppDelegate.cs#L28)
 
-## More specificities depending on the platforms
-Depending on the platforms, you will need to do a bit of extra work to use MSAL.NET. For more details on each platform, see:
-- [Xamarin Android specificities](Xamarin-android-specificities)
-- [Xamarin iOS specificities](Xamarin-ios-specificities) 
-- [UWP specificities](uwp-specificities) 
-
-## How to get consent for several resources
+### Have the user consent upfront for several resources
 
 > Note: Getting consent for several resources works for Azure AD v2.0, but not for Azure AD B2C. B2C supports only admin consent, not user consent.
 
@@ -101,10 +97,17 @@ This will get you an access token for the first Web API.
 Then when you need to call the second one, you can call
 
 ```CSharp
-AcquireTokenSilent(scopesForVendorApi).ExecuteAsync();
+AcquireTokenSilent(scopesForVendorApi, accounts.FirstOrDefault()).ExecuteAsync();
 ```
 
 See [this](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/550#issuecomment-383572227) GitHub issue for more context.
+
+## More specificities depending on the platforms
+Depending on the platforms, you will need to do a bit of extra work to use MSAL.NET. For more details on each platform, see:
+- [Xamarin Android specificities](Xamarin-android-specificities)
+- [Xamarin iOS specificities](Xamarin-ios-specificities) 
+- [UWP specificities](uwp-specificities) 
+
 
 ## Samples illustrating acquiring tokens interactively with MSAL.NET
 Sample | Platform | Description 
