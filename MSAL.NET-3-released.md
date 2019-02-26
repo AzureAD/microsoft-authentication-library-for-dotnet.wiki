@@ -87,17 +87,6 @@ app = PublicClientApplicationBuilder.Create(clientId)
         .Build();
 ```
 
-<!--
-There is also an override for ADFS
-```CSharp
-IPublicClientApplication app;
-app = PublicClientApplicationBuilder.Create(clientId)
-        .WithAdfsAuthority("https://consoso.com/adfs")
-        .Build();
-```
-
--->
-
 Finally, if you are an Azure AD B2C developer, you can specify your tenant like this:
 
 ```CSharp
@@ -107,128 +96,17 @@ app = PublicClientApplicationBuilder.Create(clientId)
         .Build();
 ```
 
-Of course there are several overloads of .WithAadAuthority with many different cases. For more information see https://aka.ms/msal-net-application-configuration
-
-The parameters you can set on a public client application builder are:
-
-Parameter | Description
---------- | --------- 
-.WithAadAuthority() 7 overrides | Sets the application default authority to an Azure AD authority, with the possibility of choosing the Azure Cloud, the audience, the tenant (tenant ID or domain name), or providing directly the authority URI.
-.WithAdfsAuthority(string) | Sets the application default authority to be an ADFS authority
-.WithB2CAuthority(string) | Sets the application default authority to be an Azure AD B2C authority.
-.WithClientId(string) | overrides the clientID
-.WithComponent(string) | Sets the name of the library using MSAL.NET (for telemetry reasons)
-.WithDebugLoggingCallback() | If called, the application will call Debug.Write simply enabling debugging traces 
-.WithDefaultPlatformLoggingEnabled(bool enabled) | Enables the logging using the default platform mechanism (different on .NET Framework, Android, iOS, …)
-.WithEnablePiiLogging(bool enablePiiLogging) | lets you decide if you want to log Personally Identifiable Information.
-.WithHttpClientFactory(IMsalHttpClientFactory httpClientFactory) | Enables advanced scenarios such as configuring for an HTTP proxy
-.WithLoggingCallback(LogCallback loggingCallback) | Sets the delegate that will be called for logging for this application
-.WithLoggingLevel(LogLevel logLevel) | Sets the log level for this application.
-.WithRedirectUri(string redirectUri) | Overrides the default redirect Uri. In the case of public client applications, this will be useful for scenarios involving the broker
-.WithTelemetryCallback(TelemetryCallback telemetryCallback) | Sets the delegate used to send telemetry.
-.WithTenantId(string tenantId) | Overrides the tenant ID.
-.WithExtraQueryParameters(IDictionary<string,string> eqp) | Set the application level extra query parameters that will be sent in all authentication request. This is overridable at each token acquisition method level (with the same .WithExtraQueryParameters pattern).
+Of course there are several overloads of .WithAadAuthority with many different cases. For more information see [Client applications in MSAL 3.x](Client-Applications-in-MSAL-3.x)
 
 #### You can now configure your application more easily through config files
 
 Now, chances are that you probably have the application configuration in a file, rather than in the code. This is also possible as the application builder can create an application from Options. Here is how:
 
 ```CSharp
+PublicClientApplicationOptions = GetOptions(); // your own method.
 var app = PublicClientApplicationBuilder.CreateWithApplicationOptions(options)
 .Build();
 ```
-
-    ```CSharp
-     public abstract class ApplicationOptions {
-          protected ApplicationOptions();
-          public AadAuthorityAudience AadAuthorityAudience { get; set; }
-          public AzureCloudInstance AzureCloudInstance { get; set; }
-          public string ClientId { get; set; }
-          public string Component { get; set; }
-          public bool EnablePiiLogging { get; set; }
-          public string Instance { get; set; }
-          public bool IsDefaultPlatformLoggingEnabled { get; set; }
-          public LogLevel LogLevel { get; set; }
-          public string RedirectUri { get; set; }
-          public string TenantId { get; set; }
-      }
-    ```
-
-##### Example for a .NET or .NET core desktop app (public client application)
-
-Imagine a .NET Core console application which has the following appsettings.json configuration file:
-
-```JSon
-{
-  "Authentication": {
-    "AzureCloudInstance": "AzurePublic",
-    "AadAuthorityAudience": "AzureAdMultipleOrgs",
-    "ClientId": "ebe2ab4d-12b3-4446-8480-5c3828d04c50"
-  },
-
-  "WebAPI": {
-    "MicrosoftGraphBaseEndpoint": "https://graph.microsoft.com"
-  }
-}
-```
-
-You have very little code to read this file using the .NET provided configuration framework;
-
-```CSharp
-    public class SampleConfiguration
-    {
-        /// <summary>
-        /// Authentication options
-        /// </summary>
-        public PublicClientApplicationOptions PublicClientApplicationOptions { get; set; }
-
-        /// <summary>
-        /// Base URL for Microsoft Graph (it varies depending on whether the application is ran
-        /// in Microsoft Azure public clouds or national / sovereign clouds
-        /// </summary>
-        public string MicrosoftGraphBaseEndpoint { get; set; }
-
-        /// <summary>
-        /// Reads the configuration from a json file
-        /// </summary>
-        /// <param name="path">Path to the configuration json file</param>
-        /// <returns>SampleConfiguration as read from the json file</returns>
-        public static SampleConfiguration ReadFromJsonFile(string path)
-        {
-            // .NET configuration
-            IConfigurationRoot Configuration;
-            var builder = new ConfigurationBuilder()
-             .SetBasePath(Directory.GetCurrentDirectory())
-            .AddJsonFile(path);
-            Configuration = builder.Build();
-
-            // Read the auth and graph endpoint config
-            SampleConfiguration config = new SampleConfiguration()
-            {
-                PublicClientApplicationOptions = new PublicClientApplicationOptions()
-            };
-            Configuration.Bind("Authentication", config.PublicClientApplicationOptions);
-            config.MicrosoftGraphBaseEndpoint = Configuration.GetValue<string>("WebAPI:MicrosoftGraphBaseEndpoint");
-            return config;
-        }
-    }
-```
-
-Now to create your application, you will just need to write the following code:
-
-```CSharp
-SampleConfiguration config = SampleConfiguration.ReadFromJsonFile("appsettings.json");
-var app = PublicClientApplicationBuilder.CreateWithApplicationOptions(config.PublicClientApplicationOptions)
-           .Build();
-```
-
-and of course, you understand that before the .Build(), you can override your configuration with calls to .WithXXX as seen previously.
-
-##### Case of ASP.NET Core applications
-
-The case of an ASP.NET Core application is similar, except that this time you will use `ConfidentialClientApplicationOptions`, which holds client secrets, in addition to the options you've seen so far.
-
-We made sure that the name of the properties of the Options in MSAL match the name of the properties of the AzureADOptions in ASP.NET Core so that you don't need to write any glue code.
 
 ### Calling an AcquireToken method got simpler as well
 
@@ -244,7 +122,6 @@ This means you no longer have plenty of overrides, you can choose the parameters
 > TODO: elaborate
 
 ### Changes in MSAL.NET 3.x
-
 
 As seen above, we are proposing the new V3.0 API based on builders side by side with the previous V2.0 APIs (having AcquireTokenXXXAsync, and many overrides of these)
 
