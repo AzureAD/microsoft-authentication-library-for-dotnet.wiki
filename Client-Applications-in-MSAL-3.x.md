@@ -123,6 +123,8 @@ The Authority can be:
 - an Azure AD B2C authority. See [B2C specifics](https://aka.ms/msal-net-b2c)
 - an ADFS authority (coming soon. See [ADFS support](https://aka.ms/msal-net-adfs-support)
 
+![image](https://user-images.githubusercontent.com/13203188/53432376-aaaf6100-39f2-11e9-9df7-9be1d9ea2ae5.png)
+
 Azure Active directory Cloud authorities have two parts:
 - the identity provider **instance**
 - the sign-in **audience** for the application
