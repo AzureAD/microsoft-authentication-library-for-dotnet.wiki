@@ -6,7 +6,19 @@
 
 Contrary to ADAL.NET (which proposes the notion of [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD), which is a connection to Azure AD), MSAL.NET, proposes a clean separation between public client applications, and [confidential client applications](https://tools.ietf.org/html/rfc6749):
 - **Confidential client applications** are typically applications which run on servers (Web Apps, Web API, or even service/daemon applications). They are considered difficult to access, and therefore capable of keeping an application secret. Confidential clients are able to hold configuration time secrets. Each instance of the client has a distinct configuration (including clientId and secret). These values are difficult for end users to extract. A web app is the most common confidential client. The clientId is exposed through the web browser, but the secret is passed only in the back channel and never directly exposed. 
+
+   Confidential client apps:
+
+   ![image](https://user-images.githubusercontent.com/13203188/53402109-60f25680-39b1-11e9-868a-0dcad865cb31.png) ![image](https://user-images.githubusercontent.com/13203188/53402132-6ea7dc00-39b1-11e9-8c59-79d39e38f6bd.png) ![image](https://user-images.githubusercontent.com/13203188/53402143-74052680-39b1-11e9-9c8e-57cdca0a9c1d.png)
+
+
+
 - On the contrary **public client applications** are typically applications which run on devices (phones for instance) or desktop machines. They are not trusted to safely keep application secrets, and therefore access Web APIs in the name of the user only (they only support public client flows). Public clients are unable to hold configuration time secrets, and as a result have no client secret
+
+  Public client applications:
+
+  ![image](https://user-images.githubusercontent.com/13203188/53402429-05749880-39b2-11e9-809e-d29f38a77bff.png)  ![image](https://user-images.githubusercontent.com/13203188/53402444-0a394c80-39b2-11e9-9b0c-2a71eb2ac819.png)
+  ![image](https://user-images.githubusercontent.com/13203188/53403025-1f62ab00-39b3-11e9-9597-af6fd420a61f.png)
 
 MSAL.NET defines ``IPublicClientApplication`` interfaces for public client and ``IConfidentialClientApplication`` for confidential client applications, as well as a base interface ``IClientApplicationBase`` for the contract common to both types of applications.
 
