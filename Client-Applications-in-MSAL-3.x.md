@@ -11,8 +11,6 @@ Contrary to ADAL.NET (which proposes the notion of [AuthenticationContext](https
 
    ![image](https://user-images.githubusercontent.com/13203188/53402109-60f25680-39b1-11e9-868a-0dcad865cb31.png) ![image](https://user-images.githubusercontent.com/13203188/53402132-6ea7dc00-39b1-11e9-8c59-79d39e38f6bd.png) ![image](https://user-images.githubusercontent.com/13203188/53402143-74052680-39b1-11e9-9c8e-57cdca0a9c1d.png)
 
-
-
 - On the contrary **public client applications** are typically applications which run on devices (phones for instance) or desktop machines. They are not trusted to safely keep application secrets, and therefore access Web APIs in the name of the user only (they only support public client flows). Public clients are unable to hold configuration time secrets, and as a result have no client secret
 
   Public client applications:
@@ -103,7 +101,7 @@ IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.Create
     .Build();
 ```
 
-#### Possible options
+### Possible options
 
 The following class diagram details the application options. These options can all be present in a configuration file.
 
@@ -116,7 +114,7 @@ The application options can be grouped into:
   - client secret for a confidential client application
 - logging options (log level, control of the PII, name of the component using the library)
 
-##### Authority
+#### Authority: Instance + audience
 
 The Authority can be:
 - an Azure Active directory Cloud authority
@@ -128,19 +126,27 @@ Azure Active directory Cloud authorities have two parts:
 - the sign-in **audience** for the application
 Both can be concatenated and provided as the authority URL. In versions of MSAL.NET prior to MSAL 3.x, you had to compose the authority yourself depending on the cloud you wanted to target, and the sign-in audience.
 
+#### Cloud Instance
+
 The **instance** is used to specify if your application is signing users from the Microsoft Azure public cloud, or from national or sovereign clouds. It can be specified
 - either  using the `AzureCloudInstance` enumeration. This is the simplest
 
-   <img src="https://user-images.githubusercontent.com/13203188/53413002-31504800-39cb-11e9-9d38-4240c770f6ea.png" width="30%"/>
+   <img src="https://user-images.githubusercontent.com/13203188/53413002-31504800-39cb-11e9-9d38-4240c770f6ea.png" width="25%"/>
 - or by passing the URL to the |sovereign cloud instance](https://docs.microsoft.com/en-us/azure/active-directory/develop/authentication-national-cloud#azure-ad-authentication-endpoints) as the Ìnstance` member, if you know it.
 
 If both `Instance` and `AzureCloudInstance` are specified, MSAL.NET will throw an explicit exception
 
 If you don't specify an instance your app will target the AzureCloudInstance.AzurePublic, that is the instance of URL `https://login.onmicrosoftonline.com`
 
+#### Application audience
+
+##### It depends on the business
+
 The sign-in audience depends on the business for your application:
 - if you are a line of business (LOB) developer, you'll probably will produce a single tenant application, which will be used only in your organization. In that case you  need to specify what this organization is, either by its tenant ID (ID of your Azure active directory), or a domain name associated with this Azure Active Directory
 - if you are an ISV, you might want to sign-in users with their work and school accounts in any organizations, or some organizations (multi-tenant app), but you might also want to have users sign-in with their Microsoft personal account.
+
+##### How to specify the audience in your code/configuration
 
 You'll specify the audience by using:
 - either the `AadAuthorityAudience` enumeration. Again, this is the simplest.
@@ -160,19 +166,43 @@ If you specify both `AadAuthorityAudience` and `TenantId`, MSAL.NET will throw a
 
 If you don't specify an audience your app will target the AadAuthorityAudience.AzureAdAndPersonalMicrosoftAccount (that is `common`).
 
+##### Effective audience
+
 Note that the effective audience for your application will be the minimum (if there is an intersecton) of the audience you set in your application and the audience specified in the application registration. Indeed, the application registration experience ([App Registration Preview](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredAppsPreview)) lets you specify the audience (Supported account types) for the application. See [Quickstart: Register an application with the Microsoft identity platform (Preview)](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app) for more details about it.
 
-                    | App registration ->  | MyOrg             | MultipleOrgs      | AzureAdAndPersonalMicrosoftAccount 
--------------       | ----------------- | ----------------- | ----------------- |
-AzureAdMyOrg        | AzureAdMyOrg      | AzureAdMyOrg
-AzureAdMultipleOrgs | AzureAdMultipleOrgs | AzureAdMyOrg 
-AzureAdAndPersonalMicrosoftAccount | AzureAdAndPersonalMicrosoftAccount | 
+Note that today, the only way to get an application signing-in users with only Microsoft personal account is to set:
+- the app registration audience to "Work and school accounts and personal accounts"
+- and the audience in your code / configuration to `AadAuthorityAudience.PersonalMicrosoftAccount` (or `TenantID `="consumers")
 
-##### Logging
+#### Redirect URI
 
-The other options enable logging and troubleshooting. See the [Logging](Logging) page
+The redirect URI is the URI where the identity provider will send the security tokens back. 
 
-##### Reference
+For public client applications developers using MSAL.NET:
+- you don't need to pass the ``RedirectUri`` as its automatically computed by MSAL.NET. This RedirectUri is set to the following values depending on the platform:
+
+- ``urn:ietf:wg:oauth:2.0:oob`` for all the Windows platforms
+- ``msal{ClientId}://auth`` for Xamarin Android and iOS
+
+However, the redirect URI needs to be configured in the [App Registration Preview](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredAppsPreview)
+
+![image](https://user-images.githubusercontent.com/13203188/48255596-801ea580-e40d-11e8-8c26-cf167388d5c4.png)
+
+it is possible to override the Redirect Uri using the ``RedirectUri`` property, for instance if you use brokers. Here are some examples of redirect URIs in that case:
+
+- ``RedirectUriOnAndroid`` = "msauth-5a434691-ccb2-4fd1-b97b-b64bcfbc03fc://com.microsoft.identity.client.sample";
+- ``RedirectUriOnIos`` = "adaliosxformsapp://com.yourcompany.xformsapp";
+
+For details see [Android specifics]() and [iOS specifics]()
+
+- For confidential client applications, the redirect URI (or Reply URI), is the URI at which Azure AD will contact back the application with the token. This can be the URL of the Web application / Web API if the confidential is one of these. 
+**Tip:** This redirect URI needs to be registered in the app registration. This is especially important when you deploy an application that you have initially tested locally; you then need to add the reply URL of the deployed application in the application registration portal.
+
+#### Logging
+
+The other options enable logging and troubleshooting. See the [Logging](Logging) page for more details on how to use them
+
+#### Reference
 
 See the reference documentation for [ApplicationOptions]() and [ConfidentialClientApplicationOptions]() for more details about each property of these classes
 
@@ -182,72 +212,8 @@ You've seen, on the code snippets using builders, that we have applying a number
 
 ![image](https://user-images.githubusercontent.com/13203188/53405198-98fc9800-39b7-11e9-80fb-802361fc1707.png)
 
-#### Authority
 
-##### Default authority
-If you don't specify the authority in the construction of the application, the default value for authority is the value of the ``DefaultAuthority`` static member that is "https://login.microsoftonline.com/common/". This means your applications multi-tenant by default.
-
-##### Tenanted authority
-
-It's always possible for the application developer to target a specific tenant for a line of business application by using $"https://login.microsoftonline.com/{tenant}/" where `tenant` is either the tenant ID for the Azure Active Directory, or a domain associated with the azure active directory
-
-##### Other well known authorities
-
-It's also possible to target a more specific category of users (such as only business or only personal accounts). For this, the authority will need to be
-- https://login.microsoftonline.com/organizations/ for businesses (read Azure AD accounts). Interestingly using /organizations in MSAL targets the same accounts than using /common with ADAL (as the Azure AD v1.0 endpoint is only about Azure AD accounts)
-- https://login.microsoftonline.com/consumers/ for personal accounts (read MSA)
-- Finally, to apply an Azure AD B2C policy, you can use $"https://login.microsoftonline.com/tfp/{tenant}/{policyName}" where `tenant` is the name of the Azure AD B2C tenant, and policy name the name of the policy (for instance "b2c_1_susi" for sign-in/sing-up)
-
-##### Authority validation
-
-You have the possibility of bypassing the authority validation by setting the ``ValidateAuthority`` property of the application to ``false``. Note that the validation is not done in the constructor, but the first time an interaction with the STS is required (for instance the first time the developer tries to acquire a token).
-You will have to do it for Azure AD B2C tenant for the moment.
-
-#### Redirect URI
-
-For public client applications developers using MSAL.NET:
-- don't need to pass the ``RedirectUri`` as its automatically computed by MSAL.NET. This RedirectUri is set to the following values depending on the platform:
-
-- ``urn:ietf:wg:oauth:2.0:oob`` for all the Windows platforms
-- ``msal{ClientId}://auth`` for Xamarin Android and iOS
-
-However, the redirect URI needs to be configured in the [App Registration Preview](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredAppsPreview)
-
-![image](https://user-images.githubusercontent.com/13203188/48255596-801ea580-e40d-11e8-8c26-cf167388d5c4.png)
-
-it is possible to override the Redirect Uri using the ``PublicClientApplication`` ``RedirectUri`` property for instance:
-
-- ``RedirectUriOnAndroid`` = "msauth-5a434691-ccb2-4fd1-b97b-b64bcfbc03fc://com.microsoft.identity.client.sample";
-- ``RedirectUriOnIos`` = "adaliosxformsapp://com.yourcompany.xformsapp";
-
-If you do, you'll also need to add your custom RedirectUri to the application registration
-
-#### UseCorporateNetwork
-
-Finally, MSAL ``PublicClientApplication`` for WinRT have another boolean property named ``UseCorporateNetwork``. Its behavior is explained in detail in [Properties of PlatformParameter specific to WinRT and UWP](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/uwp-specificities#properties-of-platformparameter-specific-to-winrt-and-uwp-corporate-network).
-
-
-###  ConfidentialClientApplication
-
-![image](https://user-images.githubusercontent.com/13203188/44658812-5eaf3f80-aa02-11e8-9f4a-0f815d4af947.png)
-
-In addition to the ``ClientId``, confidential client application constructors also take:
-- A redirect URI (or Reply URI), which is the URI at which Azure AD will contact back the application with the token. This can be the URL of the Web application / Web API if the confidential is one of these. 
-**Tip:** This redirect URI needs to be registered in the app registration. This is especially important when you deploy an application that you have initially tested locally; you then need to add the reply URL of the deployed application in the application registration portal.
-- client credentials of type ClientCredential which represent the application identity (a secret string, or a certificate which public key was shared with Azure AD part of the application registration)
-
-![image](https://user-images.githubusercontent.com/13203188/37058029-1dff9ffc-2181-11e8-936a-490952144aea.png)
-
-Optionally, the application developer can also provide
-- the authority, if he does not want to target the Azure AD common endpoint (which is ``DefaultAuthority``)
-- two caches of type TokenCache:
-  - the user token cache (for the on-behalf-of grant). This is the same cache as in the case of public client applications.
-  - the application cache, which is only used for the client credential flow where the application acquires tokens in its own name, that is for no user (``AcquireTokenForClientAsync``)
-
-> Important: don't use the same cache instance for both arguments!
-
-
-## Sample code
+## Sample code: Instanciation of a public client application with configuration Options
 
 Imagine a .NET Core console application which has the following appsettings.json configuration file:
 
@@ -316,3 +282,10 @@ var app = PublicClientApplicationBuilder.CreateWithApplicationOptions(config.Pub
 ```
 
 and of course, you understand that before the .Build(), you can override your configuration with calls to .WithXXX as seen previously.
+
+
+## Sample code - case of ASP.NET Core applications
+
+The case of an ASP.NET Core application is similar, except that this time you will use `ConfidentialClientApplicationOptions`, which holds client secrets, in addition to the options you've seen so far, and ASP.NET Core will probably handle the configuration for you and provide you directly with the data structure
+
+In designing MSAL.NET 3.x, we made sure that the name of the properties of the Options in MSAL match the name of the properties of the AzureADOptions in ASP.NET Core so that you don't need to write any glue code.
