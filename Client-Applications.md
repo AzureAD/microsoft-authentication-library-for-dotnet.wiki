@@ -1,4 +1,5 @@
 > This page is about MSAL.NET 2.x. For client applications in MSAL.NET 1.x, see [Clients applications in MSAL.NET 1.x](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications-in-MSAL-1.x). For a summary of the differences see https://aka.ms/msal-net-msal-2-released
+> For client applications in MSAL.NET 3.x, see [Clients applications](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications-in-MSAL-3.x). For a summary of the differences see https://aka.ms/msal-net-msal-3-released
 
 ## Public Client and Confidential Client applications 
 
