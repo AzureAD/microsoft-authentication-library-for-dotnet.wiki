@@ -107,70 +107,85 @@ IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.Create
 
 The following class diagram details the application options. These options can all be present in a configuration file.
 
-![image](https://user-images.githubusercontent.com/13203188/53407720-1971c780-39bd-11e9-97cb-4f82cd3610de.png)
+![image](https://user-images.githubusercontent.com/13203188/53413024-3c0add00-39cb-11e9-86a9-acd54e77157a.png)
 
 The application options can be grouped into:
 - registration options, including:
-  - the Authority (identity provider and sign-in audience for the application), possibly the tenant ID
-  - the redirect URI
-  - the client secret for a confidential client application
+  - Authority (identity provider and sign-in audience for the application), possibly the tenant ID
+  - redirect URI
+  - client secret for a confidential client application
 - logging options (log level, control of the PII, name of the component using the library)
 
 ##### Authority
 
 The Authority can be:
 - an Azure Active directory Cloud authority
-- an Azure AD B2C authority
-- an ADFS authority (coming soon)
-
-##### Azure Active Directory Authority
+- an Azure AD B2C authority. See [B2C specifics](https://aka.ms/msal-net-b2c)
+- an ADFS authority (coming soon. See [ADFS support](https://aka.ms/msal-net-adfs-support)
 
 Azure Active directory Cloud authorities have two parts:
-- the identity provider `Instance`
-- the sign-in audience for the application
-Both can be concatenated and provided as the authority URL, and in versions of MSAL.NET prior to MSAL 3.x, you had to compose the authority yourself depending on the cloud you wanted to target, and the sign-in audience.
+- the identity provider **instance**
+- the sign-in **audience** for the application
+Both can be concatenated and provided as the authority URL. In versions of MSAL.NET prior to MSAL 3.x, you had to compose the authority yourself depending on the cloud you wanted to target, and the sign-in audience.
 
-The `instance` is used to specify if your application is signing users from the Microsoft Azure public cloud, or from national or sovereign clouds. It can be specified
-- either  using the `AadCloudInstance` enumeration. This is the simplest
-- or by passing the URL to the sovereign cloud instance if you know it.
+The **instance** is used to specify if your application is signing users from the Microsoft Azure public cloud, or from national or sovereign clouds. It can be specified
+- either  using the `AzureCloudInstance` enumeration. This is the simplest
 
-the sign-in audience depends on your business:
-- if you are a line of business developer, you will produce a single tenant application
-- if you are an ISV, you might want to sign-in users with their work and school accounts (multi-tenant app), but you might also want to have users sign-in with their Microsoft personal account.
+   <img src="https://user-images.githubusercontent.com/13203188/53413002-31504800-39cb-11e9-9d38-4240c770f6ea.png" width="30%"/>
+- or by passing the URL to the |sovereign cloud instance](https://docs.microsoft.com/en-us/azure/active-directory/develop/authentication-national-cloud#azure-ad-authentication-endpoints) as the Ìnstance` member, if you know it.
+
+If both `Instance` and `AzureCloudInstance` are specified, MSAL.NET will throw an explicit exception
+
+If you don't specify an instance your app will target the AzureCloudInstance.AzurePublic, that is the instance of URL `https://login.onmicrosoftonline.com`
+
+The sign-in audience depends on the business for your application:
+- if you are a line of business (LOB) developer, you'll probably will produce a single tenant application, which will be used only in your organization. In that case you  need to specify what this organization is, either by its tenant ID (ID of your Azure active directory), or a domain name associated with this Azure Active Directory
+- if you are an ISV, you might want to sign-in users with their work and school accounts in any organizations, or some organizations (multi-tenant app), but you might also want to have users sign-in with their Microsoft personal account.
+
 You'll specify the audience by using:
-- either the `AadAuthorityAudience` enumeration
-- or the TenantId, which can be:
+- either the `AadAuthorityAudience` enumeration. Again, this is the simplest.
+
+  <img src="https://user-images.githubusercontent.com/13203188/53413007-344b3880-39cb-11e9-8c5e-8c464544fc43.png" width="30%"/>
+
+- or the `TenantId`, which can be:
   - a GUID, (that's the ID of your azure active directory), for single tenant applications
   - a domain name associated with your azure active directory (still in the case of single tenant application)
-  - one of the placeholders:
+
+- You can still use, as a `TenantId` one of the placeholders in place of the `AadAuthorityAudience` enumeration:
     - `organizations` for a multi tenant application
     - `consumers` to sign-in users only with their personal accounts
     - `common` to sign-in users with their work and school account or Microsoft personal account
 
+If you specify both `AadAuthorityAudience` and `TenantId`, MSAL.NET will throw a meaningful exception
 
+If you don't specify an audience your app will target the AadAuthorityAudience.AzureAdAndPersonalMicrosoftAccount (that is `common`).
 
+Note that the effective audience for your application will be the minimum (if there is an intersecton) of the audience you set in your application and the audience specified in the application registration. Indeed, the application registration experience ([App Registration Preview](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredAppsPreview)) lets you specify the audience (Supported account types) for the application. See [Quickstart: Register an application with the Microsoft identity platform (Preview)](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app) for more details about it.
 
+                    | App registration ->  | MyOrg             | MultipleOrgs      | AzureAdAndPersonalMicrosoftAccount 
+-------------       | ----------------- | ----------------- | ----------------- |
+AzureAdMyOrg        | AzureAdMyOrg      | AzureAdMyOrg
+AzureAdMultipleOrgs | AzureAdMultipleOrgs | AzureAdMyOrg 
+AzureAdAndPersonalMicrosoftAccount | AzureAdAndPersonalMicrosoftAccount | 
 
+##### Logging
 
+The other options enable logging and troubleshooting. See the [Logging](Logging) page
 
-The registration options
+##### Reference
 
-
-Option | Description
------- | ------------------
-`ClientID` | Client ID (also known as App ID) of the application as registered in the application registration portal (https://aka.ms/msal-net-register-app). This is the string representation of a GUID
-`TenantId` | Tenant from which the application will allow users to sign it. This can be a domain associated with a tenant, a guid (tenant id), or a meta-tenant (e.g. consumers). This property is mutually exclusive with `AadAuthorityAudience`. If both are provided, an exception will be thrown. Note that the name of the property was chosen to ensure compatibility with AzureAdOptions in ASP.NET Core configuration files (even the semantics would be "tenant" rather than "tenant ID")
+See the reference documentation for [ApplicationOptions]() and [ConfidentialClientApplicationOptions]() for more details about each property of these classes
 
 ### Builder options
 
-We've seen that, on the builders, we were applying a number of .With methods (`.WithCertificate`, `.WithRedirectUri`). The following picture shows all the With methods that can be applied on application builders:
+You've seen, on the code snippets using builders, that we have applying a number of .With methods (`.WithCertificate`, `.WithRedirectUri`). The following picture shows all the With methods that can be applied on application builders:
 
 ![image](https://user-images.githubusercontent.com/13203188/53405198-98fc9800-39b7-11e9-80fb-802361fc1707.png)
 
 #### Authority
 
 ##### Default authority
-If you don't specify the authority in the construction of the application, the default value for authority is the value of the ``DefaultAuthority`` static member that is "https://login.microsoftonline.com/common/". This means your applications multi-tenant by default. Note that this needs to be consistent with the application registration as the new application registration experience ([App Registration Preview](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredAppsPreview)) lets you specify the audience (Supported account types) for the application. See [Quickstart: Register an application with the Microsoft identity platform (Preview)](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app) for more details about it.
+If you don't specify the authority in the construction of the application, the default value for authority is the value of the ``DefaultAuthority`` static member that is "https://login.microsoftonline.com/common/". This means your applications multi-tenant by default.
 
 ##### Tenanted authority
 
