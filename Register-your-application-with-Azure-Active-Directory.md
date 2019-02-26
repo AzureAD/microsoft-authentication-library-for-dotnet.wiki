@@ -7,10 +7,8 @@ In most cases you'll want to use MSAL.NET, which is the latest generation of Mic
 
 However, you still need to use ADAL.NET if your application needs to sign-in users with earlier versions of Active Directory Federation Services ([ADFS](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services)). For more details see [ADFS support](https://aka.ms/msal-net-adfs-support)
 
-Also, before choosing to use MSAL.NET you might want to read [Should I use the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-limitations); in particular, the restrictions as of today.
-
 #### Moving from apps using ADAL.NET (Azure AD v1.0) to using MSAL.NET (Microsoft identity platform)
-If you are already familiar with the Azure AD v1.0 endpoint (and ADAL.NET), you might want to read [What's different about the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
+If you are already familiar with the Azure AD v1.0 endpoint (and ADAL.NET), you might want to read [Comparing the Azure AD v2.0 endpoint with the v1.0 endpoint](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-compare)
 
 See also [ADAL.NET to MSAL.NET](adal-to-msal), which explains how to port an application using ADAL.NET to MSAL.NET
 
