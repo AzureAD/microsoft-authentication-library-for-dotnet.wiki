@@ -1,0 +1,1 @@
+AcquireTokenSilentAsync using a cached token
