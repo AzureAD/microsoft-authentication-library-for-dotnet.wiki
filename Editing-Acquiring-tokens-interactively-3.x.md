@@ -46,15 +46,16 @@ WithExtraScopesToConsent(extraScopes) | enables application developers to specif
 
 ### Controlling the interactivity with the user with Prompt
 
-![image](https://user-images.githubusercontent.com/13203188/37064286-39d466e6-2194-11e8-9df9-b5f9ab36567e.png)
+![image](https://user-images.githubusercontent.com/13203188/53438042-3fb85700-39ff-11e9-9a9e-1ff9874197b3.png)
 
 The public members are:
-- ``Consent``: enables the application developer to have the user be prompted for consent even if consent was granted before. This is done by sending *prompt=consent* to Azure AD
-- ``ForceLogin``: enables the application developer to have the user prompted for credentials by the service even if this would not be needed. This can be useful if Acquiring a token fails, to let the user re-sign-in. This is done by sending *prompt=login* to Azure AD
-- ``Never`` (for .NET 4.5 and WinRT only) will not prompt the user, but instead will try to use the cookie stored in the hidden embedded web view (See below: Web Views in MSAL.NET). This might fail, and in that case AcquireTokenAsync will throw an exception to notify that a UI interaction is needed, and you will try again by calling an override of AcquireTokenAsync without a ``UIBehavior`` or with a different ``UIBehavior``
-- ``SelectAccount``: will force the STS to present the account for which the user has a session. This is useful when applications developers want to let user choose among different identities. This is done by sending ``prompt=select_account`` to Azure AD
+- ``Consent``: enables the application developer to force the user be prompted for consent even if consent was granted before. This is done by sending `prompt=consent` to the identity provider
+- ``ForceLogin``: enables the application developer to have the user prompted for credentials by the service even if this would not be needed. This can be useful if Acquiring a token fails, to let the user re-sign-in. This is done by sending `prompt=login` to the identity provider
+- ``Never`` (for .NET 4.5 and WinRT only) will not prompt the user, but instead will try to use the cookie stored in the hidden embedded web view (See below: Web Views in MSAL.NET). This might fail, and in that case `AcquireTokenInteractive` will throw an exception to notify that a UI interaction is needed, and you'll need to use another `Prompt` parameter.
+- ``SelectAccount``: will force the STS to present the account selection dialog containing accounts for which the user has a session. This is useful when applications developers want to let user choose among different identities. This is done by sending ``prompt=select_account`` to the identity provider
+- ``NoPrompt``: Won't send any prompt to the identity provider. This is actually only useful in the case of B2C edit profile policies (See [B2C specifics](AAD-B2C-specifics))
 
-### Controlling the location of the dialog with the parent parameters (``UIParent``)
+### Controlling the location of the dialog with the parent parameter (``object``)
 ``UIParent`` is used, in the platforms allowing it, to specify the parent window for the authentication dialog. 
 - For .NET 4.5 and WinRT, it provides a constructor with an object: the ``OwnerWindow`` parameter
 - For Android, it provides a constructor with the parent ``Activity``. [Here's an example for Android.](https://github.com/Azure-Samples/active-directory-xamarin-native-v2/blob/master/UserDetailsClient/UserDetailsClient.Droid/MainActivity.cs#L23)
@@ -76,7 +77,7 @@ For instance if you have two resources, which have 2 scopes each:
 - `https://mytenant.onmicrosoft.com/customerapi` (with 2 scopes `customer.read` and `customer.write`)
 - `https://mytenant.onmicrosoft.com/vendorapi` (with 2 scopes `vendor.read` and `vendor.write`)
 
-you should use an [override of AcquireTokenAsync](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenasync?view=azure-dotnet#Microsoft_Identity_Client_PublicClientApplication_AcquireTokenAsync_System_Collections_Generic_IEnumerable_System_String__System_String_Microsoft_Identity_Client_UIBehavior_System_String_System_Collections_Generic_IEnumerable_System_String__System_String_Microsoft_Identity_Client_UIParent_) which has the `extraScopesToConsent` parameter
+you should use the .WithAadditionalPromptToConsent modifier which has the `extraScopesToConsent` parameter
 
 For instance:
 ```CSharp
@@ -91,14 +92,11 @@ string[] scopesForVendorApi = new string[]
  "https://mytenant.onmicrosoft.com/vendorapi/vendor.write" 
 };
 
-var accounts = await app.GetAccountsAsync(); // for MSAL.NET 2.x or otherwise app.Users in MSAL.NET 1.x
-var result = await app.AcquireTokenAsync(scopesForCustomerApi, 
-                                         accounts.FirstOrDefault(), 
-                                         uiBehavior, 
-                                         string.Empty, 
-                                         scopesForVendorApi,
-                                         app.Authority,
-                                         uiParent); 
+var accounts = await app.GetAccountsAsync();
+var result = await app.AcquireTokenInteractive(scopesForCustomerApi)
+                     .WithAccount(accounts.FirstOrDefault())
+                     .WithExtraScopeToConsent(scopesForVendorApi)
+                     .ExecuteAsync();
 ```
 
 This will get you an access token for the first Web API.
