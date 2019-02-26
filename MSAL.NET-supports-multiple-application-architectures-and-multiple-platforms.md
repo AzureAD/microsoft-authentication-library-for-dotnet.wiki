@@ -1,5 +1,5 @@
 ### Why use MSAL.NET ?
-MSAL.NET ([Microsoft Authentication Library for .NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet)) enables developers of .NET applications to **acquire [tokens](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-glossary#security-token) in order to call secured Web APIs**. These Web APIs can be the Microsoft Graph, or 3rd party Web APIs. 
+MSAL.NET ([Microsoft Authentication Library for .NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet)) enables developers of .NET applications to **acquire [tokens](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-glossary#security-token) in order to call secured Web APIs**. These Web APIs can be the Microsoft Graph, other Microsoft APIS, or 3rd party Web APIs. 
 
 ### MSAL.NET Supports multiple application architectures
 MSAL.NET supports all the possible application topologies including:
@@ -10,7 +10,7 @@ With the exception of:
 - [User-agent based client](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-glossary#user-agent-based-client) which is only supported in JavaScript
 -  and getting a token for a Web API which is not the Microsoft Graph.
 
-> Note that calling your own Web API is a work in progress
+For details about the supported scenarios see [Scenarios](https://aka.ms/msal-net/scenarios)
 
 ### MSAL.NET Supports multiple platforms
 
@@ -28,6 +28,11 @@ Not all the authentication features are available in all platforms, mostly becau
 
 Most of the pages in the wiki describe the most complete platform (.NET Framework), but, topic by topic, it occasionally calls out differences between platforms.
 
+## Why you'd want to use MSAL.NET and not go directly to the protocol?
+MSAL.NET is a token acquisition library. Depending on your scenario it provides you with various way of getting a token but also:
+- maintains a token cache and refreshes tokens for you when they are close to expire. 
+- It helps you deciding which audience you want your application to sign-in (your org, several orgs, work and school and Microsoft personal accounts, Social identities with Azure AD B2C, users in sovereign and national clouds)
+- It helps you troubleshooting your app by exposing actionable exceptions, logging and telemetry. 
 
 ## MSAL.NET is about acquiring tokens, not protecting an API
 MSAL.NET is used to acquire tokens. It's not used to protect a Web API. If you are interested in protecting a Web API with Azure AD, you might want to check out:
