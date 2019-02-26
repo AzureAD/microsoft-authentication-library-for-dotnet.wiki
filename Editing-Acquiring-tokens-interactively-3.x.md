@@ -44,7 +44,7 @@ WithExtraScopesToConsent(extraScopes) | enables application developers to specif
 
 ## How to?
 
-### Control the interactivity with the user with Prompt
+### Control the interactivity with the user by specifying a Prompt
 
 <img src="https://user-images.githubusercontent.com/13203188/53438042-3fb85700-39ff-11e9-9a9e-1ff9874197b3.png" width="25%" />
 
@@ -56,6 +56,7 @@ The public members are:
 - ``NoPrompt``: Won't send any prompt to the identity provider. This is actually only useful in the case of B2C edit profile policies (See [B2C specifics](AAD-B2C-specifics))
 
 ### Control the location of the dialog with the parent parameter (``object``)
+
 ``UIParent`` is used, in the platforms allowing it, to specify the parent window for the authentication dialog. 
 - For .NET 4.5 and WinRT, it provides a constructor with an object: the ``OwnerWindow`` parameter
 - For Android, it provides a constructor with the parent ``Activity``. [Here's an example for Android.](https://github.com/Azure-Samples/active-directory-xamarin-native-v2/blob/master/UserDetailsClient/UserDetailsClient.Droid/MainActivity.cs#L23)
