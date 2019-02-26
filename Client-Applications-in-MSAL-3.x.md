@@ -136,7 +136,7 @@ The **instance** is used to specify if your application is signing users from th
 - either  using the `AzureCloudInstance` enumeration. This is the simplest
 
    <img src="https://user-images.githubusercontent.com/13203188/53413002-31504800-39cb-11e9-9d38-4240c770f6ea.png" width="25%"/>
-- or by passing the URL to the |sovereign cloud instance](https://docs.microsoft.com/en-us/azure/active-directory/develop/authentication-national-cloud#azure-ad-authentication-endpoints) as the Ìnstance` member, if you know it.
+- or by passing the URL to the [sovereign cloud instance](https://docs.microsoft.com/en-us/azure/active-directory/develop/authentication-national-cloud#azure-ad-authentication-endpoints) as the Ìnstance` member, if you know it.
 
 If both `Instance` and `AzureCloudInstance` are specified, MSAL.NET will throw an explicit exception
 
