@@ -1,11 +1,11 @@
 ### Registering your application with the Microsoft identity platform for developers.
-Before using MSAL.NET you will have to [register your applications](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-glossary#application-registration) with the Microsoft Identity platform for developers (formally named Azure AD v2.0)
+Before using MSAL.NET you will have to [register your applications](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app) with the Microsoft Identity platform for developers (formally named Azure AD v2.0)
 
 #### Choosing between ADAL.NET (Azure AD v1.0) and MSAL.NET (Azure AD v2.0)
-In most cases you'll want to use MSAL.NET, which is the latest generation of Microsoft authentication libraries. Whether you want want to sign-in users to the application with Azure AD (work and school accounts), Microsoft (personal) accounts (MSA) or [Azure AD B2C](aka.ms/aadb2c), and soon signing-in to ADFS 2019 
+In most cases you'll want to use MSAL.NET, which is the latest generation of Microsoft authentication libraries. It will allow you to acquire tokens for users signing-in to your application with Azure AD (work and school accounts), Microsoft (personal) accounts (MSA) or [Azure AD B2C](aka.ms/aadb2c). It will also soon support a direct connection to ADFS 2019 
 ![image](https://user-images.githubusercontent.com/13203188/53400353-f5f35080-39ad-11e9-8270-7e12e34a4ac4.png)
 
-However, you still need to use ADAL.NET if your application needs to sign-in users with earlier versions of Active Directory Federation Services ([ADFS](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services))
+However, you still need to use ADAL.NET if your application needs to sign-in users with earlier versions of Active Directory Federation Services ([ADFS](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services)). For more details see [ADFS support](https://aka.ms/msal-net-adfs-support)
 
 Also, before choosing to use MSAL.NET you might want to read [Should I use the v2.0 endpoint?](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-limitations); in particular, the restrictions as of today.
 
