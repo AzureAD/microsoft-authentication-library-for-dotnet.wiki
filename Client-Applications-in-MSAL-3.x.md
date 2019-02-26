@@ -1,6 +1,6 @@
 > This page is about MSAL.NET 3.x. 
-> - For client applications in MSAL.NET 1.x, see [Clients applications in MSAL.NET 1.x](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications-in-MSAL-1.x). For a summary of the differences see https://aka.ms/msal-net-msal-2-released
 > - For client applications in MSAL.NET 2.x, see [Clients applications](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications). For a summary of the differences see https://aka.ms/msal-net-msal-2-released
+> - For client applications in MSAL.NET 1.x, see [Clients applications in MSAL.NET 1.x](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications-in-MSAL-1.x). For a summary of the differences see https://aka.ms/msal-net-msal-2-released
 
 ## Public Client and Confidential Client applications 
 
@@ -29,31 +29,143 @@ MSAL.NET defines ``IPublicClientApplication`` interfaces for public client and `
 ### High level commonalities and differences
 
 It's immediately obvious that:
-- Both kinds of applications maintain a user token cache and can acquire a token silently (in case the token is already in the token cache). This operation also refreshes the tokens if needed. It's possible to access all the accounts in the cache, or get an account from its identifier. It's also possible to remove an account.
-- Public client applications have four ways of acquiring a token (four flows) , depending on the scenario. One involves UI, which you, as the application developer, can control. the other three don't present a UI in a web control 
-  - Integrated Windows Authentication, for apps running on windows domain joined or AAD joined machines, 
-  - Device Code Flow, which is for devices which are not capable of displaying a web page but are limited to displaying text
-  - Username / password flow (where no UI is presented) and therefore have several restrictions, especially related to conditional access not being supported.
-    
-- Confidential client applications, on the other hand, don't have methods to acquire tokens interactively. Instead, they support the following methods:
-  - a method (GetAuthorizationRequestUrl) is used to compute the URL for the OpenID Connect /Authorize endpoint, which signs-in the users and let them consent. The result to a call to the /Authorize endpoint is a code. 
-   > Note that ASP.NET / ASP.NET Core Web applications don't use this method as they handle the sign-in themselves.
-  - by authorization code redeems the code obtained from the /Autorize endpoint and gets a token for the signed-in user. This method is usually used to store the token in the cache where it can be used from the Web app using AcquireTokenSilent.
-  - Client credential, which is used when the service wants to call another service with no user - here it's important to understand that the client is the application. It's not a user 
-  - On behalf of flow, which is used in Web APIs, when services want to call another service on behalf of a user. The users credentials were passed in some way, usually a bearer token for your Web API, which will exchange it against a token for a downstream API.
+- Both kinds of applications maintain a `UserTokenCache` and can acquire a token silently (in cases where the token is already in the token cache). This operation also refreshes the tokens if needed. 
+- Both manage user accounts (get the accounts from the user token cache (`GetAccountsAsync`), get an account from its identifier (`GetAccountAsync`), to remove an account (`RemoveAccountAsync`)).
+- Public client applications have four ways of acquiring a token (four flows), whereas confidential client applications have three (+ one method to compute the URL of the identity provider authorize endpoint). For more details see [Scenarios](Scenarios) and [Acquiring tokens](Acquiring-Tokens)
 
-Contrary to ADAL.NET's Authentication context, the ``clientID`` (also named *applicationID* or *appId*) is passed once at the construction of the Application, and no longer needs to be repeated when acquiring a token. This is the case both for a public and a confidential client application. Constructors of confidential client applications are also passed client credentials: the secret they share with the identity provider
+> If you have used ADAL in the past, you might have noticed that, contrary to ADAL.NET's Authentication context, the ``clientID`` (also named *applicationID* or *appId*) is passed once at the construction of the Application, and no longer needs to be repeated when acquiring a token. This is the case both for a public and a confidential client application. Constructors of confidential client applications are also passed client credentials: the secret they share with the identity provider
 
-### PublicClientApplication
+## Instantiating an Application
 
-![image](https://user-images.githubusercontent.com/13203188/44658761-2ad41a00-aa02-11e8-9f6e-d8e8d5f0baaf.png)
+### Pre-requisites
+
+Before instantiating your app you'll need to have [registered](Register-your-application-with-Azure-Active-Directory) it. You will therefore know:
+- it's `clientID` (a string representing a GUID)
+- the identity provider  URL (named the instance) and the sign-in audience for your application. These two parameters are collectively known as the authority.
+- possibly the `TenantID` in the case you are writing a line of business application (just for your organization, also named single-tenant application)
+- in case it's a confidential client app, it's application secret (`clientSecret` string) or certificate (of type `X509Certificate2`)
+- for web apps, and sometimes for public client apps (in particular when your apps needs to use a broker), you'll have also set the `redirectUri` where the identity provider will contact  back your application with the security tokens.
+
+### Using the builders to instantiate an app
+
+With MSAL.NET 3.x, the recommended way to instantiate an application is by using the application builders: `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder`. They offer a powerful mechanism to configure the application either from the code, or from a configuration file, or even by mixing both approaches.
+
+> You can still, in MSAL 3.0, use the constructors for PublicClientApplication. We've left them to avoid breaking your applications between MSAL 2.x and MSAL 3.x, but we'd like to deprecate them in the future (based on your feedback)
+
+#### Instantiating a public client application from code
+
+The following code instantiates a Public client application signing users in the Microsoft Azure public cloud, with their work and school accounts, or their personal Microsoft accounts.
+
+```CSharp
+IPublicClientApplication app = PublicClientApplicationBuilder.Create(clientId)
+    .Build();
+```
+
+#### Instantiating a confidential client application from code
+
+In the same way, the following code instantiates a confidential application (a Web app located at `https://myapp.azurewebsites.net`) handling tokens from users in the Microsoft Azure public cloud, with their work and school accounts, or their personal Microsoft accounts. The application is identified with the identity provider by sharing a client secret:
+
+```CSharp
+string redirectUri = "https://myapp.azurewebsites.net";
+IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.Create(clientId)
+    .WithClientSecret(clientSecret)
+    .WithRedirectUri(redirectUri )
+    .Build();
+```
+
+As you might know, in production, rather than using a client secret, you might want to share with Azure AD a certificate. The code would then be the following:
+
+```CSharp
+IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.Create(clientId)
+    .WithCertificate(certificate)
+    .WithRedirectUri(redirectUri )
+    .Build();
+```
+
+#### Instantiating a public client application from configuration options
+
+The following code instantiates a Public client application from a configuration object, which could be filled-in programmatically or read from a configuration file
+
+```CSharp
+PublicClientApplicationOptions = GetOptions(); // your own method
+IPublicClientApplication app = PublicClientApplicationBuilder.CreateWithApplicationOptions(options)
+    .Build();
+```
+
+#### Instantiating a confidential client application from a configuration options
+
+The same kind of pattern applies to confidential client applications. You can also add other parameters using .WithXXX modifiers (here a certificate).
+
+```CSharp
+ConfidentialClientApplicationOptions = GetOptions(); // your own method
+IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.CreateWithApplicationOptions(options)
+    .WithCertificate(certificate)
+    .Build();
+```
+
+#### Possible options
+
+The following class diagram details the application options. These options can all be present in a configuration file.
+
+![image](https://user-images.githubusercontent.com/13203188/53407720-1971c780-39bd-11e9-97cb-4f82cd3610de.png)
+
+The application options can be grouped into:
+- registration options, including:
+  - the Authority (identity provider and sign-in audience for the application), possibly the tenant ID
+  - the redirect URI
+  - the client secret for a confidential client application
+- logging options (log level, control of the PII, name of the component using the library)
+
+##### Authority
+
+The Authority can be:
+- an Azure Active directory Cloud authority
+- an Azure AD B2C authority
+- an ADFS authority (coming soon)
+
+##### Azure Active Directory Authority
+
+Azure Active directory Cloud authorities have two parts:
+- the identity provider `Instance`
+- the sign-in audience for the application
+Both can be concatenated and provided as the authority URL, and in versions of MSAL.NET prior to MSAL 3.x, you had to compose the authority yourself depending on the cloud you wanted to target, and the sign-in audience.
+
+The `instance` is used to specify if your application is signing users from the Microsoft Azure public cloud, or from national or sovereign clouds. It can be specified
+- either  using the `AadCloudInstance` enumeration. This is the simplest
+- or by passing the URL to the sovereign cloud instance if you know it.
+
+the sign-in audience depends on your business:
+- if you are a line of business developer, you will produce a single tenant application
+- if you are an ISV, you might want to sign-in users with their work and school accounts (multi-tenant app), but you might also want to have users sign-in with their Microsoft personal account.
+You'll specify the audience by using:
+- either the `AadAuthorityAudience` enumeration
+- or the TenantId, which can be:
+  - a GUID, (that's the ID of your azure active directory), for single tenant applications
+  - a domain name associated with your azure active directory (still in the case of single tenant application)
+  - one of the placeholders:
+    - `organizations` for a multi tenant application
+    - `consumers` to sign-in users only with their personal accounts
+    - `common` to sign-in users with their work and school account or Microsoft personal account
 
 
 
-the application developer can also provide
-- the authority and its validation
-- a token cache that s/he would have de-serialized.
-- the redirect Uri
+
+
+
+
+The registration options
+
+
+Option | Description
+------ | ------------------
+`ClientID` | Client ID (also known as App ID) of the application as registered in the application registration portal (https://aka.ms/msal-net-register-app). This is the string representation of a GUID
+`TenantId` | Tenant from which the application will allow users to sign it. This can be a domain associated with a tenant, a guid (tenant id), or a meta-tenant (e.g. consumers). This property is mutually exclusive with `AadAuthorityAudience`. If both are provided, an exception will be thrown. Note that the name of the property was chosen to ensure compatibility with AzureAdOptions in ASP.NET Core configuration files (even the semantics would be "tenant" rather than "tenant ID")
+
+### Builder options
+
+We've seen that, on the builders, we were applying a number of .With methods (`.WithCertificate`, `.WithRedirectUri`). The following picture shows all the With methods that can be applied on application builders:
+
+![image](https://user-images.githubusercontent.com/13203188/53405198-98fc9800-39b7-11e9-80fb-802361fc1707.png)
 
 #### Authority
 
@@ -118,3 +230,74 @@ Optionally, the application developer can also provide
   - the application cache, which is only used for the client credential flow where the application acquires tokens in its own name, that is for no user (``AcquireTokenForClientAsync``)
 
 > Important: don't use the same cache instance for both arguments!
+
+
+## Sample code
+
+Imagine a .NET Core console application which has the following appsettings.json configuration file:
+
+```JSon
+{
+  "Authentication": {
+    "AzureCloudInstance": "AzurePublic",
+    "AadAuthorityAudience": "AzureAdMultipleOrgs",
+    "ClientId": "ebe2ab4d-12b3-4446-8480-5c3828d04c50"
+  },
+
+  "WebAPI": {
+    "MicrosoftGraphBaseEndpoint": "https://graph.microsoft.com"
+  }
+}
+```
+
+You have very little code to read this file using the .NET provided configuration framework;
+
+```CSharp
+    public class SampleConfiguration
+    {
+        /// <summary>
+        /// Authentication options
+        /// </summary>
+        public PublicClientApplicationOptions PublicClientApplicationOptions { get; set; }
+
+        /// <summary>
+        /// Base URL for Microsoft Graph (it varies depending on whether the application is ran
+        /// in Microsoft Azure public clouds or national / sovereign clouds
+        /// </summary>
+        public string MicrosoftGraphBaseEndpoint { get; set; }
+
+        /// <summary>
+        /// Reads the configuration from a json file
+        /// </summary>
+        /// <param name="path">Path to the configuration json file</param>
+        /// <returns>SampleConfiguration as read from the json file</returns>
+        public static SampleConfiguration ReadFromJsonFile(string path)
+        {
+            // .NET configuration
+            IConfigurationRoot Configuration;
+            var builder = new ConfigurationBuilder()
+             .SetBasePath(Directory.GetCurrentDirectory())
+            .AddJsonFile(path);
+            Configuration = builder.Build();
+
+            // Read the auth and graph endpoint config
+            SampleConfiguration config = new SampleConfiguration()
+            {
+                PublicClientApplicationOptions = new PublicClientApplicationOptions()
+            };
+            Configuration.Bind("Authentication", config.PublicClientApplicationOptions);
+            config.MicrosoftGraphBaseEndpoint = Configuration.GetValue<string>("WebAPI:MicrosoftGraphBaseEndpoint");
+            return config;
+        }
+    }
+```
+
+Now, to create your application, you will just need to write the following code:
+
+```CSharp
+SampleConfiguration config = SampleConfiguration.ReadFromJsonFile("appsettings.json");
+var app = PublicClientApplicationBuilder.CreateWithApplicationOptions(config.PublicClientApplicationOptions)
+           .Build();
+```
+
+and of course, you understand that before the .Build(), you can override your configuration with calls to .WithXXX as seen previously.
