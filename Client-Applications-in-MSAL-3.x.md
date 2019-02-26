@@ -123,7 +123,7 @@ The Authority can be:
 - an Azure AD B2C authority. See [B2C specifics](AAD-B2C-specifics)
 - an ADFS authority (coming soon. See [ADFS support](https://aka.ms/msal-net-adfs-support)
 
-![image](https://user-images.githubusercontent.com/13203188/53433473-bc920380-39f4-11e9-9394-dfb6b0958998.png)
+![image](https://user-images.githubusercontent.com/13203188/53434179-4c847d00-39f6-11e9-9710-4d9a6598efc6.png)
 
 Azure Active directory Cloud authorities have two parts:
 - the identity provider **instance**
