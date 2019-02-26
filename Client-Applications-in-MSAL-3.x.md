@@ -120,7 +120,7 @@ The application options can be grouped into:
 
 The Authority can be:
 - an Azure Active directory Cloud authority
-- an Azure AD B2C authority. See [B2C specifics](https://aka.ms/msal-net-b2c)
+- an Azure AD B2C authority. See [B2C specifics](AAD-B2C-specifics)
 - an ADFS authority (coming soon. See [ADFS support](https://aka.ms/msal-net-adfs-support)
 
 ![image](https://user-images.githubusercontent.com/13203188/53433473-bc920380-39f4-11e9-9394-dfb6b0958998.png)
