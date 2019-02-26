@@ -1,10 +1,10 @@
-> this article is about MSAL.NET 3.x. If you are interested in MSAL.NET 2.x go to [Acquiring tokens interactively](Acquiring-tokens-interactively)
+> This article is about MSAL.NET 3.x. If you are interested in MSAL.NET 2.x go to [Acquiring tokens interactively](Acquiring-tokens-interactively)
 
 ## AcquireTokenInteractive
 - In MSAL.NET 3.x, the method to use to acquire a token interactively is `AcquireTokenInteractive`
 - See [Acquiring tokens interactively in MSAL 2.x](Acquiring-tokens-interactively) for information about overrides of `AcquireTokenAsync`.
 
-The following example show minimal code to get a token for reading the user's profile with Microsoft Graph.
+The following example shows minimal code to get a token for reading the user's profile with Microsoft Graph.
 
 ```CSharp
 string[] scopes = new string["user.read"];
@@ -26,7 +26,7 @@ catch(MsalUiRequiredException)
 
 The parameters are the following:
 - ``Scopes`` contains an enumeration of strings which define the scopes for which a token is required. If the token is for the Microsoft Graph, the required scopes can be found in api reference of each Microsoft graph API in the section named "Permissions". For instance, to [list the user's contacts](https://developer.microsoft.com/en-us/graph/docs/api-reference/v1.0/api/user_list_contacts), the scope "User.Read", "Contacts.Read" will need to be used. See also [Microsoft Graph permissions reference](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference). 
-- ``parent`` is an object, which can be null. It enables, for platform supporting it, to specify the parent UI (window in Windows, Activity in Android, .) which will be the parent of the interactive dialog. See below []()
+- ``parent`` is an object, which can be null. It enables, for platforms supporting it, to specify the parent UI (window in Windows, Activity in Android, .) which will be the parent of the interactive dialog. See below []()
 
 ### Optional parameters
 
@@ -37,10 +37,10 @@ WithAdfsAuthority(string) | Overrides the authority
 WithB2CAuthority(string) | Overrides the authority
 WithAccount(IAccount) | ``account`` (optional) of type ``IAccount``, provides a hint to the STS about the user for which to get the token. This can be set from the `Account` member of a previous AuthenticationResult, or one of the elements of the collection returned by ``GetAccountsAsync()`` method of the ``PublicClientApplication``.
 WithLoginHint(string) | ``loginHint`` (optional) offers a hint to the STS about the user for which to get the token alternative to user. It's used like ``userIdentifier`` in ADAL. Needs to be passed the `preferred_username` of the IDToken (contrary to ADAL which was requiring the UPN)
-WithClaims(string) | requests additional claims. This normally in reaction to an MsalClaimChallengeException which has a Claim member (Conditional Access)
-WithPrompt(Prompt) | is the way to control, in MSAL.NET, the interaction between the user and the STS to enter credentials. It's different depending on the platform (See below). Note that MSAL 3.x is taking a breaking change here. Prompt used to be named ``UIBehavior`` in MSAL 1.x and 2.x
+WithClaims(string) | Requests additional claims. This normally is in reaction to an MsalClaimChallengeException which has a Claim member (Conditional Access)
+WithPrompt(Prompt) | Is the way to control, in MSAL.NET, the interaction between the user and the STS to enter credentials. It's different depending on the platform (See below). Note that MSAL 3.x is taking a breaking change here. Prompt used to be named ``UIBehavior`` in MSAL 1.x and 2.x
 WithExtraQueryParameters(dictionary) | A dictionary of keys / values.
-WithExtraScopesToConsent(extraScopes) | enables application developers to specify additional scopes for which users will pre-consent. This can be in order to avoid having them see incremental consent screens when the Web API require them. This is also indispensable in the case where you want to provide scopes for several resources. See [the paragraph on getting consent for several resources](#how-to-get-consent-for-several-resources) below for more details
+WithExtraScopesToConsent(extraScopes) | Enables application developers to specify additional scopes for which users will pre-consent. This can be in order to avoid having them see incremental consent screens when the Web API require them. This is also indispensable in the case where you want to provide scopes for several resources. See [the paragraph on getting consent for several resources](#how-to-get-consent-for-several-resources) below for more details.
 
 ## How to?
 
@@ -49,16 +49,16 @@ WithExtraScopesToConsent(extraScopes) | enables application developers to specif
 <img src="https://user-images.githubusercontent.com/13203188/53438042-3fb85700-39ff-11e9-9a9e-1ff9874197b3.png" width="25%" />
 
 The public members are:
-- ``Consent``: enables the application developer to force the user be prompted for consent even if consent was granted before. This is done by sending `prompt=consent` to the identity provider
-- ``ForceLogin``: enables the application developer to have the user prompted for credentials by the service even if this would not be needed. This can be useful if Acquiring a token fails, to let the user re-sign-in. This is done by sending `prompt=login` to the identity provider
+- ``Consent``: enables the application developer to force the user be prompted for consent even if consent was granted before. This is done by sending `prompt=consent` to the identity provider.
+- ``ForceLogin``: enables the application developer to have the user prompted for credentials by the service even if this would not be needed. This can be useful if Acquiring a token fails, to let the user re-sign-in. This is done by sending `prompt=login` to the identity provider.
 - ``Never`` (for .NET 4.5 and WinRT only) will not prompt the user, but instead will try to use the cookie stored in the hidden embedded web view (See below: Web Views in MSAL.NET). This might fail, and in that case `AcquireTokenInteractive` will throw an exception to notify that a UI interaction is needed, and you'll need to use another `Prompt` parameter.
-- ``SelectAccount``: will force the STS to present the account selection dialog containing accounts for which the user has a session. This is useful when applications developers want to let user choose among different identities. This is done by sending ``prompt=select_account`` to the identity provider
-- ``NoPrompt``: Won't send any prompt to the identity provider. This is actually only useful in the case of B2C edit profile policies (See [B2C specifics](AAD-B2C-specifics))
+- ``SelectAccount``: will force the STS to present the account selection dialog containing accounts for which the user has a session. This is useful when applications developers want to let user choose among different identities. This is done by sending ``prompt=select_account`` to the identity provider.
+- ``NoPrompt``: Won't send any prompt to the identity provider. This is actually only useful in the case of B2C edit profile policies (See [B2C specifics](AAD-B2C-specifics)).
 
 ### Control the location of the dialog with the parent parameter (``object``)
 
-``UIParent`` is used, in the platforms allowing it, to specify the parent window for the authentication dialog. 
-- For .NET 4.5 and WinRT, it provides a constructor with an object: the ``OwnerWindow`` parameter
+``UIParent`` is used, on the platforms allowing it, to specify the parent window for the authentication dialog. 
+- For .NET 4.5 and WinRT, it provides a constructor with an object: the ``OwnerWindow`` parameter.
 - For Android, it provides a constructor with the parent ``Activity``. [Here's an example for Android.](https://github.com/Azure-Samples/active-directory-xamarin-native-v2/blob/master/UserDetailsClient/UserDetailsClient.Droid/MainActivity.cs#L23)
 - For iOS, use the default constructor of `UIParent`. Create the `UIParent` in the `AppDelegate` class. [Here's an example for iOS.](https://github.com/Azure-Samples/active-directory-xamarin-native-v2/blob/master/UserDetailsClient/UserDetailsClient.iOS/AppDelegate.cs#L28)
 
@@ -72,7 +72,7 @@ For instance if you have two resources, which have 2 scopes each:
 - `https://mytenant.onmicrosoft.com/customerapi` (with 2 scopes `customer.read` and `customer.write`)
 - `https://mytenant.onmicrosoft.com/vendorapi` (with 2 scopes `vendor.read` and `vendor.write`)
 
-you should use the .WithAadditionalPromptToConsent modifier which has the `extraScopesToConsent` parameter
+you should use the .WithAdditionalPromptToConsent modifier which has the `extraScopesToConsent` parameter
 
 For instance:
 ```CSharp
