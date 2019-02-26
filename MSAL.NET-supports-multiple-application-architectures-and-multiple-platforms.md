@@ -30,10 +30,10 @@ Most of the pages in the wiki describe the most complete platform (.NET Framewor
 ### Added value compared to coding against the protocol?
 MSAL.NET is a token acquisition library. Depending on your scenario it provides you with various way of getting a token, with a consistent API for a number of platforms.
 It also adds value by:
-- maintaining a token cache and refreshes tokens for you when they are close to expire. 
-- helping you decide which audience you want your application to sign-in (your org, several orgs, work and school and Microsoft personal accounts, Social identities with Azure AD B2C, users in sovereign and national clouds)
-- helping you setting-up your application from configuration files
-- helping you troubleshooting your app by exposing actionable exceptions, logging and telemetry.
+- maintaining a **token cache** and **refreshes tokens** for you when they are close to expire. 
+- helping you specify which **audience** you want your application to sign-in (your org, several orgs, work and school and Microsoft personal accounts, Social identities with Azure AD B2C, users in sovereign and national clouds)
+- helping you setting-up your application from **configuration** files
+- **helping you troubleshooting** your app by exposing actionable exceptions, logging and telemetry.
 
 ## MSAL.NET is about acquiring tokens, not protecting an API
 MSAL.NET is used to acquire tokens. It's not used to protect a Web API. If you are interested in protecting a Web API with Azure AD, you might want to check out:
