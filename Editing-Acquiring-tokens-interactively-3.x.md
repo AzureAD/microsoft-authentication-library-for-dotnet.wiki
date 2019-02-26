@@ -8,8 +8,7 @@ The following example show minimal code to get a token for reading the user's pr
 
 ```CSharp
 string[] scopes = new string["user.read"];
-var app = PublicClientApplicationBuilder.Create(clientId)
-           .Build();
+var app = PublicClientApplicationBuilder.Create(clientId).Build();
 AuthenticationResult result;
 try
 {
@@ -23,12 +22,11 @@ catch(MsalUiRequiredException)
 }
 ```
 
-
 ### Mandatory parameters
 
 The parameters are the following:
 - ``Scopes`` contains an enumeration of strings which define the scopes for which a token is required. If the token is for the Microsoft Graph, the required scopes can be found in api reference of each Microsoft graph API in the section named "Permissions". For instance, to [list the user's contacts](https://developer.microsoft.com/en-us/graph/docs/api-reference/v1.0/api/user_list_contacts), the scope "User.Read", "Contacts.Read" will need to be used. See also [Microsoft Graph permissions reference](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference). 
-- ``parent`` is an object, which can be null. It enables, for platform supporting it, to specify the parent UI (window in Windows, Activity in Android, .) which will be the parent of the interactive dialog
+- ``parent`` is an object, which can be null. It enables, for platform supporting it, to specify the parent UI (window in Windows, Activity in Android, .) which will be the parent of the interactive dialog. See below []()
 
 ### Optional parameters
 
@@ -42,11 +40,11 @@ WithLoginHint(string) | ``loginHint`` (optional) offers a hint to the STS about 
 WithClaims(string) | requests additional claims. This normally in reaction to an MsalClaimChallengeException which has a Claim member (Conditional Access)
 WithPrompt(Prompt) | is the way to control, in MSAL.NET, the interaction between the user and the STS to enter credentials. It's different depending on the platform (See below). Note that MSAL 3.x is taking a breaking change here. Prompt used to be named ``UIBehavior`` in MSAL 1.x and 2.x
 WithExtraQueryParameters(dictionary) | A dictionary of keys / values.
-WithExtraScopesToConsent(extraScopes) | enables application developers to specify additional scopes for which users will pre-consent. This can be in order to avoid having them see incremental consent screens when the Web API require them. This is also indispensable in the case where you want to provide scopes for several resources. See [the paragraph on getting consent for several resources](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively#how-to-get-consent-for-several-resources) below for more details
+WithExtraScopesToConsent(extraScopes) | enables application developers to specify additional scopes for which users will pre-consent. This can be in order to avoid having them see incremental consent screens when the Web API require them. This is also indispensable in the case where you want to provide scopes for several resources. See [the paragraph on getting consent for several resources](#how-to-get-consent-for-several-resources) below for more details
 
 ### Controlling the interactivity with the user with Prompt
 
-![image](https://user-images.githubusercontent.com/13203188/53438042-3fb85700-39ff-11e9-9a9e-1ff9874197b3.png)
+<img src="https://user-images.githubusercontent.com/13203188/53438042-3fb85700-39ff-11e9-9a9e-1ff9874197b3.png" width="25%" />
 
 The public members are:
 - ``Consent``: enables the application developer to force the user be prompted for consent even if consent was granted before. This is done by sending `prompt=consent` to the identity provider
@@ -103,7 +101,7 @@ This will get you an access token for the first Web API.
 Then when you need to call the second one, you can call
 
 ```CSharp
-AcquireTokenSilentAsync(scopesForVendorApi);
+AcquireTokenSilent(scopesForVendorApi).ExecuteAsync();
 ```
 
 See [this](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/550#issuecomment-383572227) GitHub issue for more context.
