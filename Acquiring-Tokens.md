@@ -26,7 +26,7 @@ Windows desktop	| <img src="https://docs.microsoft.com/en-us/azure/active-direct
 Windows 10	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_windows.svg" width="40" /> <br/> UWP	| Store app	| Y	| Y	| 	
 Android	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_xamarin.svg" width="40" /> <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_android.svg" width="40" /> <br/> Xamarin Android	| Mobile	| Y	| 	| 	
 iOS	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_xamarin.svg" width="40" /> <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_ios.svg" width="40" /><br/> Xamarin iOS	| Mobile	| Y	| 	| 	| 
-Mac OS, Linux, Windows	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /> <br/> .NET Core 	| Console	| N/A see [1](https://aka.ms/msal-net-uses-web-browser)	| 	| 	| Y
+Mac OS, Linux, Windows	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /> <br/> .NET Core 	| Console	| N/A see [1](https://aka.ms/msal-net-uses-web-browser)	| Y	| Y	| Y
 
 #### Confidential client applications will rather:
 - Acquire token **for the application itself**, not for a user, using [client credentials](Client-credential-flows). This can be used for syncing tools, or tools which process users in general, not a particular user. 
