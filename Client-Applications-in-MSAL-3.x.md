@@ -22,27 +22,33 @@ Contrary to ADAL.NET (which proposes the notion of [AuthenticationContext](https
 
 MSAL.NET defines ``IPublicClientApplication`` interfaces for public client and ``IConfidentialClientApplication`` for confidential client applications, as well as a base interface ``IClientApplicationBase`` for the contract common to both types of applications.
 
-![image](https://user-images.githubusercontent.com/13203188/44658598-b26d5900-aa01-11e8-9c91-e40972c27e30.png)
+![image](https://user-images.githubusercontent.com/13203188/53404448-04456a80-39b6-11e9-967b-51399ecdfbdb.png)
+
+*Simplified view of the application interfaces (hiding the MSAL.NET V2 APIs, presenting only the MSAL.NET V3 APIs)*
 
 ### High level commonalities and differences
 
 It's immediately obvious that:
-- Both kinds of applications can acquire a token silently (in case the token is already in the token cache)
-- Public client applications have many ways of acquiring a token. Most involve a UI, which can be controlled by the application developer. But there are three special public client application flows, which don't present a UI in a web control 
+- Both kinds of applications maintain a user token cache and can acquire a token silently (in case the token is already in the token cache). This operation also refreshes the tokens if needed. It's possible to access all the accounts in the cache, or get an account from its identifier. It's also possible to remove an account.
+- Public client applications have four ways of acquiring a token (four flows) , depending on the scenario. One involves UI, which you, as the application developer, can control. the other three don't present a UI in a web control 
   - Integrated Windows Authentication, for apps running on windows domain joined or AAD joined machines, 
   - Device Code Flow, which is for devices which are not capable of displaying a web page but are limited to displaying text
   - Username / password flow (where no UI is presented) and therefore have several restrictions, especially related to conditional access not being supported.
     
-- Confidential client applications, on the other hand, don't have methods to acquire tokens interactively. Instead, they support the following grants:
-	- Client credential, which is used when the service wants to call another service with no user - here it's important to understand that the client is the application. It's not a user
-	- On behalf of flow, which is used when services want to call another service in the name of a user, which credentials were passed in some way, usually a token.
-- The application also manages users. It's possible to get a user from its identifier, and to remove a user (of course user management does not make sense in the client credential case)
+- Confidential client applications, on the other hand, don't have methods to acquire tokens interactively. Instead, they support the following methods:
+  - a method (GetAuthorizationRequestUrl) is used to compute the URL for the OpenID Connect /Authorize endpoint, which signs-in the users and let them consent. The result to a call to the /Authorize endpoint is a code. 
+   > Note that ASP.NET / ASP.NET Core Web applications don't use this method as they handle the sign-in themselves.
+  - by authorization code redeems the code obtained from the /Autorize endpoint and gets a token for the signed-in user. This method is usually used to store the token in the cache where it can be used from the Web app using AcquireTokenSilent.
+  - Client credential, which is used when the service wants to call another service with no user - here it's important to understand that the client is the application. It's not a user 
+  - On behalf of flow, which is used in Web APIs, when services want to call another service on behalf of a user. The users credentials were passed in some way, usually a bearer token for your Web API, which will exchange it against a token for a downstream API.
 
-Contrary to ADAL.NET's Authentication context, the ``clientID`` (also named *applicationID* or *appId*) is passed once at the construction of the Application, and no longer needs to be repeated when acquiring a token. This is the case both for a public and a confidential client application. Constructors of confidential client applications are also passed client credentials.
+Contrary to ADAL.NET's Authentication context, the ``clientID`` (also named *applicationID* or *appId*) is passed once at the construction of the Application, and no longer needs to be repeated when acquiring a token. This is the case both for a public and a confidential client application. Constructors of confidential client applications are also passed client credentials: the secret they share with the identity provider
 
 ### PublicClientApplication
 
 ![image](https://user-images.githubusercontent.com/13203188/44658761-2ad41a00-aa02-11e8-9f6e-d8e8d5f0baaf.png)
+
+
 
 the application developer can also provide
 - the authority and its validation
