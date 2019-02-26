@@ -27,7 +27,7 @@ MSAL.NET defines ``IPublicClientApplication`` interfaces for public client and `
 ### High level commonalities and differences
 
 It's immediately obvious that:
-- Both kinds of applications maintain a `UserTokenCache` and can acquire a token silently (in cases where the token is already in the token cache). This operation also refreshes the tokens if needed. 
+- Both kinds of applications maintain a `UserTokenCache` and can acquire a token silently (in cases where the token is already in the token cache). This operation also refreshes the tokens if needed. Confidential client applications also have an `AppTokenCache` for tokens which are for the app itself (used exclusively by the `AcquireTokenForClient` method)
 - Both manage user accounts (get the accounts from the user token cache (`GetAccountsAsync`), get an account from its identifier (`GetAccountAsync`), to remove an account (`RemoveAccountAsync`)).
 - Public client applications have four ways of acquiring a token (four flows), whereas confidential client applications have three (+ one method to compute the URL of the identity provider authorize endpoint). For more details see [Scenarios](Scenarios) and [Acquiring tokens](Acquiring-Tokens)
 
@@ -48,7 +48,7 @@ Before instantiating your app you'll need to have [registered](Register-your-app
 
 With MSAL.NET 3.x, the recommended way to instantiate an application is by using the application builders: `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder`. They offer a powerful mechanism to configure the application either from the code, or from a configuration file, or even by mixing both approaches.
 
-> You can still, in MSAL 3.0, use the constructors for PublicClientApplication. We've left them to avoid breaking your applications between MSAL 2.x and MSAL 3.x, but we'd like to deprecate them in the future (based on your feedback)
+> You can still, in MSAL 3.0, use the constructors for PublicClientApplication and ConfidentialClientApplication. We've left them to avoid breaking your applications between MSAL 2.x and MSAL 3.x, but we'd like to deprecate them in the future (based on your feedback, if you think, like us, that the new API is better and more flexible)
 
 #### Instantiating a public client application from code
 
@@ -90,6 +90,8 @@ IPublicClientApplication app = PublicClientApplicationBuilder.CreateWithApplicat
     .Build();
 ```
 
+For a full example see [Sample code: Instanciation of a public client application with configuration Options](#sample-code-instanciation-of-a-public-client-application-with-configuration-options) below
+
 #### Instantiating a confidential client application from a configuration options
 
 The same kind of pattern applies to confidential client applications. You can also add other parameters using .WithXXX modifiers (here a certificate).
@@ -108,11 +110,11 @@ The following class diagram details the application options. These options can a
 ![image](https://user-images.githubusercontent.com/13203188/53413024-3c0add00-39cb-11e9-86a9-acd54e77157a.png)
 
 The application options can be grouped into:
-- registration options, including:
-  - Authority (identity provider and sign-in audience for the application), possibly the tenant ID
-  - redirect URI
-  - client secret for a confidential client application
-- logging options (log level, control of the PII, name of the component using the library)
+- **registration options**, including:
+  - [Authority](#authority-instance--audience): Identity provider [instance](#cloud-instance) and sign-in [audience](#application-audience) for the application, possibly the tenant ID
+  - [redirect URI](#redirect-uri)
+  - client secret for a confidential client application (which you've seen already)
+- [Logging options](x#logging) (log level, control of the PII, name of the component using the library)
 
 #### Authority: Instance + audience
 
@@ -140,9 +142,9 @@ If you don't specify an instance your app will target the AzureCloudInstance.Azu
 
 #### Application audience
 
-##### It depends on the business
+##### It depends on your business needs
 
-The sign-in audience depends on the business for your application:
+The sign-in audience depends on the business needs for your application:
 - if you are a line of business (LOB) developer, you'll probably will produce a single tenant application, which will be used only in your organization. In that case you  need to specify what this organization is, either by its tenant ID (ID of your Azure active directory), or a domain name associated with this Azure Active Directory
 - if you are an ISV, you might want to sign-in users with their work and school accounts in any organizations, or some organizations (multi-tenant app), but you might also want to have users sign-in with their Microsoft personal account.
 
@@ -178,6 +180,8 @@ Note that today, the only way to get an application signing-in users with only M
 
 The redirect URI is the URI where the identity provider will send the security tokens back. 
 
+##### Redirect URI for public client applications
+
 For public client applications developers using MSAL.NET:
 - you don't need to pass the ``RedirectUri`` as its automatically computed by MSAL.NET. This RedirectUri is set to the following values depending on the platform:
 
@@ -195,8 +199,15 @@ it is possible to override the Redirect Uri using the ``RedirectUri`` property, 
 
 For details see [Android specifics]() and [iOS specifics]()
 
-- For confidential client applications, the redirect URI (or Reply URI), is the URI at which Azure AD will contact back the application with the token. This can be the URL of the Web application / Web API if the confidential is one of these. 
+##### Redirect URI for confidential client applications
+
+###### Web Apps
+- For web apps, the redirect URI (or Reply URI), is the URI at which Azure AD will contact back the application with the token. This can be the URL of the Web application / Web API if the confidential is one of these. 
 **Tip:** This redirect URI needs to be registered in the app registration. This is especially important when you deploy an application that you have initially tested locally; you then need to add the reply URL of the deployed application in the application registration portal.
+
+###### Daemon apps
+
+- For a daemon apps you don't need to specify a redirectURI.
 
 #### Logging
 
