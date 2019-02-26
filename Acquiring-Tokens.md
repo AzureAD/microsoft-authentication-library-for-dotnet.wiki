@@ -59,7 +59,7 @@ When the token is delivered in the name of a user, ``AuthenticationResult`` also
 - The ``Scopes`` for which the token was issued (See [Scopes not resources](Adal-to-Msal#scopes-not-resources))
 - The unique Id for the user.
 
-### IAccount (MSAL 2.x)
+### IAccount (MSAL 2.x+)
 
 MSAL.NET 2.x now defines the notion of Account (through the `IAccount` interface). This breaking change provides the right semantics: the fact that the same user can have several accounts, in different Azure AD directories. Also MSAL.NET provides better information in the case of guest scenarios, as home account information is provided.
 The following diagram shows the structure of the `IAccount` interface:
