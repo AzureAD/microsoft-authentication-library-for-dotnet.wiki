@@ -114,7 +114,7 @@ The application options can be grouped into:
   - [Authority](#authority-instance--audience): Identity provider [instance](#cloud-instance) and sign-in [audience](#application-audience) for the application, possibly the tenant ID
   - [redirect URI](#redirect-uri)
   - client secret for a confidential client application (which you've seen already)
-- [Logging options](x#logging) (log level, control of the PII, name of the component using the library)
+- [Logging options](#logging) (log level, control of the PII, name of the component using the library)
 
 #### Authority: Instance + audience
 
@@ -217,11 +217,89 @@ The other options enable logging and troubleshooting. See the [Logging](Logging)
 
 See the reference documentation for [ApplicationOptions]() and [ConfidentialClientApplicationOptions]() for more details about each property of these classes
 
-### Builder options
+### Builder modifiers
 
 You've seen, on the code snippets using builders, that we have applying a number of .With methods (`.WithCertificate`, `.WithRedirectUri`). The following picture shows all the With methods that can be applied on application builders:
 
 ![image](https://user-images.githubusercontent.com/13203188/53405198-98fc9800-39b7-11e9-80fb-802361fc1707.png)
+
+#### Modifiers common to public and confidential client applications
+
+The modifiers you can set on a public client or confidential client application builder are:
+
+Parameter | Description
+--------- | --------- 
+.WithAuthority() 7 overrides | Sets the application default authority to an Azure AD authority, with the possibility of choosing the Azure Cloud, the audience, the tenant (tenant ID or domain name), or providing directly the authority URI.
+.WithAdfsAuthority(string) | Sets the application default authority to be an ADFS authority
+.WithB2CAuthority(string) | Sets the application default authority to be an Azure AD B2C authority.
+.WithClientId(string) | overrides the clientID
+.WithComponent(string) | Sets the name of the library using MSAL.NET (for telemetry reasons). See [Telemetry](Telemetry)
+.WithDebugLoggingCallback() | If called, the application will call Debug.Write simply enabling debugging traces. See [Logging](Logging) 
+.WithExtraQueryParameters(IDictionary<string,string> eqp) | Set the application level extra query parameters that will be sent in all authentication request. This is overridable at each token acquisition method level (with the same .WithExtraQueryParameters pattern).
+.WithHttpClientFactory(IMsalHttpClientFactory httpClientFactory) | Enables advanced scenarios such as configuring for an HTTP proxy, or to force MSAL to use a particular HttpClient (for instance in ASP.NET Core web apps/APIs)
+.WithLogging() | If called, the application will call a callback with debugging traces. See [Logging](Logging)
+.WithRedirectUri(string redirectUri) | Overrides the default redirect Uri. In the case of public client applications, this will be useful for scenarios involving the broker
+.WithTelemetry(TelemetryCallback telemetryCallback) | Sets the delegate used to send telemetry.
+.WithTenantId(string tenantId) | Overrides the tenant ID, or the tenant description
+<!--
+.WithClaims(string) | add claims which are passed at each token acquisition
+-->
+
+#### Modifiers specific to Xamarin.iOS applications
+
+The modifiers you can set on a public client application builder on Xamarin.iOS are:
+
+Parameter | Description
+--------- | --------- 
+.WithIosKeychainSecurityGroup() | **Xamarin.iOS only**: Sets the iOS key chain security group (for the cache persistence)
+
+#### Modifiers specific to confidential client applications
+
+The modifiers you can set on a confidential client application builder are:
+
+Parameter | Description
+--------- | --------- 
+.WithCertificate(X509Certificate2 certificate) | Sets the certificate identifying the application with Azure AD
+WithClientSecret(string clientSecret) | Sets the client secret (app password) identifying the application with Azure AD
+
+These modifiers are mutually exclusive. If you provide both, MSAL will throw a meaningful exception.
+
+#### Example of usage of modifiers
+
+Let's assume that your application is a line of business application which is only for your organization, then you can write:
+```CSharp
+IPublicClientApplication app;
+app = PublicClientApplicationBuilder.Create(clientId)
+        .WithAadAuthority(AzureCloudInstance.AzurePublic, tenantId)
+        .Build();
+```
+
+Where it becomes interesting is that programming for national clouds has now become simple: if you want your application to be a multi-tenant application in a national or sovereign cloud, you could write for instance, write:
+
+```CSharp
+IPublicClientApplication app;
+app = PublicClientApplicationBuilder.Create(clientId)
+        .WithAadAuthority(AzureCloudInstance.AzureUsGovernment, AadAuthorityAudience.AzureAdMultipleOrgs)
+        .Build();
+```
+
+There is also an override for ADFS (Support for ADFS 2019 is coming soon)
+```CSharp
+IPublicClientApplication app;
+app = PublicClientApplicationBuilder.Create(clientId)
+        .WithAdfsAuthority("https://consoso.com/adfs")
+        .Build();
+```
+
+Finally, if you are an Azure AD B2C developer, you can specify your tenant like this:
+
+```CSharp
+IPublicClientApplication app;
+app = PublicClientApplicationBuilder.Create(clientId)
+        .WithB2CAuthority("https://fabrikamb2c.b2clogin.com/tfp/{tenant}/{PolicySignInSignUp}")
+        .Build();
+```
+
 
 
 ## Sample code: Instanciation of a public client application with configuration Options
