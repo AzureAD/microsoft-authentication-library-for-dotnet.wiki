@@ -22,11 +22,11 @@ The following table summarizes the ways available to acquire tokens in public cl
 
 Operating System | Library Platform | Kind of App | [Interactive Auth](Acquiring-tokens-interactively) | [IWA](https://aka.ms/msal-net-iwa) | [U/P](https://aka.ms/msal-net-up) | [Device Code](https://aka.ms/msal-net-device-code-flow)
 -- | -------- | --- | ----------  | --- | --- | ----------------- 
-Windows desktop	| .NET Framework | Desktop (WPF, Windows.Forms, Console) | Y | Y | Y | (Y)
+Windows desktop	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_net.svg" width="40" /> <br/> .NET Core  | Desktop (WPF, Windows.Forms, Console) | Y | Y | Y | (Y)
 Windows 10	| UWP	| Store app	| Y	| Y	| 	
-Android	| Xamarin Android	| Mobile	| Y	| 	| 	
-iOS	| Xamarin iOS	| Mobile	| Y	| 	| 	| 
-Mac OS, Linux, Windows	| .NET Core	| Console	| N/A see [1](https://aka.ms/msal-net-uses-web-browser)	| 	| 	| Y
+Android	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_xamarin.svg" width="40" /> <br/> Xamarin Android	| Mobile	| Y	| 	| 	
+iOS	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_xamarin.svg" width="40" /> <br/> Xamarin iOS	| Mobile	| Y	| 	| 	| 
+Mac OS, Linux, Windows	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /><br/>  .NET Core 	| Console	| N/A see [1](https://aka.ms/msal-net-uses-web-browser)	| 	| 	| Y
 
 #### Confidential client applications will rather:
 - Acquire token **for the application itself**, not for a user, using [client credentials](Client-credential-flows). This can be used for syncing tools, or tools which process users in general, not a particular user. 
@@ -38,12 +38,12 @@ The following table summarizes the ways available to acquire tokens in confident
 
 Operating System | Library Platform | Kind of App | [Client Credential](Client-credential-flows) | [On behalf of](on-behalf-of) | [Auth Code](Acquiring-tokens-with-authorization-codes-on-web-apps)
  -- | -------- | --- | ----------  | --- | --- 
-Windows	| .NET Framework | Web App | Y | | Y
-Windows, MacOS, Linux | (ASP).NET Core | Web App | Y | | Y | 	
-Windows | .NET Framework | Web API | Y | Y | 	
-Windows, MacOS, Linux | (ASP).NET Core | Web API | Y | Y | 	
-Windows	| .NET Framework | Daemon app (windows service) | Y | |
-Windows, MacOS, Linux | .NET Core | Daemon | Y | | 	
+Windows	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_net.svg" width="40"/> <br/> .NET Framework | ![image](https://user-images.githubusercontent.com/13203188/53402109-60f25680-39b1-11e9-868a-0dcad865cb31.png) | Y | | Y
+Windows, MacOS, Linux | <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /> <br/> ASP.NET Core  | ![image](https://user-images.githubusercontent.com/13203188/53402109-60f25680-39b1-11e9-868a-0dcad865cb31.png) | Y | | Y | 	
+Windows | <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_net.svg" width="40"/> <br/> .NET Framework | ![image](https://user-images.githubusercontent.com/13203188/53402132-6ea7dc00-39b1-11e9-8c59-79d39e38f6bd.png) | Y | Y | 	
+Windows, MacOS, Linux | <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /><br/> ASP.NET Core | ![image](https://user-images.githubusercontent.com/13203188/53402132-6ea7dc00-39b1-11e9-8c59-79d39e38f6bd.png) | Y | Y | 	
+Windows	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_net.svg" width="40"/> <br/> .NET Framework | ![image](https://user-images.githubusercontent.com/13203188/53402143-74052680-39b1-11e9-9c8e-57cdca0a9c1d.png) <br/> (windows service) | Y | |
+Windows, MacOS, Linux | <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /> .NET Core | ![image](https://user-images.githubusercontent.com/13203188/53402143-74052680-39b1-11e9-9c8e-57cdca0a9c1d.png)| Y | | 	
 
 
 
