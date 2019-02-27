@@ -2,13 +2,13 @@
 
 ## Overview
 
-We are excited to announce the release of MSAL.NET 3.0-preview, which has a number of changes, which, we hope, you'll love. Int his article, you'll learn about:
+We are excited to announce the release of MSAL.NET 3.0-preview, which has a number of changes, which, we hope, you'll love. In this article, you'll learn about:
 
 - [Why MSAL.NET moved from MSAL 2.x to MSAL 3.x](#why-did-msal-move-from-2x-to-3x)
   - [Reacting to your feedback](#reacting-to-your-feedback)
   - [Unified cache layout format change](#unified-cache-layout-format-change)
 - [Changes in MSAL 3.x](#changes-in-msalnet-3x)
-  - [reference - list of all changes in MSAL.NET 3](#reference---list-of-changes-in-msalnet-3)
+  - [Reference - list of all changes in MSAL.NET 3](#reference---list-of-changes-in-msalnet-3)
   - [Plans for deprecation in MSAL.NET 3.x, MSAL 4.x](#plans-for-deprecation-in-msalnet-3x-and-msalnet-4x)
   - [Configuring an app got simpler](#configuring-an-app-got-simpler)
   - [Acquiring a token also got simpler](#acquiring-a-token-also-got-simpler)
@@ -20,23 +20,23 @@ Contrary to the previous versions for which the NuGet package had lost its -prev
 
 ## Why MSAL.NET moved from MSAL 2.x to MSAL 3.x
 
-This paragraph explains why MSAL.NET's major version number was bumped-up from 2 to 3. If you are new to MSAL.NET or are not interested in the reasons for changing the API, you might want to skip to the paragraph which explains the [changes in MSAL.NET 3.x](#changes-in-msalnet-3x).
+This paragraph explains why MSAL.NET's major version number was bumped-up from 2 to 3. If you are new to MSAL.NET or are not interested in the reasons for changing the API, you might want to skip to [changes in MSAL.NET 3.x](#changes-in-msalnet-3x).
 
 ### Reacting to your feedback
 
-In August, we released MSAL.NET 2.0, and since you've been using it, and providing feedback. Since august we've [released](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki#roadmap) fourteen incremental updates of MSAL.NET, improving both the API and the behavior of the library. You've been awesome helping us moving MSAL.NET to a great authentication library. But you also told us that things could still be improved, that you needed more flexibility. And we felt that we wanted to bring you these improvements, but that we had reached a limit in term of API complexity. Here are the details of this journey to come to the realization that we had to change the paradigm of the API.
+In August, we released MSAL.NET 2.0, and since you've been using it, and providing feedback. Since August we've [released](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki#roadmap) fourteen incremental updates of MSAL.NET, improving both the API and the behavior of the library. You've been awesome helping us move MSAL.NET to a great authentication library. But you also told us that things could still be improved, and that you needed more flexibility. We wanted to bring you these improvements, but that we had reached a limit in term of API complexity. Here are the details of this journey to come to the realization that we had to change the paradigm of the API.
 
 #### You told us you needed more configuration for applications
 
 ##### Providing your own HttpClient, supporting Http proxy
 
-Among the GitHub issues, stack overflow questions or direct contact you made with us, it became clear that we had been missing scenarios which were important for you, like letting you pass an `HttpClient` that MSAL.NET could use. We understand that there are cases where you want fine grain control on the Http proxy for instance, which we had not been able to provide you at all (on .NET core), or on a limited way (.NET framework). Also ASP.NET Core has some very efficient ways of pooling the `HttpClient` instance, and MSAL.NET clearly did not benefit from it (for details see [Use HttpClientFactory to implement resilient HTTP requests](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests))
+Among the GitHub issues, stack overflow questions or direct contact you made with us, it became clear that we had been missing scenarios which were important for you, like letting you pass an `HttpClient` that MSAL.NET could use. We understand that there are cases where you want fine grain control on the Http proxy for instance, which we had not been able to provide you at all (on .NET core), or in a limited way (.NET framework). Also ASP.NET Core has some very efficient ways of pooling the `HttpClient` instance, and MSAL.NET clearly did not benefit from it (for details see [Use HttpClientFactory to implement resilient HTTP requests](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests))
 
 ##### Configuring your app to target national and sovereign clouds was not straightforward
 
-As some of you start working on writing apps that can not only target users in the Azure public cloud, but also in national and sovereign clouds (for instance the US government cloud), you gave us the feedback that you'd need help making this transition easier. We are several ongoing initiatives for this, but MSAL.NET could already make it easier for you to configure the cloud instance you want to target, and the audience of your application. Along the same lines, we also came to the realization that we could help you with the configuration of application from configuration files, and provide guidance on how to do that better.
+As some of you start working on writing apps that can not only target users in the Azure public cloud, but also in national and sovereign clouds (for instance the US government cloud), you gave us the feedback that you'd need help making this transition easier. There are several ongoing initiatives for this, but MSAL.NET could already make it easier for you to configure the cloud instance you want to target, and the audience of your application. Along the same lines, we also came to the realization that we could help you with the configuration of the application from configuration files, and provide guidance on how to do that better.
 
-##### partial summary: better configuration for apps
+##### Partial summary: Better configuration for apps
 
 It was clear that you needed more configuration options for instantiating applications … therefore more parameters to the constructors, and help to support configuration files.
 
@@ -44,19 +44,19 @@ It was clear that you needed more configuration options for instantiating applic
 
 MSAL.NET enables you to get access tokens to call protected APIs in different ways, depending on your scenario, itself depending on the kind of app you build, and the platform. See [Scenarios](Scenarios).
 
-When we implemented the [AcquireTokenByDeviceCodeFlow](https://aka.ms/msal-net-device-code-flow) method in [MSAL.NET 2.2.0-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/MSAL.NET-2.2.0-released) we provided a parameter so that the method is cancelable, and you quickly asked us to do the same for all the AcquireTokenXX methods, which makes sense. This requires adding another parameter to all methods, but we would not want it to be mandatory, and therefore this meant more overloads (see below)
+When we implemented the [AcquireTokenByDeviceCodeFlow](https://aka.ms/msal-net-device-code-flow) method in [MSAL.NET 2.2.0-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/MSAL.NET-2.2.0-released) we provided a parameter so that the method is cancelable, and you quickly asked us to do the same for all the AcquireTokenXX methods, which makes sense. This requires adding another parameter to all methods, but we would not want it to be mandatory, and therefore this meant more overloads (see below).
 
-Similarly, the only way to react to conditional access exceptions in MSAL 2.x was, as explained in [Handling Claim challenge exceptions in MSAL.NET](exceptions#handling-claim-challenge-exceptions-in-msalnet), to use the `extraQueryParameter`. Unfortunately, this parameter was available only in two overrides of the `AcquireTokenAsync` (interactive) flow, and it was not working correctly. We needed to fix it, and provide a proper `claims` parameter to `AcquireToken`*XXX*`Async` methods, including `AcquireTokenSilentAsync`
+Similarly, the only way to react to conditional access exceptions in MSAL 2.x was, as explained in [Handling Claim challenge exceptions in MSAL.NET](exceptions#handling-claim-challenge-exceptions-in-msalnet), to use the `extraQueryParameter`. Unfortunately, this parameter was available only in two overrides of the `AcquireTokenAsync` (interactive) flow, and it was not working correctly. We needed to fix it, and provide a proper `claims` parameter to `AcquireToken`*XXX*`Async` methods, including `AcquireTokenSilentAsync`.
 
-Finally, some advanced end-user scenarios like letting the user pre-consent ahead of time were really hard to achieve, as you'll see in the next paragraph.
+Finally, some advanced end-user scenarios, like letting the user pre-consent ahead of time were really hard to achieve, as you'll see in the next paragraph.
 
 #### A limit was reached in term of method overloads
 
-Let's take one of the scenarios where the developer experience was not good: acquiring a token interactively in a desktop or mobile application (The same reasoning can be extended to other scenarios). In that case you had to call `AcquireTokenAsync`, but the issue is that this method had already 14 overloads (for details of all the parameters see [Acquiring tokens interactively](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively))
+Let's take one of the scenarios where the developer experience was not good: acquiring a token interactively in a desktop or mobile application (The same reasoning can be extended to other scenarios). In that case you had to call `AcquireTokenAsync`, but the issue is that this method had 14 overloads (for details of all the parameters see [Acquiring tokens interactively](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively)).
 
 ![image](https://user-images.githubusercontent.com/13203188/37063988-40e52368-2193-11e8-887e-e86b97c54d19.png)
 
-But the worse is that to achieve one goal (for instance, letting the end user pre-consent to specific scopes ahead of time), you had to use one specific overload with 7 parameters, and, just to pass `extraScopesToConsent`, you had to fill-in all the other parameters, and therefore to study the documentation in details to understand what could be good values for these. This pain is illustrated in this article [How to get consent for several resources](Acquiring-tokens-interactively#how-to-get-consent-for-several-resources), where you see that you had to write code like this one just to be able to pass-in `scopesForVendorApi` (and some of you had no idea about what to use for `uiBehavior`, or `authority`)
+But the worse is that to achieve one goal (for instance, letting the end user pre-consent to specific scopes ahead of time), you had to use one specific overload with 7 parameters, and, just to pass `extraScopesToConsent`, you had to fill-in all the other parameters, and as a result, you had to study the documentation in detail to understand what could be good values for these parameters. This pain is illustrated in this article [How to get consent for several resources](Acquiring-tokens-interactively#how-to-get-consent-for-several-resources), where you see that you had to write code like this just to be able to pass-in `scopesForVendorApi` (and some of you had no idea what to use for `uiBehavior`, or `authority`)
 
 ```CSharp
 var result = await app.AcquireTokenAsync(scopesForCustomerApi,
@@ -68,11 +68,11 @@ var result = await app.AcquireTokenAsync(scopesForCustomerApi,
                                          uiParent);
 ```
 
-There are several examples of this pain (extra query parameters being another ), and we knew that we had to add more parameters to the `AcquireToken`*XXX*`Async` methods (for instance, the claims to handle conditional access), and therefore it seemed that we had to add more overloads.
+There are several examples of this pain (extra query parameters being another), and we knew that we had to add more parameters to the `AcquireToken`*XXX*`Async` methods (for instance, the claims to handle conditional access), and therefore it seemed that we had to add more overloads.
 
 But then came a question: would you think that having 56 overloads for `AcquireTokenAsync` would have been reasonable?
 
-Wouldn't you prefer to only set the parameters you need? for instance, use another syntax like the following?
+Wouldn't you prefer to only set the parameters you need? For instance, use another syntax like the following:
 
 ```CSharp
 var result = await app.AcquireTokenInteractive(scopesForCustomerApi)
@@ -81,11 +81,11 @@ var result = await app.AcquireTokenInteractive(scopesForCustomerApi)
                      .ExecuteAsync();
 ```
 
-We think that a limit was reached in term of overloads, both on some `AcquireToken`*XXX*`Async` methods, and on the constructors for the applications. We were going to proposal another approach, based on fluent APIs.
+We think that a limit was reached in term of overloads, both on some `AcquireToken`*XXX*`Async` methods, and on the constructors for the applications. We propose another approach, based on fluent APIs.
 
 #### You told us you needed more extensibility
 
-Another request you made was to give you more flexibility. For instance, you wanted to [Allow public applications to acquire token via authorization code #863](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/863): In .NET Core we don't provide interactive authentication because no Web control is available there (yet). But there are cases, like what the Azure CLI team have done, where you want to let the user sign-in and consent into the machine browser on the desktop. This can be done, but at the same time you don't want to sacrifice to security. Therefore you asked us to provide an extensible way to let you do that. Another example of this is our own Visual Studio team who has Electron applications (VS Feedback and Azure Storage explorer) and wanted sign-in to be delegated in their UI, while still benefiting from the rest of MSAL.NET.
+Another request you made was to give you more flexibility. For instance, you wanted to [allow public applications to acquire token via authorization code #863](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/863). In .NET Core we don't provide interactive authentication because no Web control is available there (yet). But there are cases, like what the Azure CLI team have done, where you want to let the user sign-in and consent into the machine browser on the desktop. This can be done, but at the same time you don't want to sacrifice to security. Therefore you asked us to provide an extensible way to let you do that. Another example of this is our own Visual Studio team who has Electron applications (VS Feedback and Azure Storage explorer) and wanted sign-in to be delegated in their UI, while still benefiting from the rest of MSAL.NET.
 
 #### Naming could be improved
 
@@ -93,26 +93,26 @@ Finally we heard that we could improve the naming of things a bit. Here is an ex
 
 #### Testability of your app could be improved
 
-In the past to help you test your app (for instance in [MSAL 2.5.0-preview](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.5.0)), but it was still not easy to test the cache, and the applications by a lack of interfaces (for instance `ITokenCache`), and the mutability of application configuration (for example it was possible to set the `RedirectUri` of an app after constructing it)
+In the past to help you test your app (for instance in [MSAL 2.5.0-preview](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.5.0)), it was still not easy to test the cache, and the applications by a lack of interfaces (for instance `ITokenCache`), and the mutability of application configuration (for example it was possible to set the `RedirectUri` of an app after constructing it)
 
 ### Unified cache layout format change
 
-MSAL 2.0 already enabled [common token cache scenarios](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/adalnet4-0-preview#common-token-cache-scenarios) between ADAL and MSAL on the platforms supported by ADAL, and also between MSAL libraries on the platforms. However as we were recently working on initiatives to enable SSO between tools written in different languages, we discovered that, on Windows/Linux/MacOS, MSAL.NET and MSAL.Python (for instance), although using the same cache schema, did not share the same layout for the blob that serialize when you implement your own [custom cache serialization](https://aka.ms/msal-net-token-cache-serialization). Therefore, we slightly changed the layout format of the token cache blob to harmonize the format between MSAL.NET, MSAL Python and MSAL.Java. This is a breaking change, but we also provided a migration path. See [How to maintain SSO with apps written with ADAL v3, ADAL v4, MSAL.NET v2](#how-to-maintain-sso-with-apps-written-with-adal-v3-adal-v4-msalnet-v2) if you are interested in one of these.
+MSAL 2.0 already enabled [common token cache scenarios](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/adalnet4-0-preview#common-token-cache-scenarios) between ADAL and MSAL on the platforms supported by ADAL, and also between MSAL libraries on different platforms. However as we were recently working on initiatives to enable SSO between tools written in different languages, we discovered that, on Windows/Linux/MacOS, MSAL.NET and MSAL.Python (for instance), although using the same cache schema, did not share the same layout for the blob that is serialized when you implement your own [custom cache serialization](https://aka.ms/msal-net-token-cache-serialization). Therefore, we slightly changed the layout format of the token cache blob to harmonize the format between MSAL.NET, MSAL Python and MSAL.Java. This is a breaking change, but we also provided a migration path. See [how to maintain SSO with apps written with ADAL v3, ADAL v4, MSAL.NET v2](#how-to-maintain-sso-with-apps-written-with-adal-v3-adal-v4-msalnet-v2) if you are interested in one of these.
 
 ### Summarizing the feedback
 
-To summarize what we learnt: you needed:
+To summarize what we learned, you needed:
 
-- more flexibility in configuring your apps,
-- more options to acquire tokens
-- an API which enables your apps to be more testable
-- customization of the Web view should be possible (on .NET Core)
+- More flexibility in configuring your apps,
+- More options to acquire tokens
+- An API which enables your apps to be more testable
+- Customization of the Web view should be possible (on .NET Core)
 
 We had to change the API to enable this flexibility without making it overly complex. Therefore we've decided that MSAL.NET 3 would bring a lot of changes, but would also have to take a few breaking changes.
 
 ## Changes in MSAL.NET 3.x
 
-After providing the exhaustive reference list of changes in MSAL.NET, the following paragraph explain these in more details
+After providing the exhaustive reference list of changes in MSAL.NET, the following paragraph explains these in more detail.
 
 ### Reference - list of changes in MSAL.NET 3
 
@@ -121,15 +121,15 @@ Breaking changes in MSAL.NET 3:
 - `UIBehavior` was renamed to `Prompt` (breaking change)
 - `TokenCacheNotificationArgs` now surfaces an `ITokenCache` instead of a `TokenCache`. This will allow MSAL.NET to provide, in the future, various token cache implementations.
 - `TokenCacheExtensions` was removed and its methods moved to `ITokenCache` (this is a binary breaking change, but not a source level breaking change)
-- the `Serialize` and `Deserialize` methods on `TokenCacheExtention` (which were serializing/deserializing the cache to the MSAL v2 format) were moved to `ITokenCache` and renamed `SerializeMsaV2` and `DeserializeV2
+- The `Serialize` and `Deserialize` methods on `TokenCacheExtention` (which were serializing/deserializing the cache to the MSAL v2 format) were moved to `ITokenCache` and renamed `SerializeMsaV2` and `DeserializeV2
 
 Changes related to improving app Creation and configuration
 
-- New class `ApplicationOptions` helps you build an application, for instance, from a configuration file
+- New class `ApplicationOptions` helps you build an application, for instance, from a configuration file.
 - New interface `IMsalHttpClientFactory` to pass-in the HttpClient to use by MSAL.NET to communicate with the endpoints of Microsoft identity platform for developers.
 - New classes `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder` propose a fluent API to instantiate respectively classes implementing `IPublicClientApplication` and `IConfidentialClientApplication` including from configuration files, setting the targetted cloud and audience, but also setting per application logging and telemetry, and setting the `HttpClient`.
 - New delegates `TelemetryCallback` and `TokenCacheCallback` can be set at application construction
-- New enumerations `AadAuthorityAudience` and `AzureCloudInstance` help you writing applications for sovereign and national clouds, and help you choose the audience for your application.
+- New enumerations `AadAuthorityAudience` and `AzureCloudInstance` help you write applications for sovereign and national clouds, and help you choose the audience for your application.
 
 Changes related to improving token acquisition:
 
@@ -140,7 +140,7 @@ Changes related to improving token acquisition:
 - `PublicClientApplication` and `IPublicClientApplication` have four new fluent APIs: `AcquireTokenByIntegratedWindowsAuth`, `AcquireTokenByUsernamePassword`, `AcquireTokenInteractive`, `AcquireTokenWithDeviceCode`.
 - `ConfidentialClientApplication` has new members:
   - `AppTokenCache` used by `AcquireTokenForClient`
-  - five new fluent APIs: `AcquireTokenByAuthorizationCode`, `AcquireTokenForClient`, `AcquireTokenOnBehalfOf`, `GetAuthorizationRequestUrl`, `IByRefreshToken.AcquireTokenByRefreshToken`
+  - Five new fluent APIs: `AcquireTokenByAuthorizationCode`, `AcquireTokenForClient`, `AcquireTokenOnBehalfOf`, `GetAuthorizationRequestUrl`, `IByRefreshToken.AcquireTokenByRefreshToken`
 - New extensibility mechanism to enable public client applications to provide, in a secure way, their own browsing experience to let the user interact with the Microsoft identity platform endpoint (advanced). For this, applications need to implement the `ICustomWebUi` interface and throw `MsalCustomWebUiFailedException` exceptions in case of failure. This can be useful in the case of platforms which don't have yet a Web browser. For instance, the Visual Studio Feedback tool is an Electron application which uses this mechanism.
 - `MsalServiceException` now surfaces two new properties:
   - `CorrelationId` which can be useful when you interact with Microsoft support.
