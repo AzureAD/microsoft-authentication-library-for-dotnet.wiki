@@ -8,16 +8,15 @@ We are excited to announce the release of MSAL.NET 3.0, which has a number of ch
   - [Reacting to your feedback](#reacting-to-your-feedback)
   - [Unified cache layout format change](#unified-cache-layout-format-change)
 - [Changes in MSAL 3.x](#changes-in-msalnet-3x)
-  - [reference - list of all changes in MSAL.NET 3]()
-  - [Breaking changes in MSAL.NET 3.0](#breaking-changes-in-msalnet-3x)
+  - [reference - list of all changes in MSAL.NET 3](#reference---list-of-changes-in-msal-3)
   - [Plans for deprecation in MSAL.NET 3.x, MSAL 4.x]()
-  - [Configuring an app and getting a token got simpler](#application-configuration-got-simpler)
+  - [Configuring an app got simpler](#application-configuration-got-simpler)
   - [Acquiring a token also got simpler]()
+  - [Advanced: You can provide your own web view]()
+  - [Breaking changes in MSAL.NET 3.x](#breaking-changes-in-msalnet-3x)
   - [How to maintain SSO with apps written with ADAL v3, ADAL v4, MSAL.NET v2]()
-  - [You can provide your own web view]()
 
-
-## Why did MSAL move from 2.x to 3.x?
+## Why MSAL.NET moved from MSAL 2.x to MSAL 3.x
 
 This paragraph explains why MSAL.NET's major version number was bumped-up from 2 to 3. If you are new to MSAL.NET or are not interested in the reasons for changing the API, you might want to skip to the paragraph which explains the [changes in MSAL.NET 3.x](#Changes-in-MSAL.NET-3x).
 
@@ -105,24 +104,22 @@ We had to change the API to enable this flexibility without making it overly com
 
 ## Changes in MSAL.NET 3.x
 
-### Reference - list of changes in MSAL 3.0
+### Reference - list of changes in MSAL.NET 3
 
-#### Breaking changes
+Breaking changes in MSAL.NET 3:
 
 - `UIBehavior` was renamed to `Prompt` (breaking change)
 - `TokenCacheNotificationArgs` now surfaces an `ITokenCache` instead of a `TokenCache`. This will allow MSAL.NET to provide, in the future, various token cache implementations.
 - `TokenCacheExtensions` was removed and its methods moved to `ITokenCache` (this is a binary breaking change, but not a source level breaking change)
 
-#### Changes related to the new fluent API
-
-Changes related to App Creation and configuration
+Changes related to improving app Creation and configuration
 - New class `ApplicationOptions` help you build an application, for instance from a configuration file
 - New interface `IMsalHttpClientFactory` to pass-in the HttpClient to use by MSAL.NET to communicate with the endpoints of Microsoft identity platform for developers.
 - New classes `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder` propose a fluent API to instantiate respectively classes implementing `IPublicClientApplication` and `IConfidentialClientApplication` including from configuration files, but also setting per application logging and telemetry, and setting the HttpClient.
 - New delegates `TelemetryCallback` and `TokenCacheCallback` can be set at application construction
 - New enumerations `AadAuthorityAudience` and `AzureCloudInstance` help you writing applications for sovereign and national clouds, and help you choose the audience for your application.
 
-Changes related to App manipulation and token acquisition:
+Changes related to improving token acquisition:
 
 - `ClientApplicationBase` now implements `IClientApplicationBase` and has new members:
   - `AppConfig` of new type `IAppConfig` contains the configuration of the application
@@ -141,11 +138,22 @@ Changes related to the token cache:
 
 - New interface `ITokenCache` contains primitives to serialize and deserialize the token cache and set the delegates to react to cache changes
 
-### Application configuration got simpler
+### Plans for deprecation in MSAL.NET 3.x and MSAL.NET 4.x
+
+As seen above, we are proposing a new MSAL.NET V3.0 API based on builders. For the moment (MSAL 3.0), we propose this new API side by side with the previous V2.0 APIs (having AcquireTokenXXXAsync, and many overrides of these), in order to leave you time to migrate to the new API, here is the plan that we propose
+
+Here is the current proposal, on which we'd like to get your feedback:
+
+- In 3 months, supposing that, like us, you love the new APIs, we'd want to deprecate the old V2.0 API. At that point, if you still use the old style API, you'll see warnings encouraging you to move to the new API.
+- Then in the next major version of MSAL.NET, the old V2.0 style APIs would disappear, leaving a very simple shape for the API. In the class diagram below, we've hidden the V2.0 style APIs, and that gives you an idea of what the public API could be in the next major release.
+
+![image](https://user-images.githubusercontent.com/13203188/51684356-28471200-1fec-11e9-937a-009f02268aae.png)
+
+### Configuring an app got simpler
 
 With MSAL.NET 3.x, we made it much simpler to configure your application. You don't need to choose an override for a constructor. The recommended way is to use the static PublicClientApplicationBuilder and ConfidentiaClientApplicationBuilder classes and call the Create or CreateFromOption() method. They both return a builder, to which you chain optional properties. When you have all your properties, you call Build() and that's it!
 
-#### Simple scenarios are simple. Complex scenarios remain simple
+#### Simple scenarios are simple
 
 If you want to create a desktop application you can do it with the minimum information.
 
@@ -166,6 +174,8 @@ app = PublicClientApplicationBuilder.Create(clientId)
         .Build();
 ```
 
+#### More complex scenarios remain simple
+
 Where it becomes interesting is that programming for national clouds has now become simple: if you want your application to be a multi-tenant application in a national or sovereign cloud, you could write for instance, write:
 
 ```CSharp
@@ -175,7 +185,7 @@ app = PublicClientApplicationBuilder.Create(clientId)
         .Build();
 ```
 
-Finally, if you are an Azure AD B2C developer, you can specify your tenant like this:
+Finally, if you are an Azure AD B2C developer, you can specify your tenant like this. Note that you don't need to say that you want to bypass authority validation, which, we heared was scary.
 
 ```CSharp
 IPublicClientApplication app;
@@ -198,7 +208,7 @@ var app = PublicClientApplicationBuilder.CreateWithApplicationOptions(options)
 
 You'll find a more complete code sample in [Client applications in MSAL 3.x](Client-Applications-in-MSAL-3.x)
 
-### Calling an AcquireToken method got simpler as well
+### Acquiring a token also got simpler
 
 Once you have your application, you want to acquire tokens. The same kind of pattern was used where you call:
 
@@ -215,17 +225,6 @@ app.AcquireTokenXXX(scopes, mandatory-parameters)
    .WithOptionalProperty(optional-property).
    .ExecuteAsync(cancellationToken);
 ```
-
-### Plans for changes in MSAL.NET 3.x
-
-As seen above, we are proposing a new MSAL.NET V3.0 API based on builders. For the moment (MSAL 3.0), we propose this new API side by side with the previous V2.0 APIs (having AcquireTokenXXXAsync, and many overrides of these), in order to leave you time to migrate to the new API, here is the plan that we propose
-
-Here is the current proposal, on which we'd like to get your feedback:
-
-- In 3 months, supposing that, like us, you love the new APIs, we'd want to deprecate the old V2.0 API. At that point, if you still use the old style API, you'll see warnings encouraging you to move to the new API.
-- Then in the next major version of MSAL.NET, the old V2.0 style APIs would disappear, leaving a very simple shape for the API. In the class diagram below, we've hidden the V2.0 style APIs, and that gives you an idea of what the public API could be in the next major release.
-
-![image](https://user-images.githubusercontent.com/13203188/51684356-28471200-1fec-11e9-937a-009f02268aae.png)
 
 ### Breaking changes in MSAL.NET 3.x
 
@@ -289,3 +288,7 @@ Here is the detail. They all are held by:
 SliceParameters | Used to be a set of custom query parameters that may be sent to the STS for dogfood testing or debugging as a string of segments of the form `key=value` separated by an ampersand character | `.WithExtraQueryParameters` |
 ValidateAuthority | No longer needed | .WithAADAuthority does not require it, .WithB2CAuthority either, .WithAuthority has a Boolean for specific cases |
 RedirectUri  | The redirect URI (also known as Reply URI or Reply URL), is the URI at which Azure AD will contact back the application with the tokens | Set to defaults, or, for client applications, in the constructor. | .WithRedirectUri | app.AppConfig.RedirectUri
+
+### How to maintain SSO with apps written with ADAL v3, ADAL v4, MSAL.NET v2
+
+### You can provide your own web view
