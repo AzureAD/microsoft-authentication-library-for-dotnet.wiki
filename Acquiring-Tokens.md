@@ -55,15 +55,15 @@ Windows, MacOS, Linux | <img src="https://docs.microsoft.com/en-us/azure/active-
 ### Pattern to acquire tokens in MSAL 3.x
 
 All the Acquire Token methods in MSAL 3.x have the following pattern:
-- from the application, you call the AcquireToken method corresponding to the flow you want to use, passing the mandatory parameters for this flow (in general flow)
-- this returns a command builder, on which you can add optional parameters using .WithXXX methods
+- from the application, you call the AcquireToken*XXX* method corresponding to the flow you want to use, passing the mandatory parameters for this flow (in general flow)
+- this returns a command builder, on which you can add optional parameters using .With*YYY* methods
 - then you call ExecuteAsync() to get your authentication result.
 
 Here is the pattern:
 
 ```CSharp
 AuthenticationResult result = app.AcquireTokenXXX(mandatory-parameters)
- .WithParameter(optional-parameter)
+ .WithYYYParameter(optional-parameter)
  .ExecuteAsync();
 ```
 
