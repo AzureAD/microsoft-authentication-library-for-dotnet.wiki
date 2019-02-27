@@ -310,12 +310,14 @@ For more details see [Logging in MSAL.NET](https://aka.ms/msal-net-logging)
 ```CSharp
 public interface ITokenCache
 {
- void Deserialize(byte[] unifiedState);                      // MSAL V2.0 format
- void DeserializeUnifiedAndAdalCache(CacheData cacheData);   // ADAL V3.0 and MSAL V3.0 format
- void DeserializeV3(byte[] bytes);                           // MSAL V3.0 unified cache format
- byte[] Serialize();                                         // MSAL V2.0 format
- CacheData SerializeUnifiedAndAdalCache();                   // ADAL V3.0 and MSAL V3.0 format
- byte[] SerializeV3();                                       // MSAL V3.0 unified cache format
+ void DeserializeMsalV2(byte[] msalV2State, bool merge);   // MSAL V2.0 format (was Deserialize in MSAL 2.x)
+ void DeserializeUnifiedAndAdalCache(CacheData cacheData); // Deprecated: ADAL V3.0 and MSAL V3.0 format
+ void DeserializeMsalV3(byte[] bytes, bool merge);         // New: MSAL V3.0 unified cache format
+ byte[] SerializeMsalV2();                                 // MSAL V2.0 format (was Serialize)
+ CacheData SerializeUnifiedAndAdalCache();                 // Deprecated: ADAL V3.0 and MSAL V3.0 format
+ void DeserializeAdalV3(byte[] bytes, bool merge);         // New ADAL V3.0 format
+ byte[] SerializeMsalV3();                                 // New: MSAL V3.0 unified cache format
+ byte[] SerializeAdalV3();                                 // New: for ADAL v3.0 cache format
  void SetAfterAccess(TokenCacheCallback afterAccess);
  void SetBeforeAccess(TokenCacheCallback beforeAccess);
  void SetBeforeWrite(TokenCacheCallback beforeWrite);
@@ -333,8 +335,8 @@ Here is the detail. They all are held by:
 
 | Property | Description | Which method of the application builder to user | How to read it?
  --------- | ---------   | ---------   | ---------  
- Component | Identifier of the component (libraries/SDK) consuming MSAL.NET, allowing for disambiguation between MSAL usage by the app vs MSAL usage by component libraries (mostly for telemetry purpose) | `.WithComponent(component)` | `app.AppConfig.Component`
-SliceParameters | Used to be a set of custom query parameters that may be sent to the STS for dogfood testing or debugging as a string of segments of the form `key=value` separated by an ampersand character | `.WithExtraQueryParameters` |
+ Component | Identifier of the component (libraries/SDK) consuming MSAL.NET | `.WithComponent(component)` | `app.AppConfig.Component`
+SliceParameters | Used for dogfood testing or debugging as a string of segments of the form `key=value` separated by an ampersand character | `.WithExtraQueryParameters` |
 ValidateAuthority | No longer needed | `.WithAADAuthority` does not require it, `.WithB2CAuthority` either, `.WithAuthority` still has a Boolean for specific cases |
 `RedirectUri`  | The redirect URI (also known as Reply URI or Reply URL), is the URI at which the identity provider will contact back the application with the tokens | Set to defaults, or, for client applications, in the constructor with `.WithRedirectUri` |  app.`AppConfig.RedirectUri`
 
