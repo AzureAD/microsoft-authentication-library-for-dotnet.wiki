@@ -340,7 +340,7 @@ ValidateAuthority | No longer needed | `.WithAADAuthority` does not require it, 
 
 ### How to maintain SSO with apps written with ADAL v3, ADAL v4, MSAL.NET v2
 
-#### Breaking change
+#### Breaking change in the token cache serialization
 
 MSAL 2.x was providing two serialization mechanisms:
 
