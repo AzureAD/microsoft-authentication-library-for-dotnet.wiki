@@ -2,7 +2,7 @@
 
 ## Overview
 
-We are excited to announce the release of MSAL.NET 3.0, which has a number of changes, which, we hope, you'll love. Int his article, you'll learn about:
+We are excited to announce the release of MSAL.NET 3.0-preview, which has a number of changes, which, we hope, you'll love. Int his article, you'll learn about:
 
 - [Why MSAL.NET moved from MSAL 2.x to MSAL 3.x](#why-did-msal-move-from-2x-to-3x)
   - [Reacting to your feedback](#reacting-to-your-feedback)
@@ -16,9 +16,11 @@ We are excited to announce the release of MSAL.NET 3.0, which has a number of ch
   - [Breaking changes in MSAL.NET 3.x](#breaking-changes-in-msalnet-3x)
   - [How to maintain SSO with apps written with ADAL v3, ADAL v4, MSAL.NET v2](#how-to-maintain-sso-with-apps-written-with-adal-v3-adal-v4-msalnet-v2)
 
+Contrary to the previous versions for which the NuGet package had lost its -preview, the NuGet package for this version is 3.0.0-preview as we'd want to have your feedback about our changes, the new API, and the [Plans for deprecation in MSAL.NET 3.x and MSAL.NET 4.x](#plans-for-deprecation-in-msalnet-3x-and-msalnet-4x)
+
 ## Why MSAL.NET moved from MSAL 2.x to MSAL 3.x
 
-This paragraph explains why MSAL.NET's major version number was bumped-up from 2 to 3. If you are new to MSAL.NET or are not interested in the reasons for changing the API, you might want to skip to the paragraph which explains the [changes in MSAL.NET 3.x](#Changes-in-MSAL.NET-3x).
+This paragraph explains why MSAL.NET's major version number was bumped-up from 2 to 3. If you are new to MSAL.NET or are not interested in the reasons for changing the API, you might want to skip to the paragraph which explains the [changes in MSAL.NET 3.x](#changes-in-msalnet-3x).
 
 ### Reacting to your feedback
 
@@ -81,28 +83,36 @@ var result = await app.AcquireTokenInteractive(scopesForCustomerApi)
 
 We think that a limit was reached in term of overloads, both on some AcquireTokenXXX methods, and on the constructors for the applications. We were going to proposal another approach, based on fluent APIs.
 
-#### You told us you needed extensibility
+#### You told us you needed more extensibility
 
 Another request you made was to give you more flexibility. For instance you wanted to [Allow public applications to acquire token via authorization code #863](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/863): In .NET Core we don't provide interactive authentication because no Web control is available there (yet). But there are cases, like what the Azure CLI team have done, where you want to let the user sign-in and consent into the machine browser on the desktop. This can be done, but at the same time you don't want to sacrifice to security. Therefore you asked us to provide an extensible way to let you do that. Another example of this is our own Visual Studio team who has Electron applications (VS Feedback and Azure Storage explorer) and wanted sign-in to be delegated in their UI, while still benefiting from the rest of MSAL.NET.
 
-#### naming could be improved
+#### Naming could be improved
 
 Finally we heard that we could improve the naming of things a bit. Here is an example `UIBehavior` was the mechanism, in MSAL 2.x by which you could customize the user experience and direct the Microsoft identity platform to present a particular prompt experience. We got the feedback that the name `UIBehavior` did not speak much, and everybody in the industry is naming it `Prompt` therefore we've decided to rename `UIBehavior` to `Prompt` in all MSAL libraries, starting with MSAL 3.x
 
+#### Testability of your app could be improved
+
+In the past to help you test your app (for instance in [MSAL 2.5.0-preview](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/MSAL-v2.5.0)), but it was still not easy to test the cache, and the applications by a lack of interfaces (for instance `ITokenCache`), and the mutability of application configuration (for example it was possible to set the `RedirectUri` of an app after constructing it)
+
 ### Unified cache layout format change
 
-Work was done between MSAL 1.x and MSAL 2.0 to enable sharing token caches between ADAL and MSAL on the platforms supported by ADAL, and also between MSAL libraries on the platforms. However as we were working on initiatives to enable SSO between tools written in different languages, we came to the realization that, on Windows/linux/MacOS, MSAL.NET and MSAL.Python (for instance), although using the same cache schema, did not share the same layout for the blob that you can serialize. Therefore we slightly changed the layout format of the token cache blob to harmonize the file format of MSAL.NET, and MSAL Python and MSAL.Java. This is a breaking change, but we also provided a migration path.
+MSAL 2.0 already enabled [common token cache scenarios](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/adalnet4-0-preview#common-token-cache-scenarios) between ADAL and MSAL on the platforms supported by ADAL, and also between MSAL libraries on the platforms. However as we were recently working on initiatives to enable SSO between tools written in different languages, we discovevered that, on Windows/linux/MacOS, MSAL.NET and MSAL.Python (for instance), although using the same cache schema, did not share the same layout for the blob that serialize when you implement your own [custom cache serialization](https://aka.ms/msal-net-token-cache-serialization). Therefore we slightly changed the layout format of the token cache blob to harmonize the format between MSAL.NET, MSAL Python and MSAL.Java. This is a breaking change, but we also provided a migration path. See [How to maintain SSO with apps written with ADAL v3, ADAL v4, MSAL.NET v2](#how-to-maintain-sso-with-apps-written-with-adal-v3-adal-v4-msalnet-v2) if you are interested in one of these.
 
-### Summarizing it all
+### Summarizing the feedback
 
 To summarize what we learnt: you needed:
 
 - more flexibility in configuring your apps,
 - more options to acquire tokens
+- an API which enables your apps to be more testable
+- customization of the Web view should be possible (on .NET Core)
 
-We had to change the API to enable this flexibility without making it overly complex. Therefore we've decided that MSAL.NET would take a few breaking changes.
+We had to change the API to enable this flexibility without making it overly complex. Therefore we've decided that MSAL.NET 3 woudl bring a lot of changes, but would also have to take a few breaking changes.
 
 ## Changes in MSAL.NET 3.x
+
+After providing the exhaustive reference list of changes in MSAL.NET, the following paragraph explain these in more details
 
 ### Reference - list of changes in MSAL.NET 3
 
@@ -111,11 +121,13 @@ Breaking changes in MSAL.NET 3:
 - `UIBehavior` was renamed to `Prompt` (breaking change)
 - `TokenCacheNotificationArgs` now surfaces an `ITokenCache` instead of a `TokenCache`. This will allow MSAL.NET to provide, in the future, various token cache implementations.
 - `TokenCacheExtensions` was removed and its methods moved to `ITokenCache` (this is a binary breaking change, but not a source level breaking change)
+- the `Serialize` and `Deserialize` methods on TokenCacheExtention (which were serializing/deserializing the cache to the MSAL v2 format) were moved to ITokenCache and renamed `SerializeMsaV2` and `DeserializeV2
 
 Changes related to improving app Creation and configuration
-- New class `ApplicationOptions` help you build an application, for instance from a configuration file
+
+- New class `ApplicationOptions` helps you build an application, for instance from a configuration file
 - New interface `IMsalHttpClientFactory` to pass-in the HttpClient to use by MSAL.NET to communicate with the endpoints of Microsoft identity platform for developers.
-- New classes `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder` propose a fluent API to instantiate respectively classes implementing `IPublicClientApplication` and `IConfidentialClientApplication` including from configuration files, but also setting per application logging and telemetry, and setting the HttpClient.
+- New classes `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder` propose a fluent API to instantiate respectively classes implementing `IPublicClientApplication` and `IConfidentialClientApplication` including from configuration files, setting the targetted cloud and audience, but also setting per application logging and telemetry, and setting the HttpClient.
 - New delegates `TelemetryCallback` and `TokenCacheCallback` can be set at application construction
 - New enumerations `AadAuthorityAudience` and `AzureCloudInstance` help you writing applications for sovereign and national clouds, and help you choose the audience for your application.
 
@@ -137,10 +149,11 @@ Changes related to improving token acquisition:
 Changes related to the token cache:
 
 - New interface `ITokenCache` contains primitives to serialize and deserialize the token cache and set the delegates to react to cache changes
+- New methods `SerializeMsalV3` and `DeserializeMsalV3` on `ITokenCache` serialize/deserialize the token cache to a new layout format compatible with other MSAL libraries on Windows/Linux/MAcOS.
 
 ### Plans for deprecation in MSAL.NET 3.x and MSAL.NET 4.x
 
-As seen above, we are proposing a new MSAL.NET V3.0 API based on builders. For the moment (MSAL 3.0), we propose this new API side by side with the previous V2.0 APIs (having AcquireTokenXXXAsync, and many overrides of these), in order to leave you time to migrate to the new API, here is the plan that we propose
+As seen above, we are proposing a new MSAL.NET V3.0 API based on builders. For the moment (MSAL 3.0), proposes this new API side by side with the previous V2.0 APIs (still having AcquireTokenXXXAsync, and many overrides of these), in order to leave you time to migrate to the new API.
 
 Here is the current proposal, on which we'd like to get your feedback:
 
@@ -194,7 +207,7 @@ app = PublicClientApplicationBuilder.Create(clientId)
         .Build();
 ```
 
-Of course there are several overloads of .WithAuthority with many different cases. For more information see [Client applications in MSAL 3.x](Client-Applications-in-MSAL-3.x)
+Of course there are several overloads of `.WithAuthority` with many different cases. For more information see [Client applications in MSAL 3.x](Client-Applications-in-MSAL-3.x)
 
 #### You can now configure your application more easily through config files
 
@@ -226,18 +239,22 @@ app.AcquireTokenXXX(scopes, mandatory-parameters)
    .ExecuteAsync(cancellationToken);
 ```
 
+For details, see [Acquiring tokens](Acquiring-Tokens) and [Scenrios](Scenarios) and the links from these articles on the detailed token acquisition methods
+
 ### Breaking changes in MSAL.NET 3.x
 
-As mentionned in the [
-Why did MSAL move from 2.x to 3.x?](#why-did-msal-move-from-2x-to-3x) paragraph, as we were cleaning-up the public API, and simplifying it, we introduced a small number of breaking changes which, we'd expect, should not affect you too much for most of the scenarios if you use the MSAL 2.x type API.
+As mentionned in [Why did MSAL move from 2.x to 3.x?](#why-did-msal-move-from-2x-to-3x), as we were cleaning-up the public API, and simplifying it, we introduced a small number of breaking changes which, we'd expect, should not affect you too much for most of the scenarios if you use the MSAL 2.x type API.
 
 - We renamed a type (UIBehavior)
-- Some properties of **IClientApplicationBase** and **ClientApplicationBase** did not make sense any longer
-- the application builder now create the token cache for you, we recommand you to use this mechanism, not instantiate `TokenCache` yourself
+- Setting some properties of `IClientApplicationBase` and `ClientApplicationBase` after building the application did not make sense any longer, and was getting in the way for testability
+- the application builder now create the token cache for you, we recommand you to use this mechanism, not instantiate `TokenCache` yourself.
 
 #### UIBehavior renamed to Prompt
 
-The `UIBehavior` class was used until MSAL.NET 3.x to specify, in `AcquireTokenAsync` (interactive) which prompt the application developer wanted to expose to the user. The class was renamed to `Prompt`.
+The `UIBehavior` class was used until MSAL.NET 2.x to specify, in `AcquireTokenAsync` (interactive) which prompt the application developer wanted to expose to the user. The class was renamed to `Prompt`, as explained in [Naming-could-be-improved](#naming-could-be-improved)
+
+<!--
+  commenting as not in yet
 
 #### MSAL.NET 3.x no longer uses SecureString
 
@@ -251,10 +268,42 @@ AcquireTokenByUsernamePasswordAsync(IEnumerable<string> scopes,
                                     string username,
                                     string password)
 ```
+-->
 
 #### Logger and Telemetry are now set per application, and during its construction
 
-Until MSAL.NET 3.0, you used to set the logger
+Until MSAL.NET 3.0, you used to set the logger by setting properties on a static class named `Logger`. These properties were, therefore, the same for all the applications in your executable
+
+If you have a method to log information
+
+```CSharp
+void MyLogginMethod(LogLevel level, string message, bool containsPii)
+{
+ Console.WriteLine($"MSAL {level} {containsPii} {message}");
+ Console.ResetColor();
+}
+```
+
+you used to write:
+
+```CSharp
+Logger.LogCallback = MyLogginMethod;
+Logger.Level = LogLevel.Verbose;
+Logger.PiiLoggingEnabled = true;
+```
+
+This is no longer possible and you'll need to use the new fluent API if you want to provide logging:
+
+```CSharp
+IPublicClientApplication app;
+app = PublicClientApplicationBuilder.Create(config.ClientId)
+        .WithLogging(MyLogginMethod, LogLevel.Verbose,
+                     enablePiiLogging: true,
+                     enableDefaultPlatformLogging: true)
+        .Buid();
+```
+
+For more details see [Logging in MSAL.NET](https://aka.ms/msal-net-logging)
 
 #### New unified token cache format
 
@@ -286,9 +335,240 @@ Here is the detail. They all are held by:
  --------- | ---------   | ---------   | ---------  
  Component | Identifier of the component (libraries/SDK) consuming MSAL.NET, allowing for disambiguation between MSAL usage by the app vs MSAL usage by component libraries (mostly for telemetry purpose) | `.WithComponent(component)` | `app.AppConfig.Component`
 SliceParameters | Used to be a set of custom query parameters that may be sent to the STS for dogfood testing or debugging as a string of segments of the form `key=value` separated by an ampersand character | `.WithExtraQueryParameters` |
-ValidateAuthority | No longer needed | .WithAADAuthority does not require it, .WithB2CAuthority either, .WithAuthority has a Boolean for specific cases |
-RedirectUri  | The redirect URI (also known as Reply URI or Reply URL), is the URI at which Azure AD will contact back the application with the tokens | Set to defaults, or, for client applications, in the constructor. | .WithRedirectUri | app.AppConfig.RedirectUri
+ValidateAuthority | No longer needed | `.WithAADAuthority` does not require it, `.WithB2CAuthority` either, `.WithAuthority` still has a Boolean for specific cases |
+`RedirectUri`  | The redirect URI (also known as Reply URI or Reply URL), is the URI at which the identity provider will contact back the application with the tokens | Set to defaults, or, for client applications, in the constructor with `.WithRedirectUri` |  app.`AppConfig.RedirectUri`
 
 ### How to maintain SSO with apps written with ADAL v3, ADAL v4, MSAL.NET v2
 
+#### Breaking change
+
+MSAL 2.x was providing two serialization mechanisms:
+
+- One to serialize/deserialize the cache to the unified cache format (V2). This was done through the `Serialize` and `Deserialize` extension methods on `TokenCacheExtension`.
+- The other to serialize/deserialize the cache with both the MSAL V2 formats and the ADAL V3 format at once, therefore, in the case of Deserialize, **merging** the information from several serialization files if both were available (`DeserializeUnifiedAndAdalCache` and `SerializeUnifiedAndAdalCache`)
+
+We've taken a breaking change in order to let you:
+
+- benefit out of the box from a “True” Unified Cache serialized json format across libraries on Windows, Linux and MacOS
+- upgrade your apps easily from ADAL v3 and ADAL v4 to MSAL v3 with-out loosing SSO (if you need it)
+- upgrade easily your apps from MSAL v2 to MSAL v3 with-out loosing SSO (if you need it)
+
+In MSAL.NET 3.x:
+
+- `CacheData` and its methods are obsoleted with an aka.ms link https://aka.ms/msal-net-3x-cache-breaking-change
+- Instead of `TokenCacheExtensions.SerializeUnifiedAndAdalCache` we recommending to use, `SerializeAdalV3` and `SerializeMsalV3` with an aka.ms link https://aka.ms/msal-net-3x-cache-breaking-change
+- Instead of `TokenCacheExtensions.DeserializeUnifiedAndAdalCache` we recommending to use, `DeserializeAdalV3` and `DeserializeMsalV3` with override=false, and an aka.ms link https://aka.ms/msal-net-3x-cache-breaking-change
+- Instead of `TokenCacheExtensions.Serialize` we recommending to use `SerializeMsalV3` with an aka.ms link https://aka.ms/msal-net-3x-cache-breaking-change
+- Instead of `TokenCacheExtensions.Deserialize` recommending to use and `DeserializeMsalV3` with an aka.ms link https://aka.ms/msal-net-3x-cache-breaking-change
+
+#### Support plans for serialization formats
+
+In future versions of MSAL (and ADAL), we'd want to start obsoleting some of the cache serialization format. Here is, for the moment, our proposed support matrix:
+
+|Library/version     | Adal 3.x Format | MSAL 2.x Format | Msal 3.x format |
+| :--- | :---: | :---: | :---: |
+|ADAL.NET 3.0 | Supported | - | - |
+|ADAL.NET 4.0 | Supported | Supported | - |
+|ADAL.NET 5.0 | Supported | Deprecate (Error) | Supported |
+|ADAL.NET 6.0 | Supported** | Removed | Supported |
+| | | | |
+|MSAL.NET 2.0*| Supported | Supported | - |
+|MSAL.NET 3.0 | Supported | Deprecate (Error) | Supported
+|MSAL.NET 4.0 | *| Removed | Supported |
+| MSAL.NET 3.0 + 12m* | Deprecate (Error) * |  | Supported |
+| MSAL.NET 3.0 + 24m* | Removed * |  | Supported |
+
+**Supported**: means available and Supported
+
+*: We plan on removing v3 support after sometime to make sure our codebase stays as simple as possible (however it may challenge the migration path if we remove it), timelines should be the driving factor or we can decide to leave as is. As we ship MSAL 3.0 we should mark MSAL v2 and as not supported (same with MSAL v1). we would monitor adoption to understand when is the right moment to remove support for the v3 cache
+
+** : Leaving for now but we could consider removing that to ensure even if you are sticking to ADAL, your'd be using the new format.
+
+##### Example of code showing how to migrate from MSAL.NET v2 to MSAL.NET v3
+
+There are two scenarios depending on the type of app: one time migration and side by side migration:
+
+- **One time migration**. This is the recommended approach for MSAL public client applications which don’t share the cache with other apps or generations of apps, and for confidential client applications that don’t use a distributed cache shared between several web instances: it’s simple (try read V3, if it fails read V2, in any case write V3). This approach is possible as of today with MSAL 3.0.0-preview
+
+  ```CSharp
+  /// <summary>
+  /// Enables persistence of the token cache to some storage
+  /// </summary>
+  /// <param name="unifiedCacheStorageKey">Key (for instance file name in the cache of a
+  //  file storage) where the cache is serialized with the Unified cache format
+  /// </param>
+  public static void EnableFilePersistence(ITokenCache userTokenCache,
+                                                 string unifiedCacheStorageKey)
+  {
+   UnifiedCacheStorageKey = unifiedCacheFileName;
+   userTokenCache.SetBeforeAccess(BeforeAccessNotification);
+   userTokenCache.SetAfterAccess(AfterAccessNotification);
+  }
+
+  /// <summary>
+  /// File path where the token cache is serialiazed with the unified cache format
+  /// </summary>
+  public static string UnifiedCacheStorageKey { get; private set; }
+
+  public static void BeforeAccessNotification(TokenCacheNotificationArgs args)
+  {
+   byte[] serializedData = ReadFromStorageIfExists(UnifiedCacheStorageKey);
+   try
+   {
+    args.TokenCache.DeserializeMsalV3(serializedData, override:true);
+   }
+   catch (MsalUnexpectedCacheFormatException)
+   {
+    args.TokenCache.DeserializeMsalV2(serializedData, override:true);
+   }
+  }
+
+  public static void AfterAccessNotification(TokenCacheNotificationArgs args)
+  {
+   // if the access operation resulted in a cache update
+   if (args.HasStateChanged)
+   {
+    byte[] serializedCache = args.TokenCache.SerializeMsalV3();
+    WriteToStorageIfNotNull(UnifiedCacheStorageKey, serializedCache);
+   }
+  }
+  ```
+
+- For MSAL public client apps that share the cache with other apps or web apps/apis that share the cache between several instances, you'll need to implement a dual MSAL V2 / MSAL V3 for a while until all apps or web instances have migrated. Then remove the support for the MSAL V2 cache format. For this we'll provide (in a later version of MSAL 3.x) an API enabling you to deserialize with merge. **This is not implemetned yet in MSAL 3.0.0-preview (hence the preview), but our plans are to enable it soon**. For the moment if you try to use the Deserialize APIs with merge=true, MSAL will throw a NotImplementedException with a meaningful message
+
+  ```CSharp
+  /// <summary>
+  /// Enables persistence of the token cache to some storage
+  /// </summary>
+  /// <param name="msalV2CacheStorageKey">Key (for instance file name in the cache of a
+  //  file storage) where the cache is serialized with the Unified cache format of
+  /// MSAL 2.x
+  /// <param name="msalV3CacheStorageKey">Key (for instance file name in the cache of a
+  //  file storage) where the cache is serialized with the Unified cache format of
+  /// MSAL 3.x
+  /// </param>
+  public static void EnableFilePersistence(ITokenCache userTokenCache,
+                                           string msalV2CacheStorageKey,
+                                           string msalV3CacheStorageKey)
+  {
+   MsalV2CacheStorageKey = msalV2CacheStorageKey;
+   MsalV3CacheStorageKey = msalV3CacheStorageKey;
+   userTokenCache.SetBeforeAccess(BeforeAccessNotification);
+   userTokenCache.SetAfterAccess(AfterAccessNotification);
+  }
+
+  /// <summary>
+  /// File path where the token cache is serialiazed with the unified cache format
+  /// </summary>
+  public static string UnifiedCacheStorageKey { get; private set; }
+
+  public static void BeforeAccessNotification(TokenCacheNotificationArgs args)
+  {
+   args.TokenCache.DeserializeMsalV2(null);
+
+   byte[] serializedData = ReadFromStorageIfExists(MsalV2CacheStorageKey);
+   args.TokenCache.DeserializeMsalV2(serializedData, merge:true);
+   serializedData = ReadFromStorageIfExists(MsalV3CacheStorageKey);
+   args.TokenCache.DeserializeMsalV3(serializedData, merge:true);
+  }
+
+  public static void AfterAccessNotification(TokenCacheNotificationArgs args)
+  {
+   // if the access operation resulted in a cache update
+   if (args.HasStateChanged)
+   {
+    byte[] serializedCache = args.TokenCache.SerializeMsalV3();
+    WriteToStorageIfNotNull(MsalV3CacheStorageKey, serializedCache);
+    serializedCache = args.TokenCache.SerializeMsalV2();
+    WriteToStorageIfNotNull(MsalV2CacheStorageKey, serializedCache);
+   }
+  }
+  ```
+
+### Example code demonstrating how it will be possible (in MSAL 3.1+) to share SSO accross all versions
+
+For the moment, the versions of the API exposing a `merge` parameters are not implemented in MSAL 3.0.0-preview. But we thought we'd share our plans to help you updating the SSO state in all the possible ways leveraging this parameter in the future (soon after 3.0.0-preview)
+
+```CSharp
+// Assigning a token cache to the public client (it's similar for Confidential client, though there a cache for the Application is also avaialble):
+IPublicClientApplication app = PublicClientApplicationBuilder.Create(ClientId)
+ .WithAuthority(Authority)
+ .Build();
+
+// Setting up the cache allowing loading and persisting the data
+TokenCache usertokenCache = app.UserTokenCache
+usertokenCache.SetBeforeAccess(BeforeAccessNotification);
+usertokenCache.SetAfterAccess(AfterAccessNotification);
+
+// Event handlers
+private void BeforeAccessNotification(TokenCacheNotificationArgs args)
+{
+ // Load cache state from file
+ byte[] adalV3State = FileStorage.ReadFromFileIfExists(AdalV3FileName);
+ byte[] msalv2State = FileStorage.ReadFromFileIfExists(MsalV2FileNAme);
+ byte[] msalv3State = FileStorage.ReadFromFileIfExists(MsalV3FileName);
+
+ // To be deprecated
+ args.TokenCache.DeserializeUnifiedAndAdalCache(cacheData);
+
+ // Each deserialize call will merge from what has already been loaded
+ bool merge = true;
+
+ // Add the following cache deserializers
+ // Writes to cache used in ClientApplication
+ args.TokenCache.DeserializeAdalV3(adalV3State, merge);
+ args.TokenCache.DeserializeMsalV2(msalv2State, merge);
+ args.TokenCache.DeserializeMsalV3(msalv3State, merge);
+}
+
+private void AfterAccessNotification(TokenCacheNotificationArgs args)
+{
+    if (!args.HasStateChanged)
+    {
+        return;
+    }
+
+    // Deprecate
+    CacheData cacheData = args.TokenCache.SerializeUnifiedAndAdalCache();
+    var prevAdalV3State = cacheData.AdalV3State;
+    var prevMsalV2State = cacheData.UnifiedState;
+
+    // Add the following cache serializers
+    // Reads from the cache in the ClientApplication
+    byte[] adalV3State = args.TokenCache.SerializeAdalV3();
+    byte[] msalv2State = args.TokenCache.SerializeMsalV2();
+    byte[] msalv3State = args.TokenCache.SerializeMsalV3();
+
+    // Persist cache state to file (depending on the migration scenario)
+    FileStorage.WriteToFileIfNotNull(AdalV3FileName, adalV3State);
+    FileStorage.WriteToFileIfNotNull(MsalV2FileNAme, msalv2State);
+    FileStorage.WriteToFileIfNotNull(MsalV3FileName, msalv3State);
+}
+
+```
+
 ### You can provide your own web view
+
+#### Implement ICustomWebUI
+
+As explained in [You told us you needed extensibility](#you-told-us-you-needed-extensibility), we have provided some extensibility so that you can provide your own UI in public client applications, to let the user go through the /Authorize endpoint of the identity provider and let them sign-in and consent, and then let MSAL.NET redeem the authentication code and get a token.
+
+If you need to provide your own Web UI:
+
+1. Implement the `ICustomWebUi`  interface (See [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/053a98d16596be7e9ca1ab916924e5736e341fe8/src/Microsoft.Identity.Client/Extensibility/ICustomWebUI.cs#L32-L70). You'll basically need to implment one method `AcquireAuthorizationCodeAsync` accepting the authorization code URL (computed by MSAL.NET), letting the user go through the interaction with the identity provider, and then returning back the URL by which the identity provider would have called your implemetnation back (including the authorization code). In case of issues, your implementation shoudl throw a `MsalExtensionException` exception in order to nicely cooperate with MSAL.
+2. In your `AcquireTokenInteractiveCall`, you can use the `.WithCustomUI()` modifier passing the instance of your custom web UI
+
+#### Security is respected
+
+Note that, in public client applications, MSAL.NET leverages the PKCE standard ([RFC 7636 - Proof Key for Code Exchange by OAuth Public Clients](https://tools.ietf.org/html/rfc7636)) to ensure that security is respected: Only MSAL.NET can redeem the code.
+
+#### MSAL.NET UI tests also use this mechanism
+
+We have rewritten our UI tests to leverage this extensibility mechanism. In case you are interested you can have a look at the [SeleniumWebUI](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/053a98d16596be7e9ca1ab916924e5736e341fe8/tests/Microsoft.Identity.Test.Integration/Infrastructure/SeleniumWebUI.cs#L15-L160) class in the MSAL.NET source code
+
+#### Future plans
+
+Note that we also have plans to provide ourselves in the future:
+
+- AcquireTokenInteractive for .NET Core 3+ on Windows
+- leveraging the dekstop default browser on Mac and Linux
