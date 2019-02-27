@@ -1,13 +1,32 @@
 ## At a glance
 
+You write your own logging callback:
+
 ```CSharp
-    Logger.LogCallback = (lvl, msg, pii)=>
-    {
-        // Use your own logging mechanism, although Console.WriteLine works well inside VS
-        Console.WriteLine($"MSAL {lvl} {pii} {msg}");
-        Console.ResetColor();    
-    };
-    
+void MyLoggingMethod(LogLevel level, string message, bool containsPii)
+{
+ Console.WriteLine($"MSAL {level} {containsPii} {message}");
+}
+```
+
+### With MSAL.NET 3.x
+
+Logging is initialized per application, and at app instanciation
+
+```CSharp
+var app = PublicClientApplicationBuilder.Create(config.ClientId)
+          .WithLogging(MyLoggingMethod, LogLevel.Info,
+                       enablePiiLogging: false, 
+                       enableDefaultPlatformLogging: true)
+          .Buid();
+```
+
+### With MSAL.NET 2.x
+
+Logging is set for all applications in the process, and initialized statically
+
+```CSharp
+    Logger.LogCallback = MyLoggingMethod;
     // In production, consider setting verbosity to Info and PiiLoggingEnabled to false
     Logger.Level = LogLevel.Verbose;
     Logger.PiiLoggingEnabled = true; 
@@ -16,8 +35,19 @@
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to turn this on (See ``PiiLoggingEnabled`` below). By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements and in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
 
+## Logging in MSAL.NET  3.x
 
-## Logging in MSAL.NET
+In MSAL 3.x, logging is set per application at app creation using the .WithLogging builder modifier. This method takes optional parameters:
+
+- ``Level`` enables you to decide which level of logging you want. Setting it to Errors will only get errors
+- ``PiiLoggingEnabled`` enables you to decide if you want to log PII or not. By default this is set to false, so that your application is compliant with GDPR.
+- ``LogCallback`` is set to a delegate that does the logging. If ``PiiLoggingEnabled`` is true, this method will receive the messages twice: once with the ``containsPii`` parameter equals false and the message without PII, and a second time with the ``containsPii`` parameter equals to true and the message might contain PII. In some cases (when the message does not contain PII), the message will be the same.
+- ``DefaultLoggingEnabled`` enables the default logging for the platform. By default it's ``false``. If you set it to ``true`` it uses Event Tracing in Desktop/UWP applications, NSLog on iOS and logcat on Android.
+
+
+## Logging in MSAL.NET  2.x and 1.x
+
+In MSAL.NET 1.x and 2.x, logging is done through a static class
 
 ### Types involved in Logging
 
@@ -40,6 +70,36 @@ You can set the following properties on the static class named ``Logger``:
 
 ### Example
 
+#### Sample for Logging in MSAL 3.x
+
+
+```CSharp
+class Program
+ {
+  private static void Log(LogLevel level, string message, bool containsPii)
+  {
+     if (containsPii)
+     {
+        Console.ForegroundColor = ConsoleColor.Red;
+     }
+     Console.WriteLine($"{level} {message}");
+     Console.ResetColor();
+  }
+
+  static void Main(string[] args)
+  {
+    var scopes = new string[] { "User.Read" };
+
+    var application = PublicClientApplicationBuilder.Create("<clientID>")
+                      .WithLogging(Log, LogLevel.Info, true)
+                      .Build();
+
+    AuthenticationResult result = application.AcquireTokenInteractive(scopes)
+                                             .ExecuteAsnc();
+  }
+ }
+
+```
 
 #### Sample for Logging in MSAL 2.x
 
