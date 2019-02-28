@@ -1,6 +1,6 @@
 > This page is for MSAL 3.x
 > 
-> If you are interested in MSAL 2.x, please see [AAD B2C specifics in MSAL 2.x](AAD-B2C-specifics-in-MSAL-2.x)
+> If you are interested in MSAL 2.x, please see [AAD B2C specifics in MSAL 2.x](AAD-B2C-Specifics-MSAL-2.x)
 
 ## Use MSAL.NET to sign-in users with social identities
 
