@@ -1,4 +1,4 @@
-> This page is for MSAL 3.x. If you are interested in MSAL 2.x, pleas go to [Editing AcquireTokenSilentAsync using a cached token 2.x](AcquireTokenSilentAsync-using-a-cached-token-3.x)
+> This page is for MSAL 3.x. If you are interested in MSAL 2.x, pleas go to [AcquireTokenSilentAsync using a cached token 2.x](AcquireTokenSilentAsync-using-a-cached-token-in-MSAL-2.x)
 
 ### Token are cached
 
