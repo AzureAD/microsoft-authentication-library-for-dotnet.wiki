@@ -28,7 +28,7 @@ In August, we released MSAL.NET 2.0, and since you've been using it, and providi
 
 #### You told us you needed more configuration for applications
 
-##### Providing your own HttpClient, supporting Http proxy
+##### Providing your own HttpClient, supporting Http proxy and customization of user agent headers
 
 Among the GitHub issues, stack overflow questions or direct contact you made with us, it became clear that we had been missing scenarios which were important for you, like letting you pass an `HttpClient` that MSAL.NET could use. We understand that there are cases where you want fine grain control on the Http proxy for instance, which we had not been able to provide you at all (on .NET core), or in a limited way (.NET framework). Also ASP.NET Core has some very efficient ways of pooling the `HttpClient` instance, and MSAL.NET clearly did not benefit from it (for details see [Use HttpClientFactory to implement resilient HTTP requests](https://docs.microsoft.com/en-us/dotnet/standard/microservices-architecture/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests))
 
