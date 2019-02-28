@@ -1,1 +1,1 @@
-Now see https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications#sample-code---case-of-aspnet-core-applications
+Now see [Sample code - case of ASP.NET Core applications](Client-Applications#sample-code---case-of-aspnet-core-applications)
