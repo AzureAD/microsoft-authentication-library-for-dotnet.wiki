@@ -1,3 +1,7 @@
+> This page is for MSAL 3.x
+> 
+> If you are interested in MSAL 2.x, please see [AAD B2C specifics in MSAL](AAD-B2C-specifics)
+
 ## Use MSAL.NET to sign-in users with social identities
 
 You can use MSAL.NET to sign-in users with social identities by using [Azure AD B2C](https://aka.ms/aadb2c). AAD B2C is built around the notion of policies. In MSAL.NET, specifying a policy translates to providing an authority.
