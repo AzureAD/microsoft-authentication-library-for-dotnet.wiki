@@ -12,7 +12,7 @@ The [authority](Client-Applications#authority) you'll use in the case is the usu
 
 #### Acquiring a token interactively
 
-When you call `AcquireTokenAsync()`, in term of user experience:
+When you call `AcquireTokenInteractive()`, in term of user experience:
 - the user enter their upn (or the account or loginHint is provided part of the call to AcquireTokenAsync)
 - Azure AD displays briefly "Taking you to your organization's page", 
 - and then redirects the user is to the sign-in page of the identity provider (usually customized with the logo of the organization)
