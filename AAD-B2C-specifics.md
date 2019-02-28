@@ -1,3 +1,7 @@
+> This page is for MSAL 3.x
+> 
+> If you are interested in MSAL 2.x, please see [AAD B2C specifics in MSAL 2.x](AAD-B2C-specifics-in-MSAL-2.x)
+
 ## Use MSAL.NET to sign-in users with social identities
 
 You can use MSAL.NET to sign-in users with social identities by using [Azure AD B2C](https://aka.ms/aadb2c). AAD B2C is built around the notion of policies. In MSAL.NET, specifying a policy translates to providing an authority.
@@ -33,7 +37,9 @@ public static string AuthorityPasswordReset = $"{AuthorityBase}{PolicyResetPassw
 When building the application, you need to provide, as usual, the authority, built as above
 
 ```CSharp
-application = new PublicClientApplication(ClientID, Authority);
+application = PublicClientApplicationBuilder.Create(ClientID)
+               .WithB2CAuthority(Authority)
+               .Build();
 ```
 
 ### Acquiring a token to apply a policy
@@ -42,7 +48,9 @@ Acquiring a token for an Azure AD B2C protected API in a public client applicati
 
 ```CSharp
 IEnumerable<IAccount> accounts = await application.GetAccountsAsync();
-AuthenticationResult ar = await application .AcquireTokenAsync(scopes, GetAccountByPolicy(accounts, policy), uiParent);
+AuthenticationResult ar = await application .AcquireToken(scopes, parentWindow)
+                                            .WithAccount(GetAccountByPolicy(accounts, policy))
+                                            .ExecuteAsync();
 ```
 
 with:
@@ -77,12 +85,11 @@ private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
  IEnumerable<IAccount> accounts = await app.GetAccountsAsync();
  try
  {
-  var authResult = await app.AcquireTokenAsync(scopes:App.ApiScopes,
-                                               acount:GetUserByPolicy(accounts, App.PolicyEditProfile),
-                                               behavior:UIBehavior.NoPrompt,
-                                               extraQueryParameters:string.Empty,
-                                               extraScopesToConsent:null,
-                                               authority:App.AuthorityEditProfile);
+  var authResult = await app.AcquireToken(scopes:App.ApiScopes)
+                               .WithAccount(GetUserByPolicy(accounts, App.PolicyEditProfile)),
+                               .WithPrompt(Prompt.NoPrompt),
+                               .WithB2CAuthority(App.AuthorityEditProfile)
+                               .ExecuteAsync();
   DisplayBasicTokenInfo(authResult);
  }
  catch
