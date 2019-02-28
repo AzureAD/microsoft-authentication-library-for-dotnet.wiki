@@ -1,8 +1,8 @@
-> This article is about MSAL.NET 3.x. If you are interested in MSAL.NET 2.x go to [Acquiring tokens interactively in MSAL 2.x](Acquiring-tokens-interactively-in-MSAL-2x)
+> This article is about MSAL.NET 3.x. If you are interested in MSAL.NET 2.x go to [Acquiring tokens interactively in MSAL 2.x](Acquiring-tokens-interactively-in-MSAL-2.x)
 
 ## AcquireTokenInteractive
 - In MSAL.NET 3.x, the method to use to acquire a token interactively is `AcquireTokenInteractive`
-- See [Acquiring tokens interactively in MSAL 2.x](Acquiring-tokens-interactively) for information about overrides of `AcquireTokenAsync`.
+- See [Acquiring tokens interactively in MSAL 2.x](Acquiring-tokens-interactively-in-MSAL-2.x) for information about overrides of `AcquireTokenAsync`.
 
 The following example shows minimal code to get a token for reading the user's profile with Microsoft Graph.
 
