@@ -9,7 +9,7 @@ MSAL.NET supports all the possible application topologies including:
 With the exception of:
 - [User-agent based client](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-glossary#user-agent-based-client) which is only supported in JavaScript
 
-For details about the supported scenarios see [Scenarios](https://aka.ms/msal-net/scenarios)
+For details about the supported scenarios see [Scenarios](https://aka.ms/msal-net-scenarios)
 
 ### MSAL.NET Supports multiple platforms
 
