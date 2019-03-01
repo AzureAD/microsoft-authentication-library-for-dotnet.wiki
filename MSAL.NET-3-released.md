@@ -174,7 +174,7 @@ Until MSAL.NET 3.0, you used to set the logger by setting properties on a static
 If you have a method to log information
 
 ```CSharp
-void MyLogginMethod(LogLevel level, string message, bool containsPii)
+void MyLoggingMethod(LogLevel level, string message, bool containsPii)
 {
  Console.WriteLine($"MSAL {level} {containsPii} {message}");
  Console.ResetColor();
@@ -184,7 +184,7 @@ void MyLogginMethod(LogLevel level, string message, bool containsPii)
 you used to write:
 
 ```CSharp
-Logger.LogCallback = MyLogginMethod;
+Logger.LogCallback = MyLoggingMethod;
 Logger.Level = LogLevel.Verbose;
 Logger.PiiLoggingEnabled = true;
 ```
@@ -194,7 +194,7 @@ This is no longer possible. You'll need to use the new fluent API if you want to
 ```CSharp
 IPublicClientApplication app;
 app = PublicClientApplicationBuilder.Create(config.ClientId)
-        .WithLogging(MyLogginMethod, LogLevel.Verbose,
+        .WithLogging(MyLoggingMethod, LogLevel.Verbose,
                      enablePiiLogging: true,
                      enableDefaultPlatformLogging: true)
         .Buid();
