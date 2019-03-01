@@ -18,6 +18,8 @@ We are excited to announce the release of MSAL.NET 3.0-preview, which has a numb
 
 Contrary to the previous versions for which the NuGet package had lost its -preview, the NuGet package for this version is 3.0.0-preview as we'd want to have your feedback about our changes, the new API, and the [Plans for deprecation in MSAL.NET 3.x and MSAL.NET 4.x](#plans-for-deprecation-in-msalnet-3x-and-msalnet-4x)
 
+We'd appreciate if you took the time to provide feedback, for instance answering questions or adding any comments in the following GitHub issue [[Feedback Request] What do you think of MSAL 3.0.0-preview? #933](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/933)
+
 ## Changes in MSAL.NET 3.x
 
 The following paragraph explains the exhaustive reference list of changes in MSAL.NET in more detail.
