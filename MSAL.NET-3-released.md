@@ -238,10 +238,10 @@ In MSAL.NET 3.x:, the `ITokenCache` interface is the following:
 ```CSharp
 public interface ITokenCache
 {
- void DeserializeMsalV2(byte[] msalV2State, bool merge);   // MSAL V2.0 format (was Deserialize() in MSAL 2.x)
+ void DeserializeMsalV2(byte[] msalV2State);               // MSAL V2.0 format (was Deserialize() in MSAL 2.x)
  void DeserializeUnifiedAndAdalCache(CacheData cacheData); // Deprecated: ADAL V3.0 and MSAL V3.0 format
- void DeserializeMsalV3(byte[] bytes, bool merge);         // New: MSAL V3.0 unified cache format
- void DeserializeAdalV3(byte[] bytes, bool merge);         // New ADAL V3.0 format only with merge
+ void DeserializeMsalV3(byte[] bytes);                     // New: MSAL V3.0 unified cache format
+ void DeserializeAdalV3(byte[] bytes);                     // New ADAL V3.0 format only with merge
 
  byte[] SerializeMsalV2();                                 // MSAL V2.0 format (was Serialize() in MSAL 2.x)
  CacheData SerializeUnifiedAndAdalCache();                 // Deprecated: ADAL V3.0 and MSAL V3.0 format
@@ -314,11 +314,11 @@ There are two scenarios depending on the type of app: one time migration and sid
    byte[] serializedData = ReadFromStorageIfExists(UnifiedCacheStorageKey);
    try
    {
-    args.TokenCache.DeserializeMsalV3(serializedData, override:true);
+    args.TokenCache.DeserializeMsalV3(serializedData);
    }
    catch (MsalUnexpectedCacheFormatException)
    {
-    args.TokenCache.DeserializeMsalV2(serializedData, override:true);
+    args.TokenCache.DeserializeMsalV2(serializedData);
    }
   }
 
@@ -333,7 +333,9 @@ There are two scenarios depending on the type of app: one time migration and sid
   }
   ```
 
-- For MSAL public client apps that share the cache with other apps or web apps/apis that share the cache between several instances, you'll need to implement a dual MSAL V2 / MSAL V3 for a while until all apps or web instances have migrated. Then remove the support for the MSAL V2 cache format. For this we'll provide (in a later version of MSAL 3.x) an API enabling you to deserialize with merge. **This is not implemented yet in MSAL 3.0.0-preview (hence the preview), but our plans are to enable it soon**. For the moment if you try to use the Deserialize APIs with merge=true, MSAL will throw a `NotImplementedException` with a meaningful message
+- For MSAL public client apps that share the cache with other apps or web apps/apis that share the cache between several instances, you'll need to implement a dual MSAL V2 / MSAL V3 for a while until all apps or web instances have migrated. Then remove the support for the MSAL V2 cache format. For this we provide an API enabling you to deserialize with merge. 
+
+Note: For the moment (MSAL.NET 3.0.0), if you try to use the Deserialize APIs with merge=true, MSAL will throw a `NotImplementedException` with a meaningful message; b
 
   ```CSharp
   /// <summary>
@@ -386,7 +388,7 @@ There are two scenarios depending on the type of app: one time migration and sid
 
 ### Example code demonstrating how it will be possible (in MSAL 3.1+) to share SSO across all versions
 
-For the moment, the versions of the API exposing a `merge` parameter are not implemented in MSAL 3.0.0-preview. Here are our plans to help you with updating the SSO state in all the possible ways leveraging this parameter in the future (soon after 3.0.0-preview)
+Here are our plans to help you with updating the SSO state in all the possible ways leveraging
 
 ```CSharp
 // Assigning a token cache to the public client (it's similar for Confidential client, though there a cache for the Application is also avaialble):
@@ -411,13 +413,11 @@ private void BeforeAccessNotification(TokenCacheNotificationArgs args)
  args.TokenCache.DeserializeUnifiedAndAdalCache(cacheData);
 
  // Each deserialize call will merge from what has already been loaded
- bool merge = true;
-
- // Add the following cache deserializers
+ // Add the cache deserializers ou need
  // Writes to cache used in ClientApplication
- args.TokenCache.DeserializeAdalV3(adalV3State, merge);
- args.TokenCache.DeserializeMsalV2(msalv2State, merge);
- args.TokenCache.DeserializeMsalV3(msalv3State, merge);
+ args.TokenCache.DeserializeAdalV3(adalV3State);
+ args.TokenCache.DeserializeMsalV2(msalv2State);
+ args.TokenCache.DeserializeMsalV3(msalv3State);
 }
 
 private void AfterAccessNotification(TokenCacheNotificationArgs args)
