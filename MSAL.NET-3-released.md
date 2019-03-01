@@ -10,9 +10,8 @@ We are excited to announce the release of MSAL.NET 3.0-preview, which has a numb
   - [Acquiring a token also got simpler](#acquiring-a-token-also-got-simpler)
   - [Advanced: You can provide your own web view](#you-can-provide-your-own-web-view)
   - [Breaking changes in MSAL.NET 3.x](#breaking-changes-in-msalnet-3x)
-  - [How to maintain SSO with apps written with ADAL v3, ADAL v4, MSAL.NET v2](#how-to-maintain-sso-with-apps-written
+  - [How to maintain SSO with apps written with ADAL v3, ADAL v4, MSAL.NET v2](#how-to-maintain-sso-with-apps-written-with-adal-v3-adal-v4-msalnet-v2)
   - [Plans for deprecation in MSAL.NET 3.x, MSAL 4.x](#plans-for-deprecation-in-msalnet-3x-and-msalnet-4x)
-with-adal-v3-adal-v4-msalnet-v2)
 - [Why MSAL.NET moved from MSAL 2.x to MSAL 3.x](#why-msalnet-moved-from-msal-2x-to-msal-3x)
   - [Reacting to your feedback](#reacting-to-your-feedback)
   - [Unified cache layout format change](#unified-cache-layout-format-change)
@@ -105,7 +104,7 @@ app = PublicClientApplicationBuilder.Create(clientId)
         .Build();
 ```
 
-Of course there are several overloads of `.WithAuthority` with many different cases. For more information see [Client applications in MSAL 3.x](Client-Applications-in-MSAL-3.x)
+Of course there are several overloads of `.WithAuthority` with many different cases. For more information see [Client applications](Client-Applications)
 
 #### You can now configure your application more easily through config files
 
@@ -117,7 +116,7 @@ var app = PublicClientApplicationBuilder.CreateWithApplicationOptions(options)
 .Build();
 ```
 
-You'll find a more complete code sample in [Client applications in MSAL 3.x](Client-Applications-in-MSAL-3.x)
+You'll find a more complete code sample in [Client applications](Client-Applications)
 
 ### Acquiring a token also got simpler
 
