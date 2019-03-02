@@ -23,16 +23,16 @@ var uiParent = new UIParent(this, useEmbeddedWebview: true);
 ```
 
 ### Ensuring control goes back to MSAL once the interactive portion of the authentication flow ends
-On Android, you need to override the `OnActivityResult` method of the `Activity` and call the SetAuthenticationAgentContinuationEventArgs method of the AuthenticationAgentContinuationHelper MSAL class.
+On Android, you need to override the `OnActivityResult` method of the `Activity` and call the SetAuthenticationContinuationEventArgs method of the AuthenticationContinuationHelper MSAL class.
 
 ```CSharp
 protected override void OnActivityResult(int requestCode, 
                                          Result resultCode, Intent data)
 {
  base.OnActivityResult(requestCode, resultCode, data);
- AuthenticationAgentContinuationHelper.SetAuthenticationAgentContinuationEventArgs(requestCode,
-                                                                                   resultCode,
-                                                                                   data);
+ AuthenticationContinuationHelper.SetAuthenticationContinuationEventArgs(requestCode,
+                                                                         resultCode,
+                                                                         data);
 }
 
 ```
