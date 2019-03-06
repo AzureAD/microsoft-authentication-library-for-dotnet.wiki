@@ -103,6 +103,10 @@ AcquireTokenSilent(scopesForVendorApi, accounts.FirstOrDefault()).ExecuteAsync()
 
 See [this](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/550#issuecomment-383572227) GitHub issue for more context.
 
+## Microsoft personal account require re-consenting each time the app is ran
+
+For Microsoft personal accounts users, re-prompting for consent on each native client call to authorize is the intended behavior. Native client identity is inherently insecure, and the Microsoft identity platform chose to mitigate this insecurity for consumer services by prompting for consent each time the application is authorized.
+
 ## More specificities depending on the platforms
 Depending on the platforms, you will need to do a bit of extra work to use MSAL.NET. For more details on each platform, see:
 - [Xamarin Android specificities](Xamarin-android-specificities)
