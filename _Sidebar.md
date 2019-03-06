@@ -51,6 +51,7 @@
 - [Install NuGet package from other sources](./Installing-a-nuget-package-from-a-source-other-than-NuGet.org)
 - [Getting scopes / consent for several Web APIs](Acquiring-tokens-interactively#how-to-get-consent-for-several-resources)
 - [TLS issues](tls-issues)
+- [Don't!](do-not)
 
 ### Other resources
 - [MSAL.NET reference documentation](https://docs.microsoft.com/active-directory/adal/microsoft.identity.client)
