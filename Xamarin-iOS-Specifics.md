@@ -36,7 +36,15 @@ Sharing the token cache allows single sign-on between all of the applications th
 
 To enable this, you need to set the `PublicClientApplication.iOSKeychainSecurityGroup` property to the same value in all of the applications.
 
-An example of this would be:
+An example of this using MSAL v3.x would be:
+```csharp
+var builder = PublicClientApplicationBuilder
+     .Create(ClientId)
+     .WithIosKeychainSecurityGroup("com.microsoft.msalrocks")
+     .Build();
+```
+
+An example of this using MSAL v2.7.x would be:
 
 ```csharp
 PublicClientApplication.iOSKeychainSecurityGroup = "com.microsoft.msalrocks";
