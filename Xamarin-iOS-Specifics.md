@@ -5,7 +5,7 @@ On Xamarin iOS, there are several considerations that you must take into account
 1. [Override and implement the `OpenUrl` function in the `AppDelegate`](#implement-openurl)
 1. [Enable Keychain groups](#enable-keychain-groups)
 1. [Enable token cache sharing](#enable-token-cache-sharing-across-ios-applications)
-1. [Enable Keychain access](enable-keychain-access)
+1. [Enable Keychain access](#enable-keychain-access)
 
 ### Implement OpenUrl
 
