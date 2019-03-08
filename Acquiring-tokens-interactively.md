@@ -12,12 +12,12 @@ var app = PublicClientApplicationBuilder.Create(clientId).Build();
 AuthenticationResult result;
 try
 {
- result = app.AcquireTokenSilent(scopes)
+ result = await app.AcquireTokenSilent(scopes)
              .ExecuteAsync();
 }
 catch(MsalUiRequiredException)
 {
- result = app.AcquireTokenInteractive(scopes, null)
+ result = await app.AcquireTokenInteractive(scopes, null)
              .ExecuteAsync();
 }
 ```
