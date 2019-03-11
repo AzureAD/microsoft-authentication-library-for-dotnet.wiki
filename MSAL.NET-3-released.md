@@ -218,7 +218,7 @@ app = PublicClientApplicationBuilder.Create(config.ClientId)
         .WithLogging(MyLoggingMethod, LogLevel.Verbose,
                      enablePiiLogging: true,
                      enableDefaultPlatformLogging: true)
-        .Buid();
+        .Build();
 ```
 
 For more details see [Logging in MSAL.NET](https://aka.ms/msal-net-logging)
