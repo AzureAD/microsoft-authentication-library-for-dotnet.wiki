@@ -1,18 +1,10 @@
 ## Client credential flows in MSAL.NET
 
+> This article is for MSAL.NET 3.x. If you are interested in MSAL.NET 2.x, please visit [Client credential flows in MSAL 2.x](Client-credential-flows-2x)
+
 ### Availability by platform
 
-MSAL is a multi-framework library. All Confidential Client flows, including the  one presented here, **are available on**:
-
-- .NET Core
-- .NET Desktop
-- .NET Standard
-
-They are not available on the mobile platforms, because the OAuth2 spec states that there should be a secure, dedicated connection between the application and the Identity Provider. This secure connection can be achieved on web app or web API back-ends by deploying a certificate. It's also possible to use secret string, even if this alternative is not recommended for production. However, it cannot be achieved on mobile and other client applications that are distributed to users. As such, these flows **are not available on**:
-
-- Xamarin.Android
-- Xamarin.iOS
-- UWP
+MSAL is a multi-framework library. All Confidential Client flows, including the one presented here, **are available on**: .NET Core, .NET Desktop .NET Standard. They are not available on the mobile platforms (UWP, Xamarin.iOS, and Xamarin.Android) as these only support public client applications which don't know how to prove the application's identity to the Identity Provider. This secure connection can be achieved on web app or web API back-ends by deploying a certificate. 
 
 ### Overview of MSAL.NET public API for client credentials
 
@@ -27,7 +19,7 @@ These client credentials need to be:
 - registered with Azure AD
 - Passed in the constructors of ``ConfidentialClientApplication`` in your code
 
-Then you can call ``AcquireTokenForClientAsync``.
+Then you can call ``AcquireTokenForClient``.
 
 ### Registration of application secret or certificate with Azure AD
 
@@ -51,7 +43,7 @@ The [active-directory-dotnetcore-daemon-v2](https://github.com/Azure-Samples/act
 
 ### Construction of ConfidentialClientApplication with client credentials
 
-In MSAL client credentials are similar to what they are in ADAL.NET, except that the Client Credentials are passed as a parameter of both ``ConfidentialClientApplication`` constructors.
+In MSAL.NET client credentials are similar to what they are in ADAL.NET, except that the Client Credentials are passed as a parameter of both ``ConfidentialClientApplication`` constructors.
 
 Then, once the confidential client application is constructed, acquiring the token is a question of calling overrides of ``AcquireTokenForClientAsync``, passing the scope, and forcing or not a refresh of the token.
 
