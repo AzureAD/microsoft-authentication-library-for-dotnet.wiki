@@ -43,19 +43,9 @@ The [active-directory-dotnetcore-daemon-v2](https://github.com/Azure-Samples/act
 
 ### Construction of ConfidentialClientApplication with client credentials
 
-In MSAL.NET client credentials are similar to what they are in ADAL.NET, except that the Client Credentials are passed as a parameter of both ``ConfidentialClientApplication`` constructors.
+In MSAL.NET client credentials are similar to what they are in ADAL.NET, except that the Client Credentials are passed as a parameter at the application construction
 
-Then, once the confidential client application is constructed, acquiring the token is a question of calling overrides of ``AcquireTokenForClientAsync``, passing the scope, and forcing or not a refresh of the token.
-
-![image](https://user-images.githubusercontent.com/13203188/37081843-a3bf7886-21e2-11e8-8899-2b81f0bb48e3.png)
-
-The ``ClientAssertionCertificate`` class passed as an argument to the ConfidentialClientApplication constructors is similar to the ADAL.NET one, however, in this case, the ClientAssertionCertificate is a Client Assertion like the application secret.
-
-![image](https://user-images.githubusercontent.com/13203188/37081859-b8589822-21e2-11e8-9e1b-d68768a128ff.png)
-
-Unsurprisingly, the ClientAssertionCertificate is instantiated passing a X509Certificate2 instance.
-
-![image](https://user-images.githubusercontent.com/13203188/37081953-048b0464-21e3-11e8-820b-4d49f28c6f8d.png)
+Then, once the confidential client application is constructed, acquiring the token is a question of calling overrides of ``AcquireTokenForClient``, passing the scope, and forcing or not a refresh of the token.
 
 ### Code snippet
 
@@ -75,6 +65,7 @@ X509Certificate2 certificate = ReadCertificate(config.CertificateName);
 app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
     .WithCertificate(certificate)
     .Build();
+#endif
 
 // With client credentials flows the scopes is ALWAYS of the shape "resource/.default", as the
 // application permissions need to be set statically (in the portal or by PowerShell), and then granted by
