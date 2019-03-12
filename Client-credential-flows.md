@@ -63,18 +63,18 @@ The following code snippet shows how to acquire a token to call the Microsoft Gr
 
 ```CSharp
 // Even if this is a console application here, a daemon application is a confidential client application
-ClientCredential clientCredentials;
+IConfidentialClientApplication app;
 
 #if !VariationWithCertificateCredentials
-// Building the client credentials from a client secret (secret string)
-clientCredentials = new ClientCredential(config.ClientSecret);
+app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
+           .WithClientSecret(config.ClientSecret)
+           .Build();
 #else
 // Building the client credentials from a certificate
 X509Certificate2 certificate = ReadCertificate(config.CertificateName);
-clientCredentials = new ClientCredential(new ClientAssertionCertificate(certificate));
-#endif
-var app = new ConfidentialClientApplication(config.ClientId, config.Authority, "https://daemon",
-                                            clientCredentials, null, new TokenCache());
+app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
+    .WithCertificate(certificate)
+    .Build();
 
 // With client credentials flows the scopes is ALWAYS of the shape "resource/.default", as the
 // application permissions need to be set statically (in the portal or by PowerShell), and then granted by
@@ -84,7 +84,8 @@ string[] scopes = new string[] { "https://graph.microsoft.com/.default" };
 AuthenticationResult result = null;
 try
 {
- result = await app.AcquireTokenForClientAsync(scopes);
+ result = await app.AcquireTokenForClient(scopes)
+                   .ExecuteAsync();
 }
 catch(MsalServiceException ex)
 {
@@ -96,10 +97,10 @@ catch(MsalServiceException ex)
 
 ### Remarks
 
-#### AcquireTokenForClientAsync uses the application token cache
+#### AcquireTokenForClient uses the application token cache
 
-`AcquireTokenForClientAsync` uses the **application token cache** (not the user token cache). The application token cache is the second token cache passed in the constructor of `ConfidentialClientApplication`.
-Don't call `AcquireTokenSilentAsync` before calling `AcquireTokenForClientAsync` as `AcquireTokenSilentAsync` uses the **user** token cache. `AcquireTokenForClientAsync` checks the **application** token cache itself and updates it.
+`AcquireTokenForClient` uses the **application token cache** (not the user token cache)
+Don't call `AcquireTokenSilent` before calling `AcquireTokenForClient` as `AcquireTokenSilent` uses the **user** token cache. `AcquireTokenForClient` checks the **application** token cache itself and updates it.
 
 #### Scopes to request
 
