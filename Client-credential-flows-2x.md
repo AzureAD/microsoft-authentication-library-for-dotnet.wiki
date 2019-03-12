@@ -1,5 +1,7 @@
 ## Client credential flows in MSAL.NET 2.x
 
+> This article is for MSAL.NET 3.x. If you are interested in MSAL.NET 3.x, please visit [Client credential flows in MSAL.NET](Client-credential-flows)
+
 ### Availability by platform
 
 MSAL is a multi-framework library. All Confidential Client flows, including the  one presented here, **are available on**:
