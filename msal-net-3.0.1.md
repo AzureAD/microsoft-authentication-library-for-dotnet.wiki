@@ -27,3 +27,5 @@ Now, AcquireTokenSilent has two overrides that require you to pass-in the accoun
 `MsalError` contains all the error messages
 
 `MsalException` and its derived exception can now be serialized to JSon and deserialized
+
+
