@@ -3,6 +3,7 @@
 We are moving forward towards our goal of shipping a very usable and clean API in MSAL.NET v3. This release of MSAL.NET 3.0.1 brings:
 - small breaking changes vs MSAL 3.0.0, which should not impact you. We are still deciding on what the right API should be, and there are a few iterations there.
 - new additions to the API
+- MSAL.NET for .NET Core moved to .NET Core 2.1.
 
 Note: This time, we did not strictly respect the semantic versioning because it's still a -preview NuGet package (and we thought it would be odd to move from MSAL 3.0.0-preview to MSAL 4.0.0-preview because we had a breaking change in a preview version. your feedback is welcome here)
 
@@ -28,4 +29,9 @@ Now, AcquireTokenSilent has two overrides that require you to pass-in the accoun
 
 `MsalException` and its derived exception can now be serialized to JSon and deserialized
 
+At both the app creation and the token acquisition, you can now pass extra query parameters as a string (in addition to a Dictionary<string,string> introduced in MSAL 3.0.0
 
+## Bug fixes
+
+We fixed the following bugs:
+- [PublicClientApplicationBuilder.CreateWithApplicationOptions does not respect the audience](969)
