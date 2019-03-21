@@ -31,7 +31,8 @@ Now, AcquireTokenSilent has two overrides that require you to pass-in the accoun
 
 At both the app creation and the token acquisition, you can now pass extra query parameters as a string (in addition to a Dictionary<string,string> introduced in MSAL 3.0.0
 
+MSAL.NET symbols are now published on the Microsoft Symbol server, which is useful when you are debugging.
+
 ## Bug fixes
 
-We fixed the following bugs:
-- [PublicClientApplicationBuilder.CreateWithApplicationOptions does not respect the audience](969)
+We fixed a number of issues. For details see [3.0.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/21)
