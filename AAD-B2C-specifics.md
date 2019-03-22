@@ -6,15 +6,15 @@
 
 You can use MSAL.NET to sign-in users with social identities by using [Azure AD B2C](https://aka.ms/aadb2c). AAD B2C is built around the notion of policies. In MSAL.NET, specifying a policy translates to providing an authority.
 
-- when you instantiate the Public client application, you need to specify the policy in authority
-- when you want to apply a policy, you need to call an override of `AcquireTokenAsync` containing an `authority` parameter
+- When you instantiate the Public client application, you need to specify the policy in authority
+- When you want to apply a policy, you need to call an override of `AcquireTokenAsync` containing an `authority` parameter
 
 ### Authority for a B2C tenant and policy
 
-Previously, the authority to use was `https://login.microsoftonline.com/tfp/{tenant}/{policyName}` where:
+The authority to use is `https://login.microsoftonline.com/tfp/{tenant}/{policyName}` where:
 
 - `tenant` is the name of the Azure AD B2C tenant, 
-- `policyName` the name of the policy to apply (for instance "b2c_1_susi" for sign-in/sing-up).
+- `policyName` the name of the policy to apply (for instance "b2c_1_susi" for sign-in/sign-up).
 
 The current guidance from B2C is to use `b2clogin.com` as the authority. For example, `$"https://{your-tenant-name}.b2clogin.com/tfp/{your-tenant-ID}/{policyname}"`. For more information, see this [documentation](https://docs.microsoft.com/en-us/azure/active-directory-b2c/b2clogin).
 
@@ -76,7 +76,7 @@ Applying a policy (for instance letting the end user edit their profile or reset
 
 ### Special case of EditProfile and ResetPassword policies
 
-When you want to provide an experience where your end users sign-in with a social authority, and then edit their profile you want to apply the B2C EditProfile policy. The way to do this, is by calling `AcquireTokenAsync` with
+When you want to provide an experience where your end users sign-in with a social identity, and then edit their profile you want to apply the B2C EditProfile policy. The way to do this, is by calling `AcquireTokenAsync` with
 the specific authority for that policy and a UIBehavior set to `UIBehavior.NoPrompt` to avoid the account selection dialog to be displayed (as the user is already signed-in)
 
 ```CSharp
@@ -100,7 +100,7 @@ private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
 
 ### Google Auth and Embedded Webview
 
-If you are a B2C developer using Google as an identity provider we recommand you use the system browser, as Google does not allow [authentication from embedded webviews](https://developers.googleblog.com/2016/08/modernizing-oauth-interactions-in-native-apps.html). Currently, `login.microsoftonline.com` is a trusted authority with Google. Using this authority will work with embedded webview. However using `b2clogin.com` is not, so users will not be able to authenticate.
+If you are a B2C developer using Google as an identity provider we recommand you use the system browser, as Google does not allow [authentication from embedded webviews](https://developers.googleblog.com/2016/08/modernizing-oauth-interactions-in-native-apps.html). Currently, `login.microsoftonline.com` is a trusted authority with Google. Using this authority will work with embedded webview. However using `b2clogin.com` is not a trusted authority with Google, so users will not be able to authenticate.
 
 We will provide an update to the wiki and this [issue](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/688) if things change.
 
