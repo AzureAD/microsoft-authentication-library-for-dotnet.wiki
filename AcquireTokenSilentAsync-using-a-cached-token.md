@@ -8,13 +8,13 @@ There are two flows before which you should not call ``AcquireTokenSilent``:
 - `AcquireTokenForClient` ([Client credentials flow](Client-credential-flows)), which does not use the user token cache, but an application token cache. This method takes care of verifying this application token cache before sending a request to the STS
 - `AcquireTokenByAuthorizationCode` in Web Apps, as it redeems a code that the application got by signing-in the user, and having them consent for more scopes. Since a code is passed as a parameter, and not an account, the method cannot look in the cache before redeeming the code, which requires, anyway, a call to the service.
 
-### AcquireTokenXXX don't get token from the cache
+### AcquireTokenXYZ don't get token from the cache
 
 Contrary to what happens in ADAL.NET, the design of MSAL.NET is such that ``AcquireTokenAsync`` never looks at the cache. As an application developer, you need to call ``AcquireTokenSilent`` first. ``AcquireTokenSilentAsync`` is capable, in many cases, of silently getting another token with more scopes, based on a token in the cache. It's also capable of refreshing a token when it's getting close to expiration (as the token cache also contains a refresh token)
 
 ### Recommended call pattern in public client applications
 
-The recommended call pattern is to first try to call ``AcquireTokenSilent``, and if it fails with a ``MsalUiRequiredException``, call ``AcquireTokenXXX``
+The recommended call pattern is to first try to call ``AcquireTokenSilent``, and if it fails with a ``MsalUiRequiredException``, call ``AcquireTokenXYZ``
 
 #### Recommended call pattern in public client applications with MSAL.NET 3.x
 
