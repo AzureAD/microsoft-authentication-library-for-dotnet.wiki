@@ -157,3 +157,53 @@ app=AcquireTokenInteractive(scopes, null)
     .ConfigureAwait(false);
 ```
 </td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes,
+                      loginHint,
+                      uiBehavior,
+                      extraQueryParameters,
+                      extraScopesToConsent,
+                      authority)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes, null)
+    .WithLoginHint(loginHint)
+    .WithPrompt(prompt)
+    .WithExtraQueryParameters(extraQueryParameters)
+    .WithExtraSCopesToConsent(extraScopesToConsent)
+    .WithAuthority(authority)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+
+but of course you only need to specify the parameters that you need
+</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes,
+                      account,
+                      uiBehavior,
+                      extraQueryParameters,
+                      extraScopesToConsent,
+                      authority)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes, null)
+    .WithAccount(account)
+    .WithPrompt(prompt)
+    .WithExtraQueryParameters(extraQueryParameters)
+    .WithExtraSCopesToConsent(extraScopesToConsent)
+    .WithAuthority(authority)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+
+</td></tr>
+</table>
