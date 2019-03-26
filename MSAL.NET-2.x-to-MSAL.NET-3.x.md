@@ -11,6 +11,8 @@ bool forceRefresh;
 
 ### AcquireTokenSilent
 
+Used to acquire an access token from the user cache, and refresh it if needed
+
 <table>
 <tr><td>Instead of</td><td>use</td></tr>
 <tr><td>
