@@ -379,5 +379,28 @@ app.AcquireTokenByUsernamePassword(scopes,
 </td></tr>
 </table>
 
-For the list of all the .With parameters on `AcquireTokenByUsernamePassword`, see [AcquireTokenByUsernamePasswordParameterBuilder ](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.apiconfig.acquiretokenbyusernamepasswordparameterbuilder?view=azure-dotnet-preview)
+For the list of all the .With parameters on `AcquireTokenByUsernamePassword`, see [AcquireTokenByUsernamePasswordParameterBuilder](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.apiconfig.acquiretokenbyusernamepasswordparameterbuilder?view=azure-dotnet-preview)
 
+### Acquire token with device code flow
+
+
+<table>
+<tr><td>Instead of</td><td>use</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenWithDeviceCodeAsync(scopes,
+                                    deviceCodeResultCallback)
+```
+</td><td>
+
+```CSharp
+app.AcquireTokenWithDeviceCode(scopes,
+                               deviceCodeResultCallback)
+   .ExecuteAsync()
+   .ConfigureAwait(false);
+```
+</td></tr>
+</table>
+
+For the list of all the .With parameters on `AcquireTokenWithDeviceCode`, see [AcquireTokenWithDeviceCodeParameterBuilder](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.apiconfig.acquiretokenwithdevicecodeparameterbuilder?view=azure-dotnet-preview)
