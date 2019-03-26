@@ -49,3 +49,40 @@ app.AcquireTokenSilent(scopes, account)
 </td></tr>
 </table>
 
+## PublicClientApplication
+
+### Constructors of PublicClientApplication
+
+
+<table>
+<tr><td>Instead of</td><td>use</td></tr>
+<tr><td>
+
+```CSharp
+new PublicClientApplication(clientId);
+```
+</td><td>
+
+```CSharp
+PublicClientApplicationBuilder
+    .Create(clientId)
+    .Build();
+```
+</td></tr>
+
+<tr><td>
+
+```CSharp
+new PublicClientApplication(clientId,
+                            authority);
+```
+</td><td>
+
+```CSharp
+PublicClientApplicationBuilder
+   .Create(clientId)
+   .WithAuthority(authority)
+   .Build();
+```
+</td></tr>
+</table>
