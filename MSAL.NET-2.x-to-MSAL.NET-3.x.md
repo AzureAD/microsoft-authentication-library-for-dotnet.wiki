@@ -59,12 +59,12 @@ app.AcquireTokenSilent(scopes, account)
 <tr><td>
 
 ```CSharp
-new PublicClientApplication(clientId);
+app=new PublicClientApplication(clientId);
 ```
 </td><td>
 
 ```CSharp
-PublicClientApplicationBuilder
+app=PublicClientApplicationBuilder
     .Create(clientId)
     .Build();
 ```
@@ -73,13 +73,13 @@ PublicClientApplicationBuilder
 <tr><td>
 
 ```CSharp
-new PublicClientApplication(clientId,
-                            authority);
+app=new PublicClientApplication(clientId,
+                                authority);
 ```
 </td><td>
 
 ```CSharp
-PublicClientApplicationBuilder
+app=PublicClientApplicationBuilder
    .Create(clientId)
    .WithAuthority(authority)
    .Build();
