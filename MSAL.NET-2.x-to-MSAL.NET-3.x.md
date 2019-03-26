@@ -206,4 +206,20 @@ app=AcquireTokenInteractive(scopes, null)
 ```
 
 </td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes,
+                      uiParent)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes,
+                            parentObject)
+    .WithUseEmbeddedWebView(useEmbeddedWebView)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
 </table>
