@@ -28,7 +28,6 @@ app.AcquireTokenSilent(scopes,
                        account)   
    .ExecuteAsync();
 ```
-
 </td></tr>
 
 <tr><td>
@@ -47,7 +46,6 @@ app.AcquireTokenSilent(scopes, account)
    .WithForceRefresh(forceRefresh)    
    .ExecuteAsync();
 ```
-
 </td></tr>
 </table>
 
