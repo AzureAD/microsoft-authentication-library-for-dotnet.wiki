@@ -1,10 +1,10 @@
 This page explains how to change the code to move from the MSAL 2.x to MSAL 3.x
 
 ```CSharp
-IEnumerable<string> scopes;
+IEnumerable<string> scopes = new string[]{"user.read"};
 IAccount account;
 string authority;
-bool forceRefresh;
+bool forceRefresh = false;
 ```
 
 ## ClientApplicationBase
@@ -57,6 +57,11 @@ app.AcquireTokenSilent(scopes, account)
 
 Instead of calling the constructor of PublicClientApplication directly, use the `PublicClientApplicationBuilder.Create()` or the `PublicClientApplicationBuilder.CreateWithOptions()` methods. The reference documentation page for [PublicClientApplicationBuilder](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.appconfig.publicclientapplicationbuilder?view=azure-dotnet-preview) shows all the options that you can use.
 
+```CSharp
+string clientId;
+PublicClientApplicationOptions options;
+```
+
 <table>
 <tr><td>Instead of</td><td>use</td></tr>
 <tr><td>
@@ -87,12 +92,25 @@ app=PublicClientApplicationBuilder
    .WithAuthority(authority)
    .Build();
 ```
+
+or
+```CSharp
+options = new PublicClientApplicationOptions()
+{
+ ClientId = client,
+ Authority = authority
+};
+app=PublicClientApplicationBuilder
+   .CreateWithOptions(options )
+   .Build();
+```
+
 </td></tr>
 </table>
 
 ### Acquire Token interactive
 
-MSAL.NET 2.x had 13 overrides of AcquireTokenAsync
+MSAL.NET 2.x had twelve overrides of `AcquireTokenAsync`
 
 
 <table>
@@ -127,7 +145,7 @@ app=AcquireTokenInteractive(scopes, null)
 <tr><td>
 
 ```CSharp
-app.AcquireTokenAsync(scopes, loginHint)
+app.AcquireTokenAsync(scopes, account)
 ```
 </td><td>
 
@@ -222,4 +240,118 @@ app=AcquireTokenInteractive(scopes,
     .ConfigureAwait(false);
 ```
 </td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes, 
+                      loginHint,
+                      uiParent)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes,
+                            parentObject)
+    .WithUseEmbeddedWebView(useEmbeddedWebView)
+    .WithLoginHint(loginHint)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes,
+                      account,
+                      uiParent)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes,
+                            parentObject)
+    .WithUseEmbeddedWebView(useEmbeddedWebView)
+    .WithAccount(account)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes,
+                      loginHint,
+                      uiBehavior,
+                      extraQueryParameters,
+                      uiParent)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes,
+                            parentObject)
+    .WithUseEmbeddedWebView(useEmbeddedWebView)
+    .WithLoginHint(account)
+    .WithPrompt(prompt)
+    .WithExtraQueryParameters(extraQueryParameters)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes,
+                      loginHint,
+                      uiBehavior,
+                      extraQueryParameters,
+                      extraScopesToConsent,
+                      authority,
+                      uiParent)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes,
+                            parentObject)
+    .WithUseEmbeddedWebView(useEmbeddedWebView)
+    .WithLoginHint(loginHint)
+    .WithPrompt(prompt)
+    .WithExtraQueryParameters(extraQueryParameters)
+    .WithExtraSCopesToConsent(extraScopesToConsent)
+    .WithAuthority(authority)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+
+</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes,
+                      account,
+                      uiBehavior,
+                      extraQueryParameters,
+                      extraScopesToConsent,
+                      authority,
+                      uiParent)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes,
+                            parentObject)
+    .WithUseEmbeddedWebView(useEmbeddedWebView)
+    .WithAccount(account)
+    .WithPrompt(prompt)
+    .WithExtraQueryParameters(extraQueryParameters)
+    .WithExtraSCopesToConsent(extraScopesToConsent)
+    .WithAuthority(authority)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+
+</td></tr>
 </table>
+
+For the list of all the .With operations applicable on AcquireTokenInteractive see [AcquireTokenInteractiveParameterBuilder](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.apiconfig.acquiretokeninteractiveparameterbuilder?view=azure-dotnet-preview)
