@@ -389,16 +389,18 @@ For the list of all the .With parameters on `AcquireTokenByUsernamePassword`, se
 <tr><td>
 
 ```CSharp
-app.AcquireTokenWithDeviceCodeAsync(scopes,
-                                    deviceCodeResultCallback)
+app
+.AcquireTokenWithDeviceCodeAsync(scopes,
+                                 deviceCodeResultCallback)
 ```
 </td><td>
 
 ```CSharp
-app.AcquireTokenWithDeviceCode(scopes,
-                               deviceCodeResultCallback)
-   .ExecuteAsync()
-   .ConfigureAwait(false);
+app
+.AcquireTokenWithDeviceCode(scopes,
+                            deviceCodeResultCallback)
+.ExecuteAsync()
+.ConfigureAwait(false);
 ```
 </td></tr>
 </table>
