@@ -26,7 +26,8 @@ app.AcquireTokenSilentAsync(scopes,
 ```CSharp
 app.AcquireTokenSilent(scopes,
                        account)   
-   .ExecuteAsync();
+   .ExecuteAsync()
+   .ConfigureAwait(false);
 ```
 </td></tr>
 
@@ -44,7 +45,8 @@ app.AcquireTokenSilentAsync(scopes,
 app.AcquireTokenSilent(scopes, account)
    .WithAuthority(authority)
    .WithForceRefresh(forceRefresh)    
-   .ExecuteAsync();
+   .ExecuteAsync()
+   .ConfigureAwait(false);
 ```
 </td></tr>
 </table>
@@ -87,3 +89,71 @@ app=PublicClientApplicationBuilder
 ```
 </td></tr>
 </table>
+
+### Acquire Token interactive
+
+MSAL.NET 2.x had 13 overrides of AcquireTokenAsync
+
+
+<table>
+<tr><td>Instead of</td><td>use</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes, null)
+    .ExecuteAsync().
+    .ConfigureAwait(false);
+```
+</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes, loginHint)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes, null)
+    .WithLoginHint(loginHint)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes, loginHint)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes, null)
+    .WithAccount(account)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenAsync(scopes,
+                      loginHint,
+                      uiBehavior,
+                      extraQueryParameters)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenInteractive(scopes, null)
+    .WithLoginHint(account)
+    .WithPrompt(prompt)
+    .WithExtraQueryParameters(extraQueryParameters)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
