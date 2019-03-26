@@ -355,3 +355,29 @@ app=AcquireTokenInteractive(scopes,
 </table>
 
 For the list of all the .With operations applicable on AcquireTokenInteractive see [AcquireTokenInteractiveParameterBuilder](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.apiconfig.acquiretokeninteractiveparameterbuilder?view=azure-dotnet-preview)
+
+### Acquire Token by username password
+
+<table>
+<tr><td>Instead of</td><td>use</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenByUsernamePasswordAsync(scopes,
+                                        username,
+                                        securePassword)
+```
+</td><td>
+
+```CSharp
+app.AcquireTokenByUsernamePassword(scopes,
+                                   username,
+                                   password)   
+   .ExecuteAsync()
+   .ConfigureAwait(false);
+```
+</td></tr>
+</table>
+
+For the list of all the .With parameters on `AcquireTokenByUsernamePassword`, see [AcquireTokenByUsernamePasswordParameterBuilder ](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.apiconfig.acquiretokenbyusernamepasswordparameterbuilder?view=azure-dotnet-preview)
+
