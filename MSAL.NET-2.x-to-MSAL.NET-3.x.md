@@ -16,12 +16,14 @@ bool forceRefresh;
 <tr><td>
 
 ```CSharp
-app.AcquireTokenSilentAsync(scopes, account)
+app.AcquireTokenSilentAsync(scopes,
+                            account)
 ```
 </td><td>
 
 ```CSharp
-app.AcquireTokenSilent(scopes, account)   
+app.AcquireTokenSilent(scopes,
+                       account)   
    .ExecuteAsync();
 ```
 
@@ -30,8 +32,10 @@ app.AcquireTokenSilent(scopes, account)
 <tr><td>
 
 ```CSharp
-app.AcquireTokenSilentAsync(scopes, account, 
-                            authority, forceRefresh)
+app.AcquireTokenSilentAsync(scopes,
+                            account, 
+                            authority,
+                            forceRefresh)
 ```
 </td><td>
 
