@@ -53,6 +53,7 @@ app.AcquireTokenSilent(scopes, account)
 
 ### Constructors of PublicClientApplication
 
+Instead of calling the constructor of PublicClientApplication directly, use the PublicClientApplicationBuilder.Create() or the PublicClientApplicationBuilder.CreateWithOptions() methods. The reference documentation page for [PublicClientApplicationBuilder](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.appconfig.publicclientapplicationbuilder?view=azure-dotnet-preview) shows all the options that you can use.
 
 <table>
 <tr><td>Instead of</td><td>use</td></tr>
