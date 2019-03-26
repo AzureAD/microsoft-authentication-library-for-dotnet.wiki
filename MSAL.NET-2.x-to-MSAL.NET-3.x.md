@@ -403,6 +403,68 @@ app
 .ConfigureAwait(false);
 ```
 </td></tr>
+<tr><td>
+
+```CSharp
+app
+.AcquireTokenWithDeviceCodeAsync(scopes,
+                                 extraQueryParameters
+                                 deviceCodeResultCallback)
+```
+</td><td>
+
+```CSharp
+app
+.AcquireTokenWithDeviceCode(scopes,
+                            deviceCodeResultCallback)
+.WithExtraQueryParameters(extraQueryParameters)
+.ExecuteAsync()
+.ConfigureAwait(false);
+```
+</td></tr>
+<tr><td>
+
+```CSharp
+app
+.AcquireTokenWithDeviceCodeAsync(scopes,
+                                 extraQueryParameters
+                                 deviceCodeResultCallback,
+                                 CancellationToken)
+```
+</td><td>
+
+```CSharp
+app
+.AcquireTokenWithDeviceCode(scopes,
+                            deviceCodeResultCallback)
+.WithExtraQueryParameters(extraQueryParameters)
+.ExecuteAsync(CancellationToken)
+.ConfigureAwait(false);
+```
+</td></tr>
 </table>
 
 For the list of all the .With parameters on `AcquireTokenWithDeviceCode`, see [AcquireTokenWithDeviceCodeParameterBuilder](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.apiconfig.acquiretokenwithdevicecodeparameterbuilder?view=azure-dotnet-preview)
+
+### Acquire Token by refresh token
+
+<table>
+<tr><td>Instead of</td><td>use</td></tr>
+<tr><td>
+
+```CSharp
+app
+.AcquireTokenByRefreshTokenAsync(scopes,
+                                 refreshToken)
+```
+</td><td>
+
+```CSharp
+IByRefreshToken brt = app as IByRefreshToken;
+brt
+.AcquireTokenByRefreshToken(scopes,
+                            refreshToken)
+.ExecuteAsync()
+.ConfigureAwait(false);
+```
+</td></tr>
