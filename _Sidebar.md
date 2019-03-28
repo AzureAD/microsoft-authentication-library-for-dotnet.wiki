@@ -35,6 +35,7 @@
 - [Logging](logging)
 - [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
 - [Using MSAL.NET with a proxy](proxy)
+- [Provide your own Httpclient](httpclient)
 
 ### News
 - **New** [MSAL.NET 2.0.0-preview](msal-net-2-released)
