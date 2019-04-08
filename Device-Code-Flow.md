@@ -1,8 +1,10 @@
+> This article is about MSAL.NET 3.x. If you are interested in MSAL.NET 2.x please to [Device Code Flow in MSAL 2.x](Device-Code-Flow-in-MSAL-2.x)
+
 ## Why would you use Device Code Flow?
 
 Interactive authentication with Azure AD requires a web browser (for details see [Usage of web browsers](MSAL.NET-uses-web-browser)). However, in the case of devices and operating systems that do not provide a Web browser, Device code flow lets the user use another device (for instance another computer or a mobile phone) to sign-in interactively. By using the device code flow, the application obtains tokens through a two-step process especially designed for these devices/OS. Examples of such applications are applications running on iOT, or Command-Line tools (CLI). The idea is that:
 
-1. Whenever a user authentication is required, the app provides a code and asks the user to use another device (such as an internet-connected smartphone) to navigate to a URL (for instance http://microsoft.com/devicelogin), where the user will be prompted to enter the code. That done, the web page will lead the user through a normal authentication experience, including consent prompts and multi-factor authentication if necessary.
+1. Whenever user authentication is required, the app provides a code and asks the user to use another device (such as an internet-connected smartphone) to navigate to a URL (for instance, http://microsoft.com/devicelogin), where the user will be prompted to enter the code. That done, the web page will lead the user through a normal authentication experience, including consent prompts and multi-factor authentication if necessary.
 
 2. Upon successful authentication, the command-line app will receive the required tokens through a back channel and will use it to perform the web API calls it needs.
 
@@ -18,26 +20,34 @@ Interactive authentication with Azure AD requires a web browser (for details see
 
 ## How to use it?
 
-`PublicClientApplication`contains two overrides of `AcquireTokenWithDeviceCodeAsync`. The second is like the first but enables cancellation of the call.
+`PublicClientApplication`contains a method called 
+```CSharp
+ AcquireTokenWithDeviceCode(IEnumerable<string> scopes, Func<DeviceCodeResult, Task> deviceCodeResultCallback)
+```
 
 ![image](https://user-images.githubusercontent.com/13203188/46328474-4364c080-c5bc-11e8-8865-582d1933eb2d.png)
 
-These methods take as parameters:
-- the `scopes` to request an access token for
-- a string enabling passing extra query parameters. This can be useful to target test environments, or for globalization (see below). you can pass string.Empty.
-- a callback that will receive the `DeviceCodeResult`
-- an optional `CancellationToken` in case you want the enable the application to cancel the call.
+This method takes as parameters:
+- The `scopes` to request an access token for
+- A callback that will receive the `DeviceCodeResult`
+
+You can pass optional parameters, by calling:
+- `.WithExtraQueryParameters(Dictionary{string, string})` to pass additional query parameters. This can be useful to target test environments, or for globalization (see below). You can pass `string.Empty`.
+- `.WithAuthority(string, bool)` in order to override the default authority set at the application construction. Note that the overriding authority needs to be part of the known authorities added to the application construction.
 
 ## Code snippet
 
-The following sample code presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
+The following sample code presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations.
 
 ```CSharp
 static async Task<AuthenticationResult> GetATokenForGraph()
 {
  string authority = "https://login.microsoftonline.com/contoso.com";
  string[] scopes = new string[] { "user.read" };
- PublicClientApplication app = new PublicClientApplication(clientId, authority);
+ IPublicClientApplication pca = PublicClientApplicationBuilder
+      .Create(clientId)
+      .WithAuthority(authority)
+      .Build();
 
  AuthenticationResult result = null;
  var accounts = await app.GetAccountsAsync();
@@ -45,24 +55,24 @@ static async Task<AuthenticationResult> GetATokenForGraph()
  // All AcquireToken* methods store the tokens in the cache, so check the cache first
  try
  {
-  result = await app.AcquireTokenSilentAsync(scopes, accounts.FirstOrDefault());
-  return result;
+  result = await app.AcquireTokenSilent(scopes, accounts.FirstOrDefault())
+       .ExecuteAsync();
  }
  catch (MsalUiRequiredException ex)
  {
-  // A MsalUiRequiredException happened on AcquireTokenSilentAsync. 
-  // This indicates you need to call AcquireTokenAsync to acquire a token
+  // A MsalUiRequiredException happened on AcquireTokenSilent. 
+  // This indicates you need to call AcquireTokenInteractive to acquire a token
   System.Diagnostics.Debug.WriteLine($"MsalUiRequiredException: {ex.Message}");
  }
 
  try
  {
-  result = await app.AcquireTokenWithDeviceCodeAsync(scopes,
-      string.Empty, deviceCodeResult =>
+  result = await app.AcquireTokenWithDeviceCode(scopes,
+      deviceCodeCallback =>
   {
        // This will print the message on the console which tells the user where to go sign-in using 
        // a separate browser and the code to enter once they sign in.
-       // The AcquireTokenWithDeviceCodeAsync() method will poll the server after firing this
+       // The AcquireTokenWithDeviceCode() method will poll the server after firing this
        // device code callback to look for the successful login of the user via that browser.
        // This background polling (whose interval and timeout data is also provided as fields in the 
        // deviceCodeCallback class) will occur until:
@@ -72,7 +82,7 @@ static async Task<AuthenticationResult> GetATokenForGraph()
        //   If this occurs, an OperationCanceledException will be thrown (see catch below for more details).
        Console.WriteLine(deviceCodeResult.Message);
        return Task.FromResult(0);
-  }, CancellationToken.None);
+  }).ExecuteAsync();
 
   Console.WriteLine(result.Account.Username);
   return result;
