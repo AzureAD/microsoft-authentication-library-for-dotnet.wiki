@@ -44,7 +44,7 @@ Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *(Not Started)* | *MSAL vFuture* |  | Support for WAM on Windows 10, Optional Claims, Managed identity support?
 *(In progress)* | *MSAL 3.x |  | Broker support for Xamarin iOS and Xamarin Android, Support for ADFS 2019
-April 8th 2019 | MSAL 3.0.3-preview |[3.0.3-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.3-preview)| See release notes
+April 8th 2019 | MSAL 3.0.3-preview |[3.0.3-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.3-preview)| Support for B2C custom domaines, removing the MSALv2 API, bug fixes
 March 25th 2019 | MSAL 3.0.2-preview |[3.0.2-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.2-preview)| UI hang bug fixed
 March 21st 2019 | MSAL 3.0.1-preview | [MSAL.NET-3.0.1](msal-net-3.0.1)| Bug fixes on MSAL 3.0.0-preview and addressing feedback on MSAL 3.0.0-preview
 Feb 27th 2019 | MSAL 3.0.0-preview | [MSAL.NET-3-released candidate blog post](https://aka.ms/msal-net-3x) | Simplified API using the builder pattern enables more control at object construction (HttpClientFactory), and when acquiring a token. If you are curious to get a peek at the work you can find the changes in the [devx3 branch](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/tree/dev3x)
