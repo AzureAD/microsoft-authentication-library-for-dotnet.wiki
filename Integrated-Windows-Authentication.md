@@ -1,3 +1,5 @@
+This article is about MSAL.NET 3.x. If you are interested in MSAL.NET 2.x please to [Integrated Windows Authentication in MSAL 2.x](Integrated-Windows-Authentication-in-MSAL-2.x)
+
 ## Integrated Windows Authentication
 
 If your desktop or mobile application runs on Windows, and on a machine connected to a Windows domain - AD or AAD joined - it is possible to use the Integrated Windows Authentication (IWA) to acquire a token silently. No UI is required when using the application.
@@ -8,7 +10,7 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
 - **Federated** users only, i.e. those created in an Active Directory and backed by Azure Active Directory. Users created directly in AAD, without AD backing - **managed** users - cannot use this auth flow. This limitation does not affect the Username/Password flow.
 - IWA is for apps written for .NET Framework, .NET Core and UWP platforms
 - IWA does NOT bypass MFA (multi factor authentication). If MFA is configured, IWA might fail if an MFA challenge is required, because MFA requires user interaction. 
-  > This one is tricky. IWA is non-interactive, but 2FA requires user interactivity. You do not control when the identity provider requests 2FA to be performed, the tenant admin does. From our observations, 2FA is required when you login from a different country, when not connected via VPN to a corporate network, and sometimes even when connected via VPN. Don’t expect a deterministic set of rules, Azure Active directory uses AI to continuously learn if 2FA is required. You should fallback to a user prompt (https://aka.ms/msal-net-interactive) if IWA fails
+  > This one is tricky. IWA is non-interactive, but 2FA requires user interactivity. You do not control when the identity provider requests 2FA to be performed, the tenant admin does. From our observations, 2FA is required when you login from a different country, when not connected via VPN to a corporate network, and sometimes even when connected via VPN. Don’t expect a deterministic set of rules, Azure Active Directory uses AI to continuously learn if 2FA is required. You should fallback to a user prompt (https://aka.ms/msal-net-interactive) if IWA fails
 
 - The authority passed to the constructor of `PublicClientApplication` needs to be:
   - tenanted (of the form `https://login.microsoftonline.com/{tenant}/` where `tenant` is either the guid representing the tenant ID or a domain associated with the tenant.
@@ -25,17 +27,22 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
      - or you have provided a way for users to consent to the application (See [Requesting individual user consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#requesting-individual-user-consent))
      - or you have provided a way for the tenant admin to consent for the application (See [admin consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#requesting-consent-for-an-entire-tenant))
 
-- This flow is enabled for .net desktop, .net core and Windows Universal Apps. On .net core the only the overload taking the username is available as the .NET Core platform cannot ask the username to the OS.
+- This flow is enabled for .net desktop, .net core and Windows Universal Apps. On .net core only the overload taking the username is available as the .NET Core platform cannot ask the username to the OS.
   
 For more details on consent see [v2.0 permissions and consent](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent)
 
 ## How to use it?
 
-`PublicClientApplication`contains two overloads of [AcquireTokenByIntegratedWindowsAuthAsync](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet)
+`IPublicClientApplication` contains a method called
+```csharp
+AcquireTokenByIntegratedWindowsAuth(IEnumerable<string> scopes)
+```
+This method takes as a parameter:
+- The `scopes` to request an access token for
 
 [![image](https://user-images.githubusercontent.com/13203188/45366759-6dfec300-b594-11e8-914f-2e24de669e09.png)](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet)
 
-You should normally use the overload having only one parameter (`scopes`). However depending on the way your Windows administrator has setup the policies, it can be possible that applications on your windows machine are not allowed to lookup the logged-in user. In that case, use the second overrides which provides a hint (username of the logged in user as a UPN format - `joe@contoso.com`)
+You should normally use only one parameter (`scopes`). However depending on the way your Windows administrator has setup the policies, it can be possible that applications on your Windows machine are not allowed to lookup the logged-in user. In that case, use a second parameter `.WithUsername` which provides a hint (username of the logged in user as a UPN format - `joe@contoso.com`)
 
 The following sample presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
 
@@ -44,19 +51,25 @@ static async Task GetATokenForGraph()
 {
  string authority = "https://login.microsoftonline.com/contoso.com";
  string[] scopes = new string[] { "user.read" };
- PublicClientApplication app = new PublicClientApplication(clientId, authority);
+ IPublicClientApplication app = PublicClientApplicationBuilder
+     .Create(clientId)
+     .WithAuthority(authority)
+     .Build();
+
  var accounts = await app.GetAccountsAsync();
 
  AuthenticationResult result=null;
  if (accounts.Any())
  {
-  result = await app.AcquireTokenSilentAsync(scopes, accounts.FirstOrDefault());
+  result = await app.AcquireTokenSilent(scopes, accounts.FirstOrDefault())
+      .ExecuteAsync();
  }
  else
  {
   try
   {
-   result = await app.AcquireTokenByIntegratedWindowsAuthAsync(scopes);
+   result = await app.AcquireTokenByIntegratedWindowsAuth(scopes)
+       .ExecuteAsync();
   }
   catch (MsalUiRequiredException ex)
   {
@@ -104,8 +117,6 @@ static async Task GetATokenForGraph()
       // Mitigation: Use interactive authentication
    }
  }
-
-
  Console.WriteLine(result.Account.Username);
 }
 ```
