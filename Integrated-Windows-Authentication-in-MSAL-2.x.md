@@ -1,6 +1,6 @@
 > This page is for MSAL 2.x
 > 
-> If you are interested in MSAL 3.x, please see [Integrated Windows Authentication in MSAL](Integrated Windows Authentication)
+> If you are interested in MSAL 3.x, please see [Integrated Windows Authentication in MSAL](Integrated-Windows-Authentication)
 
 ## Integrated Windows Authentication
 
