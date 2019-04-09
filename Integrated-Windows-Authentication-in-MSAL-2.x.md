@@ -1,4 +1,6 @@
-This article is about MSAL.NET 3.x. If you are interested in MSAL.NET 2.x please to [Integrated Windows Authentication in MSAL 2.x](Integrated-Windows-Authentication-in-MSAL-2.x)
+> This page is for MSAL 2.x
+> 
+> If you are interested in MSAL 3.x, please see [Integrated Windows Authentication in MSAL](Integrated Windows Authentication)
 
 ## Integrated Windows Authentication
 
@@ -33,16 +35,11 @@ For more details on consent see [v2.0 permissions and consent](https://docs.micr
 
 ## How to use it?
 
-`IPublicClientApplication` contains a method called
-```csharp
-AcquireTokenByIntegratedWindowsAuth(IEnumerable<string> scopes)
-```
-This method takes as a parameter:
-- The `scopes` to request an access token for
+`PublicClientApplication`contains two overloads of [AcquireTokenByIntegratedWindowsAuthAsync](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet)
 
 [![image](https://user-images.githubusercontent.com/13203188/45366759-6dfec300-b594-11e8-914f-2e24de669e09.png)](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyintegratedwindowsauthasync?view=azure-dotnet)
 
-You should normally use only one parameter (`scopes`). However depending on the way your Windows administrator has setup the policies, it can be possible that applications on your Windows machine are not allowed to lookup the logged-in user. In that case, use a second parameter `.WithUsername` which provides a hint (username of the logged in user as a UPN format - `joe@contoso.com`)
+You should normally use the overload having only one parameter (`scopes`). However depending on the way your Windows administrator has setup the policies, it can be possible that applications on your windows machine are not allowed to lookup the logged-in user. In that case, use the second overrides which provides a hint (username of the logged in user as a UPN format - `joe@contoso.com`)
 
 The following sample presents the most current case, with explanations of the kind of exceptions you can get, and their mitigations
 
@@ -51,25 +48,19 @@ static async Task GetATokenForGraph()
 {
  string authority = "https://login.microsoftonline.com/contoso.com";
  string[] scopes = new string[] { "user.read" };
- IPublicClientApplication app = PublicClientApplicationBuilder
-     .Create(clientId)
-     .WithAuthority(authority)
-     .Build();
-
+ PublicClientApplication app = new PublicClientApplication(clientId, authority);
  var accounts = await app.GetAccountsAsync();
 
  AuthenticationResult result=null;
  if (accounts.Any())
  {
-  result = await app.AcquireTokenSilent(scopes, accounts.FirstOrDefault())
-      .ExecuteAsync();
+  result = await app.AcquireTokenSilentAsync(scopes, accounts.FirstOrDefault());
  }
  else
  {
   try
   {
-   result = await app.AcquireTokenByIntegratedWindowsAuth(scopes)
-       .ExecuteAsync();
+   result = await app.AcquireTokenByIntegratedWindowsAuthAsync(scopes);
   }
   catch (MsalUiRequiredException ex)
   {
@@ -117,6 +108,8 @@ static async Task GetATokenForGraph()
       // Mitigation: Use interactive authentication
    }
  }
+
+
  Console.WriteLine(result.Account.Username);
 }
 ```
