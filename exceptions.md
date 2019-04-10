@@ -1,3 +1,7 @@
+> This page is for MSAL 3.x
+> 
+> If you are interested in MSAL 2.x, please see [exceptions](exceptions-2.x)
+
 ### Exceptions in MSAL.NET
 
 Exceptions in MSAL.NET are intended for app developers to troubleshoot and not for displaying to end-users. Exception messages are not localized. 
