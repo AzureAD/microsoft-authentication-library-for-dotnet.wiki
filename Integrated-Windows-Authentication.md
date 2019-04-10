@@ -69,7 +69,7 @@ static async Task GetATokenForGraph()
   try
   {
    result = await app.AcquireTokenByIntegratedWindowsAuth(scopes)
-      .ExecuteAysnc(CancellationToken.None);
+      .ExecuteAsync(CancellationToken.None);
   }
   catch (MsalUiRequiredException ex)
   {
