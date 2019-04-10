@@ -104,6 +104,15 @@ If you are a B2C developer using Google as an identity provider we recommand you
 
 We will provide an update to the wiki and this [issue](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/688) if things change.
 
+### Preferred_username "Missing from the token response"
+When trying to display the username field, are you getting "Missing from the token response" as the value? If so, this is because B2C does not return a value in the IdToken for the preferred_username because of limitations with the social accounts and external identity providers (IdPs).
+
+For example, AAD returns a value for preferred_username because it knows who the user is, but for B2C, because the user can sign in with a local account, FB, GitHub, etc...there is not a consistent value for B2C to use for preferred_username. To unblock MSAL from rolling out cache compatibility with ADAL, we decided to use "Missing from the token response" on our end when dealing with the B2C accounts when the IdToken returns nothing for preferred_username. MSAL must return a value for preferred_username to maintain cache compatibility across libraries.
+
+#### Mitigation for "Missing from the token response"
+One option is to use the "name" claim as the preferred username. The process is generally mentioned in this [B2C doc](https://docs.microsoft.com/en-us/azure/active-directory-b2c/active-directory-b2c-reference-policies#frequently-asked-questions) -> 
+> "In the Return claim column, choose the claims you want returned in the authorization tokens sent back to your application after a successful profile editing experience. For example, select Display Name, Postal Code.”
+
 ## Samples illustrating acquiring tokens interactively with MSAL.NET for B2C applications
 
 Sample | Platform | Description
