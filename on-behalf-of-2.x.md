@@ -1,3 +1,7 @@
+> This page is for MSAL 2.x
+> 
+> If you are interested in MSAL 3.x, please see [on behalf of](on-behalf-of)
+
 ## Getting tokens on behalf of a user (Service to service calls)
 
 ### Scenario
