@@ -1,6 +1,6 @@
 > This page is for MSAL 3.x
 > 
-> If you are interested in MSAL 2.x, please see [exceptions](exceptions-2.x)
+> If you are interested in MSAL 2.x, please see [exceptions 2.x](exceptions-2.x)
 
 ### Exceptions in MSAL.NET
 
