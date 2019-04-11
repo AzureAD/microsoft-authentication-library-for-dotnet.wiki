@@ -20,9 +20,9 @@ Contrary to ADAL.NET (which proposes the notion of [AuthenticationContext](https
 
 MSAL.NET defines ``IPublicClientApplication`` interfaces for public client applications and ``IConfidentialClientApplication`` for confidential client applications, as well as a base interface ``IClientApplicationBase`` for the contract common to both types of applications.
 
-![image](https://user-images.githubusercontent.com/13203188/53404448-04456a80-39b6-11e9-967b-51399ecdfbdb.png)
+![image](https://user-images.githubusercontent.com/13203188/55966452-bab89280-5c78-11e9-95a6-d769a912d149.png)
 
-*Simplified view of the application interfaces (hiding the MSAL.NET V2 APIs, presenting only the MSAL.NET V3 APIs)*
+View of the application interfaces.
 
 ### High level commonalities and differences
 
