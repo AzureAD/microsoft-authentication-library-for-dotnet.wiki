@@ -4,12 +4,12 @@ In your desktop application, you can use the Username/Password flow to acquire a
 
 ### This flow is not recommended
 
-This flow is **not recommended** because your application asking user for their password is not secure. For more information about this problem, see [this article](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/). The preferred flow for acquiring a token silently on Windows domain joined machines is [Integrated Windows Authentication](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication).
+This flow is **not recommended** because your application asking a user for their password is not secure. For more information about this problem, see [this article](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/). The preferred flow for acquiring a token silently on Windows domain joined machines is [Integrated Windows Authentication](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication).
 
 > If you want to use Username/password, you should really think about how to move away from it. By using username/password you are giving-up a number of things:
-> - core tenants of modern identity: password get fished, replayed. Because we have this concept of a share secret that can be intercepted.
+> - core tenants of modern identity: password gets fished, replayed. Because we have this concept of a share secret that can be intercepted.
 > This is incompatible with passwordless.
-> - users who need to do MFA won't be able to sign-in (as there is no inMteraction)
+> - users who need to do MFA won't be able to sign-in (as there is no interaction)
 > - Users won't be able to do single sign-on
 
 ### Constraints
@@ -20,6 +20,8 @@ Apart from the [Integrated Windows Authentication constraints](https://github.co
 - The Username/Password flow is not compatible with conditional access and multi-factor authentication: As a consequence, if your app runs in an Azure AD tenant where the tenant admin requires multi-factor authentication, you cannot use this flow. Many organizations do that.
 - It works only for Work and school accounts (not MSA)
 - The flow is available on .net desktop and .net core, but not on UWP
+
+[More information on using ROPC with B2C]().
 
 ## How to use it?
 
