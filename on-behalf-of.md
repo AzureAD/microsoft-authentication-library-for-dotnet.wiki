@@ -29,36 +29,37 @@ The `ClientAssertion` is built from the bearer token received by the Web API fro
 In practice, the OBO flow is often used to acquire a token for a downstream API, and store it in the MSAL.NET user token cache, so that other parts of the Web API can, later call on of the [overrides](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientapplicationbase.acquiretokensilent?view=azure-dotnet) of ``AcquireTokenOnSilent`` to call the downstream APIs (which also has the effect of refreshing the tokens if needed):
 
 ```CSharp
-        private void AddAccountToCacheFromJwt(IEnumerable<string> scopes, JwtSecurityToken jwtToken, ClaimsPrincipal principal, HttpContext httpContext)
-        {
-            try
-            {
-                UserAssertion userAssertion;
-                IEnumerable<string> requestedScopes;
-                if (jwtToken != null)
-                {
-                    userAssertion = new UserAssertion(jwtToken.RawData, "urn:ietf:params:oauth:grant-type:jwt-bearer");
-                    requestedScopes = scopes ?? jwtToken.Audiences.Select(a => $"{a}/.default");
-                }
-                else
-                {
-                    throw new ArgumentOutOfRangeException("tokenValidationContext.SecurityToken should be a JWT Token");
-                }
+private void AddAccountToCacheFromJwt(IEnumerable<string> scopes, JwtSecurityToken jwtToken, ClaimsPrincipal principal, HttpContext httpContext)
+{
+ try
+ {
+  UserAssertion userAssertion;
+  IEnumerable<string> requestedScopes;
+  if (jwtToken != null)
+  {
+   userAssertion = new UserAssertion(jwtToken.RawData, "urn:ietf:params:oauth:grant-type:jwt-bearer");
+   requestedScopes = scopes ?? jwtToken.Audiences.Select(a => $"{a}/.default");
+  }
+  else
+  {
+   throw new ArgumentOutOfRangeException("tokenValidationContext.SecurityToken should be a JWT Token");
+  }
 
-                // Create the application
-                var application = BuildConfidentialClientApplication(httpContext, principal);
+  // Create the application
+  var application = BuildConfidentialClientApplication(httpContext, principal);
 
-                // .Result to make sure that the cache is filled-in before the controller tries to get access tokens
-                var result = application.AcquireTokenOnBehalfOf(requestedScopes.Except(scopesRequestedByMsalNet), userAssertion)
+  // .Result to make sure that the cache is filled-in before the controller tries to get access tokens
+  var result = application.AcquireTokenOnBehalfOf(requestedScopes.Except(scopesRequestedByMsalNet),
+                                                  userAssertion)
                                         .ExecuteAsync()
                                         .GetAwaiter().GetResult();
-            }
-            catch (MsalException ex)
-            {
-                Debug.WriteLine(ex.Message);
-                throw;
-            }
-        }
+ }
+ catch (MsalException ex)
+ {
+  Debug.WriteLine(ex.Message);
+  throw;
+ }
+}
 ```
 
 ## Practical usage of OBO in an ASP.NET / ASP.NET Core application
