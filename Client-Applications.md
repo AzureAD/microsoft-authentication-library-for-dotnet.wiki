@@ -216,7 +216,7 @@ The other options enable logging and troubleshooting. See the [Logging](Logging)
 
 #### Reference
 
-See the reference documentation for [ApplicationOptions]() and [ConfidentialClientApplicationOptions]() for more details about each property of these classes.
+See the reference documentation for [ApplicationOptions](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.appconfig.applicationoptions?view=azure-dotnet-preview) and [ConfidentialClientApplicationOptions](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.appconfig.confidentialclientapplicationoptions?view=azure-dotnet-preview) for more details about each property of these classes.
 
 ### Builder modifiers
 
