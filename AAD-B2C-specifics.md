@@ -97,10 +97,10 @@ private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
   . . .
 }
 ```
-#### Resource Owner Password Credentials (ROPC) With B2C
+### Resource Owner Password Credentials (ROPC) With B2C
 For more details on the ROPC flow, please see this [documentation](Username-Password-Authentication).
 
-### This flow is not recommended
+#### This flow is not recommended
 This flow is **not recommended** because your application asking a user for their password is not secure. For more information about this problem, see [this article](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/). 
 
 > By using username/password you are giving-up a number of things:
@@ -109,7 +109,7 @@ This flow is **not recommended** because your application asking a user for thei
 > - users who need to do MFA won't be able to sign-in (as there is no interaction)
 > - Users won't be able to do single sign-on
 
-### Configure the ROPC flow in AzureAD B2C
+#### Configure the ROPC flow in AzureAD B2C
 In your AzureAD B2C tenant, create a new user flow and select **Sign in using ROPC**. This will enable the ROPC policy for your tenant. See [Configure the resource owner password credentials flow](https://docs.microsoft.com/en-us/azure/active-directory-b2c/configure-ropc) for more details.
 
 `IPublicClientApplication` contains a method called
@@ -127,7 +127,7 @@ This method takes as parameters:
 
 Remember to use the authority which contains the ROPC policy.
 
-### **Limitations of the ROPC flow**
+#### **Limitations of the ROPC flow**
  - This **only works for local accounts** (where you register with B2C using an email or username). This flow does not work if federating to any of the IdPs supported by B2C (Facebook, Google, etc...).
  - Currently, there is **no id_token returned from B2C** when implementing the ROPC flow from MSAL. This means an Account object cannot be created, so in the cache, there will be no Account and no user. The AcquireTokenSilent flow will not work in this scenario. However, ROPC does not show a UI, so there will no impact to the user experience.
 
