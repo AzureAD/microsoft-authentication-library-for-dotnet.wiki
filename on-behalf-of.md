@@ -103,8 +103,6 @@ private async Task GetTodoList(bool isAppStarting)
   result = await _app.AcquireTokenSilent(Scopes, accounts.FirstOrDefault())
                      .ExecuteAsync()
                      .ConfigureAwait(false);
-  SignInButton.Content = ClearCacheString;
-  SetUserName(result.Account);
  }
 ...
 
