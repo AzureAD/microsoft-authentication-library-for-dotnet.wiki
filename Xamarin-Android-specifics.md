@@ -4,12 +4,11 @@
 
 ### Setting the parent activity
 
-```CSharp
-bool useEmbeddedWebView = false;
+On Xamarin.Android, you need to set the parent activity so that the token gets back once the interaction has happened.
 
+```CSharp
 var authResult = AcquireTokenInteractive(scopes)
  .WithParentActivityOrWindow(parentActivity)
- .WithEmbeddedWebView(useEmbeddedWebView)
  .ExecuteAsync();
 ```
 
@@ -41,6 +40,8 @@ The `AndroidManifest.xml` should contain the following values:
          </intent-filter>
 </activity>
 ```
+
+###
 
 ## Sample illustrating Android specific properties
 More details are provided in the [Android Specific Considerations](https://github.com/azure-samples/active-directory-xamarin-native-v2#android-specific-considerations) paragraph of the following sample's readme.md file:
