@@ -32,6 +32,8 @@ The parameters are the following:
 
 #### UI Parent
 
+- ``parent`` is an object, which can be null. It enables, for platforms supporting it, to specify the parent UI (window in Windows, Activity in Android, .) which will be the parent of the interactive dialog. See below []()
+- Note that on Windows, you must call AcquireTokenInteractive on the UI thread so that the embedded browser gets the appropriate UI synchronization context.  Not calling from the UI thread may cause messages to not pump properly and/or deadlock scenarios with the UI.
 
 Builder modifier | Description
 -- | -- 
