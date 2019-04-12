@@ -7,10 +7,10 @@
 - [Acquiring Tokens](Acquiring-Tokens)
 
 ### Acquiring tokens
-- [AcquireTokenSilentAsync](AcquireTokenSilentAsync-using-a-cached-token)
+- [AcquireTokenSilent](AcquireTokenSilentAsync-using-a-cached-token)
 
 #### Desktop/Mobile apps
-- [Acquiring a token interactively](Acquiring-tokens-interactively)
+- [AcquireTokenInteractive](Acquiring-tokens-interactively)
     - [Xamarin Android specifics](Xamarin-Android-specifics)
       - [System Browser on Android](Android-system-browser)
     - [Xamarin iOS specifics](Xamarin-iOS-specifics) 
