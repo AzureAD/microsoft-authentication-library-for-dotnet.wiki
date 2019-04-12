@@ -16,50 +16,50 @@ This flow, named the on-behalf-of flow (OBO), is illustrated by the top part of 
 
 ### How to call OBO
 
-This flow is only available in the confidential client flow; therefore the protected Web API provides client credentials (client secret or certificate) to the [ConfidentialClientApplicationBuilder NEED LINK TO 3.x MS DOCS ]()via the or the `WithClientSecret` or `WithCertificate` methods respectively.
+This flow is only available in the confidential client flow; therefore the protected Web API provides client credentials (client secret or certificate) to the [ConfidentialClientApplicationBuilder](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.appconfig.confidentialclientapplicationbuilder?view=azure-dotnet-preview)via the or the `WithClientSecret` or `WithCertificate` methods respectively.
 
-### IMAGE NEEDS UPDATE HERE -------------------------------------------------------------------------------------------
-![image](https://user-images.githubusercontent.com/13203188/37082196-bc727314-21e3-11e8-8f0f-2ac81c9b955c.png)
+![image](https://user-images.githubusercontent.com/13203188/55967244-3d8e1d00-5c7a-11e9-8285-a54b05597ec9.png)
 
-The OBO call is done by calling the [AcquireTokenOnBehalfOf NEEDS LINK TO MS DOCS for 3.x]() method on the `ConfidentialClientApplication`, which takes a ``UserAssertion`` parameter of type ``UserAssertion``
+The OBO call is done by calling the [AcquireTokenOnBehalf](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.apiconfig.acquiretokenonbehalfofparameterbuilder?view=azure-dotnet-preview) method on the `IConfidentialClientApplication` interface.
 
 The `ClientAssertion` is built from the bearer token received by the Web API from its own clients. There are [two constructors](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientcredential.-ctor?view=azure-dotnet), one taking a JWT bearer token, and one taking any kind of user assertion (another kind of security token, which type is then specified in an additional parameter named `assertionType`)
 
 ![image](https://user-images.githubusercontent.com/13203188/37082180-afc4b708-21e3-11e8-8af8-a6dcbd2dfba8.png)
 
-In practice, the OBO flow is often used to acquire a token for a downstream API, and store it in the MSAL.NET user token cache, so that other parts of the Web API can, later call on of the [overrides](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientapplicationbase.acquiretokensilentasync?view=azure-dotnet) of ``AcquireTokenOnSilentAsync`` to call the downstream APIs (which also has the effect of refreshing the tokens if needed):
+In practice, the OBO flow is often used to acquire a token for a downstream API, and store it in the MSAL.NET user token cache, so that other parts of the Web API can, later call on of the [overrides](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.clientapplicationbase.acquiretokensilent?view=azure-dotnet) of ``AcquireTokenOnSilent`` to call the downstream APIs (which also has the effect of refreshing the tokens if needed):
 
 ```CSharp
-        private void AddAccountToCacheFromJwt(IEnumerable<string> scopes, JwtSecurityToken jwtToken, ClaimsPrincipal principal, HttpContext httpContext)
-        {
-            try
-            {
-                UserAssertion userAssertion;
-                IEnumerable<string> requestedScopes;
-                if (jwtToken != null)
-                {
-                    userAssertion = new UserAssertion(jwtToken.RawData, "urn:ietf:params:oauth:grant-type:jwt-bearer");
-                    requestedScopes = scopes ?? jwtToken.Audiences.Select(a => $"{a}/.default");
-                }
-                else
-                {
-                    throw new ArgumentOutOfRangeException("tokenValidationContext.SecurityToken should be a JWT Token");
-                }
+private void AddAccountToCacheFromJwt(IEnumerable<string> scopes, JwtSecurityToken jwtToken, ClaimsPrincipal principal, HttpContext httpContext)
+{
+ try
+ {
+  UserAssertion userAssertion;
+  IEnumerable<string> requestedScopes;
+  if (jwtToken != null)
+  {
+   userAssertion = new UserAssertion(jwtToken.RawData, "urn:ietf:params:oauth:grant-type:jwt-bearer");
+   requestedScopes = scopes ?? jwtToken.Audiences.Select(a => $"{a}/.default");
+  }
+  else
+  {
+   throw new ArgumentOutOfRangeException("tokenValidationContext.SecurityToken should be a JWT Token");
+  }
 
-                // Create the application
-                var application = BuildConfidentialClientApplication(httpContext, principal);
+  // Create the application
+  var application = BuildConfidentialClientApplication(httpContext, principal);
 
-                // .Result to make sure that the cache is filled-in before the controller tries to get access tokens
-                var result = application.AcquireTokenOnBehalfOf(requestedScopes.Except(scopesRequestedByMsalNet), userAssertion)
+  // .Result to make sure that the cache is filled-in before the controller tries to get access tokens
+  var result = application.AcquireTokenOnBehalfOf(requestedScopes.Except(scopesRequestedByMsalNet),
+                                                  userAssertion)
                                         .ExecuteAsync()
                                         .GetAwaiter().GetResult();
-            }
-            catch (MsalException ex)
-            {
-                Debug.WriteLine(ex.Message);
-                throw;
-            }
-        }
+ }
+ catch (MsalException ex)
+ {
+  Debug.WriteLine(ex.Message);
+  throw;
+ }
+}
 ```
 
 ## Practical usage of OBO in an ASP.NET / ASP.NET Core application
@@ -69,69 +69,67 @@ In an ASP.NET / ASP.NET Core Web API, OBO is typically called on the `OnTokenVal
 Here is what happens when a Jwt bearer token is received end validated by the Web API:
 
 ```CSharp
-        public static IServiceCollection AddProtectedApiCallsWebApis(this IServiceCollection services, IConfiguration configuration, IEnumerable<string> scopes)
-        {
-            ...
-            services.Configure<JwtBearerOptions>(AzureADDefaults.JwtBearerAuthenticationScheme, options =>
-            {
-                options.Events.OnTokenValidated = async context =>
-                {
-                    var tokenAcquisition = context.HttpContext.RequestServices.GetRequiredService<ITokenAcquisition>();
-                    context.Success();
+public static IServiceCollection AddProtectedApiCallsWebApis(this IServiceCollection services, IConfiguration configuration, IEnumerable<string> scopes)
+{
+ ...
+ services.Configure<JwtBearerOptions>(AzureADDefaults.JwtBearerAuthenticationScheme, options =>
+ {
+  options.Events.OnTokenValidated = async context =>
+  {
+   var tokenAcquisition = context.HttpContext.RequestServices.GetRequiredService<ITokenAcquisition>();
+   context.Success();
 
-                    // Adds the token to the cache, and also handles the incremental consent and claim challenges
-                    tokenAcquisition.AddAccountToCacheFromJwt(context, scopes);
-                    await Task.FromResult(0);
-                };
-            });
-            return services;
-        }
+   // Adds the token to the cache, and also handles the incremental consent and claim challenges
+   tokenAcquisition.AddAccountToCacheFromJwt(context, scopes);
+   await Task.FromResult(0);
+  };
+ });
+ return services;
+}
 ```
 
 And here is the code in the actions of the API controllers, calling downstream APIs:
 
 ```CSharp
 private async Task GetTodoList(bool isAppStarting)
-        {
-            ...
-            //
-            // Get an access token to call the To Do service.
-            //
-            AuthenticationResult result = null;
-            try
-            {
-                result = await _app.AcquireTokenSilent(Scopes, accounts.FirstOrDefault())
-                    .ExecuteAsync()
-                    .ConfigureAwait(false);
-                SignInButton.Content = ClearCacheString;
-                SetUserName(result.Account);
-            }
-            ...
+{
+ ...
+ //
+ // Get an access token to call the To Do service.
+ //
+ AuthenticationResult result = null;
+ try
+ {
+  result = await _app.AcquireTokenSilent(Scopes, accounts.FirstOrDefault())
+                     .ExecuteAsync()
+                     .ConfigureAwait(false);
+ }
+...
 
-            // Once the token has been returned by MSAL, add it to the http authorization header, before making the call to access the To Do list service.
-            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", result.AccessToken);
+// Once the token has been returned by MSAL, add it to the http authorization header, before making the call to access the To Do list service.
+_httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", result.AccessToken);
 
-            // Call the To Do list service.
-            HttpResponseMessage response = await _httpClient.GetAsync(TodoListBaseAddress + "/api/todolist");
-            ...
-        }
+// Call the To Do list service.
+HttpResponseMessage response = await _httpClient.GetAsync(TodoListBaseAddress + "/api/todolist");
+...
+}
 ```
 
 the GetAccountIdentifier method uses the claims associated with the identity of the user for which the Web API received the JWT:
 
 ```CSharp
-        public static string GetMsalAccountId(this ClaimsPrincipal claimsPrincipal)
-        {
-            string userObjectId = GetObjectId(claimsPrincipal);
-            string tenantId = GetTenantId(claimsPrincipal);
+public static string GetMsalAccountId(this ClaimsPrincipal claimsPrincipal)
+{
+ string userObjectId = GetObjectId(claimsPrincipal);
+ string tenantId = GetTenantId(claimsPrincipal);
 
-            if (!string.IsNullOrWhiteSpace(userObjectId) && !string.IsNullOrWhiteSpace(tenantId))
-            {
-                return $"{userObjectId}.{tenantId}";
-            }
+ if (!string.IsNullOrWhiteSpace(userObjectId) && !string.IsNullOrWhiteSpace(tenantId))
+ {
+  return $"{userObjectId}.{tenantId}";
+ }
 
-            return null;
-        }
+ return null;
+}
 ```
 
 ## App registration - specificities for Web APIs

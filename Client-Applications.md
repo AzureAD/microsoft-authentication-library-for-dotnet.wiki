@@ -5,24 +5,24 @@
 ## Public Client and Confidential Client applications 
 
 Contrary to ADAL.NET (which proposes the notion of [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD), which is a connection to Azure AD), MSAL.NET, proposes a clean separation between public client applications, and [confidential client applications](https://tools.ietf.org/html/rfc6749):
-- **Confidential client applications** are typically applications which run on servers (Web Apps, Web API, or even service/daemon applications). They are considered difficult to access, and therefore capable of keeping an application secret. Confidential clients are able to hold configuration time secrets. Each instance of the client has a distinct configuration (including clientId and secret). These values are difficult for end users to extract. A web app is the most common confidential client. The clientId is exposed through the web browser, but the secret is passed only in the back channel and never directly exposed. 
+- **Confidential client applications** are applications which run on servers (Web Apps, Web API, or even service/daemon applications). They are considered difficult to access, and therefore capable of keeping an application secret. Confidential clients are able to hold configuration time secrets. Each instance of the client has a distinct configuration (including clientId and secret). These values are difficult for end users to extract. A web app is the most common confidential client. The clientId is exposed through the web browser, but the secret is passed only in the back channel and never directly exposed. 
 
    Confidential client apps:
 
    ![image](https://user-images.githubusercontent.com/13203188/53402109-60f25680-39b1-11e9-868a-0dcad865cb31.png) ![image](https://user-images.githubusercontent.com/13203188/53402132-6ea7dc00-39b1-11e9-8c59-79d39e38f6bd.png) ![image](https://user-images.githubusercontent.com/13203188/53402143-74052680-39b1-11e9-9c8e-57cdca0a9c1d.png)
 
-- On the contrary **public client applications** are typically applications which run on devices (phones for instance) or desktop machines. They are not trusted to safely keep application secrets, and therefore access Web APIs in the name of the user only (they only support public client flows). Public clients are unable to hold configuration time secrets, and as a result have no client secret.
+- On the contrary **public client applications** are applications which run on devices (phones for instance) or desktop machines. They are not trusted to safely keep application secrets, and therefore access Web APIs in the name of the user only (they only support public client flows). Public clients are unable to hold configuration time secrets, and as a result have no client secret.
 
   Public client applications:
 
   ![image](https://user-images.githubusercontent.com/13203188/53402429-05749880-39b2-11e9-809e-d29f38a77bff.png)  ![image](https://user-images.githubusercontent.com/13203188/53402444-0a394c80-39b2-11e9-9b0c-2a71eb2ac819.png)
   ![image](https://user-images.githubusercontent.com/13203188/53403025-1f62ab00-39b3-11e9-9597-af6fd420a61f.png)
 
-MSAL.NET defines ``IPublicClientApplication`` interfaces for public client and ``IConfidentialClientApplication`` for confidential client applications, as well as a base interface ``IClientApplicationBase`` for the contract common to both types of applications.
+MSAL.NET defines ``IPublicClientApplication`` interfaces for public client applications and ``IConfidentialClientApplication`` for confidential client applications, as well as a base interface ``IClientApplicationBase`` for the contract common to both types of applications.
 
-![image](https://user-images.githubusercontent.com/13203188/53404448-04456a80-39b6-11e9-967b-51399ecdfbdb.png)
+![image](https://user-images.githubusercontent.com/13203188/55966452-bab89280-5c78-11e9-95a6-d769a912d149.png)
 
-*Simplified view of the application interfaces (hiding the MSAL.NET V2 APIs, presenting only the MSAL.NET V3 APIs)*
+View of the application interfaces.
 
 ### High level commonalities and differences
 
@@ -31,28 +31,26 @@ It's immediately obvious that:
 - Both manage user accounts (get the accounts from the user token cache (`GetAccountsAsync`), get an account from its identifier (`GetAccountAsync`), or remove an account (`RemoveAccountAsync`))
 - Public client applications have four ways of acquiring a token (four flows), whereas confidential client applications have three (+ one method to compute the URL of the identity provider authorize endpoint). For more details see [Scenarios](Scenarios) and [Acquiring tokens](Acquiring-Tokens)
 
-> If you have used ADAL in the past, you might have noticed that, contrary to ADAL.NET's Authentication context, the ``clientID`` (also named *applicationID* or *appId*) is passed once at the construction of the Application, and no longer needs to be repeated when acquiring a token. This is the case both for a public and a confidential client application. Constructors of confidential client applications are also passed client credentials: the secret they share with the identity provider.
+> If you used ADAL in the past, you might notice that, contrary to ADAL.NET's Authentication context, in MSAL.NET the ``clientID`` (also named *applicationID* or *appId*) is passed once at the construction of the Application, and no longer needs to be repeated when acquiring a token. This is the case both for a public and a confidential client applications. Constructors of confidential client applications are also passed client credentials: the secret they share with the identity provider.
 
 ## Instantiating an Application
 
 ### Pre-requisites
 
-Before instantiating your app you'll need to [register](Register-your-application-with-Azure-Active-Directory) it. You will therefore know:
+Before instantiating your app, you'll need to [register](Register-your-application-with-Azure-Active-Directory) it. You will therefore know:
 - Its `clientID` (a string representing a GUID)
 - The identity provider  URL (named the instance) and the sign-in audience for your application. These two parameters are collectively known as the authority.
 - Possibly the `TenantID` in the case you are writing a line of business application (just for your organization, also named single-tenant application)
 - In case it's a confidential client app, its application secret (`clientSecret` string) or certificate (of type `X509Certificate2`)
-- For web apps, and sometimes for public client apps (in particular when your apps needs to use a broker), you'll have also set the `redirectUri` where the identity provider will contact  back your application with the security tokens.
+- For web apps, and sometimes for public client apps (in particular when your app needs to use a broker), you'll have also set the `redirectUri` where the identity provider will contact back your application with the security tokens.
 
 ### Using the builders to instantiate an app
 
 With MSAL.NET 3.x, the recommended way to instantiate an application is by using the application builders: `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder`. They offer a powerful mechanism to configure the application either from the code, or from a configuration file, or even by mixing both approaches.
 
-> You can still, in MSAL 3.0, use the constructors for PublicClientApplication and ConfidentialClientApplication. We've left them to avoid breaking your applications between MSAL 2.x and MSAL 3.x, but we'd like to deprecate them in the future (based on your feedback, if you think, like us, that the new API is better and more flexible).
-
 #### Instantiating a public client application from code
 
-The following code instantiates a Public client application, signing users in the Microsoft Azure public cloud, with their work and school accounts, or their personal Microsoft accounts.
+The following code instantiates a Public client application, signing-in users in the Microsoft Azure public cloud, with their work and school accounts, or their personal Microsoft accounts.
 
 ```CSharp
 IPublicClientApplication app = PublicClientApplicationBuilder.Create(clientId)
@@ -85,7 +83,7 @@ IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.Create
 The following code instantiates a Public client application from a configuration object, which could be filled-in programmatically or read from a configuration file
 
 ```CSharp
-PublicClientApplicationOptions = GetOptions(); // your own method
+PublicClientApplicationOptions options = GetOptions(); // your own method
 IPublicClientApplication app = PublicClientApplicationBuilder.CreateWithApplicationOptions(options)
     .Build();
 ```
@@ -97,7 +95,7 @@ For a full example see [Sample code: Instantiation of a public client applicatio
 The same kind of pattern applies to confidential client applications. You can also add other parameters using .WithXXX modifiers (here a certificate).
 
 ```CSharp
-ConfidentialClientApplicationOptions = GetOptions(); // your own method
+ConfidentialClientApplicationOptions options = GetOptions(); // your own method
 IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.CreateWithApplicationOptions(options)
     .WithCertificate(certificate)
     .Build();
@@ -140,15 +138,15 @@ The **instance** is used to specify if your application is signing users from th
 
 If both `Instance` and `AzureCloudInstance` are specified, MSAL.NET will throw an explicit exception.
 
-If you don't specify an instance your app will target the AzureCloudInstance.AzurePublic, that is the instance of URL `https://login.onmicrosoftonline.com`
+If you don't specify an instance, your app will target the AzureCloudInstance.AzurePublic, that is the instance of URL `https://login.onmicrosoftonline.com`
 
 #### Application audience
 
 ##### It depends on your business needs
 
 The sign-in audience depends on the business needs for your application:
-- If you are a line of business (LOB) developer, you'll probably produce a single tenant application, which will be used only in your organization. In that case, you need to specify what this organization is, either by its tenant ID (ID of your Azure active directory), or a domain name associated with this Azure Active Directory.
-- If you are an ISV, you might want to sign-in users with their work and school accounts in any organizations, or some organizations (multi-tenant app), but you might also want to have users sign-in with their Microsoft personal account.
+- If you are a line of business (LOB) developer, you'll probably produce a single tenant application, which will be used only in your organization. In that case, you need to specify what this organization is, either by its tenant ID (ID of your Azure Active Directory), or a domain name associated with this Azure Active Directory.
+- If you are an ISV, you might want to sign-in users with their work and school accounts in any organization, or some organizations (multi-tenant app), but you might also want to have users sign-in with their Microsoft personal account.
 
 ##### How to specify the audience in your code/configuration
 
@@ -158,8 +156,8 @@ You'll specify the audience by using:
   <img src="https://user-images.githubusercontent.com/13203188/53413007-344b3880-39cb-11e9-8c5e-8c464544fc43.png" width="30%"/>
 
 - or the `TenantId`, which can be:
-  - a GUID, (that's the ID of your azure active directory), for single tenant applications
-  - a domain name associated with your azure active directory (still in the case of single tenant application)
+  - a GUID, (that's the ID of your Azure Active Directory), for single tenant applications
+  - a domain name associated with your Azure Active Directory (still in the case of single tenant application)
 
 - You can still use, as a `TenantId` one of the placeholders in place of the `AadAuthorityAudience` enumeration:
     - `organizations` for a multi tenant application
@@ -194,10 +192,11 @@ However, the redirect URI needs to be configured in the [App Registration Previe
 
 ![image](https://user-images.githubusercontent.com/13203188/48255596-801ea580-e40d-11e8-8c26-cf167388d5c4.png)
 
-it is possible to override the Redirect Uri using the ``RedirectUri`` property, for instance if you use brokers. Here are some examples of redirect URIs in that case:
+
+It is possible to override the Redirect Uri using the ``RedirectUri`` property, for instance if you use brokers. Here are some examples of redirect URIs in that case:
 
 - ``RedirectUriOnAndroid`` = "msauth-5a434691-ccb2-4fd1-b97b-b64bcfbc03fc://com.microsoft.identity.client.sample";
-- ``RedirectUriOnIos`` = "msauth.com.yourcompany.xforms";
+- ``RedirectUriOnIos`` = $"msauth.{Bundle.ID}://auth";
 
 For details see [Android specifics]() and [iOS specifics](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS)
 
@@ -213,11 +212,11 @@ For details see [Android specifics]() and [iOS specifics](https://github.com/Azu
 
 #### Logging
 
-The other options enable logging and troubleshooting. See the [Logging](Logging) page for more details on how to use them
+The other options enable logging and troubleshooting. See the [Logging](Logging) page for more details on how to use them.
 
 #### Reference
 
-See the reference documentation for [ApplicationOptions]() and [ConfidentialClientApplicationOptions]() for more details about each property of these classes
+See the reference documentation for [ApplicationOptions](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.appconfig.applicationoptions?view=azure-dotnet-preview) and [ConfidentialClientApplicationOptions](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.appconfig.confidentialclientapplicationoptions?view=azure-dotnet-preview) for more details about each property of these classes.
 
 ### Builder modifiers
 

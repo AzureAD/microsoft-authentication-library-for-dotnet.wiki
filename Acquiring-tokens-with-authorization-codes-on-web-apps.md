@@ -3,7 +3,12 @@ When users login to Web applications (web sites) using Open Id connect, the web 
 
 ### Getting tokens by authorization code in MSAL.NET
 
-To redeem an authorization code and get a token, and cache it, you'll call [AcquireTokenByAuthorizationCodeAsync](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.confidentialclientapplication.acquiretokenbyauthorizationcodeasync?view=azure-dotnet)
+To redeem an authorization code and get a token, and cache it, the `IConfidentialClientApplication` contains a method called 
+```cscharp
+AcquireTokenByAuthorizationCode(
+            IEnumerable<string> scopes,
+            string authorizationCode)
+``` 
 
 ![image](https://user-images.githubusercontent.com/13203188/37082327-3716113e-21e4-11e8-921a-31f052ccdd84.png)
 
