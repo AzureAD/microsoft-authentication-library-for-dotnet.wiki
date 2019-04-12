@@ -31,7 +31,7 @@ It's also possible in MSAL.NET to access v1.0 resources. See details in [Scopes 
 
 - ADAL.NET uses [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD) as the representation of your connection to the Security Token Service (STS) or authorization server, through an Authority. On the contrary, MSAL.NET is designed around [client applications](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications). It provides two separate classes ``PublicClientApplication`` and ``ConfidentialClientApplication``
 
-- Acquiring Tokens: ADAL.NET and MSAL.NET have the same authentication calls (``AcquireTokenAsync`` and  ``AcquireTokenSilentAsync``) but with different parameters required. One difference is the fact that, in MSAL.NET, you no longer have to pass in the ``ClientID`` of your application in every AcquireTokenXX call. Indeed, the ``ClientID`` is set only  once when calling the constructor of the (``PublicClientApplication`` or ``ConfidentialClientApplication``.
+- Acquiring Tokens: ADAL.NET and MSAL.NET have the same authentication calls (``AcquireToken{Async}`` and  ``AcquireTokenSilent{Async}``) but with different parameters required. One difference is the fact that, in MSAL.NET, you no longer have to pass in the ``ClientID`` of your application in every AcquireTokenXX call. Indeed, the ``ClientID`` is set only once when building the (``IPublicClientApplication`` or ``IConfidentialClientApplication``.
 
 #### IAccount not IUser
 
@@ -62,7 +62,7 @@ catch(AdalException exception)
 
 See details in [The recommended pattern to acquire a token](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-a-cached-token#recommended-pattern-to-acquire-a-token) with ADAL.NET
 
-In MSAL.NET, you can catch ``MsalUiRequiredException`` as described in [AcquireTokenSilentAsync](AcquireTokenSilentAsync)
+In MSAL.NET, you can catch ``MsalUiRequiredException`` as described in [AcquireTokenSilent](AcquireTokenSilentAsync-using-a-cached-token)
 
 ```CSharp
 catch(MsalUiRequiredException exception)
@@ -76,13 +76,13 @@ catch(MsalUiRequiredException exception)
 ###### How ADAL.NET does it?
 
 - ``AdalClaimChallengeException`` is an exception (deriving from ``AdalServiceException``) thrown by the service in case a resource requires more claims from the user (for instance two-factors authentication). The ``Claims`` member contains some json fragment with the claims, which are expected.
-- Still in ADAL.NET, the public client application receiving this exception needs to call the ``AcquireTokenAsync`` override having a claims parameter. This override of ``AcquireTokenAsync`` does not even try to hit the cache, it’s necessarily interactive. The reason is that the token in the cache does not have the right claims (otherwise an ``AdalClaimChallengeException`` would not have been thrown). Therefore, there is no need looking at the cache. Note that the ``ClaimChallengeException`` can be received in a WebAPI doing OBO, whereas the ``AcquireTokenAsync`` needs to be called in a public client application calling this Web API.
+- Still in ADAL.NET, the public client application receiving this exception needs to call the ``AcquireTokenInteractive`` override having a claims parameter. This override of ``AcquireTokenInteractive`` does not even try to hit the cache, it’s necessarily interactive. The reason is that the token in the cache does not have the right claims (otherwise an ``AdalClaimChallengeException`` would not have been thrown). Therefore, there is no need looking at the cache. Note that the ``ClaimChallengeException`` can be received in a WebAPI doing OBO, whereas the ``AcquireTokenInteractive`` needs to be called in a public client application calling this Web API.
 - for details, including samples see Handling [AdalClaimChallengeException](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET#handling-adalclaimchallengeexception)
 
 ###### How to handle claim challenge exceptions in MSAL.NET?
 
 - The ``Claims`` are surfaced in the ``MsalServiceException``.
-- Almost all the ``AcquireTokenAsync`` overrides in MSAL.NET all have ``extraQueryParameters`` parameter. The way to go today is to add ``$"&claims={msalServiceException.Claims}”`` to the current ``extraQueryParameters``.
+- there is a .WithClaim(claims) method that can apply to the AcquireTokenInteractive builder.
 
 #### Supported grants
 
@@ -95,7 +95,7 @@ Here are the grants supported in ADAL.NET and MSAL.NET for Desktop and Mobile ap
 Grant | ADAL.NET | MSAL.NET
 ----- |----- | -----
 Interactive | [Interactive Auth](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows) | [Acquiring tokens interactively in MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively)
-Integrated Windows Authentication | [AcquireTokenSilentAsync using Integrated authentication on Windows (Kerberos)](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) | [Integrated Windows Authentication](https://aka.ms/msal-net-iwa)
+Integrated Windows Authentication | [AcquireTokenSilent using Integrated authentication on Windows (Kerberos)](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) | [Integrated Windows Authentication](https://aka.ms/msal-net-iwa)
 Username / Password | [Acquiring tokens with username and password](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password)| [Username Password Authentication](https://aka.ms/msal-net-up)
 Device code flow | [Device profile for devices without web browsers](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) | [Device Code flow](Device-Code-Flow)
 
@@ -159,7 +159,7 @@ If you want to write the scope corresponding to the Azure Resource Manager API (
 
 ```CSharp
 var scopes = new[] {"https://management.core.windows.net//user_impersonation"};
-var result = await app.AcquireTokenAsync(scopes);
+var result = await app.AcquireTokenInteractive(scopes);
 
 // then call the API: https://management.azure.com/subscriptions?api-version=2016-09-01
 ```
@@ -199,7 +199,7 @@ Fortunately, MSAL now has an API that allows you to migrate your previous refres
 ```CSharp
 /// <summary>
 /// Acquires an access token from an existing refresh token and stores it and the refresh token into 
-/// the application user token cache, where it will be available for further AcquireTokenSilentAsync calls.
+/// the application user token cache, where it will be available for further AcquireTokenSilent calls.
 /// This method can be used in migration to MSAL from ADAL v2 and in various integration 
 /// scenarios where you have a RefreshToken available. 
 /// (see https://aka.ms/msal-net-migration-adal2-msal2)
@@ -207,7 +207,7 @@ Fortunately, MSAL now has an API that allows you to migrate your previous refres
 /// <param name="scopes">Scope to request from the token endpoint. 
 /// Setting this to null or empty will request an access token, refresh token and ID token with default scopes</param>
 /// <param name="refreshToken">The refresh token from ADAL 2.x</param>
-async Task<AuthenticationResult> IByRefreshToken.AcquireTokenByRefreshTokenAsync(IEnumerable<string> scopes, string refreshToken);
+IByRefreshToken.AcquireTokenByRefreshToken(IEnumerable<string> scopes, string refreshToken);
 ```
  
 With this method, you can provide the previously used refresh token along with any scopes (resources) you desire. The refresh token will be exchanged for a new one and cached into your application.  
@@ -222,7 +222,7 @@ string rt = GetCachedRefreshTokenForSignedInUser();
 ClientCredential cc = new ClientCredential(ClientSecret);
 ConfidentialClientApplication app = new ConfidentialClientApplication(serviceBundle, ClientId, Authority, RedirectUri, cc, userCache, null);
          
-AuthenticationResult result = await (app as IByRefreshToken).AcquireTokenByRefreshTokenAsync(null, rt).ConfigureAwait(false);
+AuthenticationResult result = await (app as IByRefreshToken).AcquireTokenByRefreshToken(null, rt).ConfigureAwait(false);
 ```
 You will see an access token and ID token returned in your AuthenticationResult while your new refresh token is stored in the cache.
 
