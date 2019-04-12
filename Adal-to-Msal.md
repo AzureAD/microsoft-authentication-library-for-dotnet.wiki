@@ -185,16 +185,16 @@ var scopes = new [] {  ResourceId+"/.default"};
 
 In the case of client credential flow, the scope to pass would also be `/.default`. This tells to Azure AD: "all the app-level permissions that the admin has consented to in the application registration.
 
-### ADAL.NET v2.x migration to MSAL.NET v2.x.
+### ADAL.NET v2.x migration to MSAL.NET v3.x.
 
 In ADAL.NET v2.X, the refresh tokens were exposed allowing you to develop solutions around the use of these tokens by caching them and using the AcquireTokenByRefreshToken methods provided by ADAL 2.x. 
 Some of those solutions were used in scenarios such as:
 * Long running services that do actions including refreshing dashboards on behalf of the users whereas the users are no longer connected. 
 * WebFarm scenarios for enabling the client to bring the RT to the web service (caching is done client side, encrypted cookie, and not server side)
 
-This is not the case with MSAL 2.x however as we no longer recommend utilizing refresh tokens in this manner for security reasons. This would make it difficult to migrate to MSAL 2.x as the API does not provide a way to pass in previously acquired refresh tokens. 
+This is not the case with MSAL.NET, however as we no longer recommend utilizing refresh tokens in this manner for security reasons. This would make it difficult to migrate to MSAL 2.x as the API does not provide a way to pass in previously acquired refresh tokens. 
 
-Fortunately, MSAL now has an API that allows you to migrate your previous refresh tokens into the ConfidentialClientApplication. 
+Fortunately, MSAL.NET now has an API that allows you to migrate your previous refresh tokens into the `IConfidentialClientApplication`
 
 ```CSharp
 /// <summary>
@@ -212,18 +212,27 @@ IByRefreshToken.AcquireTokenByRefreshToken(IEnumerable<string> scopes, string re
  
 With this method, you can provide the previously used refresh token along with any scopes (resources) you desire. The refresh token will be exchanged for a new one and cached into your application.  
 
-As this method is intended for scenarios that are not typical, it is not readily accessible with the ConfidentialClientApplication without first casting it to IByRefreshToken.
+As this method is intended for scenarios that are not typical, it is not readily accessible with the `IConfidentialClientApplication` without first casting it to `IByRefreshToken`.
 
 This code snippet shows some migration code in a confidential client application. `GetCachedRefreshTokenForSignedInUser` retrieve the refresh token that was stored in some storage by a previous version of the application that used to leverage ADAL 2.x. `GetTokenCacheForSignedInUser` deserializes a cache for the signed-in user (as confidential client applications should have one cache per user)
 
 ```CSharp
 TokenCache userCache = GetTokenCacheForSignedInUser();
 string rt = GetCachedRefreshTokenForSignedInUser();
-ClientCredential cc = new ClientCredential(ClientSecret);
-ConfidentialClientApplication app = new ConfidentialClientApplication(serviceBundle, ClientId, Authority, RedirectUri, cc, userCache, null);
+
+IConfidentialClientApplication app;
+app = ConfidentialClientApplicationBuilder.Create(clientId)
+ .WithAuthority(Authority)
+ .WithRedirectUri(RedirectUri)
+ .WithClientSecret(ClientSecret)
+ .Build();
+IByRefreshToken appRt = app as IByRefreshToken;
          
-AuthenticationResult result = await (app as IByRefreshToken).AcquireTokenByRefreshToken(null, rt).ConfigureAwait(false);
+AuthenticationResult result = await appRt.AcquireTokenByRefreshToken(null, rt)
+                                         .ExecuteAsync()
+                                         .ConfigureAwait(false);
 ```
+
 You will see an access token and ID token returned in your AuthenticationResult while your new refresh token is stored in the cache.
 
 Note: You can also use this method for various integration scenarios where you have a refresh token available.
