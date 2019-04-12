@@ -56,63 +56,117 @@ AcquireTokenByAuthorizationCode(
             string authorizationCode)
 ``` 
 
-The principle is exactly the same for MSAL.NET as [for ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps), and is illustrated in the active-directory-dotnet-webapp-openidconnect-v2 sample, in [Startup.Auth.cs, Lines 70 to 87](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/master/WebApp/App_Start/Startup.Auth.cs#L76-L93). ASP.NET triggers an authentication code flow because the scopes [App_Start/Startup.Auth.cs#L53](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/c2087374e849fd58b5bf75ffebef1ac0e106884d/WebApp/App_Start/Startup.Auth.cs#L53) contains `open_id`
+The principle is illustrated below the code performing the application initialization is located in the `Startup.cs` file, and, to add authentication with the Microsoft Identity platform (formerly Azure AD) v2.0, you'll need to add the following code. The comments in the code should be self-explanatory.
 
 ```CSharp
-Scope = "openid profile offline_access Mail.Read Mail.Send",
-```
-and the application subscribes to the notification when the authorization code get received [App_Start/Startup.Auth.cs#L67-L72](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/c2087374e849fd58b5bf75ffebef1ac0e106884d/WebApp/App_Start/Startup.Auth.cs#L67-L72)
+ services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
+         .AddAzureAD(options => configuration.Bind("AzureAd", options));
 
-```CSharp
-Notifications = new OpenIdConnectAuthenticationNotifications
-{
- AuthorizationCodeReceived = OnAuthorization,
- AuthenticationFailed = OnAuthenticationFailed
-}
-```
-
-When this notification is processed it acquires a token from the authorization code by calling `AcquireTokenByAuthorizationCode`.
-
-```CSharp
-private async Task OnAuthorization(AuthorizationCodeReceivedNotification context)
-{
- var code = context.Code;
- string signedInUserID = context.AuthenticationTicket.Identity.FindFirst(ClaimTypes.NameIdentifier).Value;
- TokenCache userTokenCache = new MSALSessionCache(signedInUserID,
-                                                   context.OwinContext.Environment["System.Web.HttpContextBase"] as HttpContextBase).GetMsalCacheInstance();
- var cca = new ConfidentialClientApplication(clientId, 
-                                             redirectUri,
-                                             new ClientCredential(appKey), 
-                                             userTokenCache, 
-                                             null);
- string[] scopes = { "Mail.Read" };
- try
+ services.Configure<OpenIdConnectOptions>(AzureADDefaults.OpenIdScheme, options =>
  {
-   // As AcquireTokenByAuthorizationCode is asynchronous we want to tell ASP.NET that
-   // we are handing the code even if it's not done yet, so that it does not concurrently
-   // call the Token endpoint itself, otherwise you'll get an error message:
-   //    'OAuth2 Authorization code was already redeemed' error message
-   context.HandleCodeRedemption();
+  // The ASP.NET core templates are currently using Azure AD v1.0, and compute
+  // the authority (as {Instance}/{TenantID}). We want to use the Microsoft Identity Platform v2.0 endpoint
+  options.Authority = options.Authority + "/v2.0/";
+
+  // Response type. We ask ASP.NET to request an Auth Code, and an IDToken
+   options.ResponseType = OpenIdConnectResponseType.CodeIdToken;
+
+  // The "offline_access" scope is needed to get a refresh token when users sign-in with
+  // their Microsoft personal accounts
+  // (it's required by MSAL.NET and automatically provided by Azure AD when users
+  // sign-in with work or school accounts, but not with their Microsoft personal accounts)
+  options.Scope.Add(OidcConstants.ScopeOfflineAccess);
+  options.Scope.Add("user.read"); // for instance
  
-  // Redeem the code
-  AuthenticationResult result = await cca.AcquireTokenByAuthorizationCode(scopes, code)
-                                         .ExecuteAsync();
+  // If you want to restrict the users that can sign-in to specific organizations
+  // Set the tenant value in the appsettings.json file to 'organizations', and add the
+  // issuers you want to accept to options.TokenValidationParameters.ValidIssuers collection.
+  // Otherwise validate the issuer
+  options.TokenValidationParameters.IssuerValidator = 
+         AadIssuerValidator.ForAadInstance(options.Authority).ValidateAadIssuer;
 
-  // Share the ID Token with ASP.NET, but not the Access Token, otherwise ASP.NET 
-  // middleware could prevent a further call to AcquireTokenByAuthorizationCode to
-  // really get to AAD in the case of incremental consent (when the Web app requires more scopes)
-  context.HandleCodeRedemption(null, result.IdToken);
- }
- catch (Exception eee)
+  // Set the nameClaimType to be preferred_username.
+  // This change is needed because certain token claims from Azure AD v1.0 endpoint
+  // (on which the original .NET core template is based) are different in Azure AD v2.0 endpoint. 
+  // For more details see [ID Tokens](https://docs.microsoft.com/en-us/azure/active-directory/develop/id-tokens) 
+  // and [Access Tokens](https://docs.microsoft.com/en-us/azure/active-directory/develop/access-tokens)
+  options.TokenValidationParameters.NameClaimType = "preferred_username";
+
+  // Handling the auth redemption by MSAL.NET so that a token is available in the token cache
+  // where it will be usable from Controllers later (through the TokenAcquisition service)
+  var handler = options.Events.OnAuthorizationCodeReceived;
+  options.Events.OnAuthorizationCodeReceived = async context =>
+  {
+   // As AcquireTokenByAuthorizationCode is asynchronous we want to tell ASP.NET core
+   // that we are handing the code even if it's not done yet, so that it does 
+   // not concurrently call the Token endpoint.
+   context.HandleCodeRedemption();
+
+    // Call MSAL.NET AcquireTokenByAuthorizationCode
+    var application = BuildConfidentialClientApplication(context.HttpContext,
+                                                         context.Principal);
+    var result = await application.AcquireTokenByAuthorizationCode(scopes.Except(scopesRequestedByMsalNet),
+                                                                   context.ProtocolMessage.Code)
+                                  .ExecuteAsync();
+
+    // Do not share the access token with ASP.NET Core otherwise ASP.NET will cache it
+    // and will not send the OAuth 2.0 request in case a further call to
+    // AcquireTokenByAuthorizationCodeAsync in the future for incremental consent 
+    // (getting a code requesting more scopes)
+    // Share the ID Token so that the identity of the user is known in the application (in 
+    // HttpContext.User)
+    context.HandleCodeRedemption(null, result.IdToken);
+
+    // Call the previous handler if any
+    await handler(context);
+   };
+```
+
+In ASP.NET Core, building the confidential client application leverages information that is in the `HttpContext`, which, in particular contains the URL for the Web site, which helps building the `RedirectUri`.
+
+```CSharp
+/// <summary>
+/// Creates an MSAL Confidential client application
+/// </summary>
+/// <param name="httpContext">HttpContext associated with the OIDC response</param>
+/// <param name="claimsPrincipal">Identity for the signed-in user</param>
+/// <returns></returns>
+private IConfidentialClientApplication BuildConfidentialClientApplication(HttpContext httpContext, ClaimsPrincipal claimsPrincipal)
+{
+ var request = httpContext.Request;
+
+ // Find the URI of the application)
+ string currentUri = UriHelper.BuildAbsolute(request.Scheme, request.Host, request.PathBase, azureAdOptions.CallbackPath ?? string.Empty);
+
+ // Updates the authority from the instance (including national clouds) and the tenant
+ string authority = $"{azureAdOptions.Instance}{azureAdOptions.TenantId}/";
+
+ // Instantiates the application based on the application options (including the client secret)
+ var app = ConfidentialClientApplicationBuilder.CreateWithApplicationOptions(_applicationOptions)
+               .WithRedirectUri(currentUri)
+               .WithAuthority(authority)
+               .Build();
+
+ // Initialize token cache providers. In the case of Web applications, there must be one
+ // token cache per user (here the key of the token cache is in the claimsPrincipal which
+ // contains the identity of the signed-in user)
+ if (this.UserTokenCacheProvider != null)
  {
-
+  this.UserTokenCacheProvider.Initialize(app.UserTokenCache, httpContext, claimsPrincipal);
  }
+ if (this.AppTokenCacheProvider != null)
+ {
+  this.AppTokenCacheProvider.Initialize(app.AppTokenCache, httpContext);
+ }
+ return app;
 }
 ```
+
+The web app should also implement token cache serialization. This is explained in [Token cache serialization](Token-cache-serialization)
 
 ### Troubleshooting
 
-- The code is usable only once to redeem a token. `AcquireTokenByAuthorizationCode` should not be called several times with the same authorization code (it's explicitly prohibited by the protocol standard spec). If you redeem the code several times (consciously, or because you are not aware that a framework also does it for you), you'll get an error:
+- The code is usable only **once** to redeem a token. `AcquireTokenByAuthorizationCode` should not be called several times with the same authorization code (it's explicitly prohibited by the protocol standard spec). If you redeem the code several times (consciously, or because you are not aware that a framework also does it for you), you'll get an error:
    `'invalid_grant', 'AADSTS70002: Error validating credentials. AADSTS54005: OAuth2 Authorization code was already redeemed, please retry with a new valid code or use an existing refresh token`
 
 - In particular, if you are writing an ASP.NET / ASP.NET Core application, this might happen if you don't tell the ASP.NET/Core framework that you have already redeemed the code. For this you need to call `context.HandleCodeRedemption()` part of the `AuthorizationCodeReceived` event handler
