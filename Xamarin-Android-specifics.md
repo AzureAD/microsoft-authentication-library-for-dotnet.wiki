@@ -52,6 +52,8 @@ var authResult = AcquireTokenInteractive(scopes)
  .ExecuteAsync();
 ```
 
+For more details see [MSAL.NET uses a Web browser](MSAL.NET-uses-web-browser)
+
 ## Sample illustrating Android specific properties
 
 More details are provided in the [Android Specific Considerations](https://github.com/azure-samples/active-directory-xamarin-native-v2#android-specific-considerations) paragraph of the following sample's readme.md file:
