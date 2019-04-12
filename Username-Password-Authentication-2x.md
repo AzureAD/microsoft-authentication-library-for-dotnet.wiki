@@ -1,3 +1,5 @@
+> This is for MSAL.NET 2.x. if you are interested in MSAL.NET 3.x see [Username Password in MSAL.NET 3.x](Username-Password-Authentication)
+
 ## Username / Password flow
 
 In your desktop application, you can use the Username/Password flow to acquire a token silently. No UI is required when using the application.
