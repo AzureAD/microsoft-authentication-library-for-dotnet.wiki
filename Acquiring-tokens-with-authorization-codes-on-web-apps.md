@@ -111,7 +111,7 @@ The principle is illustrated below the code performing the application initializ
 
     // Do not share the access token with ASP.NET Core otherwise ASP.NET will cache it
     // and will not send the OAuth 2.0 request in case a further call to
-    // AcquireTokenByAuthorizationCodeAsync in the future for incremental consent 
+    // AcquireTokenByAuthorizationCode in the future for incremental consent 
     // (getting a code requesting more scopes)
     // Share the ID Token so that the identity of the user is known in the application (in 
     // HttpContext.User)
