@@ -15,7 +15,8 @@ do
  TimeSpan? delay;
  try
  {
-  result = await publicClientApplication.AcquireTokenForClientAsync(scopes);
+  result = await publicClientApplication.AcquireTokenForClient(scopes, account)
+                                        .ExecuteAsync();
  }
  catch (MsalServiceException serviceException)
  {
