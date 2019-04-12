@@ -44,7 +44,7 @@ Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *(Not Started)* | *MSAL vFuture* |  | Support for WAM on Windows 10, Optional Claims, Managed identity support?
 *(In progress)* | *MSAL 3.x |  | Broker support for Xamarin iOS and Xamarin Android, Support for ADFS 2019
-April 12th 2019 | MSAL 3.0.4-preview |[3.0.4-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.3-preview)| Improving the usability of AcquireTokenInteractive by not requiring the parent activity or window as a mandatory parameters, but adding .WithParentActivityOrWindow which is strongly typed (this is a breaking change)
+April 12th 2019 | MSAL 3.0.4-preview |[3.0.4-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.4-preview)| Improving the usability of AcquireTokenInteractive by not requiring the parent activity or window as a mandatory parameters, but adding .WithParentActivityOrWindow which is strongly typed (this is a breaking change)
 April 8th 2019 | MSAL 3.0.3-preview |[3.0.3-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.3-preview)| Support for B2C custom domaines, removing the MSALv2 API, bug fixes
 March 25th 2019 | MSAL 3.0.2-preview |[3.0.2-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.2-preview)| UI hang bug fixed
 March 21st 2019 | MSAL 3.0.1-preview | [MSAL.NET-3.0.1](msal-net-3.0.1)| Bug fixes on MSAL 3.0.0-preview and addressing feedback on MSAL 3.0.0-preview
