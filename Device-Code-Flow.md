@@ -127,7 +127,7 @@ static async Task<AuthenticationResult> GetATokenForGraph()
  {
   // Verification code expired before contacting the server
   // This exception will occur if the user does not manage to sign-in before a time out (15 mins) and the
-  // call to `AcquireTokenWithDeviceCodeAsync` is not cancelled in between
+  // call to `AcquireTokenWithDeviceCode` is not cancelled in between
  }
 }
 ```
