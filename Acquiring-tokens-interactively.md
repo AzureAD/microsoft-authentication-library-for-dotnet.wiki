@@ -9,15 +9,16 @@ The following example shows minimal code to get a token for reading the user's p
 ```CSharp
 string[] scopes = new string["user.read"];
 var app = PublicClientApplicationBuilder.Create(clientId).Build();
+var accounts = await app.GetAccountsAsync();
 AuthenticationResult result;
 try
 {
- result = await app.AcquireTokenSilent(scopes)
+ result = await app.AcquireTokenSilent(scopes, accounts.FirstOrDefault())
              .ExecuteAsync();
 }
 catch(MsalUiRequiredException)
 {
- result = await app.AcquireTokenInteractive(scopes, null)
+ result = await app.AcquireTokenInteractive(scopes)
              .ExecuteAsync();
 }
 ```
@@ -26,10 +27,11 @@ catch(MsalUiRequiredException)
 
 The parameters are the following:
 - ``Scopes`` contains an enumeration of strings which define the scopes for which a token is required. If the token is for the Microsoft Graph, the required scopes can be found in api reference of each Microsoft graph API in the section named "Permissions". For instance, to [list the user's contacts](https://developer.microsoft.com/en-us/graph/docs/api-reference/v1.0/api/user_list_contacts), the scope "User.Read", "Contacts.Read" will need to be used. See also [Microsoft Graph permissions reference](https://developer.microsoft.com/en-us/graph/docs/concepts/permissions_reference). 
-- ``parent`` is an object, which can be null. It enables, for platforms supporting it, to specify the parent UI (window in Windows, Activity in Android, .) which will be the parent of the interactive dialog. See below []()
-- Note that on Windows, you must call AcquireTokenInteractive on the UI thread so that the embedded browser gets the appropriate UI synchronization context.  Not calling from the UI thread may cause messages to not pump properly and/or deadlock scenarios with the UI.
 
 ### Optional parameters
+
+#### UI Parent
+
 
 Builder modifier | Description
 -- | -- 
