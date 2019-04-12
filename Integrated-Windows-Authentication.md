@@ -8,7 +8,6 @@ If your desktop or mobile application runs on Windows, and on a machine connecte
 
 ### Constraints
 
-- MSAL 2.1.0 and above
 - **Federated** users only, i.e. those created in an Active Directory and backed by Azure Active Directory. Users created directly in AAD, without AD backing - **managed** users - cannot use this auth flow. This limitation does not affect the Username/Password flow.
 - IWA is for apps written for .NET Framework, .NET Core and UWP platforms
 - IWA does NOT bypass MFA (multi factor authentication). If MFA is configured, IWA might fail if an MFA challenge is required, because MFA requires user interaction. 
