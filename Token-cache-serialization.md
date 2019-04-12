@@ -1,28 +1,38 @@
-## Token Cache
+# Token Cache serialization
 
 > This article is for MSAL.NET 3.x. If you are still interested in MSAL.NET 2.x, see [Token cache serialization in MSAL.NET 2.x](Token-cache-serialization-2x)
 
-In MSAL.NET like in ADAL.NET, an in-memory token cache is provided by default. 
+## An in memory token cache is provided by default
 
-additionally, the serialization is provided by default by for a certain number of platforms where a secure storage is available for a user as part of the platform. This is for instance the case of UWP, Xamarin.iOS, Xamarin.Android.
+In MSAL.NET (like in ADAL.NET), an in-memory token cache is provided by default.
+
+### Serialization is provided out of the box on mobile platforms
+
+Additionally, the serialization is provided by default by for a certain number of platforms where a secure storage is available for a user as part of the platform. This is for instance the case of UWP, Xamarin.iOS, Xamarin.Android.
 > Note that when you migrate a Xamarin.Android project from MSAL.NET 1.x to MSAL.NET 3.x, you might want to add | `android:allowBackup="false"` to your project to avoid old cached token keeping coming back because Visual Studio deployments are triggering a restore of local storage. See [#659](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/659#issuecomment-436181938)
+
+#### Serialization is customizable in windows desktop apps and Web apps / Web Apis
 
 In the case of .NET Framework and .NET core, if you don't do anything extra, the in-memory token cache lasts for the duration of the application. To understand why serialization is not provided out of the box, remember MSAL .NET desktop/core applications can be console or Windows applications (which would have access to the file system), **but also** Web applications or Web API, which might use some specific caches mechanisms like databases, distributed caches, redis caches etc .... To have a persistent token cache application in .NET Desktop or Core, you will need to customize the serialization.
 
 ## Custom token cache serialization in MSAL.NET
 
-This feature is not available on mobile platforms (UWP, Xamarin.iOS, Xamarin.Android) because MSAL already defines a secure and performant serialization mechanism. Net desktop and .Net core applications, on the other hand, have varied architectures, and MSAL cannot implement a serialization mechanism that fits all purposes (e.g. web sites may choose to store tokens in a Redis cache, desktop apps in an encrypted file etc. )
+> remember:
+>
+> This feature is not available on mobile platforms (UWP, Xamarin.iOS, Xamarin.Android) because MSAL already defines a secure and performant serialization mechanism. Net desktop and .Net core applications, on the other hand, have varied architectures, and MSAL cannot implement a serialization mechanism that fits all purposes (e.g. web sites may choose to store tokens in a Redis cache, desktop apps in an encrypted file etc. )
 
 The classes and interfaces involved in token cache serialization are the following:
-- ``ITokenCache``, which defines events to subscribe to token cache serialization requests, as well as methods to serialize or deserialize the cache at various formats (ADAL v3.0, MSAL 2.x and MSAL 3.x = ADAL v5.0)
-- ``TokenCacheCallback`` and the associated even args ``TokenCacheNotificationArgs``.
+
+- ``ITokenCache``, which defines events to subscribe to token cache serialization requests, as well as methods to serialize or de-serialize the cache at various formats (ADAL v3.0, MSAL 2.x and MSAL 3.x = ADAL v5.0)
+- ``TokenCacheCallback`` is a callback passed to the events so that you can handle the serialization. they will be called with arguments of type ``TokenCacheNotificationArgs``.
 - ``TokenCacheNotificationArgs`` only provides the ``ClientId`` of the application and a reference to the user for which the token is available
 
-![image](https://user-images.githubusercontent.com/13203188/56027172-d58d1480-5d15-11e9-8ada-c0292f1800b3.png)
+  ![image](https://user-images.githubusercontent.com/13203188/56027172-d58d1480-5d15-11e9-8ada-c0292f1800b3.png)
 
 **Important**
-MSAL.NET creates token caches for you and provides you with the interface. you are not supposed to implement the interface yourself. your responsibility when you implement a custom token cache serialization is to:
-- react to ``BeforeAccess`` and ``AfterAccess`` "events". The`` BeforeAccess`` delegate is responsible to deserialize the cache, whereas the AfterAccess is responsible of serializing the cache.
+MSAL.NET creates token caches for you and provides you with the IToken cache when you call application's `GetUserTokenCache` and `GetAppTokenCache` methods. You are not supposed to implement the interface yourself. Your responsibility, when you implement a custom token cache serialization, is to:
+
+- react to `BeforeAccess` and `AfterAccess` "events". The`BeforeAccess` delegate is responsible to deserialize the cache, whereas the `AfterAccess` one is responsible of serializing the cache.
 - part of these events, store or load blobs which are passed through the event argument to whatever storage you want.
 
 The strategies are different depending on if you are writing a token cache serialization for a public client application (Desktop), or a confidential client application (Web App / Web API, Daemon app)
@@ -37,293 +47,229 @@ The customization of Token cache serialization to share the SSO state between AD
 
 #### Simple token cache serialization (MSAL only)
 
-Below is an example of a naive implementation of custom serialization of a token cache (here the user token cache for a public client application).
-The constructor gets the token cache by calling ``TokenCacheHelper.GetUserCache()``
+Below is an example of a naive implementation of custom serialization of a token cache for desktop applications (here the user token cache in a file in the same folder as the application).
+
+After you build the application, you enable the serialization by calling ``TokenCacheHelper.EnableSerialization()`` passing the application `UserTokenCache`
 
 ```CSharp
-PublicClientApplication _clientApp = new PublicClientApplication(ClientId, Authority, 
-                                               TokenCacheHelper.GetUserCache());
-
+app = PublicClientApplicationBuilder.Create(ClientId)
+    .Build();
+TokenCacheHelper.EnableSerialization(app.UserTokenCache);
 ```
-This helper class looks like the following. 
 
-```C#
+This helper class looks like the following:
+
+```CSharp
 static class TokenCacheHelper
-{
+ {
+  public static void EnableSerialization(ITokenCache tokenCache)
+  {
+   tokenCache.SetBeforeAccess(BeforeAccessNotification);
+   tokenCache.SetAfterAccess(AfterAccessNotification);
+  }
 
-    /// <summary>
-    /// Get the user token cache
-    /// </summary>
-    /// <returns></returns>
-    public static TokenCache GetUserCache()
+  /// <summary>
+  /// Path to the token cache
+  /// </summary>
+  public static readonly string CacheFilePath = System.Reflection.Assembly.GetExecutingAssembly().Location + ".msalcache.bin3";
+
+  private static readonly object FileLock = new object();
+
+
+  private static void BeforeAccessNotification(TokenCacheNotificationArgs args)
+  {
+   lock (FileLock)
+   {
+    args.TokenCache.DeserializeMsalV3(File.Exists(CacheFilePath)
+            ? ProtectedData.Unprotect(File.ReadAllBytes(CacheFilePath),
+                                      null,
+                                      DataProtectionScope.CurrentUser)
+            : null);
+   }
+  }
+
+  private static void AfterAccessNotification(TokenCacheNotificationArgs args)
+  {
+   // if the access operation resulted in a cache update
+   if (args.HasStateChanged)
+   {
+    lock (FileLock)
     {
-        if (usertokenCache == null)
-        {
-            usertokenCache = new TokenCache();
-            usertokenCache.SetBeforeAccess(BeforeAccessNotification);
-            usertokenCache.SetAfterAccess(AfterAccessNotification);
-        }
-        return usertokenCache;
+     // reflect changesgs in the persistent store
+     File.WriteAllBytes(CacheFilePath,
+                         ProtectedData.Protect(args.TokenCache.SerializeMsalV3(),
+                                                 null,
+                                                 DataProtectionScope.CurrentUser)
+                         );
     }
-
-    static TokenCache usertokenCache;
-
-    /// <summary>
-    /// Path to the token cache
-    /// </summary>
-    public static readonly string CacheFilePath = System.Reflection.Assembly.GetExecutingAssembly().Location + ".msalcache.bin";
-
-    public static void BeforeAccessNotification(TokenCacheNotificationArgs args)
-    {
-     args.TokenCache.Deserialize(File.Exists(CacheFilePath)
-        ? ProtectedData.Unprotect(File.ReadAllBytes(CacheFilePath),
-                                  null,
-                                  DataProtectionScope.CurrentUser)
-        : null);
-    }
-
-    public static void AfterAccessNotification(TokenCacheNotificationArgs args)
-    {
-        // if the access operation resulted in a cache update
-        if (args.HasStateChanged)
-        {
-         // reflect changesgs in the persistent store
-         File.WriteAllBytes(CacheFilePath,
-                            ProtectedData.Protect(args.TokenCache.Serialize(),
-                                                  null,
-                                                  DataProtectionScope.CurrentUser)
-                           );
-        }
-    }
-}
+   }
+  }
+ }
 ```
+
+A preview of a product quality token cache file based serializer for public client application (for desktop applications running on Windows, Mac and linux) is available from the [Microsoft.Identity.Client.Extensions.Msal](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet/tree/master/src/Microsoft.Identity.Client.Extensions.Msal) open source library. You can include it in our applications from the following nuget package: [Microsoft.Identity.Client.Extensions.Msal](https://www.nuget.org/packages/Microsoft.Identity.Client.Extensions.Msal/).
+
+> Disclaimer. The  Microsoft.Identity.Client.Extensions.Msal library is an extension over MSAL.NET. Classes in these libraries might make their way to MSAL.NET in the future as is or with breaking changes.
 
 #### Dual token cache serialization (MSAL unified cache + ADAL V3)
 
 If you want to implement token cache serialization both with the Unified cache format (common to ADAL.NET 4.x and MSAL.NET 2.x, and with other MSAL of the same generation or older, on the same platform), you can get inspired by the following code:
 
 ```CSharp
-string cacheFolder = Path.GetFullPath(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location) + @"..\..\..\..");
+string appLocation = Path.GetDirectoryName(Assembly.GetEntryAssembly().Location;
+string cacheFolder = Path.GetFullPath(appLocation) + @"..\..\..\..");
 string adalV3cacheFileName = Path.Combine(cacheFolder, "cacheAdalV3.bin");
 string unifiedCacheFileName = Path.Combine(cacheFolder, "unifiedCache.bin");
-TokenCache tokenCache = FilesBasedTokenCacheHelper.GetUserCache(unifiedCacheFileName, adalV3cacheFileName);
+
+IPublicClientApplication app;
+app = PublicClientApplicationBuilder.Create(clientId)
+                                    .Build();
+FilesBasedTokenCacheHelper.EnableSerialization(app.UserTokenCache,
+                                               unifiedCacheFileName,
+                                               adalV3cacheFileName);
+
 ```
 
 This time the helper class looks like the following:
 
 ```CSharp
+using System;
 using System.IO;
 using System.Security.Cryptography;
 using Microsoft.Identity.Client;
-using Microsoft.Identity.Core.Cache;
 
-namespace CommonCacheMsal2
+namespace CommonCacheMsalV3
 {
-    /// <summary>
-    /// Simple persistent cache implementation of the dual cache serialization (ADAL V3 legacy
-    /// and unified cache format) for a desktop applications (from MSAL 2.x)
-    /// </summary>
-    static class FilesBasedTokenCacheHelper
+ /// <summary>
+ /// Simple persistent cache implementation of the dual cache serialization (ADAL V3 legacy
+ /// and unified cache format) for a desktop applications (from MSAL 2.x)
+ /// </summary>
+ static class FilesBasedTokenCacheHelper
+ {
+  /// <summary>
+  /// Get the user token cache
+  /// </summary>
+  /// <param name="adalV3CacheFileName">File name where the cache is serialized with the
+  /// ADAL V3 token cache format. Can
+  /// be <c>null</c> if you don't want to implement the legacy ADAL V3 token cache
+  /// serialization in your MSAL 2.x+ application</param>
+  /// <param name="unifiedCacheFileName">File name where the cache is serialized
+  /// with the Unified cache format, common to
+  /// ADAL V4 and MSAL V2 and above, and also across ADAL/MSAL on the same platform.
+  ///  Should not be <c>null</c></param>
+  /// <returns></returns>
+  public static void EnableSerialization(ITokenCache cache, string unifiedCacheFileName, string adalV3CacheFileName)
+  {
+   usertokenCache = cache;
+   UnifiedCacheFileName = unifiedCacheFileName;
+   AdalV3CacheFileName = adalV3CacheFileName;
+
+   usertokenCache.SetBeforeAccess(BeforeAccessNotification);
+   usertokenCache.SetAfterAccess(AfterAccessNotification);
+  }
+
+  /// <summary>
+  /// Token cache
+  /// </summary>
+  static ITokenCache usertokenCache;
+
+  /// <summary>
+  /// File path where the token cache is serialized with the unified cache format
+  /// (ADAL.NET V4, MSAL.NET V3)
+  /// </summary>
+  public static string UnifiedCacheFileName { get; private set; }
+
+  /// <summary>
+  /// File path where the token cache is serialized with the legacy ADAL V3 format
+  /// </summary>
+  public static string AdalV3CacheFileName { get; private set; }
+
+  private static readonly object FileLock = new object();
+
+  public static void BeforeAccessNotification(TokenCacheNotificationArgs args)
+  {
+   lock (FileLock)
+   {
+    args.TokenCache.DeserializeAdalV3(ReadFromFileIfExists(AdalV3CacheFileName));
+    try
     {
-        /// <summary>
-        /// Get the user token cache
-        /// </summary>
-        /// <param name="adalV3CacheFileName">File name where the cache is serialized with the ADAL V3 token cache format. Can
-        /// be <c>null</c> if you don't want to implement the legacy ADAL V3 token cache serialization in your MSAL 2.x+ application</param>
-        /// <param name="unifiedCacheFileName">File name where the cache is serialized with the Unified cache format, common to
-        /// ADAL V4 and MSAL V2 and above, and also accross ADAL/MSAL on the same platform. Should not be <c>null</c></param>
-        /// <returns></returns>
-        public static TokenCache GetUserCache(string unifiedCacheFileName, string adalV3CacheFileName)
-        {
-            UnifiedCacheFileName = unifiedCacheFileName;
-            AdalV3CacheFileName = adalV3CacheFileName;
-            if (usertokenCache == null)
-            {
-                usertokenCache = new TokenCache();
-                usertokenCache.SetBeforeAccess(BeforeAccessNotification);
-                usertokenCache.SetAfterAccess(AfterAccessNotification);
-            }
-            return usertokenCache;
-        }
-
-        /// <summary>
-        /// Token cache
-        /// </summary>
-        static TokenCache usertokenCache;
-
-        /// <summary>
-        /// File path where the token cache is serialiazed with the unified cache format (ADAL.NET V4, MSAL.NET V3)
-        /// </summary>
-        public static string UnifiedCacheFileName { get; private set; }
-
-        /// <summary>
-        /// File path where the token cache is serialiazed with the legacy ADAL V3 format
-        /// </summary>
-        public static string AdalV3CacheFileName { get; private set; }
-
-        public static void BeforeAccessNotification(TokenCacheNotificationArgs args)
-        {
-                CacheData cacheData = new CacheData
-                {
-                    UnifiedState = ReadFromFileIfExists(UnifiedCacheFileName),
-                    AdalV3State = ReadFromFileIfExists(AdalV3CacheFileName)
-                };
-                args.TokenCache.DeserializeUnifiedAndAdalCache(cacheData);
-        }
-
-        public static void AfterAccessNotification(TokenCacheNotificationArgs args)
-        {
-            // if the access operation resulted in a cache update
-            if (args.HasStateChanged)
-            {
-                    CacheData cacheData = args.TokenCache.SerializeUnifiedAndAdalCache();
-
-                    // reflect changesgs in the persistent store
-                    WriteToFileIfNotNull(UnifiedCacheFileName, cacheData.UnifiedState);
-                    if (!string.IsNullOrWhiteSpace(AdalV3CacheFileName))
-                    {
-                        WriteToFileIfNotNull(AdalV3CacheFileName, cacheData.AdalV3State);
-                    }
-            }
-        }
-
-        /// <summary>
-        /// Read the content of a file if it exists
-        /// </summary>
-        /// <param name="path">File path</param>
-        /// <returns>Content of the file (in bytes)</returns>
-        private static byte[] ReadFromFileIfExists(string path)
-        {
-            byte[] protectedBytes = (!string.IsNullOrEmpty(path) && File.Exists(path)) ? File.ReadAllBytes(path) : null;
-            byte[] unprotectedBytes = (protectedBytes != null) ? ProtectedData.Unprotect(protectedBytes, null, 
-                                                                 DataProtectionScope.CurrentUser) : null;
-            return unprotectedBytes;
-        }
-
-        /// <summary>
-        /// Writes a blob of bytes to a file. If the blob is <c>null</c>, deletes the file
-        /// </summary>
-        /// <param name="path">path to the file to write</param>
-        /// <param name="blob">Blob of bytes to write</param>
-        private static void WriteToFileIfNotNull(string path, byte[] blob)
-        {
-            if (blob != null)
-            {
-                byte[] protectedBytes = ProtectedData.Protect(blob, null, DataProtectionScope.CurrentUser);
-                File.WriteAllBytes(path, protectedBytes);
-            }
-            else
-            {
-                File.Delete(path);
-            }
-        }
+     args.TokenCache.DeserializeMsalV3(ReadFromFileIfExists(UnifiedCacheFileName));
     }
+    catch(Exception ex)
+    {
+     // Compatibility with the MSAL v2 cache if you used one
+     args.TokenCache.DeserializeMsalV2(ReadFromFileIfExists(UnifiedCacheFileName));
+    }
+   }
+  }
+
+  public static void AfterAccessNotification(TokenCacheNotificationArgs args)
+  {
+   // if the access operation resulted in a cache update
+   if (args.HasStateChanged)
+   {
+    lock (FileLock)
+    {
+     WriteToFileIfNotNull(UnifiedCacheFileName, args.TokenCache.SerializeMsalV3());
+     if (!string.IsNullOrWhiteSpace(AdalV3CacheFileName))
+     {
+      WriteToFileIfNotNull(AdalV3CacheFileName, args.TokenCache.SerializeAdalV3());
+     }
+    }
+   }
+  }
+
+  /// <summary>
+  /// Read the content of a file if it exists
+  /// </summary>
+  /// <param name="path">File path</param>
+  /// <returns>Content of the file (in bytes)</returns>
+  private static byte[] ReadFromFileIfExists(string path)
+  {
+   byte[] protectedBytes = (!string.IsNullOrEmpty(path) && File.Exists(path))
+       ? File.ReadAllBytes(path) : null;
+   byte[] unprotectedBytes = encrypt ?
+       ((protectedBytes != null) ? ProtectedData.Unprotect(protectedBytes, null, DataProtectionScope.CurrentUser) : null)
+       : protectedBytes;
+   return unprotectedBytes;
+  }
+
+  /// <summary>
+  /// Writes a blob of bytes to a file. If the blob is <c>null</c>, deletes the file
+  /// </summary>
+  /// <param name="path">path to the file to write</param>
+  /// <param name="blob">Blob of bytes to write</param>
+  private static void WriteToFileIfNotNull(string path, byte[] blob)
+  {
+   if (blob != null)
+   {
+    byte[] protectedBytes = encrypt
+      ? ProtectedData.Protect(blob, null, DataProtectionScope.CurrentUser)
+      : blob;
+    File.WriteAllBytes(path, protectedBytes);
+   }
+   else
+   {
+    File.Delete(path);
+   }
+  }
+
+  // Change if you want to test with an un-encrypted blob (this is a json format)
+  private static bool encrypt = true;
+ }
 }
 ```
-
 
 ### Token cache for a Web app (confidential client application)
-In the case of Web Apps or Web APIs, the cache can be very different, leveraging the session, or a Redis cache, or a database. 
-Below is an example of Session cache extracted from the [Models/MSALSesssionCache.cs](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/master/WebApp/Models/MSALSessionCache.cs) file in the [Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2) code sample.
 
-The way to use it is illustrated in the [HomeController#L56](https://github.com/Azure-Samples/active-directory-dotnet-webapp-openidconnect-v2/blob/c2087374e849fd58b5bf75ffebef1ac0e106884d/WebApp/Controllers/HomeController.cs#L56)
+In the case of Web Apps or Web APIs, the cache can be very different, leveraging the session, or a Redis cache, or a database.
 
-```C#
-TokenCache userTokenCache = new MSALSessionCache(signedInUserID, this.HttpContext).GetMsalCacheInstance();            
-ConfidentialClientApplication cca = new ConfidentialClientApplication(clientId, 
-                                                                      redirectUri,
-                                                                      new ClientCredential(appKey), 
-                                                                      userTokenCache, null);
-```
+A very important thing to remember is that for Web Apps and Web APIs, there should be one token cache per user (per account). You need to serialize the token cache for each account.
 
-And the implementation of the Token cache itself is the following:
-```C#
-using Microsoft.Identity.Client;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Web;
+Examples of how to use token caches for Web apps and Web APIs are available in the [ASP.NET Core Web app tutorial](https://ms-identity-aspnetcore-webapp-tutorial) in the phase [2-2 Token Cache](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user/2-2-TokenCache). For implementations have a look at the following folder [TokenCacheProviders](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet/tree/master/src/Microsoft.Identity.Client.Extensions.Web/TokenCacheProviders) in the [microsoft-authentication-extensions-for-dotnet](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet) library (in the [Microsoft.Identity.Client.Extensions.Web](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet/tree/master/src/Microsoft.Identity.Client.Extensions.Web) folder. This library could be available in the future as a NuGet package
 
-namespace WebApp_OpenIDConnect_DotNet.Models
-{
-    public class MSALSessionCache
-    {
-        private static ReaderWriterLockSlim SessionLock = new ReaderWriterLockSlim(LockRecursionPolicy.NoRecursion);
-        string UserId = string.Empty;
-        string CacheId = string.Empty;
-        HttpContextBase httpContext = null;
-
-        TokenCache cache = new TokenCache();
-
-        public MSALSessionCache(string userId, HttpContextBase httpcontext)
-        {
-            // not object, we want the SUB
-            UserId = userId;
-            CacheId = UserId + "_TokenCache";
-            httpContext = httpcontext;
-            Load();
-        }
-
-        public TokenCache GetMsalCacheInstance()
-        {
-            cache.SetBeforeAccess(BeforeAccessNotification);
-            cache.SetAfterAccess(AfterAccessNotification);
-            Load();
-            return cache;
-        }
-
-        public void SaveUserStateValue(string state)
-        {
-            SessionLock.EnterWriteLock();
-            httpContext.Session[CacheId + "_state"] = state;
-            SessionLock.ExitWriteLock();
-        }
-        public string ReadUserStateValue()
-        {
-            string state = string.Empty;
-            SessionLock.EnterReadLock();
-            state = (string)httpContext.Session[CacheId + "_state"];
-            SessionLock.ExitReadLock();
-            return state;
-        }
-        public void Load()
-        {
-            SessionLock.EnterReadLock();
-            cache.Deserialize((byte[])httpContext.Session[CacheId]);
-            SessionLock.ExitReadLock();
-        }
-
-        public void Persist()
-        {
-            SessionLock.EnterWriteLock();
-
-            // Optimistically set HasStateChanged to false. We need to do it early to avoid losing changes made by a concurrent thread.
-            // Reflect changes in the persistent store
-            httpContext.Session[CacheId] = cache.Serialize();
-            SessionLock.ExitWriteLock();
-        }
-
-        // Triggered right before MSAL needs to access the cache.
-        // Reload the cache from the persistent store in case it changed since the last access.
-        void BeforeAccessNotification(TokenCacheNotificationArgs args)
-        {
-            Load();
-        }
-
-        // Triggered right after MSAL accessed the cache.
-        void AfterAccessNotification(TokenCacheNotificationArgs args)
-        {
-            // if the access operation resulted in a cache update
-            if (args.HasStateChanged)
-            {
-                Persist();
-            }
-        }
-    }
-}
-```
 ## Some of the samples illustrating token cache serialization
+
 Sample | Platform | Description
 ------ | -------- | -----------
 [active-directory-dotnet-desktop-msgraph-v2](http://github.com/azure-samples/active-directory-dotnet-desktop-msgraph-v2) | Desktop (WPF) | Windows Desktop .NET (WPF) application calling the Microsoft Graph API. ![](https://github.com/Azure-Samples/active-directory-dotnet-desktop-msgraph-v2/blob/master/ReadmeFiles/Topology.png)
