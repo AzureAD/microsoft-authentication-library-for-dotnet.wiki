@@ -1,13 +1,14 @@
 ## Xamarin Android specific considerations
 
-> this article is for MSAL.NET 3.x. If you are interested in MSAL.NET 2.x see [Xamarin Android specifics in MSAL.NET 2.x](/Xamarin-Android-specifics-2x)
+> this article is for MSAL.NET 3.x. If you are interested in MSAL.NET 2.x see [Xamarin Android specifics in MSAL.NET 2.x](Xamarin-Android-specifics-2x)
 
 ### Setting the parent activity
 
 ```CSharp
 bool useEmbeddedWebView = false;
 
-var authResult = AcquireToken(scopes, parentActivity)
+var authResult = AcquireTokenInteractive(scopes)
+ .WithParentActivityOrWindow(parentActivity)
  .WithEmbeddedWebView(useEmbeddedWebView)
  .ExecuteAsync()
   ;
