@@ -159,7 +159,7 @@ If you want to write the scope corresponding to the Azure Resource Manager API (
 
 ```CSharp
 var scopes = new[] {"https://management.core.windows.net//user_impersonation"};
-var result = await app.AcquireTokenInteractive(scopes);
+var result = await app.AcquireTokenInteractive(scopes).ExecuteAsync();
 
 // then call the API: https://management.azure.com/subscriptions?api-version=2016-09-01
 ```
