@@ -35,7 +35,10 @@ For more details on consent see [v2.0 permissions and consent](https://docs.micr
 
 ## How to use it?
 
-`IPublicClientApplication` contains a method called
+`IPublicClientApplication` contains a method called `AcquireTokenByIntegratedWindowsAuth`
+
+![image](https://user-images.githubusercontent.com/13203188/56017770-94d6d080-5d00-11e9-89f3-f3a7a1d6f2e8.png)
+
 ```csharp
 AcquireTokenByIntegratedWindowsAuth(IEnumerable<string> scopes)
 ```
