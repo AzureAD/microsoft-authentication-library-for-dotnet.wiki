@@ -4,9 +4,9 @@ In your desktop application, you can use the Username/Password flow to acquire a
 
 ### This flow is not recommended
 
-This flow is **not recommended** because your application asking a user for their password is not secure. For more information about this problem, see [this article](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/). The preferred flow for acquiring a token silently on Windows domain joined machines is [Integrated Windows Authentication](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication).
+This flow is **not recommended** because your application asking a user for their password is not secure. For more information about this problem, see [this article](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/). The preferred flow for acquiring a token silently on Windows domain joined machines is [Integrated Windows Authentication](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication). Otherwise you can also use [Device code flow](https://aka.ms/msal-net-device-code-flow)
 
-> If you want to use Username/password, you should really think about how to move away from it. By using username/password you are giving-up a number of things:
+> Although this is useful in some cases (DevOps scenarios), if you want to use Username/password in interactive scenarios where you provide your onw UI, you should really think about how to move away from it. By using username/password you are giving-up a number of things:
 > - core tenants of modern identity: password gets fished, replayed. Because we have this concept of a share secret that can be intercepted.
 > This is incompatible with passwordless.
 > - users who need to do MFA won't be able to sign-in (as there is no interaction)
@@ -21,9 +21,21 @@ Apart from the [Integrated Windows Authentication constraints](https://github.co
 - It works only for Work and school accounts (not MSA)
 - The flow is available on .net desktop and .net core, but not on UWP
 
+### B2C specifics
+
 [More information on using ROPC with B2C](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/AAD-B2C-specifics#resource-owner-password-credentials-ropc-with-b2c).
 
 ## How to use it?
+
+### Application registration
+
+During the application registration, in the **Authentication** section for your application:
+- you don't need to provide a Reply URI
+- but you need to choose **Yes**, to the question **Treat application as a public client** (in the **Default client type** paragraph)
+
+![image](https://user-images.githubusercontent.com/13203188/56017514-cac78500-5cff-11e9-93a3-00e78d6f5240.png)
+
+### Code
 
 `PublicClientApplication`contains the method `AcquireTokenByUsernamePasswordAsync`
 
@@ -34,13 +46,17 @@ static async Task GetATokenForGraph()
 {
     string authority = "https://login.microsoftonline.com/contoso.com";
     string[] scopes = new string[] { "user.read" };
-    PublicClientApplication app = new PublicClientApplication(clientId, authority);
+    IPublicClientApplication app;
+    app = PublicClientApplicationBuild.Create(clientId)
+       .WithAuthority(authority)
+       .Build();
     var accounts = await app.GetAccountsAsync();
 
     AuthenticationResult result = null;
     if (accounts.Any())
     {
-        result = await app.AcquireTokenSilentAsync(scopes, accounts.FirstOrDefault());
+        result = await app.AcquireTokenSilent(scopes, accounts.FirstOrDefault())
+                          .ExecuteAsync();
     }
     else
     {
@@ -50,8 +66,9 @@ static async Task GetATokenForGraph()
             foreach (char c in "dummy")        // you should fetch the password
                 securePassword.AppendChar(c);  // keystroke by keystroke
 
-            result = await app.AcquireTokenByUsernamePasswordAsync(scopes, "joe@contoso.com",
-                                                                   securePassword);
+            result = await app.AcquireTokenByUsernamePassword(scopes, "joe@contoso.com",
+                                                              securePassword)
+                              .ExecuteAsync();
         }
         catch(MsalException)
         {
@@ -69,13 +86,17 @@ static async Task GetATokenForGraph()
 {
     string authority = "https://login.microsoftonline.com/contoso.com";
     string[] scopes = new string[] { "user.read" };
-    PublicClientApplication app = new PublicClientApplication(clientId, authority);
+    IPublicClientApplication app;
+    app = PublicClientApplicationBuild.Create(clientId)
+       .WithAuthority(authority)
+       .Build();
     var accounts = await app.GetAccountsAsync();
 
     AuthenticationResult result = null;
     if (accounts.Any())
     {
-        result = await app.AcquireTokenSilentAsync(scopes, accounts.FirstOrDefault());
+        result = await app.AcquireTokenSilent(scopes, accounts.FirstOrDefault())
+                          .ExecuteAync();
     }
     else
     {
@@ -85,8 +106,9 @@ static async Task GetATokenForGraph()
             foreach (char c in "dummy")        // you should fetch the password keystroke
                 securePassword.AppendChar(c);  // by keystroke
 
-            result = await app.AcquireTokenByUsernamePasswordAsync(scopes, "joe@contoso.com",
-                                                                   securePassword);
+            result = await app.AcquireTokenByUsernamePassword(scopes, "joe@contoso.com",
+                                                              securePassword)
+                              .ExecuteAsync();
         }
         catch (MsalUiRequiredException ex) when (ex.Message.Contains("AADSTS65001"))
         {
