@@ -31,7 +31,7 @@ Apart from the [Integrated Windows Authentication constraints](https://github.co
 
 ### Application registration
 
-During the application registration, in the **Authentication** section for your application:
+During the **[App registration](https://go.microsoft.com/fwlink/?linkid=2083908)** , in the **Authentication** section for your application:
 - you don't need to provide a Reply URI
 - but you need to choose **Yes**, to the question **Treat application as a public client** (in the **Default client type** paragraph)
 
