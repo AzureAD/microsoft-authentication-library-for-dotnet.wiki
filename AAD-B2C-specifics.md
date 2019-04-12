@@ -7,7 +7,7 @@
 You can use MSAL.NET to sign-in users with social identities by using [Azure AD B2C](https://aka.ms/aadb2c). AAD B2C is built around the notion of policies. In MSAL.NET, specifying a policy translates to providing an authority.
 
 - When you instantiate the Public client application, you need to specify the policy in authority
-- When you want to apply a policy, you need to call an override of `AcquireTokenAsync` containing an `authority` parameter
+- When you want to apply a policy, you need to call an override of `AcquireTokenInteractive` containing an `authority` parameter
 
 ### Authority for a B2C tenant and policy
 
@@ -59,24 +59,25 @@ with:
 - `GetAccountByPolicy(IEnumerable<IAccount>, string)` is a method that finds an account for a given policy. For instance:
 
   ```CSharp
-   private IAccount GetAccountByPolicy(IEnumerable<IAccount> accounts, string policy)
+  private IAccount GetAccountByPolicy(IEnumerable<IAccount> accounts, string policy)
+  {
+   foreach (var account in accounts)
    {
-    foreach (var account in accounts)
-    {
-     string userIdentifier = account.HomeAccountId.ObjectId.Split('.')[0];
-     if (userIdentifier.EndsWith(policy.ToLower())) return account;
-    }
-    return null;
+    string userIdentifier = account.HomeAccountId.ObjectId.Split('.')[0];
+    if (userIdentifier.EndsWith(policy.ToLower()))
+     return account;
    }
+   return null;
+  }
   ```
 
-Applying a policy (for instance letting the end user edit their profile or reset their password) is currently done by calling `AcquireTokenAsync`.
+Applying a policy (for instance letting the end user edit their profile or reset their password) is currently done by calling `AcquireTokenInteractive`.
 
 > Note that in the case of these two policies you don't use the returned token / authentication result.
 
 ### Special case of EditProfile and ResetPassword policies
 
-When you want to provide an experience where your end users sign-in with a social identity, and then edit their profile you want to apply the B2C EditProfile policy. The way to do this, is by calling `AcquireTokenAsync` with
+When you want to provide an experience where your end users sign-in with a social identity, and then edit their profile you want to apply the B2C EditProfile policy. The way to do this, is by calling `AcquireTokenInteractive` with
 the specific authority for that policy and a UIBehavior set to `UIBehavior.NoPrompt` to avoid the account selection dialog to be displayed (as the user is already signed-in)
 
 ```CSharp
