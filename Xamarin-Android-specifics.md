@@ -41,18 +41,18 @@ The `AndroidManifest.xml` should contain the following values:
 </activity>
 ```
 
-## Optional - specify the web view
+## Optionally - use the embedded web view
+
+By default MSAL.NET uses the system web browser, which enables you to get SSO with Web applications and other apps. In some rare cases you might want to specify that you want to use the embedded web view. For more details see [MSAL.NET uses a Web browser](MSAL.NET-uses-web-browser)
 
 ```CSharp
-bool useEmbeddedWebView = true;
+bool useEmbeddedWebView = !app.IsSystemWebViewAvailable;
 
 var authResult = AcquireTokenInteractive(scopes)
  .WithParentActivityOrWindow(parentActivity)
  .WithEmbeddedWebView(useEmbeddedWebView)
  .ExecuteAsync();
 ```
-
-For more details see [MSAL.NET uses a Web browser](MSAL.NET-uses-web-browser)
 
 ## Sample illustrating Android specific properties
 
