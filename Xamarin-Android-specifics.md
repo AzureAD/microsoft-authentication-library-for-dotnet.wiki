@@ -28,7 +28,7 @@ protected override void OnActivityResult(int requestCode,
 ```
 That line ensures that the control goes back to MSAL once the interactive portion of the authentication flow ended.
 
-## Update the Android manifest
+### Update the Android manifest
 The `AndroidManifest.xml` should contain the following values:
 ```CSharp
 <activity android:name="microsoft.identity.client.BrowserTabActivity">
@@ -41,9 +41,19 @@ The `AndroidManifest.xml` should contain the following values:
 </activity>
 ```
 
-###
+## Optional - specify the web view
+
+```CSharp
+bool useEmbeddedWebView = true;
+
+var authResult = AcquireTokenInteractive(scopes)
+ .WithParentActivityOrWindow(parentActivity)
+ .WithEmbeddedWebView(useEmbeddedWebView)
+ .ExecuteAsync();
+```
 
 ## Sample illustrating Android specific properties
+
 More details are provided in the [Android Specific Considerations](https://github.com/azure-samples/active-directory-xamarin-native-v2#android-specific-considerations) paragraph of the following sample's readme.md file:
 
 Sample | Platform | Description 
