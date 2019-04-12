@@ -1,5 +1,7 @@
 ## Token Cache
 
+> This article is for MSAL.NET 3.x. If you are still interested in MSAL.NET 2.x, see [Token cache serialization in MSAL.NET 2.x](Token-cache-serialization-2x)
+
 In MSAL.NET like in ADAL.NET, a token cache is provided by default. The serialization is provided by default by the ADAL and MSAL libraries for a certain number of platforms where a secure storage is available for a user as part of the platform. This is for instance the case of UWP, Xamarin.iOS, Xamarin.Android. 
 > Note that when you migrate a Xamarin.Android project from MSAL.NET 1.x to MSAL.NET 2.x, you might want to add | `android:allowBackup="false"` to your project to avoid old cached token keeping coming back because Visual Studio deployments are triggering a restore of local storage. See [#659](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/659#issuecomment-436181938)
 
