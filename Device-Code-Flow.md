@@ -10,7 +10,6 @@ Interactive authentication with Azure AD requires a web browser (for details see
 
 ## Constraints
 
-- MSAL.NET 2.2.0 and above
 - Device Code Flow is only available on public client applications
 - The authority passed in the `PublicClientApplicationBuilder` needs to be:
   - tenanted (of the form `https://login.microsoftonline.com/{tenant}/` where `tenant` is either the guid representing the tenant ID or a domain associated with the tenant.
@@ -20,16 +19,29 @@ Interactive authentication with Azure AD requires a web browser (for details see
 
 ## How to use it?
 
-`IPublicClientApplication`contains a method called 
-```CSharp
- AcquireTokenWithDeviceCode(IEnumerable<string> scopes, Func<DeviceCodeResult, Task> deviceCodeResultCallback)
-```
+### Application registration
 
-![image](https://user-images.githubusercontent.com/13203188/46328474-4364c080-c5bc-11e8-8865-582d1933eb2d.png)
+During the **[App registration](https://go.microsoft.com/fwlink/?linkid=2083908)** , in the **Authentication** section for your application:
+- you don't need to provide a Reply URI
+- but you need to choose **Yes**, to the question **Treat application as a public client** (in the **Default client type** paragraph)
+
+  ![image](https://user-images.githubusercontent.com/13203188/56017514-cac78500-5cff-11e9-93a3-00e78d6f5240.png)
+
+### Code
+
+![image](https://user-images.githubusercontent.com/13203188/56017770-94d6d080-5d00-11e9-89f3-f3a7a1d6f2e8.png)
+
+`IPublicClientApplication`contains a method named `AcquireTokenWithDeviceCode`
+```CSharp
+ AcquireTokenWithDeviceCode(IEnumerable<string> scopes, 
+                            Func<DeviceCodeResult, Task> deviceCodeResultCallback)
+```
 
 This method takes as parameters:
 - The `scopes` to request an access token for
 - A callback that will receive the `DeviceCodeResult`
+
+  ![image](https://user-images.githubusercontent.com/13203188/56024968-7af1b980-5d11-11e9-84c2-5be2ef306dc5.png)
 
 You can pass optional parameters, by calling:
 - `.WithExtraQueryParameters(Dictionary{string, string})` to pass additional query parameters. This can be useful to target test environments, or for globalization (see below). You can pass `string.Empty`.
