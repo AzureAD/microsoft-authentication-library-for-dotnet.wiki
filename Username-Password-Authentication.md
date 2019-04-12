@@ -132,9 +132,9 @@ static async Task GetATokenForGraph()
    // User.Read and User.ReadBasic.All)
    // 2. Click "Grant/revoke admin consent for <tenant>") and click "yes".
    // Dynamically, if you are not using .NET Core (which does not have any Web UI) by 
-   // calling (once only) AcquireTokenAsync interactive.
+   // calling (once only) AcquireTokenInteractive.
    // remember that Username/password is for public client applications that is desktop/mobile applications.
-   // If you are using .NET core or don't want to call AcquireTokenAsync, you might want to:
+   // If you are using .NET core or don't want to call AcquireTokenInteractive, you might want to:
    // - use device code flow (See https://aka.ms/msal-net-device-code-flow)
    // - or suggest the user to navigate to a URL to consent: https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=user.read
    // ------------------------------------------------------------------------
@@ -146,7 +146,7 @@ static async Task GetATokenForGraph()
    // The tenant admin for your organization has chosen to oblige users to perform multi-factor authentication.
    // Mitigation: none for this flow
    // Your application cannot use the Username/Password grant.
-   // Like in the previous case, you might want to use an interactive flow (AcquireTokenAsync()), 
+   // Like in the previous case, you might want to use an interactive flow (AcquireTokenInteractive()), 
    // or Device Code Flow instead.
    // Note this is one of the reason why using username/password is not recommended;
    // ------------------------------------------------------------------------
