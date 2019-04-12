@@ -10,8 +10,7 @@ bool useEmbeddedWebView = false;
 var authResult = AcquireTokenInteractive(scopes)
  .WithParentActivityOrWindow(parentActivity)
  .WithEmbeddedWebView(useEmbeddedWebView)
- .ExecuteAsync()
-  ;
+ .ExecuteAsync();
 ```
 
 ### Ensuring control goes back to MSAL once the interactive portion of the authentication flow ends
