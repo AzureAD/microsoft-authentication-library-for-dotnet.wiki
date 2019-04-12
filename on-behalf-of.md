@@ -37,7 +37,7 @@ The [active-directory-dotnetcore-daemon-v2](https://github.com/Azure-Samples/act
 
 ### Construction of ConfidentialClientApplication with client credentials
 
-This flow is only available in the confidential client flow; therefore the protected Web API provides client credentials (client secret or certificate) to the [ConfidentialClientApplicationBuilder](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.appconfig.confidentialclientapplicationbuilder?view=azure-dotnet-preview)via the or the `WithClientSecret` or `WithCertificate` methods respectively.
+This flow is only available in the confidential client flow; therefore the protected Web API provides client credentials (client secret or certificate) to the [ConfidentialClientApplicationBuilder](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.appconfig.confidentialclientapplicationbuilder?view=azure-dotnet-preview) via the or the `WithClientSecret` or `WithCertificate` methods respectively.
 
 ![image](https://user-images.githubusercontent.com/13203188/55967244-3d8e1d00-5c7a-11e9-8285-a54b05597ec9.png)
 
