@@ -1,8 +1,8 @@
 ## Xamarin Android specific considerations
 
-### Setting the parent activity
+> this article is for MSAL.NET 3.x. If you are interested in MSAL.NET 2.x see [Xamarin Android specifics in MSAL.NET 2.x](/Xamarin-Android-specifics-2x)
 
-#### Since MSAL.NET 3.0.0
+### Setting the parent activity
 
 ```CSharp
 bool useEmbeddedWebView = false;
@@ -11,15 +11,6 @@ var authResult = AcquireToken(scopes, parentActivity)
  .WithEmbeddedWebView(useEmbeddedWebView)
  .ExecuteAsync()
   ;
-```
-
-#### Before MSAL.NET 3.x
-
-You need to call an overload of `AcquireTokenAsync` that uses `UIParent`, which needs to be initialized with an Activity. 
-
-```CSharp
-// From an activity class
-var uiParent = new UIParent(this, useEmbeddedWebview: true);
 ```
 
 ### Ensuring control goes back to MSAL once the interactive portion of the authentication flow ends
