@@ -35,7 +35,7 @@ During the **[App registration](https://go.microsoft.com/fwlink/?linkid=2083908)
 - you don't need to provide a Reply URI
 - but you need to choose **Yes**, to the question **Treat application as a public client** (in the **Default client type** paragraph)
 
-![image](https://user-images.githubusercontent.com/13203188/56017514-cac78500-5cff-11e9-93a3-00e78d6f5240.png)
+  ![image](https://user-images.githubusercontent.com/13203188/56017514-cac78500-5cff-11e9-93a3-00e78d6f5240.png)
 
 ### Code
 
