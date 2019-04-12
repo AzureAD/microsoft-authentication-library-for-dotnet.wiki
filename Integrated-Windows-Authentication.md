@@ -94,7 +94,7 @@ static async Task GetATokenForGraph()
 
    // AADSTS50079: The user is required to use multi-factor authentication.
    // There is no mitigation - if MFA is configured for your tenant and AAD decides to enforce it, 
-   // you need to fallback to an interactive flows such as AcquireTokenAsync or AcquireTokenByDeviceCode
+   // you need to fallback to an interactive flows such as AcquireTokenInteractive or AcquireTokenByDeviceCode
    }
    catch (MsalServiceException ex)
    {
@@ -118,7 +118,7 @@ static async Task GetATokenForGraph()
       // Private Networks (Client and Server), User Account Information
 
       // Mitigation 2: Implement your own logic to fetch the username (e.g. john@contoso.com) and use the 
-      // AcquireTokenByIntegratedWindowsAuthAsync overload that takes in the username
+      // AcquireTokenByIntegratedWindowsAuth form that takes in the username
 
       // Error Code: integrated_windows_auth_not_supported_managed_user
       // Explanation: This method relies on an a protocol exposed by Active Directory (AD). If a user was created in Azure 
@@ -141,4 +141,4 @@ Sample | Platform | Description
 ## Additional information
 
 In case you want to learn more about Integrated Windows Authentication:
-- How this was done with the V1 endpoint: [AcquireTokenSilentAsync using Integrated authentication on Windows (Kerberos) in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos))
+- How this was done with the V1 endpoint: [AcquireTokenSilent using Integrated authentication on Windows (Kerberos) in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos))
