@@ -37,7 +37,7 @@ It's also possible in MSAL.NET to access v1.0 resources. See details in [Scopes 
 
 ADAL.NET manipulated users. However, a user is a human or a software agent, but it can possess/own/be responsible for one or more accounts in the Microsoft identity system (several Azure AD accounts, Azure AD B2C, Microsoft personal accounts). 
 
-MSAL.NET 2.x now defines the notion of Account (through the IAccount interface). This breaking change provides the right semantics: the fact that the same user can have several accounts, in different Azure AD directories. Also MSAL.NET provides better information in the case of guest scenarios, as home account information is provided.
+MSAL.NET 3.x now defines the notion of Account (through the IAccount interface). This breaking change provides a more accurate description of the fact that the same user can have several accounts, in different Azure AD directories. Also MSAL.NET provides better information in the case of guest scenarios, with the inclusion of home account information.
 
 For more information about the differences between IUser and IAccount see https://aka.ms/msal-net-2-released
 
@@ -76,7 +76,7 @@ catch(MsalUiRequiredException exception)
 ###### How ADAL.NET does it?
 
 - ``AdalClaimChallengeException`` is an exception (deriving from ``AdalServiceException``) thrown by the service in case a resource requires more claims from the user (for instance two-factors authentication). The ``Claims`` member contains some json fragment with the claims, which are expected.
-- Still in ADAL.NET, the public client application receiving this exception needs to call the ``AcquireTokenInteractive`` override having a claims parameter. This override of ``AcquireTokenInteractive`` does not even try to hit the cache, it’s necessarily interactive. The reason is that the token in the cache does not have the right claims (otherwise an ``AdalClaimChallengeException`` would not have been thrown). Therefore, there is no need looking at the cache. Note that the ``ClaimChallengeException`` can be received in a WebAPI doing OBO, whereas the ``AcquireTokenInteractive`` needs to be called in a public client application calling this Web API.
+- Still in ADAL.NET, the public client application receiving this exception needs to call the ``AcquireTokenInteractive`` override having a claims parameter. This override of ``AcquireTokenInteractive`` does not even try to hit the cache as it is not necessary. The reason is that the token in the cache does not have the right claims (otherwise an ``AdalClaimChallengeException`` would not have been thrown). Therefore, there is no need to look at the cache. Note that the ``ClaimChallengeException`` can be received in a WebAPI doing OBO, whereas the ``AcquireTokenInteractive`` needs to be called in a public client application calling this Web API.
 - for details, including samples see Handling [AdalClaimChallengeException](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET#handling-adalclaimchallengeexception)
 
 ###### How to handle claim challenge exceptions in MSAL.NET?
@@ -192,7 +192,7 @@ Some of those solutions were used in scenarios such as:
 * Long running services that do actions including refreshing dashboards on behalf of the users whereas the users are no longer connected. 
 * WebFarm scenarios for enabling the client to bring the RT to the web service (caching is done client side, encrypted cookie, and not server side)
 
-This is not the case with MSAL.NET, however as we no longer recommend utilizing refresh tokens in this manner for security reasons. This would make it difficult to migrate to MSAL 2.x as the API does not provide a way to pass in previously acquired refresh tokens. 
+This is not the case with MSAL.NET, however as we no longer recommend utilizing refresh tokens in this manner for security reasons. This would make it difficult to migrate to MSAL 3.x as the API does not provide a way to pass in previously acquired refresh tokens. 
 
 Fortunately, MSAL.NET now has an API that allows you to migrate your previous refresh tokens into the `IConfidentialClientApplication`
 
