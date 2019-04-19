@@ -24,8 +24,7 @@ var accounts = await app.GetAccountsAsync();
 
 try
 {
- result = await app.AcquireTokenSilent(scopes)
-   .WithAccount(accounts.FirstOrDefault())
+ result = await app.AcquireTokenSilent(scopes, accounts.FirstOrDefault())
    .ExecuteAsync();
 }
 catch (MsalUiRequiredException ex)
