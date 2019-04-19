@@ -28,7 +28,7 @@ In that case, from the username, MSAL.NET goes to Azure Active Directory (userre
 In that case the authority you'll want to use to build your application is something like `https://somesite.contoso.com/adfs/`
  
 MSAL.NET will support ADFS 2019 (PR is [ADFS Compatibility with MSAL #834](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/834)), which is/will be Open ID Connect compliant after a service pack is applied to Windows Server.
-> Update the service pack is KB https://support.microsoft.com/en-us/help/4490481. It should have been automatically offered via Windows Update.
+> Update the service pack is pending (ETA May)
 >
 > Work will proceed soon to enable ADFS 2019 in MSAL.NET
 
