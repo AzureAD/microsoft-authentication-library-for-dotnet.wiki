@@ -5,6 +5,7 @@
 - [Register your app with AAD](Register-your-application-with-Azure-Active-Directory)
 - [Client Applications](Client-Applications)
 - [Acquiring Tokens](Acquiring-Tokens)
+- [MSAL Samples](https://docs.microsoft.com/en-us/azure/active-directory/develop/sample-v2-code)
 
 ### Acquiring tokens
 - [AcquireTokenSilent](AcquireTokenSilentAsync-using-a-cached-token)
