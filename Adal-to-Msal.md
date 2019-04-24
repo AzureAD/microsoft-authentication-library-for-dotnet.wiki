@@ -11,7 +11,7 @@ If you are already familiar with the v1.0 endpoint (and ADAL.NET), you might wan
 ### Overview of the differences
 
 The picture below summarizes some of the differences between ADAL.NET and MSAL.NET
-![sideBySideCodeAdalMsal](https://user-images.githubusercontent.com/13203188/37241832-04d26a46-2460-11e8-8401-d97434317d6f.png)
+![sideBySideCodeAdalMsal](https://user-images.githubusercontent.com/19942418/56698870-3c141a00-66a8-11e9-89bb-7a635395d9e5.png)
 
 ### Details
 
