@@ -5,6 +5,8 @@ If you find your issue already exists, make relevant comments and add your [reac
 
 👍 - upvote
 
+👎 - downvote
+
 If your issue is a question, and is not addressed in the wiki documentation, please ask the question on [Stack Overflow](https://stackoverflow.com/questions/tagged/msal) using the tag `msal`.
 
 If you cannot find an existing issue that describes your bug or feature request, submit an issue using the guidelines below.
