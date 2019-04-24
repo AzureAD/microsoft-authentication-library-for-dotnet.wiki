@@ -46,6 +46,7 @@
 ### Contribute
 - [Overview](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/Contributing-overview)
   - [Build & test MSAL.NET](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/build-and-test)
+- [Submitting Bugs and Feature Requests](Submitting-Bugs-and-Feature-Requests)
 
 ### FAQ
 - [Usage of Web browsers](MSAL.NET-uses-web-browser)
