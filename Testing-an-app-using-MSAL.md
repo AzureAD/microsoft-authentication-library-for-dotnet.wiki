@@ -21,10 +21,11 @@ Daemon apps use pre-deployed secrets (passwords or certificates) to talk to AAD.
 
 ## Native Client Apps
 
-For native clients, there are 2 approaches to testing: 
+For native clients, there are several approaches to testing: 
 
 - use the [Username / Password](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Username-Password-Authentication) grant to fetch a token in a non-interactive way. This flow is not recommended in production, but it reasonable to use for test.
 
-- MSAL exposes an extensibility point that allows developers to inject their own browser experience. The MSAL team uses this internally to test interactive auth scenarios. Have a look at these [these tests](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/dev3x/tests/Microsoft.Identity.Test.Integration.net45/SeleniumTests/InteractiveFlowTests.cs) project to see how to inject a Selenium powered browser that can handle authentication.
+- Use a framework like Appium or Xamarin.Test that provides an automation interface for both your app and the MSAL created browser. 
 
+- MSAL exposes an extensibility point that allows developers to inject their own browser experience. The MSAL team uses this internally to test interactive auth scenarios. Have a look at these [these tests](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/dev3x/tests/Microsoft.Identity.Test.Integration.net45/SeleniumTests/InteractiveFlowTests.cs) project to see how to inject a Selenium powered browser that can handle authentication.
 
