@@ -2,7 +2,7 @@
 
 ### Token are cached
 
-Once MSAL.NET has acquired a user token to call a Web API, it caches it. Next time the application wants a token, it should first call ``AcquireTokenSilent`` first, to verify if an acceptable token is in the cache, can be refreshed, or can get derived. If not, a call the AcquireToken*ForFlow* method depending on the flow you are interested in. 
+Once MSAL.NET has acquired a user token to call a Web API, it caches it. Next time the application wants a token, it should first call ``AcquireTokenSilent``, to verify if an acceptable token is in the cache, can be refreshed, or can get derived. If not, call the AcquireToken*ForFlow* method depending on the flow you are interested in. 
 
 There are two flows before which you should not call ``AcquireTokenSilent``:
 - `AcquireTokenForClient` ([Client credentials flow](Client-credential-flows)), which does not use the user token cache, but an application token cache. This method takes care of verifying this application token cache before sending a request to the STS
