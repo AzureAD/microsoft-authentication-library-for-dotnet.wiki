@@ -26,3 +26,14 @@ catch(MsalUiRequiredException ex)
 
 Finally if you use `AcquireTokenForClient` (client credentials) you don't need it to bother of the cache as this method not only stores tokens to the application cache, but it also looks them up and refreshes them if needed (this is the only method interacting with the application token cache: the cache for tokens for the application itself)
 MSAL.NET 
+
+## Don't acquire tokens from AAD too often
+
+The standard pattern of acquiring tokens is:
+
+```
+acquire token silent (from the cache)
+if that doesn't work, acquire a token from the AAD
+```
+
+If you skip step 1, your app may be asking for tokens from AAD very often. This provides a bad user experience, because it is slow and is error prone, because AAD might throttle you.
