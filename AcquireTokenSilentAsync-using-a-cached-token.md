@@ -10,7 +10,7 @@ There are two flows before which you should not call ``AcquireTokenSilent``:
 
 ### AcquireTokenXYZ don't get token from the cache
 
-Contrary to what happens in ADAL.NET, the design of MSAL.NET is such that ``AcquireTokenAsync`` never looks at the cache. As an application developer, you need to call ``AcquireTokenSilent`` first. ``AcquireTokenSilentAsync`` is capable, in many cases, of silently getting another token with more scopes, based on a token in the cache. It's also capable of refreshing a token when it's getting close to expiration (as the token cache also contains a refresh token)
+Contrary to what happens in ADAL.NET, the design of MSAL.NET is such that ``AcquireTokenInteractive`` never looks at the cache. As an application developer, you need to call ``AcquireTokenSilent`` first. ``AcquireTokenSilent`` is capable, in many cases, of silently getting another token with more scopes, based on a token in the cache. It's also capable of refreshing a token when it's getting close to expiration (as the token cache also contains a refresh token)
 
 ### Recommended call pattern in public client applications
 
