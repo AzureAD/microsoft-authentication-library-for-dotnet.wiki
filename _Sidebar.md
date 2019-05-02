@@ -29,6 +29,7 @@
 - [Acquiring a token by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) in Web Apps
 
 ### Advanced topics
+- [Testing apps that use MSAL](Testing-an-app-using-MSAL)
 - [Exceptions in MSAL](exceptions)
   - [Retry-After](retry-after)
 - [Token cache serialization](token-cache-serialization)
