@@ -21,47 +21,11 @@ public override bool OpenUrl(UIApplication app, NSUrl url, NSDictionary options)
 
 You will also need to define a URL scheme, require permissions for your app to call another app, have a specific form for the redirect URL, and register this redirect URL in the [Azure portal](https://portal.azure.com)
 
+
 ### Enable keychain access
 
-From MSAL 2.x and ADAL 4.x, the TeamId is used to access the keychain, this enables the authentication libraries to provide Single Sign-On (SSO) between applications of the same publisher. 
-
-> What is the [TeamIdentifierPrefix](https://docs.microsoft.com/en-us/xamarin/ios/deploy-test/provisioning/entitlements?tabs=vsmac) (TeamId)? It is a unique identifier (company or personal) in the App Store. The AppId is unique for an app. If you have more than one app, the TeamId for all the apps will be the same, but the AppId will be different. The keychain access group is prefixed by TeamId automatically for each group by the system. It's how the OS enforces that apps from the same publisher can access the shared keychain. 
-
-When initializing the `PublicClientApplication`, if you receive an `MsalClientException` with the message: `TeamId returned null from the iOS keychain...`, you will need to do the following in the iOS Xamarin app:
-
-- In VS, under Debug tab, go to  nameOfMyApp.iOS Properties...
-- Then go to iOS Bundle Signing 
-- Under Custom Entitlements, click the ... and select the Entitlements.plist file from your app
-
-- In the csproj file of the iOS app, you should have this line now included:
-``` <CodesignEntitlements>Entitlements.plist</CodesignEntitlements> ```
-
-- **Rebuild** the project.
-
-This is _in addition_ to enabling keychain access in the `Entitlements.plist` file. By default, MSAL will use the keychain access group of "$(AppIdentifierPrefix)$(CFBundleIdentifier)" when interacting with the keychain. Thus, you can modify the entitlements.plist to look like the following: 
-
-```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>keychain-access-groups</key>
-  <array>
-    <string>$(AppIdentifierPrefix)$(CFBundleIdentifier)</string>
-  </array>
-</dict>
-</plist>
-```
-
-### Enable token cache sharing across iOS applications
-
-From MSAL 2.x, you can specify a Keychain Access Group to use for persisting the token cache across multiple applications. This enables you to share the token cache between several applications having the same keychain access group including those developed with [ADAL.NET](https://aka.ms/adal-net), MSAL.NET Xamarin.iOS applications, and native iOS applications developed with [ADAL.objc](https://github.com/AzureAD/azure-activedirectory-library-for-objc) or [MSAL.objc](https://github.com/AzureAD/microsoft-authentication-library-for-objc)).
-
-Sharing the token cache allows single sign-on between all of the applications that use the same Keychain access Group.
-
-To enable this, you need to set the use the 'WithIosKeychainSecurityGroup()' method to set the keychain access group to the same value in all applications sharing the same cache.
-
-An example of this using MSAL v3.x would be:
+To enable keychain access, your application must have a keychain access group.
+You can set your keychain access group by using the WithIosKeychainSecurityGroup() api when creating your application as shown below:
 
 ```csharp
 var builder = PublicClientApplicationBuilder
@@ -90,6 +54,25 @@ An example of this using MSAL v2.7.x would be:
 ```csharp
 PublicClientApplication.iOSKeychainSecurityGroup = "com.microsoft.msalrocks";
 ```
+
+When using the WithIosKeychainSecurityGroup() api, MSAL will automatically append your security group to the end of the application's "team ID" (AppIdentifierPrefix) because when you build your application using xcode, it will do the same. [See iOS entitlements documentation for more details](https://developer.apple.com/documentation/security/keychain_services/keychain_items/sharing_access_to_keychain_items_among_a_collection_of_apps). This is why you need to update the entitlements to include $(AppIdentifierPrefix) before the keychain access group in the entitlements.plist.
+
+### Enable token cache sharing across iOS applications
+
+From MSAL 2.x, you can specify a Keychain Access Group to use for persisting the token cache across multiple applications. This enables you to share the token cache between several applications having the same keychain access group including those developed with [ADAL.NET](https://aka.ms/adal-net), MSAL.NET Xamarin.iOS applications, and native iOS applications developed with [ADAL.objc](https://github.com/AzureAD/azure-activedirectory-library-for-objc) or [MSAL.objc](https://github.com/AzureAD/microsoft-authentication-library-for-objc)).
+
+Sharing the token cache allows single sign-on between all of the applications that use the same Keychain access Group.
+
+To enable this, you need to set the use the 'WithIosKeychainSecurityGroup()' method to set the keychain access group to the same value in all applications sharing the same cache as shown in the example above. 
+
+Earlier, it was mentioned that MSAL added the $(AppIdentifierPrefix) whenever you use the WithIosKeychainSecurityGroup() api. This is because the AppIdentifierPrefix or the "team ID" is used to ensure only applications made by the same publisher can share keychain access. 
+
+
+
+
+
+
+
 
 #### Note: KeychainSecurityGroup Property Deprecated
 
