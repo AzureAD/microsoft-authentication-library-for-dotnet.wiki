@@ -101,7 +101,7 @@ The scope to request for a client credential flow is the name of the resource fo
 ResourceId = "someAppIDURI";
 var scopes = new [] {  ResourceId+"/.default"};
 
-var result = app.AcquireTokenForClientAsync(scopes);
+var result = app.AcquireTokenForClient(scopes);
 ```
 
 #### No need to pass a Reply URL at app construction if your app is only a daemon
