@@ -43,8 +43,8 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *(Not Started)* | *MSAL vFuture* |  | Support for WAM on Windows 10, Optional Claims, Managed identity support?
-*(In progress)* | *MSAL 3.x |  | Broker support for Xamarin iOS and Xamarin Android, Support for ADFS 2019
-April 30th 2019 | MSAL 3.0.8 |[3.0.8](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.8) | Bug fixes
+*(In progress)* | *MSAL 3.x* |  | Broker support for Xamarin iOS and Xamarin Android, Support for ADFS 2019
+April 30th 2019 | **MSAL 3.0.8** |[3.0.8](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.8) | Bug fixes - General Availability of MSAL.NET
 April 19th 2019 | MSAL 3.0.6-preview |[3.0.6-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.6-preview) | Bug fixes
 April 17th 2019 | MSAL 3.0.5-preview |[3.0.5-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.5-preview)| Bug fixes
 April 12th 2019 | MSAL 3.0.4-preview |[3.0.4-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.4-preview)| Improving the usability of AcquireTokenInteractive by not requiring the parent activity or window as a mandatory parameters, but adding .WithParentActivityOrWindow which is strongly typed (this is a breaking change)
