@@ -25,7 +25,7 @@ You will also need to define a URL scheme, require permissions for your app to c
 ### Enable keychain access
 
 To enable keychain access, your application must have a keychain access group.
-You can set your keychain access group by using the WithIosKeychainSecurityGroup() api when creating your application as shown below:
+You can set your keychain access group by using the `WithIosKeychainSecurityGroup()` api when creating your application as shown below:
 
 ```csharp
 var builder = PublicClientApplicationBuilder
@@ -55,7 +55,7 @@ An example of this using MSAL v2.7.x would be:
 PublicClientApplication.iOSKeychainSecurityGroup = "com.microsoft.msalrocks";
 ```
 
-When using the WithIosKeychainSecurityGroup() api, MSAL will automatically append your security group to the end of the application's "team ID" (AppIdentifierPrefix) because when you build your application using xcode, it will do the same. [See iOS entitlements documentation for more details](https://developer.apple.com/documentation/security/keychain_services/keychain_items/sharing_access_to_keychain_items_among_a_collection_of_apps). This is why you need to update the entitlements to include $(AppIdentifierPrefix) before the keychain access group in the entitlements.plist.
+When using the `WithIosKeychainSecurityGroup()` api, MSAL will automatically append your security group to the end of the application's "team ID" (AppIdentifierPrefix) because when you build your application using xcode, it will do the same. [See iOS entitlements documentation for more details](https://developer.apple.com/documentation/security/keychain_services/keychain_items/sharing_access_to_keychain_items_among_a_collection_of_apps). This is why you need to update the entitlements to include $(AppIdentifierPrefix) before the keychain access group in the entitlements.plist.
 
 ### Enable token cache sharing across iOS applications
 
@@ -65,14 +65,7 @@ Sharing the token cache allows single sign-on between all of the applications th
 
 To enable this, you need to set the use the 'WithIosKeychainSecurityGroup()' method to set the keychain access group to the same value in all applications sharing the same cache as shown in the example above. 
 
-Earlier, it was mentioned that MSAL added the $(AppIdentifierPrefix) whenever you use the WithIosKeychainSecurityGroup() api. This is because the AppIdentifierPrefix or the "team ID" is used to ensure only applications made by the same publisher can share keychain access. 
-
-
-
-
-
-
-
+Earlier, it was mentioned that MSAL added the $(AppIdentifierPrefix) whenever you use the `WithIosKeychainSecurityGroup()` api. This is because the AppIdentifierPrefix or the "team ID" is used to ensure only applications made by the same publisher can share keychain access. 
 
 #### Note: KeychainSecurityGroup Property Deprecated
 
