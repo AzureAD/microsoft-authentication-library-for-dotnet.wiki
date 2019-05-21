@@ -8,7 +8,9 @@ We are excited to announce that three weeks after MSAL.NET GA-ed, we are now rel
 
 ## ADFS 2019
 
-You can now connect directly to ADFS 2019. For this, you'll use the existing `WithAdfsAuthority` Builder method:
+You can now connect directly to ADFS 2019. This is especially important if you intend to write an app working with Azure Stack
+
+To connect directly to ADFS, you'll use the existing `WithAdfsAuthority` Builder method:
 
 ```CSharp
 var app = PublicClientApplicationBuilder.Create(clientId)
