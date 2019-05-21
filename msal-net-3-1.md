@@ -57,13 +57,14 @@ Even if this experience is not as neat as with embedded web view used on the .NE
 
 #### App registration
 
-You'll need to register "http://localhost" as a **Public client (mobile & desktop)** redirect URI for your application
+- You'll need to register "http://localhost" as a **Public client (mobile & desktop)** redirect URI for your application. In that case, Azure AD accepts any http://localhost:port. This is used by MSAL which finds an empty port, serves an HTML page and listen to this port to get the authentication code.
+- alternatively you can specify a localhost URL with a port if you don't want to let MSAL.NET choose a port.
 
-#### Code
+#### .NET Code
 
 The code is almost the same as if you were writing .NET Framework code, except that:
 - This is .NET Core 
-- You need to specify a RedirectUri set to "http://localhost". 
+- You need to specify a RedirectUri set to "http://localhost" (or "http://localhost:port" if you registered a URL with a port)
 
 Here is the complete code for a .NET Core console application using this feature:
 
