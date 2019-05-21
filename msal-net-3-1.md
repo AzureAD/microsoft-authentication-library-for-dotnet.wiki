@@ -22,7 +22,7 @@ For more details see [ADFS support](https://github.com/AzureAD/microsoft-authent
 
 ## Asynchronous token cache serialization
 
-Until MSAL.NET 3.1, when you wanted to customize token cache serialization, you had to provide synchronous methods. This means that the whole process was blocked when storage was happening, which could be damageable for performance, for instance of Web Apps or Web APIs using a SQL token cache.
+Until MSAL.NET 3.1, when you wanted to customize token cache serialization, you had to provide synchronous methods. This means that the whole process was blocked when storage was happening, which could be damageable for performance, for instance of Web Apps or Web APIs using a SQL token cache. Indeed, it's a frequent use case to persist the Token Cache in a distributed manner. Several among you have asked to have BeforeAccess/AfterAccess with an async signature, since most of the time the implementation is doing some IO, which can take time.
 
 The `ITokenCache` interface now contains three new methods to set asynchronous callbacks: `SetAfterAccessAsync`, `SetBeforeAccessAsync`, `SetBeforeWriteAsync`
 
