@@ -39,5 +39,38 @@ public interface ITokenCache
 
 ## .NET Core now support interactive authentication
 
+Given that .NET Core does not provide a Web browser control, until MSAL.NET 3.1, the interactive token acquisition was not supported. From this version, you can now use AcquireTokenInteractive with MSAL.NET. This will
+- launch a browser on the OS (it could open a new tab in an existing browser)
+- the user will do the sign-in and consent (if needed) in this browser
+- when the interaction is done, the browser will just display that the authentication is successful.
 
+```CSharp
+string[] scopes = new string["user.read"];
+var app = PublicClientApplicationBuilder.Create(clientId).Build();
+var accounts = await app.GetAccountsAsync();
+AuthenticationResult result;
+try
+{
+ result = await app.AcquireTokenSilent(scopes, accounts.FirstOrDefault())
+             .ExecuteAsync();
+}
+catch(MsalUiRequiredException)
+{
+ result = await app.AcquireTokenInteractive(scopes)
+             .ExecuteAsync();
+}
+```
 
+As a support for this new feature, `MSALError` gets four additional strings used in MsalExceptions when things don't work as expected.
+
+```CSharp
+public static class MsalError 
+{
+ public const string InvalidAuthorizationUri = "invalid_authorization_uri";
+ public const string LinuxXdgOpen = "linux_xdg_open_failed";
+ public const string LoopbackRedirectUri = "loopback_redirect_uri";
+ public const string LoopbackResponseUriMisatch = "loopback_response_uri_mismatch";
+} 
+```
+
+This is a start. In a next version to come we'll add additional customization so that you can provide URLs to have your browser navigate in case of success and failure;
