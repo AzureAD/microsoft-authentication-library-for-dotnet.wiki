@@ -10,7 +10,15 @@ We are excited to announce that 3 weeks after MSAL.NET GA-ed, we are releasing a
 
 You can now connect directly to ADFS 2019. For this, you'll use the existing Builder method:
 
-For more details see []()
+```CSharp
+var app = PublicClientApplicationBuilder.Create(clientId)
+                                        .WithAdfsAuthority("https://somesite.contoso.com/adfs/")
+                                        .Build();
+```
+
+You can then use the AcquireTokenXX method as usual.
+
+For more details see [ADFS support](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/ADFS-support)
 
 ## Asynchronous token cache serialization
 
@@ -28,3 +36,8 @@ public interface ITokenCache
  ...
 }
 ```
+
+## .NET Core now support interactive authentication
+
+
+
