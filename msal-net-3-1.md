@@ -8,7 +8,7 @@ We are excited to announce that 3 weeks after MSAL.NET GA-ed, we are releasing a
 
 ## ADFS 2019
 
-You can now connect directly to ADFS 2019. For this, you'll use the existing Builder method:
+You can now connect directly to ADFS 2019. For this, you'll use the existing `WithAdfsAuthority` Builder method:
 
 ```CSharp
 var app = PublicClientApplicationBuilder.Create(clientId)
@@ -16,7 +16,7 @@ var app = PublicClientApplicationBuilder.Create(clientId)
                                         .Build();
 ```
 
-You can then use the AcquireTokenXX method as usual.
+You can then use the AcquireTokenXX methods as usual.
 
 For more details see [ADFS support](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/ADFS-support)
 
