@@ -1,6 +1,6 @@
 # MSAL.NET 3.1 released
 
-We are excited to announce that 3 weeks after MSAL.NET GA-ed, we are releasing a first incremental update bringing features you've been asking for:
+We are excited to announce that three weeks after MSAL.NET GA-ed, we are now releasing a first incremental update bringing features you've been asking for:
 
 - [ADFS 2019 support](#adfs-2019)
 - [Asynchronous token cache serialization](#asynchronous-token-cache-serialization)
