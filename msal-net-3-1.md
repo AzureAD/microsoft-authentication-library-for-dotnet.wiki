@@ -103,7 +103,7 @@ namespace ConsoleApp1
 }
 ```
 
-This kind of code used to throw a `NotSupportedException` before MSAL 3.1, this now works with the user experience described above.
+This kind of code used to throw a `PlatformNotSupportedException` before MSAL 3.1, with an explicit message telling you that on .NET Core interactive authentication was not supported, and advising to use Device Code Flow. This now works with the user experience described above.
 
 ### Error handling
 
