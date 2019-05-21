@@ -41,31 +41,67 @@ public interface ITokenCache
 
 ### User experience
 
-Given that .NET Core does not provide a Web browser control, until MSAL.NET 3.1, the interactive token acquisition was not supported. From this version, you can now use AcquireTokenInteractive with MSAL.NET. This will
-- launch a browser on the OS (it could open a new tab in an existing browser)
-- the user will do the sign-in and consent (if needed) in this browser
-- when the interaction is done, the browser will just display that the authentication is successful.
+Given that .NET Core does not provide a Web browser control, until MSAL.NET 3.1, the interactive token acquisition was not supported. From this version, you can now use `AcquireTokenInteractive` with MSAL.NET. The experience for the end user will be the following
+- The default browser for the operating system will be launched (a new tab in an existing browser can be opened)
+- The user will then go through the sign-in and consent (if needed) in this browser/tab
+- when the interaction is done, the browser will display will just display that the authentication is successful. The sentence is currently `Authentication complete. You can return to the application. Feel free to close this browser tab`. It's not yet customizable (See below).
+
+Note that the experience is what it is, and in particular, when the interactive authentication has happened, the end user sees that the page which was displayed is localhost:someport?code=XYZTqlsdkfslkhskgh
+The code is the authorization code. Even if the code was copied, it would not be usable as MSAL.NET uses the PKCE to protect the authorization code flow.
+
+Even if this experience is not as neat as with embedded web view used on the .NET Framework platform, it has the advantage of enabling SSO with Web applications on the platform, which is a great plus. Chances are that your users won't even need to sign-in!
 
 ### How to enable it?
 
-The code is exactly the same as if you were writing .NET Framework code, except that this is .NET Core. It used to throw a NotSupportedException, this now works with the user experience described above:
+#### App registration
+
+You'll need to register "http://localhost" as a **Public client (mobile & desktop)** redirect URI for your application
+
+#### Code
+
+The code is almost the same as if you were writing .NET Framework code, except that:
+- This is .NET Core 
+- You need to specify a RedirectUri set to "http://localhost". 
+
+Here is the complete code for a .NET Core console application using this feature:
 
 ```CSharp
-string[] scopes = new[] { "user.read" };
-var app = PublicClientApplicationBuilder.Create(clientId).Build();
-var accounts = await app.GetAccountsAsync();
-AuthenticationResult result;
-try
+using Microsoft.Identity.Client;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
 {
- result = await app.AcquireTokenSilent(scopes, accounts.FirstOrDefault())
-             .ExecuteAsync();
-}
-catch(MsalUiRequiredException)
-{
- result = await app.AcquireTokenInteractive(scopes)
-             .ExecuteAsync();
+ class Program
+ {
+  static async Task Main(string[] args)
+  {
+   string[] scopes = new[] { "user.read" };
+   string clientId = "e9f70606-879c-4f0b-87cd-2754fccc4f44";
+   var app = PublicClientApplicationBuilder.Create(clientId)
+                                           .WithRedirectUri("http://localhost")
+                                           .Build();
+   var accounts = await app.GetAccountsAsync();
+   AuthenticationResult result;
+   try
+   {
+    result = await app.AcquireTokenSilent(scopes, accounts.FirstOrDefault())
+                      .ExecuteAsync();
+   }
+   catch (MsalUiRequiredException)
+   {
+    result = await app.AcquireTokenInteractive(scopes)
+                      .ExecuteAsync();
+   }
+
+   Console.WriteLine($"Hello {result.Account.Username}");
+  }
+ }
 }
 ```
+
+This kind of code used to throw a `NotSupportedException` before MSAL 3.1, this now works with the user experience described above.
 
 ### Error handling
 As a support for this new feature, `MSALError` gets four additional strings used in MsalExceptions when things don't work as expected.
@@ -79,6 +115,9 @@ public static class MsalError
  public const string LoopbackResponseUriMisatch = "loopback_response_uri_mismatch";
 } 
 ```
+Error | Description
+----- | ------------
+LoopbackRedirectUri | This error happens when you forgot to add the `.WithRedirectUri("http://localhost")` modifier when building the application. An `MsalClientException` is then thrown by MSAL.NET with the following error message `'Only loopback redirect uri is supported, but urn:ietf:wg:oauth:2.0:oob was found. Configure http://localhost or http://localhost:port both during app registration and when you create the PublicClientApplication object. See https://aka.ms/msal-net-os-browser for details'`. 
 
 ### More to come
 
