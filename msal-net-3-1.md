@@ -48,6 +48,8 @@ Given that .NET Core does not provide a Web browser control, until MSAL.NET 3.1,
 
 ### How to enable it?
 
+The code is exactly the same as if you were writing .NET Framework code, except that this is .NET Core. It used to throw a NotSupportedException, this now works with the user experience described above:
+
 ```CSharp
 string[] scopes = new string["user.read"];
 var app = PublicClientApplicationBuilder.Create(clientId).Build();
