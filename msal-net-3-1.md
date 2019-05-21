@@ -104,20 +104,26 @@ namespace ConsoleApp1
 This kind of code used to throw a `NotSupportedException` before MSAL 3.1, this now works with the user experience described above.
 
 ### Error handling
-As a support for this new feature, `MSALError` gets four additional strings used in MsalExceptions when things don't work as expected.
+
+As a support for this new feature, `MSALError` gets four additional strings used in MsalClientExceptions when things don't work as expected.
 
 ```CSharp
 public static class MsalError 
 {
+ ...
  public const string InvalidAuthorizationUri = "invalid_authorization_uri";
  public const string LinuxXdgOpen = "linux_xdg_open_failed";
  public const string LoopbackRedirectUri = "loopback_redirect_uri";
  public const string LoopbackResponseUriMisatch = "loopback_response_uri_mismatch";
-} 
+ ...
+}
+
 ```
 Error | Description
 ----- | ------------
 LoopbackRedirectUri | This error happens when you forgot to add the `.WithRedirectUri("http://localhost")` modifier when building the application. An `MsalClientException` is then thrown by MSAL.NET with the following error message `'Only loopback redirect uri is supported, but urn:ietf:wg:oauth:2.0:oob was found. Configure http://localhost or http://localhost:port both during app registration and when you create the PublicClientApplication object. See https://aka.ms/msal-net-os-browser for details'`. 
+LinuxXdgOpen | On Linux, this MsalClientException occurs when MSAL.NET is unable to open a web page specified at the redirect URI or selected port) using `xdg-open`. The inner exception provides more details. Possible causes for this error are that xdg-open is not installed or it cannot find a way to open an url. As a first mitigation, the end user needs to make sure they can open a web page by invoking from a terminal: xdg-open https://www.bing.com
+InvalidAuthorizationUri  and LoopbackResponseUriMisatch | An MSALClientException with one of these ErrorCode is thrown when the response from the Microsoft identity platform v2.0 authorize endpoint is not what MSAL.NET expected, and therefore MSAL.NET cannot extract the authorization code. The best is to look at the inner exception for details 
 
 ### More to come
 
