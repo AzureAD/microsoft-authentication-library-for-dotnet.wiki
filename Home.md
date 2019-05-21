@@ -44,6 +44,7 @@ Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *(Not Started)* | *MSAL vFuture* |  | Support for WAM on Windows 10, Optional Claims, Managed identity support?
 *(In progress)* | *MSAL 3.x* |  | Broker support for Xamarin iOS and Xamarin Android, Support for ADFS 2019
+May 22nd 2019?  | [**MSAL 3.1**](msal-net-3-1) | [3.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.1) | Adding ADFS 2019 support, Enabling asynchronous token cache serialization, Enabling interactive token acquisition on .NET Core (through the OS browser), including on Linux and Mac
 April 30th 2019 | **MSAL 3.0.8** |[3.0.8](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.8) | Bug fixes - General Availability of MSAL.NET
 April 19th 2019 | MSAL 3.0.6-preview |[3.0.6-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.6-preview) | Bug fixes
 April 17th 2019 | MSAL 3.0.5-preview |[3.0.5-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.5-preview)| Bug fixes
