@@ -3,8 +3,8 @@
 We are excited to announce that 3 weeks after MSAL.NET GA-ed, we are releasing a first incremental update bringing features you've been asking for:
 
 - [ADFS 2019 support](#adfs-2019)
-- |Asynchronous token cache serialization](#asynchronous-token-cache-serialization)
-- [Interactive token acquisition on .NET Core]() (through the OS browser), including on Linux and Mac
+- [Asynchronous token cache serialization](#asynchronous-token-cache-serialization)
+- [Interactive token acquisition on .NET Core](#net-core-now-support-interactive-authentication) (through the OS browser), including on Linux and Mac
 
 ## ADFS 2019
 
