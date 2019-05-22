@@ -21,6 +21,9 @@ Below is a list of some of the APIs MSAL provides to enable authentication for A
 ### On behalf of user authentication
 ``AcquireTokenOnBehalfOf(IEnumerable<string> scopes, UserAssertion userAssertion)``
 
+### Device Code Flow
+Currently not supported. Will supported in future releases.
+
 While these apis are normally used for AAD users, if an ADFS user name is entered into the user name field on the sign in page, that user will be redirected to their respective ADFS instance in which their account is registered. 
 
 ## ADFS Direct scenarios
@@ -45,6 +48,6 @@ IPublicClientApplication pca = PublicClientApplicationBuilder
                               .Build();
 ```
 
-**NOTE:** when connecting directly to an ADFS endpoint, once the sign in process is complete, the id token that is returned will have slightly different claims compared to a token that was acquired through the common endpoint. For example, an id token from the common endpoint will have a ``preferred_username`` claim with the user's "user name". However, an id token acquired directly from the ADFS server will have a ``upn`` claim with the user name of the user.
+**NOTE:** When connecting directly to an ADFS endpoint, once the sign in process is complete, the id token that is returned will have slightly different claims compared to a token that was acquired through the common endpoint. For example, an id token from the common endpoint will have a ``preferred_username`` claim with the user's "user name". However, an id token acquired directly from the ADFS server will have a ``upn`` claim with the user name of the user.
 
 For more information on ADFS please visit [AD FS Overview](https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview)
