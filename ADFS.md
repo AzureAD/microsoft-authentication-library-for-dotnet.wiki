@@ -1,6 +1,6 @@
 **ADFS 2019 is now supported in MSAL.NET 3.1**
 
-##  Active Directory Federation Services
+##  Active Directory Federation Services (ADFS)
 
 Active Directory Federation Services (ADFS) allows developers to handle federated identity and access management with existing Active Directory deployments. You are able to grant access to applications hosted outside of your active directory intranet to users within. This can be achieved using many of the same authentication scenarios that AAD users are authenticated with.
 
