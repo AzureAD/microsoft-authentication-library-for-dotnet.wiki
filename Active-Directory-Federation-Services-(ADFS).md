@@ -45,4 +45,4 @@ IPublicClientApplication pca = PublicClientApplicationBuilder
                               .Build();
 ```
 
-**NOTE:** when connecting directly to an ADFS endpoint, once the sign in process is complete, the ID Token that is returned will have slightly different claims compared to a token that was acquired through the common endpoint. For example, an ID token from the common endpoint will have a ``preferred_username`` claim with the user's "user name". However, an ID Token acquired directly from the ADFS server will have a ``upn`` claim with the user name of the user.
+**NOTE:** when connecting directly to an ADFS endpoint, once the sign in process is complete, the id token that is returned will have slightly different claims compared to a token that was acquired through the common endpoint. For example, an id token from the common endpoint will have a ``preferred_username`` claim with the user's "user name". However, an id token acquired directly from the ADFS server will have a ``upn`` claim with the user name of the user.
