@@ -27,7 +27,7 @@ Currently not supported. Will supported in future releases.
 While these apis are normally used for AAD users, if an ADFS user name is entered into the user name field on the sign in page, that user will be redirected to their respective ADFS instance in which their account is registered. 
 
 ## ADFS Direct scenarios
-While it is perfectly fine to let ADFS users sign in to the common Azure AD endpoint "https://login.microsoftonline.com/common/" since they will be redirected to the correct sign in page, there are instances where it would be preferable to connect directly to the ADFS authenticaiton endpoint instead. This can be achieved by using the following api:
+While it is perfectly fine to let ADFS users sign in to the common Azure AD endpoint (https://login.microsoftonline.com/common/) since they will be redirected to the correct sign in page, there are instances where it would be preferable to connect directly to the ADFS authenticaiton endpoint instead. This can be achieved by using the following api:
 
 ```CSharp
 /// <summary>
