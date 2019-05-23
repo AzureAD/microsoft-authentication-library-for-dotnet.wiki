@@ -6,6 +6,8 @@ We are excited to announce that three weeks after MSAL.NET GA-ed, we are now rel
 - [Asynchronous token cache serialization](#asynchronous-token-cache-serialization)
 - [Interactive token acquisition on .NET Core](#net-core-now-support-interactive-authentication) (through the OS browser), including on Linux and Mac
 
+Unfortunately, the asynchronous token cache serialization introduced a breaking change, so we'll have to bump-up the major version of MSAL. In practice there is little code to change so you should not be impacted. As we were taking a breaking change we've decided to take other breaking changes which we intended to take 
+
 ## ADFS 2019
 
 You can now connect directly to ADFS 2019. This is especially important if you intend to write an app working with Azure Stack
