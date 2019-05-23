@@ -1,4 +1,4 @@
-# MSAL.NET 3.1 released
+# MSAL.NET 4.1 will be released
 
 We are excited to announce that three weeks after MSAL.NET GA-ed, we are now releasing a first incremental update bringing features you've been asking for:
 
