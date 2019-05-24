@@ -1,6 +1,6 @@
-> This page is for MSAL 2.x
+> This page is for MSAL 2.3 and later
 > 
-> If you are interested in MSAL 3.x, please see [on behalf of 2.x](on-behalf-of-2.x)
+> If you are interested in MSAL 2.x, please see [on behalf of 2.x](on-behalf-of-2.x)
 
 ## Getting tokens on behalf of a user (Service to service calls)
 
