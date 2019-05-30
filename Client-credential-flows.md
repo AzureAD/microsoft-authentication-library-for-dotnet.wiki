@@ -57,14 +57,14 @@ IConfidentialClientApplication app;
 
 #if !VariationWithCertificateCredentials
 app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
-           .WithTenant("{tenantID}")
+           .WithTenantId("{tenantID}")
            .WithClientSecret(config.ClientSecret)
            .Build();
 #else
 // Building the client credentials from a certificate
 X509Certificate2 certificate = ReadCertificate(config.CertificateName);
 app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
-    .WithTenant("{tenantID}")
+    .WithTenantId("{tenantID}")
     .WithCertificate(certificate)
     .Build();
 #endif
