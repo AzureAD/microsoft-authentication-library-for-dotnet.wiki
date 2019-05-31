@@ -102,7 +102,7 @@ In that case what you need to do is use the `args.TokenCache.SerializeMsalV3` an
  }
 ```
 
-## .NET Core now support interactive authentication
+## .NET Core now supports interactive authentication
 
 ### User experience
 
