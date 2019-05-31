@@ -138,3 +138,7 @@ InvalidAuthorizationUri  and LoopbackResponseUriMisatch | An MSALClientException
 ### More to come
 
 This is a start. In a next version to come we'll add additional customization so that you can provide URLs to have your browser navigate in case of success and failure;
+
+## Telemetry
+
+### [Breaking change]
