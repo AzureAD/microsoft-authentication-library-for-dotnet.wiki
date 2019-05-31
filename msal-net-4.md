@@ -11,7 +11,7 @@ We are excited to announce that three weeks after MSAL.NET GA-ed, we are now rel
 - [Asynchronous token cache serialization](#asynchronous-token-cache-serialization)
 - [Interactive token acquisition on .NET Core](#net-core-now-support-interactive-authentication) (through the OS browser), including on Linux and Mac
 
-Unfortunately, the asynchronous token cache serialization introduced a breaking change, so we'll have to bump-up the major version of MSAL. In practice there is little code to change so you should not be impacted. As we were taking a breaking change we've decided to take other breaking changes which we intended to take 
+Unfortunately, the asynchronous token cache serialization introduced a breaking change, so we'll have to bump-up the major version of MSAL. In practice, there is little code so you should not be impacted at all, or too much. As we were taking a breaking change we've decided to take other breaking changes as well on Telemetry (which, we are pretty sure won't impact you)
 
 ## ADFS 2019
 
@@ -141,4 +141,48 @@ This is a start. In a next version to come we'll add additional customization so
 
 ## Telemetry
 
-### [Breaking change]
+### [Breaking change] Replacing TelemetryCallback by TelemetryConfig
+
+Until MSAL.NET 3.0.8, you could subscribe to telemetry by adding a telemetry callback .WithTelemetry(), and then sending to your telemetry pipeline of choice a list of events (which themselves were dictionaries of name, values) 
+
+From MSAL.NET 4.0, if you want to add telemetry, you need to pass a class implementing `ITelemetryConfig`. MSAL.NET provides by default such a class (`TraceTelemetryConfig`)
+
+```CSharp
+public interface ITelemetryConfig
+{
+ TelemetryAudienceType AudienceType { get; }
+ Action<ITelemetryEventPayload> DispatchAction { get; }
+ string SessionId { get; }
+}
+
+public class TraceTelemetryConfig : ITelemetryConfig 
+{
+ public TraceTelemetryConfig();
+ public IEnumerable<string> AllowedScopes { get; }
+ public TelemetryAudienceType AudienceType { get; }
+ public Action<ITelemetryEventPayload> DispatchAction { get; }
+ public string SessionId { get; }
+}
+```
+
+You initialize this config object with:
+- the audience (pre-production or production)
+- a callback that will process the `ITelemetryEventPayload` which is a set of typed dictionary containing telemetry values by their name. The allowed types are `bool`, `long`, `int`, and `string`
+
+```CSharp
+public enum TelemetryAudienceType 
+{
+ PreProduction = 0,
+ Production = 1,
+}
+
+public interface ITelemetryEventPayload 
+{
+ IReadOnlyDictionary<string, bool> BoolValues { get; }
+ IReadOnlyDictionary<string, long> Int64Values { get; }
+ IReadOnlyDictionary<string, int> IntValues { get; }
+ string Name { get; }
+ IReadOnlyDictionary<string, string> StringValues { get; }
+ string ToJsonString();
+}
+```
