@@ -70,18 +70,37 @@ And now, the `TokenCache` member of the `TokenCacheNotificationArgs` is of type 
 
 ### What is the impact?
 
-In practice, even if this is a binary breaking change, you should be able to build your code without changing anything **if you were only using the serialization and deserialization methods using the args.TokenCache instance provided in the token cache serialization events**.
+In practice, even if this is a binary breaking change, you should be able to build your code without changing anything **provided you were only using the serialization and deserialization methods using the args.TokenCache instance provided in the token cache serialization events**.
 
-If, however, you had kept a reference on the `ITokenCache` from `app.UserTokenCache` or `app.AppTokenCache`, and used this one in the serialization events, you will now get an explicitly exception advising you to visit this article
+> for instance the following sample did not require any change [ms-identity-dotnet-desktop-msgraph](https://github.com/Azure-Samples/ms-identity-dotnet-desktop-msgraph/pull/20)
+
+If, however, you had kept a reference on the `ITokenCache` from `app.UserTokenCache` or `app.AppTokenCache`, and used this one in the serialization events, you will now get an explicitly exception advising you to visit this article:
 
 ```Text
 NotImplementedException: This is removed in MSAL.NET v4. Read more: https://aka.ms/msal-net-4x-cache-breaking-change
 Microsoft.Identity.Client.TokenCache.DeserializeMsalV3(byte[] msalV3State, bool shouldClearExistingCache) in TokenCache.MigrationAid.cs, line 299
 ```
 
-If you are interested in how simple this is to fix the problem, you can have a look at this Pull request ()
+In that case what you need to do is use the `args.TokenCache.SerializeMsalV3` and not the instance of token cache you kept (probably as a member variable, which you can now remove)
 
-
+```CSharp
+ public static void AfterAccessNotification(TokenCacheNotificationArgs args)
+ {
+ // if the access operation resulted in a cache update
+ if (args.HasStateChanged)
+ {
+  lock (FileLock)
+  {
+   // reflect changes in the persistent store
+    File.WriteAllBytes(CacheFilePath,
+                       ProtectedData.Protect(args.TokenCache.SerializeMsalV3(), 
+                       null, 
+                       DataProtectionScope.CurrentUser)
+                      );
+   }
+  }
+ }
+```
 
 ## .NET Core now support interactive authentication
 
