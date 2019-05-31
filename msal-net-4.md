@@ -11,11 +11,11 @@ We are excited to announce that three weeks after MSAL.NET GA-ed, we are now rel
 - [Asynchronous token cache serialization](#asynchronous-token-cache-serialization)
 - [Interactive token acquisition on .NET Core](#net-core-now-support-interactive-authentication) (through the OS browser), including on Linux and Mac
 
-Unfortunately, the asynchronous token cache serialization introduced a breaking change, so we'll have to bump-up the major version of MSAL. In practice, there is little code so you should not be impacted at all, or too much. As we were taking a breaking change we've decided to take other breaking changes as well on Telemetry (which, we are pretty sure won't impact you). See [changes in the interface to use to send telemetry](#telemetry)
+Unfortunately, the asynchronous token cache serialization introduced a breaking change, so we'll have to bump-up the major version of MSAL. In practice, there is little code so you should not be impacted at all, or very little. As we were taking a breaking change we've decided to take other breaking changes as well on Telemetry (which, we are pretty sure won't impact you). See [changes in the interface to use to send telemetry](#telemetry).
 
 ## ADFS 2019
 
-You can now connect directly to ADFS 2019. This is especially important if you intend to write an app working with Azure Stack
+You can now connect directly to ADFS 2019. This is especially important if you intend to write an app working with Azure Stack.
 
 To connect directly to ADFS, you'll use the existing `WithAdfsAuthority` Builder method:
 
@@ -31,7 +31,7 @@ For more details see [ADFS support](https://github.com/AzureAD/microsoft-authent
 
 ## Asynchronous token cache serialization
 
-Until MSAL.NET 3.1, when you wanted to customize token cache serialization, you had to provide synchronous methods. This means that the whole process was blocked when storage was happening, which could be damageable for performance, for instance of Web Apps or Web APIs using a SQL token cache. Indeed, it's a frequent use case to persist the Token Cache in a distributed manner. Several among you have asked to have BeforeAccess/AfterAccess with an async signature, since most of the time the implementation is doing some IO, which can take time.
+Until MSAL.NET 3.1, when you wanted to customize token cache serialization, you had to provide synchronous methods. This meant that the whole process was blocked when storage was happening, which could be damageable for performance, for instance of Web Apps or Web APIs using a SQL token cache. Indeed, it's a frequent use case to persist the Token Cache in a distributed manner. Several among you have asked to have BeforeAccess/AfterAccess with an async signature, since most of the time the implementation is doing some IO, which can take time.
 
 The `ITokenCache` interface now contains three new methods to set asynchronous callbacks: `SetAfterAccessAsync`, `SetBeforeAccessAsync`, `SetBeforeWriteAsync`
 
@@ -66,22 +66,22 @@ public interface ITokenCacheSerializer
 }
 ```
 
-And now, the `TokenCache` member of the `TokenCacheNotificationArgs` is of type `ITokenCacheSerializer`, which means you can only use these methods from the events themselves where we are sure that the right synchronization will happen
+And now, the `TokenCache` member of the `TokenCacheNotificationArgs` is of type `ITokenCacheSerializer`, which means you can only use these methods from the events themselves where we are sure that the right synchronization will happen.
 
 ### What is the impact?
 
 In practice, even if this is a binary breaking change, you should be able to build your code without changing anything **provided you were only using the serialization and deserialization methods using the args.TokenCache instance provided in the token cache serialization events**.
 
-> for instance the following sample did not require any change [ms-identity-dotnet-desktop-msgraph](https://github.com/Azure-Samples/ms-identity-dotnet-desktop-msgraph/pull/20)
+> For instance the following sample did not require any change [ms-identity-dotnet-desktop-msgraph](https://github.com/Azure-Samples/ms-identity-dotnet-desktop-msgraph/pull/20)
 
-If, however, you had kept a reference on the `ITokenCache` from `app.UserTokenCache` or `app.AppTokenCache`, and used this one in the serialization events, you will now get an explicitly exception advising you to visit this article:
+If, however, you had kept a reference on the `ITokenCache` from `app.UserTokenCache` or `app.AppTokenCache`, and used this one in the serialization events, you will now get an explicit exception advising you to visit this article:
 
 ```Text
 NotImplementedException: This is removed in MSAL.NET v4. Read more: https://aka.ms/msal-net-4x-cache-breaking-change
 Microsoft.Identity.Client.TokenCache.DeserializeMsalV3(byte[] msalV3State, bool shouldClearExistingCache) in TokenCache.MigrationAid.cs, line 299
 ```
 
-In that case what you need to do is use the `args.TokenCache.SerializeMsalV3` and not the instance of token cache you kept (probably as a member variable, which you can now remove)
+In that case what you need to do is use the `args.TokenCache.SerializeMsalV3` and not the instance of token cache you kept (probably as a member variable, which you can now remove).
 
 ```CSharp
  public static void AfterAccessNotification(TokenCacheNotificationArgs args)
@@ -109,7 +109,7 @@ In that case what you need to do is use the `args.TokenCache.SerializeMsalV3` an
 Given that .NET Core does not provide a Web browser control, until MSAL.NET 3.1, the interactive token acquisition was not supported. From this version, you can now use `AcquireTokenInteractive` with MSAL.NET. The experience for the end user will be the following
 - The default browser for the operating system will be launched (a new tab in an existing browser can be opened)
 - The user will then go through the sign-in and consent (if needed) in this browser/tab
-- when the interaction is done, the browser will display will just display that the authentication is successful. The sentence is currently `Authentication complete. You can return to the application. Feel free to close this browser tab`. It's not yet customizable (See below).
+- When the interaction is done, the browser will display just that the authentication is successful. The sentence is currently `Authentication complete. You can return to the application. Feel free to close this browser tab`. It's not yet customizable (See below).
 
 Note that the experience is what it is, and in particular, when the interactive authentication has happened, the end user sees that the page which was displayed is localhost:someport?code=XYZTqlsdkfslkhskgh
 The code is the authorization code. Even if the code was copied, it would not be usable as MSAL.NET uses the PKCE to protect the authorization code flow.
@@ -121,7 +121,7 @@ Even if this experience is not as neat as with embedded web view used on the .NE
 #### App registration
 
 - You'll need to register "http://localhost" as a **Public client (mobile & desktop)** redirect URI for your application. In that case, Azure AD accepts any http://localhost:port. This is used by MSAL which finds an empty port, serves an HTML page and listen to this port to get the authentication code.
-- alternatively you can specify a localhost URL with a port if you don't want to let MSAL.NET choose a port.
+- Alternatively you can specify a localhost URL with a port if you don't want to let MSAL.NET choose a port.
 
 #### .NET Code
 
@@ -222,8 +222,8 @@ public class TraceTelemetryConfig : ITelemetryConfig
 ```
 
 You initialize this config object with:
-- the audience (pre-production or production)
-- a callback that will process the `ITelemetryEventPayload` which is a set of typed dictionary containing telemetry values by their name. The allowed types are `bool`, `long`, `int`, and `string`
+- The audience (pre-production or production)
+- A callback that will process the `ITelemetryEventPayload` which is a set of typed dictionary containing telemetry values by their name. The allowed types are `bool`, `long`, `int`, and `string`
 
 ```CSharp
 public enum TelemetryAudienceType 
