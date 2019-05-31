@@ -11,7 +11,7 @@ We are excited to announce that three weeks after MSAL.NET GA-ed, we are now rel
 - [Asynchronous token cache serialization](#asynchronous-token-cache-serialization)
 - [Interactive token acquisition on .NET Core](#net-core-now-support-interactive-authentication) (through the OS browser), including on Linux and Mac
 
-Unfortunately, the asynchronous token cache serialization introduced a breaking change, so we'll have to bump-up the major version of MSAL. In practice, there is little code so you should not be impacted at all, or too much. As we were taking a breaking change we've decided to take other breaking changes as well on Telemetry (which, we are pretty sure won't impact you)
+Unfortunately, the asynchronous token cache serialization introduced a breaking change, so we'll have to bump-up the major version of MSAL. In practice, there is little code so you should not be impacted at all, or too much. As we were taking a breaking change we've decided to take other breaking changes as well on Telemetry (which, we are pretty sure won't impact you). See [changes in the interface to use to send telemetry](#telemetry)
 
 ## ADFS 2019
 
@@ -45,6 +45,43 @@ public interface ITokenCache
  ...
 }
 ```
+
+For an example of usage of the async serialization see the code for the `MSALAppSessionTokenCacheProvider` class in the ASP.NET Core Web app tutorial: the PR proposing the change is [PR 107](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/pull/107/files#diff-0ecf9c19b4a4a4a209075405b65db9a5L85) of that sample.
+
+### A breaking change
+
+### ITokenCache's responsibility splatted between `ITokenCache` and `ITokenCacheSerializer`
+In order to enable the async methods you need to use to subscribe to cache events, we have rewritten the non-async ones by calling the async ones. While doing that we splatted the responsibility of the `ITokenCache` interface between
+`ITokenCache` which now contains the methods to subscribe to the cache serialization events, and a new interface `ITokenCacheSerializer` which exposes the methods that you need to use in the cache serialization events, in order to serialize/deserialize the cache
+
+```CSharp
+public interface ITokenCacheSerializer 
+{
+ void DeserializeAdalV3(byte[] adalV3State);
+ void DeserializeMsalV2(byte[] msalV2State);
+ void DeserializeMsalV3(byte[] msalV3State, bool shouldClearExistingCache=false);
+ byte[] SerializeAdalV3();
+ byte[] SerializeMsalV2();
+ byte[] SerializeMsalV3();
+}
+```
+
+And now, the `TokenCache` member of the `TokenCacheNotificationArgs` is of type `ITokenCacheSerializer`, which means you can only use these methods from the events themselves where we are sure that the right synchronization will happen
+
+### What is the impact?
+
+In practice, even if this is a binary breaking change, you should be able to build your code without changing anything **if you were only using the serialization and deserialization methods using the args.TokenCache instance provided in the token cache serialization events**.
+
+If, however, you had kept a reference on the `ITokenCache` from `app.UserTokenCache` or `app.AppTokenCache`, and used this one in the serialization events, you will now get an explicitly exception advising you to visit this article
+
+```Text
+NotImplementedException: This is removed in MSAL.NET v4. Read more: https://aka.ms/msal-net-4x-cache-breaking-change
+Microsoft.Identity.Client.TokenCache.DeserializeMsalV3(byte[] msalV3State, bool shouldClearExistingCache) in TokenCache.MigrationAid.cs, line 299
+```
+
+If you are interested in how simple this is to fix the problem, you can have a look at this Pull request ()
+
+
 
 ## .NET Core now support interactive authentication
 
