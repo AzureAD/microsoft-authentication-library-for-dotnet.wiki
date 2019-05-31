@@ -30,7 +30,7 @@ The classes and interfaces involved in token cache serialization are the followi
   ![image](https://user-images.githubusercontent.com/13203188/56027172-d58d1480-5d15-11e9-8ada-c0292f1800b3.png)
 
 **Important**
-MSAL.NET creates token caches for you and provides you with the IToken cache when you call an application's `GetUserTokenCache` and `GetAppTokenCache` methods. You are not supposed to implement the interface yourself. Your responsibility, when you implement a custom token cache serialization, is to:
+MSAL.NET creates token caches for you and provides you with the `IToken` cache. Then, you read the caches using the application's `UserTokenCache` and `AppTokenCache` properties. You are not supposed to implement the interface yourself. Your responsibility, when you implement a custom token cache serialization, is to:
 
 - React to `BeforeAccess` and `AfterAccess` "events". The`BeforeAccess` delegate is responsible to deserialize the cache, whereas the `AfterAccess` one is responsible for serializing the cache.
 - Part of these events store or load blobs, which are passed through the event argument to whatever storage you want.
