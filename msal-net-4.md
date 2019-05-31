@@ -145,7 +145,7 @@ This is a start. In a next version to come we'll add additional customization so
 
 Until MSAL.NET 3.0.8, you could subscribe to telemetry by adding a telemetry callback .WithTelemetry(), and then sending to your telemetry pipeline of choice a list of events (which themselves were dictionaries of name, values) 
 
-From MSAL.NET 4.0, if you want to add telemetry, you need to pass a class implementing `ITelemetryConfig`. MSAL.NET provides by default such a class (`TraceTelemetryConfig`)
+From MSAL.NET 4.0, if you want to add telemetry to your application, you need to create a class implementing `ITelemetryConfig`. MSAL.NET provides such a class (`TraceTelemetryConfig`) which does not send telemetry anywhere, but uses `System.Trace.TraceInformation` to trace the telemetry events. You could take it from there and add trace listeners to send telemetry.
 
 ```CSharp
 public interface ITelemetryConfig
@@ -185,4 +185,12 @@ public interface ITelemetryEventPayload
  IReadOnlyDictionary<string, string> StringValues { get; }
  string ToJsonString();
 }
+```
+
+Finally, you create you app by passing the telemetry config
+
+```CSharp
+var app = PublicClientApplication.Create(clientId)
+                                 .WithTelemetry(telemetryConfig)
+                                 .Build();
 ```
