@@ -130,7 +130,6 @@ Remember to use the authority which contains the ROPC policy.
 
 #### **Limitations of the ROPC flow**
  - This **only works for local accounts** (where you register with B2C using an email or username). This flow does not work if federating to any of the IdPs supported by B2C (Facebook, Google, etc...).
- - Currently, there is **no id_token returned from B2C** when implementing the ROPC flow from MSAL. This means an Account object cannot be created, so in the cache, there will be no Account and no user. The AcquireTokenSilent flow will not work in this scenario. However, ROPC does not show a UI, so there will no impact to the user experience.
 
 ### Google Auth and Embedded Webview
 
