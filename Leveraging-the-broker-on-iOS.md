@@ -1,4 +1,4 @@
-**[Feature coming in future release of MSAL v3.x]**
+**[Feature coming in future release of MSAL v4.x]**
 ## Why use brokers on Xamarin.iOS and Xamarin.Android applications? 
 On Android and iOS, brokers enable:
 
