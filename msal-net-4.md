@@ -1,11 +1,6 @@
-# MSAL.NET 4.0 will be released
+# MSAL.NET 4.0 released
 
-> Note 
->
-> This is a preview of the release documentation for MSAL 4.0
-> it's not completely up to date and might still change
-
-We are excited to announce that three weeks after MSAL.NET GA-ed, we are now releasing a first incremental update bringing features you've been asking for:
+We are excited to announce that one month after MSAL.NET GA-ed, we are now releasing a first incremental update bringing features you've been asking for:
 
 - [ADFS 2019 support](#adfs-2019)
 - [Asynchronous token cache serialization](#asynchronous-token-cache-serialization)
