@@ -5,6 +5,7 @@ We are excited to announce that one month after MSAL.NET GA-ed, we are now relea
 - [ADFS 2019 support](#adfs-2019)
 - [Asynchronous token cache serialization](#asynchronous-token-cache-serialization)
 - [Interactive token acquisition on .NET Core](#net-core-now-support-interactive-authentication) (through the OS browser), including on Linux and Mac
+- Fixes of [bugs that you raised](#bug-fixes)
 
 Unfortunately, the asynchronous token cache serialization introduced a [breaking change](#a-breaking-change), so we bumped-up the major version of MSAL. In practice, you should not be impacted at all, or very little (See [what's the impact](#what-is-the-impact)). As we were taking a breaking change we've decided to take other breaking changes as well on Telemetry (which, we are pretty sure won't impact you). See [changes in the interface to use to send telemetry](#telemetry).
 
@@ -245,3 +246,11 @@ var app = PublicClientApplication.Create(clientId)
                                  .WithTelemetry(telemetryConfig)
                                  .Build();
 ```
+
+## Bug fixes
+
+This release also contains a number of bug fixes:
+
+- In confidential client applications, MSAL.NET was not returning a URL in the `GetAuthorizationRequestUrl()` flow. See MSAL.NET issues [1193](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1193) and [1184](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1184)
+- MSAL.NET now correctly handles the X509 cert on .NET Core. MSAL issue [1139](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1139)
+- MSAL.NET now resolves the `TeamID` in the Keychain Access Group for the default configuration. Keychain sharing groups should be prefixed with the TeamID. Now, if the developer does not explicitly set the keychain access group through the `WithIosKeychainSecurityGroup` api, MSAL.NET will use the default "com.microsoft.adalcache", appended with the TeamID. Previously the TeamID was not included.
