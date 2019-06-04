@@ -6,7 +6,7 @@ We are excited to announce that one month after MSAL.NET GA-ed, we are now relea
 - [Asynchronous token cache serialization](#asynchronous-token-cache-serialization)
 - [Interactive token acquisition on .NET Core](#net-core-now-support-interactive-authentication) (through the OS browser), including on Linux and Mac
 
-Unfortunately, the asynchronous token cache serialization introduced a breaking change, so we'll bumped-up the major version of MSAL. In practice, there is little code to change in your app, so you should not be impacted at all, or very little. As we were taking a breaking change we've decided to take other breaking changes as well on Telemetry (which, we are pretty sure won't impact you). See [changes in the interface to use to send telemetry](#telemetry).
+Unfortunately, the asynchronous token cache serialization introduced a [breaking change](#a-breaking-change), so we bumped-up the major version of MSAL. In practice, you should not be impacted at all, or very little (See [what's the impact](#what-is-the-impact)). As we were taking a breaking change we've decided to take other breaking changes as well on Telemetry (which, we are pretty sure won't impact you). See [changes in the interface to use to send telemetry](#telemetry).
 
 ## ADFS 2019
 
