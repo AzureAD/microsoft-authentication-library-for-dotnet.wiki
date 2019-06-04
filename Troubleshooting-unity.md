@@ -18,7 +18,8 @@ When working on IL2CPP backend - it is connected to IL2CPP stripping the assembl
 Add a `link.xml` file in your `Assets` folder, it should contain:
 ```XML
 <linker><assembly fullname="Microsoft.Identity.Client" preserve="all"/></linker>
+```
 
 ### See also
+
 #1185
-```
