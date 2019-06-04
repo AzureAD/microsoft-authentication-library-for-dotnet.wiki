@@ -1,6 +1,6 @@
 > This page is for MSAL 3.x. If you are interested in MSAL 2.x, please go to [AcquireTokenSilentAsync using a cached token 2.x](AcquireTokenSilentAsync-using-a-cached-token-in-MSAL-2.x)
 
-### Token are cached
+### Tokens are cached
 
 Once MSAL.NET has acquired a user token to call a Web API, it caches it. Next time the application wants a token, it should first call ``AcquireTokenSilent``, to verify if an acceptable token is in the cache, can be refreshed, or can get derived. If not, call the AcquireToken*ForFlow* method depending on the flow you are interested in. 
 
