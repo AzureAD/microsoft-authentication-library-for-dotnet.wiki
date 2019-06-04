@@ -22,4 +22,4 @@ Add a `link.xml` file in your `Assets` folder, it should contain:
 
 ### See also
 
-#1185
+[#1185](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1185)
