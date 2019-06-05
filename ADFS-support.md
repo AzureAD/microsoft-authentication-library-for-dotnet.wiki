@@ -33,3 +33,7 @@ MSAL.NET will support ADFS 2019 (PR is [ADFS Compatibility with MSAL #834](https
 > ADFS 2019 will be enabled in MSAL.NET 4.0 (May)
 
 However for MSAL.NET we have no **current** plans to support, a direct connection to ADFS 2016 or ADFS v2 (which are not OIDC compliant). If you need to support today scenarios requiring a direct connection to ADFS 2016, please use the latest version of ADAL. When you have upgraded your on-premise system to ADFS 2019, you'll be able to use MSAL.NET
+
+## See also
+
+- for the federated case, see [Configure Azure Active Directory sign in behavior for an application by using a Home Realm Discovery policy](https://docs.microsoft.com/en-us/azure/active-directory/manage-apps/configure-authentication-for-federated-users-portal)
