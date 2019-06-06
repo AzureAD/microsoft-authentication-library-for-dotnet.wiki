@@ -1,4 +1,4 @@
-_Note_: this feature is available from version 4.0.0 on .Net Core and from version 4.1.0 on .Net Classic and .Net Standard
+_Note_: this feature is available from version 4.0.0 on .Net Core and from version 4.1.0 on .Net Classic and .Net Standard. B2C does not currently support this mode of authentication.
 
 ## Embedded vs System Web UI
 
