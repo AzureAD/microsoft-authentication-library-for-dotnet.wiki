@@ -40,9 +40,10 @@ IPublicClientApplication pca = PublicClientApplicationBuilder
 Note: If you configure `http://localhost`, internally MSAL will find a random open port and use it.
 
 
-## Linux ## 
+## Linux and MAC ## 
 
-On Linux, MSAL will open the default OS browser using the xdg-open tool. To troubleshoot, try to open a page on your Linux box e.g. xdg-open "https://www.bing.com"  
+On Linux, MSAL will open the default OS browser using the xdg-open tool. To troubleshoot, run the tool from a terminal e.g. `xdg-open "https://www.bing.com"`  
+On Mac, the browser is opened by invoking `open <url>`
 
 ## Customizing the experience ##
 
@@ -64,9 +65,9 @@ await pca.AcquireTokenInteractive(s_scopes)
                            
 ```
 
-## Opening a specific (Experimental) ##
+## Opening a specific browser (Experimental) ##
 
-You may customize the way MSAL opens the browser, for example instead of using whatever browser is the default, you can force to open a specific browser. 
+You may customize the way MSAL opens the browser. For example instead of using whatever browser is the default, you can force open a specific browser:
 
 ```csharp
 var options = new SystemWebViewOptions() 
