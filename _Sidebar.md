@@ -12,7 +12,7 @@
 
 #### Desktop/Mobile apps
 - [AcquireTokenInteractive](Acquiring-tokens-interactively)
-    - [.NET Core](msal-net-os-browser)
+    - [.NET Core](System-Browser-on-.Net-Core)
     - [Xamarin Android](Xamarin-Android-specifics)
     - [System Browser on Android](Android-system-browser)
     - [Xamarin iOS](Xamarin-iOS-specifics) 
