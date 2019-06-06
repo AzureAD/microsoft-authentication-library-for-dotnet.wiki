@@ -12,11 +12,11 @@
 
 #### Desktop/Mobile apps
 - [AcquireTokenInteractive](Acquiring-tokens-interactively)
-    - [.NET Core specifics](msal-net-os-browser)
-    - [Xamarin Android specifics](Xamarin-Android-specifics)
+    - [.NET Core](msal-net-os-browser)
+    - [Xamarin Android](Xamarin-Android-specifics)
     - [System Browser on Android](Android-system-browser)
-    - [Xamarin iOS specifics](Xamarin-iOS-specifics) 
-    - [UWP specifics](UWP-specifics)
+    - [Xamarin iOS](Xamarin-iOS-specifics) 
+    - [UWP](UWP-specifics)
     - Applying an [AAD B2C policy](AAD-B2C-specifics)
 - [Integrated Windows Authentication](Integrated-Windows-Authentication) for domain or AAD joined machines
 - [Username / Password](Username-Password-Authentication)
