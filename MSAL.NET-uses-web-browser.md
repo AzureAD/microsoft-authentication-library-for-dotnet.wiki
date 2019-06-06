@@ -35,8 +35,10 @@ One important understanding with authentication libraries and Azure AD is that, 
 - Enabling branding of the tenant, or the application (images) controlled by the Azure AD tenant admin / application owner.
 - Enabling the users to consent to let the application access resources / scopes in their name just after the authentication.
 
+## .NET Core experience
+Please see [System Browser on .NET Core](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/System-Browser-on-.Net-Core) for details
 
-## By default, MSAL.NET supports a system web browser on Xamarin.iOS and Xamarin.Android
+##  Xamarin.iOS and Xamarin.Android experience
 
 To host this interaction with the STS, ADAL.NET only uses the **embedded** web browser. For all the platforms that provide UI (i.e. not .NET Core), a dialog is provided by the library embedding a Web browser control. MSAL.NET also uses an embedded web view for the .NET Desktop, and WAB for the UWP platform. However, it leverages by default the **system web browser** for Xamarin iOS and Xamarin Android applications. On iOS, it even choses the web view to use depending on the version of the Operating System (iOS12, iOS11, and earlier)
 
