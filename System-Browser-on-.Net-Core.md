@@ -76,3 +76,16 @@ var options = new SystemWebViewOptions()
 }
 ```
 
+## Availability of the WebViews
+
+| Framework        | Embedded | System | Default |
+| ------------- |-------------| -----| ----- |
+| .NET Classic     | Yes | Yes^ | Embedded |
+| .NET Core     | No | Yes^ | System |
+| .NET Standard | No | Yes^ | System |
+| UWP | Yes | No | Embedded |
+| Xamarin.Android | Yes | Yes  | System |
+| Xamarin.iOS | Yes | Yes  | System |
+| Xamarin.Mac| Yes | No | Embedded |
+
+^ Requires "http://localhost" redirect URI 
