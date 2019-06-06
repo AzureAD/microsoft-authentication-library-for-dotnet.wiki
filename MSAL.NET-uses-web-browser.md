@@ -1,7 +1,26 @@
-## Summary
+
+
+## At a glance  ##
+
+
+| Framework        | Embedded | System | Default |
+| ------------- |-------------| -----| ----- |
+| .NET Classic     | Yes | Yes^ | Embedded |
+| .NET Core     | No | Yes^ | System |
+| .NET Standard | No | Yes^ | System |
+| UWP | Yes | No | Embedded |
+| Xamarin.Android | Yes | Yes  | System |
+| Xamarin.iOS | Yes | Yes  | System |
+| Xamarin.Mac| Yes | No | Embedded |
+
+^ Requires "http://localhost" redirect URI 
+
+
+## Summary 
+On Xamarin.Android and Xamarin.iOS, MSAL is able to use app specific urls to intercept a code from AAD.
 
 - [Web browsers](#web-browsers-in-msalnet) are required for interactive authentication
-- By default, MSAL.NET supports the [system web browser](#by-default-msalnet-supports-a-system-web-browser-on-xamarinios-and-xamarinandroid) on Xamarin.iOS and [Xamarin.Android](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/system-browser)
+- By default, MSAL.NET supports the [system web browser](#by-default-msalnet-supports-a-system-web-browser-on-xamarinios-and-xamarinandroid) on Xamarin.iOS [Xamarin.Android](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/system-browser) and also on .NET Core, .NET Standard and .NET Classic [see details](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/System-Browser-on-.Net-Core)
 - But [you can also enable the Embedded Web browser](#you-can-also-enable-embedded-webviews-in-xamarinios-and-xamarinandroid-apps) depending on your requirements (UX, need for SSO, security)  in [Xamarin.iOS](#choosing-between-embedded-web-browser-or-system-browser-on-xamarinios) and [Xamarin.Android](#choosing-between-embedded-web-browser-or-system-browser-on-xamarinandroid) apps.
 - And you can even [choose dynamically](#detecting-the-presence-of-chrome--chrome-tabs-on-xamarinandroid) which web browser to use based on the presence of Chrome or a browser supporting Chrome custom tabs in Android.
 
@@ -119,6 +138,6 @@ App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, !useSystemB
 
 ```
 
-## .NET Core does not support interactive authentication
+## .NET Core does not support embedded browser
 
-Note, finally, that for .NET Core, acquisition of tokens interactively is not available. Indeed, .NET Core does not provide UI yet. If you want to provide interactive sign-in for a .NET Core application, you could let the application present to the user a code and a URL to go to sign-in interactively (See [Device Code Flow](https://aka.ms/msal-net-device-code-flow))
+For .NET Core, an embedded browser is not available because .NET Core does not provide UI yet. 
