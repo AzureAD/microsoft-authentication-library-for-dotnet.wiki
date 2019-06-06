@@ -65,7 +65,7 @@ await pca.AcquireTokenInteractive(s_scopes)
                            
 ```
 
-## Opening a specific browser (Experimental) ##
+#### Opening a specific browser (Experimental) ##
 
 You may customize the way MSAL opens the browser. For example instead of using whatever browser is the default, you can force open a specific browser:
 
