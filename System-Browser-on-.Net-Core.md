@@ -1,4 +1,4 @@
-_Note_: this feature is available from MSAL 4.0.0 on .Net Core 
+_Note_: this feature is available from version 4.0.0 on .Net Core and from version 4.1.0 on .Net Classic and .Net Standard
 
 ## Embedded vs System Web UI
 
