@@ -75,22 +75,3 @@ var options = new SystemWebViewOptions()
 }
 ```
 
-
-## WebUI by platform ##
-
-
-| Framework        | Embedded | System | Default |
-| ------------- |-------------| -----| ----- |
-| .NET Classic     | Yes | Yes^ | Embedded |
-| .NET Core     | No | Yes^ | System |
-| .NET Standard | No | Yes^ | System |
-| UWP | Yes | No** | Embedded |
-| Xamarin.Android | Yes | Yes  | System |
-| Xamarin.iOS | Yes | Yes  | System |
-| Xamarin.Mac| Yes | No | Embedded |
-
-^ Requires "http://localhost" redirect URI 
-
-** UWP network isolation does not allow MSAL to listen to a system browser
-
-On Xamarin.Android and Xamarin.iOS, MSAL is able to use app specific urls to intercept a code from AAD.
