@@ -46,7 +46,7 @@ On Linux, MSAL will open the default OS browser using the xdg-open tool. To trou
 
 ## Customizing the experience ##
 
-_Note: this experience is available from MSAL 4.1.0 onward_
+_Note: customization is available from MSAL 4.1.0 onward_
 
 MSAL is able to respond with an HTTP message when a token is received or in case of error. You can display an HTML message or redirect to an url of your choice: 
 
