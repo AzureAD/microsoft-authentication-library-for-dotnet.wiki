@@ -11,6 +11,13 @@ Generally, we recommend that you use the platform default, and this is typically
 
 On .NET Core, MSAL will start the system browser as a separate process. MSAL does not have control over this browser, but once the user finishes authentication, the web page is redirected in such a way that MSAL can intercept the Uri. 
 
+You can also configure apps written for .NET Classic to use this browser, by specifying
+
+```csharp
+await pca.AcquireTokenInteractive(s_scopes)
+         .WithUseEmbeddedWebView(false)
+```
+
 MSAL cannot detect if the user navigates away or simply closes the browser. Apps using this technique are encouraged to define a timeout (via `CancellationToken`). We recommend a timeout of at least a few minutes, to take into account cases where the user is prompted to change password or perform 2FA.
 
 ## How to use the Default OS Browser
