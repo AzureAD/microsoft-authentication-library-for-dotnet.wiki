@@ -37,6 +37,37 @@ Note: If you configure `http://localhost`, internally MSAL will find a random op
 
 On Linux, MSAL will open the default OS browser using the xdg-open tool. To troubleshoot, try to open a page on your Linux box e.g. xdg-open "https://www.bing.com"  
 
+## Customizing the experience ##
+
+_Note: this experience is available from MSAL 4.1.0 onward_
+
+MSAL is able to respond with an HTTP message when a token is received or in case of error. You can display an HTML message or redirect to an url of your choice: 
+
+```csharp
+var options = new SystemWebViewOptions() 
+{
+    HtmlMessageError = "<p> An error occured: {0}. Details {1}</p>",
+    BrowserRedirectSuccess = new Uri("https://www.microsoft.com"); 
+}
+ 
+await pca.AcquireTokenInteractive(s_scopes)
+         .WithUseEmbeddedWebView(false)
+         .WithSystemWebViewOptions(options)
+         .ExecuteAsync();
+                           
+```
+
+## Opening a specific (Experimental) ##
+
+You may customize the way MSAL opens the browser, for example instead of using whatever browser is the default, you can force to open a specific browser. 
+
+```csharp
+var options = new SystemWebViewOptions() 
+{
+    OpenBrowserAsync = SystemWebViewOptions.OpenWithEdgeBrowserAsync
+}
+```
+
 
 ## WebUI by platform ##
 
