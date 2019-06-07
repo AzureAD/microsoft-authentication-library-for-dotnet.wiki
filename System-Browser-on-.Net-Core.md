@@ -78,14 +78,4 @@ var options = new SystemWebViewOptions()
 
 ## Availability of the WebViews
 
-| Framework        | Embedded | System | Default |
-| ------------- |-------------| -----| ----- |
-| .NET Classic     | Yes | Yes^ | Embedded |
-| .NET Core     | No | Yes^ | System |
-| .NET Standard | No | Yes^ | System |
-| UWP | Yes | No | Embedded |
-| Xamarin.Android | Yes | Yes  | System |
-| Xamarin.iOS | Yes | Yes  | System |
-| Xamarin.Mac| Yes | No | Embedded |
-
-^ Requires "http://localhost" redirect URI 
+For more details about WebViews see [Usage of Web Browsers](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/MSAL.NET-uses-web-browser)
