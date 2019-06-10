@@ -22,7 +22,7 @@ Interactive authentication with Azure AD requires a web browser (for details see
 ### Application registration
 
 During the **[App registration](https://go.microsoft.com/fwlink/?linkid=2083908)** , in the **Authentication** section for your application:
-- you don't need to provide a Reply URI
+- the Reply URI should be `https://login.microsoftonline.com/common/oauth2/nativeclient`
 - but you need to choose **Yes**, to the question **Treat application as a public client** (in the **Default client type** paragraph)
 
   ![image](https://user-images.githubusercontent.com/13203188/56017514-cac78500-5cff-11e9-93a3-00e78d6f5240.png)
@@ -59,6 +59,7 @@ static async Task<AuthenticationResult> GetATokenForGraph()
  IPublicClientApplication pca = PublicClientApplicationBuilder
       .Create(clientId)
       .WithAuthority(authority)
+      .WithRedirectUri("https://login.microsoftonline.com/common/oauth2/nativeclient")
       .Build();
 
  AuthenticationResult result = null;
