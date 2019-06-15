@@ -405,13 +405,7 @@ ASP.NET Core applications propose to describe the application configuration in `
 }
 ```
 
-MSAL.NET, from 3.x, enables you to benefit from this configuration file and configure your Confidential client application with this config file:
-
-The classes related to the app configuration are located in the `Microsoft.Identity.Client.AppConfig` namespace
-
-```CSharp
-using Microsoft.Identity.Client.AppConfig;
-```
+MSAL.NET, from 3.x, enables you to benefit from this configuration file and configure your Confidential client application.
 
 Then in the class where you want to benefit from the configuration, you need to declare a `ConfidentialClientApplicationOptions` and bind the configuration read from whatever source (including the appconfig.json file) to the instance of 
 
