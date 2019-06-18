@@ -9,7 +9,7 @@ In MSAL.NET 3.x, the method to use to acquire a token interactively is `IPublicC
 The following example shows minimal code to get a token for reading the user's profile with Microsoft Graph.
 
 ```CSharp
-string[] scopes = new string["user.read"];
+string[] scopes = new string[] {"user.read"};
 var app = PublicClientApplicationBuilder.Create(clientId).Build();
 var accounts = await app.GetAccountsAsync();
 AuthenticationResult result;
