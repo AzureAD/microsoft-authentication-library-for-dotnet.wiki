@@ -1,0 +1,1 @@
+https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1148
