@@ -138,7 +138,7 @@ In order to prove their identity, confidential client applications exchange a se
 - a certificate, which is really used to build a signed assertion containing standard claims. 
 This can also be a signed assertion directly.
 
-MSAL.NET 4.1 adds a new capabilities for this advanced scenario: in addition to .WithClientSecret() and .WithCertificate(), it now provides three new methods: .WithSignedAssertion(), .WithClientClaims() and .WithClientAdditionalClaims()
+MSAL.NET 4.1 adds a new capabilities for this advanced scenario: in addition to `.WithClientSecret()` and `.WithCertificate()`, it now provides three new methods: `.WithSignedAssertion()`, `.WithClientClaims()` and `.WithClientAdditionalClaims()`
 
 ### WithSignedAssertion
 
