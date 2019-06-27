@@ -8,7 +8,7 @@ We are excited to release an incremental update of MSAL.NET addressing some of t
 
 ## Improved experience with the system web browser (on .NET Core)
 
-From MSAL.NET 4.0.0, you have been able to user the interactive token acquisition with .NET Core, by delegating the sign-in and consent part to the system Web browser on your machine. MSAL.NET 4.1, brings improvements to this experience by helping you run a specific browser if you wish, and by giving you ways to decide what to display to the user in case of a successful authentication, and in case of failure
+From MSAL.NET 4.0.0, you have been able to use the interactive token acquisition with .NET Core, by delegating the sign-in and consent part to the system Web browser on your machine. MSAL.NET 4.1, brings improvements to this experience by helping you run a specific browser if you wish, and by giving you ways to decide what to display to the user in case of a successful authentication, and in case of failure
 
 MSAL.NET 4.1 adds a new class named `SystemWebViewOptions` which enables you to specify:
 - the URI to navigate to (`BrowserRedirectError`), or the HTML fragment to display (`HtmlMessageError`) in case of sign-in / consent errors in the System web browser
