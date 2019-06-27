@@ -4,6 +4,7 @@ We are excited to release an incremental update of MSAL.NET addressing some of t
 
 - Improved options to control the way the System Web browser will handle the communication with the user in case of success or failure
 - A new property named `Classification` on `MsalUiRequiredException` to help you providing an optimal user experience when you receive an invalid grant error.
+- Support for client assertions
 - Bug fixes
 - (maybe more features? improved CA? Client assertions? DefaultRedirectURI?
 
@@ -128,6 +129,68 @@ switch (ex.Classification)
  break;
 }
 ```
+
+## Confidential client applications now support client assertions
+
+### New capabilities for confidential client applications to prove their identity
+
+In order to prove their identity, confidential client applications exchange a secret with Azure AD. This can be a:
+- a client secret (application password), 
+- a certificate, which is really used to build a signed assertion containing standard claims. 
+This can also be a signed assertion directly.
+
+MSAL.NET 4.1 adds a new capabilities for this advanced scenario: in addition to .WithClientSecret() and .WithCertificate(), it now provides three new methods: .WithSignedAssertion(), .WithClientClaims() and .WithClientAdditionalClaims()
+
+### WithSignedAssertion
+
+The first method takes a signed client assertion. It's expected to be a Base64 encoding of a JWT token which needs to contain mandatory claims. To use it:
+
+```CSharp
+string signedClientAssertion = ComputeAssertion();
+app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
+                                          .WithClientAssertion(signedClientAssertion)
+                                          .Build();
+```
+
+The claims expected by Azure AD are:
+
+Claim type | Value | Description
+---------- | ---------- | ----------
+aud | https://login.microsoftonline.com/{tenantId}/v2.0 | 
+The "aud" (audience) claim identifies the recipients that the JWT is intended for (here Azure AD) See [RFC 7519, Section 4.1.3]
+exp | Thu Jun 27 2019 15:04:17 GMT+0200 (Romance Daylight Time) | The "exp" (expiration time) claim identifies the expiration time on or after which the JWT MUST NOT be accepted for processing. See [RFC 7519, Section 4.1.4]
+iss | {ClientID} | The "iss" (issuer) claim identifies the principal that issued the JWT. The processing of this claim is generally application specific. The "iss" value is a case-sensitive string containing a StringOrURI value. [RFC 7519, Section 4.1.1]
+jti | (a Guid) | The "jti" (JWT ID) claim provides a unique identifier for the JWT. The identifier value MUST be assigned in a manner that ensures that there is a negligible probability that the same value will be accidentally assigned to a different data object; if the application uses multiple issuers, collisions MUST be prevented among values produced by different issuers as well. The "jti" claim can be used to prevent the JWT from being replayed. The "jti" value is a case-sensitive string. [RFC 7519, Section 4.1.7]
+nbf | Thu Jun 27 2019 14:54:17 GMT+0200 (Romance Daylight Time) | The "nbf" (not before) claim identifies the time before which the JWT MUST NOT be accepted for processing. [RFC 7519, Section 4.1.5]
+sub | {ClientID} | The "sub" (subject) claim identifies the subject of the JWT. The claims in a JWT are normally statements about the subject. The subject value MUST either be scoped to be locally unique in the context of the issuer or be globally unique. The See [RFC 7519, Section 4.1.2]
+
+
+### WithAdditionalClientClaims
+
+```CSharp
+string ipAddress = "192.168.1.2";
+X509Certificate2 certificate = ReadCertificate(config.CertificateName);
+app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
+                                          .WithAuthority(new Uri(config.Authority))
+                                          .WithAdditionalClientClaims(certificate, 
+                                                                      new Dictionary<string, string> { { "client_ip", ipAddress } })
+                                          .Build();
+
+```
+
+
+### WithClientClaims
+
+```CSharp
+string signedClientAssertion = ComputeAssertion();
+app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
+                                          .WithClientAssertion(signedClientAssertion)
+                                          .Build();
+```
+
+
+
+
 ## Bug fixes
 - **When using the `ConfidentialClientApplicationOptions` and including, for example `Instance = "https://login.microsoftonline.com/"`, MSAL.NET was concatenating the double-slash**. MSAL.NET will now check for a trailing slash and remove it. There is no action needed on the part of the developer. See [issue 1196 for details](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1196).
 - **When using ADFS 2019, if no login-hint was included in the call, a null ref was thrown**. See [issue 1214 for details](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1214)
