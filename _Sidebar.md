@@ -32,6 +32,7 @@
 ### Advanced topics
 - [Testing apps that use MSAL](Testing-an-app-using-MSAL)
 - [Exceptions in MSAL](exceptions)
+  - [UiRequired exception classification](MsalUiRequiredException-classification)
   - [Retry-After](retry-after)
 - [Token cache serialization](token-cache-serialization)
 - [Clearing the cache](clearing-token-cache)
