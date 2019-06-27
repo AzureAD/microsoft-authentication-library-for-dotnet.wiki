@@ -48,9 +48,33 @@ var result = app.AcquireTokenInteractive(scopes)
                 .Build();
 ```
 
-## New `Classification` property on `MsalUiRequiredException`
+## New `Classification` property on `MsalUiRequiredException` enables you to provide a better User experience in your apps
 
-One of common status codes returned from authentication libraries in silent mode today is InvalidGrant. This status code means that the application should call the authentication library again, but in interactive mode. Additional user interaction is required before authentication token can be issued
+### What was the problem?
+
+One of common status codes returned from MSAL.NET when calling `AcquireTokenSilent()` in `MsalError.InvalidGrantError`. This status code means that the application should call the authentication library again, but in interactive mode (AcquireTokenInteractive or AcquireTokenByDeviceCodeFlow for public client applications, and do a challenge in Web apps). This is because additional user interaction is required before authentication token can be issued.
+
+The interaction aims at having the user do an action. Some of those conditions are easy for users to resolve (e.g. accept Terms of Use with a single click), and some cannot be resolved with the current configuration (e.g. the machine in question needs to connect to a specific corporate network). Some help the user setting-up Multi-factor authentication, or install authenticator on their device.
+
+Depending on how complicated and involved required user interaction is, apps may want to show different user experience for different levels of difficulty of user interaction. For example, if the app is trying to show multiple resources to the user at the same time (e.g. items in a collection returned by a search result), the app may choose to not display specific results for which authentication flow to resolve InvalidGrant condition is too intrusive, but may choose to enable resolution of InvalidGrant condition if resolution is quick and simple. In the same idea, they might choose to batch the resolution.
+
+Until MSAL.NET 4.1, applications did not have a way to distinguish between different classes of conditions that cause InvalidGrant, and therefore could only have a very generic way to handle this state, which leads to end user confusion and user experience dead ends in some of application flows.
+
+For full details see Issue [#1148](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1148)
+
+### The `Classification` property
+
+
+| Classification    | Meaning           | Recommended handling |
+|-------------------|-------------------|----------------------|
+| basic_action      | Condition can be resolved by user interaction during the interactive authentication flow. | Call AcquireTokenInteractively(). |
+| additional_action | Condition can be resolved by additional remedial interaction with the system, outside of the interactive authentication flow. | Call AcquireTokenInteractively() to show a message that explains the remedial action. Calling application may choose to hide flows that require additional_action if the user is unlikely to complete the remedial action. |
+| message_only      | Condition cannot be resolved at this time. Launching interactive authentication flow will show a message explaining the condition. | Call AcquireTokenInteractively() to show a message that explains the condition. AcquireTokenInteractively() will return UserCanceled error after the user reads the message and closes the window. Calling application may choose to hide flows that result in message_only if the user is unlikely to benefit from the message.| 
+| consent_required  | User consent is missing, or has been revoked. | Call AcquireTokenInteractively() for user to give consent. |
+| user_password_expired | User's password has expired. | Call AcquireTokenInteractively() so that user can reset their password. |
+| [empty string]    | Condition may be resolved by user interaction during the interactive authentication flow. | Call AcquireTokenInteractively(). |
+
+### Code snippet using the `Classification` property
 
 ```CSharp
 AuthenticationResult res;
@@ -61,48 +85,50 @@ try
 }
 catch (MsalUiRequiredException ex) when (ex.ErrorCode == MsalError.InvalidGrantError)
 {
-    switch (ex.Classification)
-    {
-        case MsalUiRequiredException.MessageOnly:
-            // You might want to call AcquireTokenInteractive() to show a message that explains the condition. 
-            // AcquireTokenInteractively() will return UserCanceled error after the user reads the message 
-            // and closes the window. 
-            // Calling application may choose to hide flows that result in message_only if the user is unlikely to benefit from the message
-            try
-            {
-                res = await application.AcquireTokenInteractive(scopes)
-                                                    .ExecuteAsync();
-            }
-            catch (MsalClientException ex2) when (ex2.ErrorCode == MsalError.AuthenticationCanceledError)
-            {
-                // Do nothing. The user has seen the message
-            }
-            break;
+switch (ex.Classification)
+{
+ case MsalUiRequiredException.MessageOnly:
+ // You might want to call AcquireTokenInteractive() to show a message that explains the condition. 
+ // AcquireTokenInteractive() will return UserCanceled error after the user reads the message 
+ // and closes the window. 
+ // Calling application may choose to hide flows that result in message_only if the user is unlikely to benefit from the message
+ try
+ {
+  res = await application.AcquireTokenInteractive(scopes)
+                         .ExecuteAsync();
+ }
+ catch (MsalClientException ex2) when (ex2.ErrorCode == MsalError.AuthenticationCanceledError)
+ {
+  // Do nothing. The user has seen the message
+ }
+ break;
 
-        case MsalUiRequiredException.AdditionalAction:
-        // You might want to call AcquireTokenInteractive() to show a message that explains the remedial action. 
-        // The calling application may choose to hide flows that require additional_action if the user 
-        // is unlikely to complete the remedial action (even if this means a degraded experience)
+ case MsalUiRequiredException.AdditionalAction:
+ // You might want to call AcquireTokenInteractive() to show a message that explains the remedial action. 
+ // The calling application may choose to hide flows that require additional_action if the user 
+ // is unlikely to complete the remedial action (even if this means a degraded experience)
 
-        case MsalUiRequiredException.BasicAction:
-        // Call AcquireTokenInteractive()
+ case MsalUiRequiredException.BasicAction:
+ // Call AcquireTokenInteractive()
 
-        case MsalUiRequiredException.ConsentRequired:
-        // Call AcquireTokenInteractive() for user to give consent.
+ case MsalUiRequiredException.ConsentRequired:
+ // Call AcquireTokenInteractive() for user to give consent.
 
-        case MsalUiRequiredException.UserPasswordExpired:
-        // 	Call AcquireTokenInteractive() so that user can reset their password
+ case MsalUiRequiredException.UserPasswordExpired:
+ // Call AcquireTokenInteractive() so that user can reset their password
 
-        case "":
-            // Condition may be resolved by user interaction during the interactive authentication flow.
+ case "":
+ // Condition may be resolved by user interaction during the interactive authentication flow.
 
-            res = await application.AcquireTokenInteractive(scopes)
+ res = await application.AcquireTokenInteractive(scopes)
                                                 .ExecuteAsync();
-            break;
+ break;
 
-        default:
-            break;
-    }
-
+ default:
+ break;
+}
 ```
 ## Bug fixes
+- **When using the `ConfidentialClientApplicationOptions` and including, for example `Instance = "https://login.microsoftonline.com/"`, MSAL.NET was concatenating the double-slash**. MSAL.NET will now check for a trailing slash and remove it. There is no action needed on the part of the developer. See [issue 1196 for details](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1196).
+- **When using ADFS 2019, if no login-hint was included in the call, a null ref was thrown**. See [issue 1214 for details](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1214)
+- **For certain older auth libraries, there is an issue with null handlnig in json**. The json serializer in MSAL.NET no longer writes values to json for which the values are null, this is especially important for foci_id. See [issue 1189](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1189) and [issue https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1176)
