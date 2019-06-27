@@ -2,9 +2,9 @@
 
 We are excited to release an incremental update of MSAL.NET addressing some of the issues you raised, and bringing:
 
-- Improved options to control the way the System Web browser will handle the communication with the user in case of success or failure
-- A new property named `Classification` on `MsalUiRequiredException` to help you providing an optimal user experience when you receive an invalid grant error.
-- Support for client assertions
+- [Improved user experience with the system browser on .NET core](#improved-experience-with-the-system-web-browser-on-net-core): MSAL brings new options to control the way the System Web browser will handle the communication with the user in case of success or failure
+- [](): A new property named `Classification` on `MsalUiRequiredException` to help you providing an optimal user experience when you receive an invalid grant error.
+- [Support for client assertions]()
 - Bug fixes
 - (maybe more features? improved CA? Client assertions? DefaultRedirectURI?
 
