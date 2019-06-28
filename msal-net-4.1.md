@@ -5,6 +5,7 @@ We are excited to release an incremental update of MSAL.NET addressing some of t
 - [Improved user experience with the system browser on .NET core](#improved-experience-with-the-system-web-browser-on-net-core): MSAL brings new options to control the way the System Web browser will handle the communication with the user in case of success or failure
 - [Better control of user experience when invalid grant](#new-classification-property-on-msaluirequiredexception-enables-you-to-provide-a-better-user-experience-in-your-apps): A new property named `Classification` on `MsalUiRequiredException` to help you providing an optimal user experience when you receive an invalid grant error.
 - [Confidential client applications now support client assertions](#confidential-client-applications-now-support-client-assertions)
+- [Better control on correlation IDs](#better-control-on-correlation-ids)
 - [Bug fixes](#bug-fixes)
 
 ## Improved experience with the system web browser (on .NET Core)
@@ -193,6 +194,27 @@ app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
                                           .Build();
 
 ```
+
+## Better control on Correlation IDs
+
+Correlation IDs are used in logging, and help troubleshooting issues. When a transaction is starting at the front door of a service (Gateway), it gets a correlation ID, this ID is preserved through the calls to MSAL, Azure AD, down inside it sub components, and back. Each of the components *knows* the correlation ID coming into it, preserves it in their logs and then passes it on when it delegates to other components.
+
+MSAL.NET was so far generating a correlation ID. But if the application developer wanted to create their own Correlation ID, and pass it to MSAL.NET, this was not yet possible. This is, in particular, imlportant in Web APIs calling downstream APIS. Then we did not surface the Correlation ID other than in the logs, so if the application wanted to access it it had basically to parse a log line.
+
+Starting from MSAL.NET 4.1:
+- AuthenticationResult now has a property named `CorrelationId`. It's a `Guid` returning the correlation ID used for the authentication request. This fullfil the need for apps developer to know the correlation ID.
+  ```CSharp
+  AuthenticationResult result = await ....
+  Guid usedCorrelationId = result.CorrelationId
+  ```
+
+- There is now an API (`WithCorrelationId(Guid)`), applicable on any AcquireTokenXXX(), to set the correlation ID. This fullfils the need for service developers who themselve receive a CorrelationID and want the token acquisition to be part of the same transaction.
+  ```CSharp
+  result = await AcquireTokenXX(scopes)
+                 .WithCorrelationId(correlationId)
+                 .ExecuteAsync();
+
+  ```
 
 
 ## Bug fixes
