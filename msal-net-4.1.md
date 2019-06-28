@@ -135,6 +135,14 @@ Starting from MSAL.NET 4.1:
 
   ```
 
+## GetAccounts and AcquireTokenSilent are now less network chatty
+
+**MSAL.NET will make network calls less often when developers invoke`GetAccountsAsync` and `AcquireTokenSilent`**. AAD maintains an instance discovery endpoint which lists environment aliases for each cloud. In order to optimize SSO, MSAL fetches this list and caches it. As such, MSAL has to make a network call even in simple cases like `GetAccontsAsync`. This improvement bypasses the need for this network call if the environments used are the standard ones. This work is tracked by [MSAL issue 1174](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1174)
+
+The list of aliases can be seen [here](https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint=https%3A%2F%2Flogin.microsoftonline.com%2Fcommon%2Foauth2%2Fv2.0%2Fauthorize). As long as an application uses an authority with one of these aliases, `GetAccountsAsync` and `AcquireTokenSilent` when a valid AT exists - will no longer need to make a network call. 
+
+The MSAL team will continue to work on minimizing network access and work will be tracked with the issue [MSAL issue 1174](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1174)
+
 
 ## Bug fixes
 - **When using the `ConfidentialClientApplicationOptions` and including, for example `Instance = "https://login.microsoftonline.com/"`, MSAL.NET was concatenating the double-slash**. MSAL.NET will now check for a trailing slash and remove it. There is no action needed on the part of the developer. See [#1196](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1196) for details.
