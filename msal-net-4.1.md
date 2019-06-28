@@ -83,36 +83,24 @@ nbf | Thu Jun 27 2019 14:54:17 GMT+0200 (Romance Daylight Time) | The "nbf" (not
 sub | {ClientID} | The "sub" (subject) claim identifies the subject of the JWT. The claims in a JWT are normally statements about the subject. The subject value MUST either be scoped to be locally unique in the context of the issuer or be globally unique. The See [RFC 7519, Section 4.1.2]
 
 
-### WithAdditionalClientClaims
+### WithClientClaims
 
-WithAdditionalClientClaims(X509Certificate2  certificate, IDictionary<string, string> additionalClaims) will produce for you signed assertion containing the claims expected by Azure AD plus additional client claims that you want to send. Here is a code snippet on how to do that.
+WithClientClaims(X509Certificate2 certificate, IDictionary<string, string> claimsToSign, bool mergeWithDefaultClaims = true) by default will produce a signed assertion containing the claims expected by Azure AD plus additional client claims that you want to send. Here is a code snippet on how to do that.
 
 ```CSharp
 string ipAddress = "192.168.1.2";
 X509Certificate2 certificate = ReadCertificate(config.CertificateName);
 app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
                                           .WithAuthority(new Uri(config.Authority))
-                                          .WithAdditionalClientClaims(certificate, 
+                                          .WithClientClaims(certificate, 
                                                                       new Dictionary<string, string> { { "client_ip", ipAddress } })
                                           .Build();
 
 ```
 
-If one of the claims name in the dictionnary is the same as one of the mandatory claims, the additional claims's value won't be taken into account (it's overriden by the claims computed by MSAL.NET)
+If one of the claims in the dictionary that you pass in is the same as one of the mandatory claims, the additional claims's value will be taken into account (it will override the claims computed by MSAL.NET)
 
-### WithClientClaims
-
-If you want to provide yourself claims, including the mandatory claims expected by Azure AD, you can use the last method `WithClientClaims`. This time you are on your own and you'll need to provide all the values for `aud`, `exp`, `iss`, `jti`, `nbf` and `sub`, 
-
-```CSharp
-X509Certificate2 certificate = ReadCertificate(config.CertificateName);
-app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
-                                          .WithAuthority(new Uri(config.Authority))
-                                          .WithClientClaims(certificate, 
-                                                            dictionaryOfClaimsToSign)
-                                          .Build();
-
-```
+If you want to provide your own claims, including the mandatory claims expected by Azure AD, simply pass in a false for the mergeWithDefaultClaims parameter.
 
 ## Better control over Correlation IDs
 
