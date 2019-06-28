@@ -195,7 +195,7 @@ app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
 
 ```
 
-## Better control on Correlation IDs
+## Better control over Correlation IDs
 
 Correlation IDs are used in logging, and help troubleshooting issues. When a transaction is starting at the front door of a service (Gateway), it gets a correlation ID, this ID is preserved through the calls to MSAL, Azure AD, down inside it sub components, and back. Each of the components *knows* the correlation ID coming into it, preserves it in their logs and then passes it on when it delegates to other components.
 
