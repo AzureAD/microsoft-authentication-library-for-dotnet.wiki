@@ -28,6 +28,31 @@ jti | (a Guid) | The "jti" (JWT ID) claim provides a unique identifier for the J
 nbf | Thu Jun 27 2019 14:54:17 GMT+0200 (Romance Daylight Time) | The "nbf" (not before) claim identifies the time before which the JWT MUST NOT be accepted for processing. [RFC 7519, Section 4.1.5]
 sub | {ClientID} | The "sub" (subject) claim identifies the subject of the JWT. The claims in a JWT are normally statements about the subject. The subject value MUST either be scoped to be locally unique in the context of the issuer or be globally unique. The See [RFC 7519, Section 4.1.2]
 
+Here is an example how how to craft these claims:
+
+```CSharp
+private static IDictionary<string, string> GetClaims()
+{
+      //aud = https://login.microsoftonline.com/ + Tenant ID + /v2.0
+      string aud = "https://login.microsoftonline.com/72f988bf-86f1-41af-hd4m-2d7cd011db47/v2.0";
+
+      string ConfidentialClientID = "61dab2ba-145d-4b1b-8569-bf4b9aed5dhb" //client id
+      const uint JwtToAadLifetimeInSeconds = 60 * 10; // Ten minutes
+      DateTime validFrom = DateTime.UtcNow;
+      var nbf = ConvertToTimeT(validFrom);
+      var exp = ConvertToTimeT(validFrom + TimeSpan.FromSeconds(JwtToAadLifetimeInSeconds));
+
+      return new Dictionary<string, string>()
+           {
+                { "aud", aud },
+                { "exp", exp.ToString() },
+                { "iss", ConfidentialClientID },
+                { "jti", Guid.NewGuid().ToString() },
+                { "nbf", nbf.ToString() },
+                { "sub", ConfidentialClientID }
+            };
+}
+```
 
 ### WithClientClaims
 
