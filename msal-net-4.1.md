@@ -4,7 +4,7 @@ We are excited to release an incremental update of MSAL.NET addressing some of t
 
 - [Improved user experience with the system browser on .NET core](#improved-experience-with-the-system-web-browser-on-net-core): MSAL brings new options to control the way the System Web browser will handle the communication with the user in case of success or failure
 - [Confidential client applications now support client assertions](#confidential-client-applications-now-support-client-assertions)
-- [GetAccounts and AcquireTokenSilent are now less network chatty]()
+- [GetAccounts and AcquireTokenSilent are now less network chatty](#getaccounts-and-acquiretokensilent-are-now-less-network-chatty)
 - [Better control over correlation IDs](#better-control-over-correlation-ids)
 - [Bug fixes](#bug-fixes)
 
