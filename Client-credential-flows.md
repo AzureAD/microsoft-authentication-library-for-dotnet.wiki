@@ -88,6 +88,10 @@ catch(MsalServiceException ex)
 }
 ```
 
+### Client assertions
+
+Instead of a client secret or a certificate, the confidential client application can also prove its identity using client assertions. This advanced scenario is detailed in [Client assertions](Client-Assertions)
+
 ### Remarks
 
 #### AcquireTokenForClient uses the application token cache
