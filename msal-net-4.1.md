@@ -1,4 +1,4 @@
-# MSAL.NET 4.1 to be released
+# MSAL.NET 4.1 released
 
 We are excited to release an incremental update of MSAL.NET addressing some of the issues you raised, and bringing:
 
