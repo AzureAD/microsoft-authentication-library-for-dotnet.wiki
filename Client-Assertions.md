@@ -1,4 +1,4 @@
-# WIP Confidential Client Assertions
+# Confidential Client Assertions
 In order to prove their identity, confidential client applications exchange a secret with Azure AD. This can be a:
 - a client secret (application password), 
 - a certificate, which is really used to build a signed assertion containing standard claims. 
@@ -28,7 +28,7 @@ jti | (a Guid) | The "jti" (JWT ID) claim provides a unique identifier for the J
 nbf | Thu Jun 27 2019 14:54:17 GMT+0200 (Romance Daylight Time) | The "nbf" (not before) claim identifies the time before which the JWT MUST NOT be accepted for processing. [RFC 7519, Section 4.1.5]
 sub | {ClientID} | The "sub" (subject) claim identifies the subject of the JWT. The claims in a JWT are normally statements about the subject. The subject value MUST either be scoped to be locally unique in the context of the issuer or be globally unique. The See [RFC 7519, Section 4.1.2]
 
-Here is an example how how to craft these claims:
+Here is an example of how to craft these claims:
 
 ```CSharp
 private static IDictionary<string, string> GetClaims()
@@ -51,6 +51,52 @@ private static IDictionary<string, string> GetClaims()
                 { "nbf", nbf.ToString() },
                 { "sub", ConfidentialClientID }
             };
+}
+```
+Here is how to craft a signed client assertion
+```CSharp
+string Encode(byte[] arg)
+{
+    char Base64PadCharacter = '=';
+    char Base64Character62 = '+';
+    char Base64Character63 = '/';
+    char Base64UrlCharacter62 = '-';
+    char Base64UrlCharacter63 = '_';
+
+    string s = Convert.ToBase64String(arg);
+    s = s.Split(Base64PadCharacter)[0]; // RemoveAccount any trailing padding
+    s = s.Replace(Base64Character62, Base64UrlCharacter62); // 62nd char of encoding
+    s = s.Replace(Base64Character63, Base64UrlCharacter63); // 63rd char of encoding
+
+    return s;
+}
+
+string GetAssertion()
+{
+    //Signing with SHA-256
+    string rsaSha256Signature = "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256";
+    X509Certificate2 certificate = ReadCertificate(config.CertificateName);
+
+    //Create RSACryptoServiceProvider
+    var x509Key = new X509AsymmetricSecurityKey(certificate);
+    var privateKeyXmlParams = certificate.PrivateKey.ToXmlString(true);
+    var rsa = new RSACryptoServiceProvider();
+    rsa.FromXmlString(privateKeyXmlParams);
+
+    //alg represents the desired signing algorithm, which is SHA-256 in this case
+    //kid represents the certificate thumbprint
+    var header = new Dictionary<string, string>()
+         {
+              { "alg", "RS256"},
+              { "kid", Encode(Certificate.GetCertHash()) }
+         };
+
+    //Please see the previous code snippet on how to craft claims for the GetClaims() method
+    string token = Encode(Encoding.UTF8.GetBytes(JObject.FromObject(header).ToString())) + "." + Encode(Encoding.UTF8.GetBytes(JObject.FromObject(GetClaims())));
+
+    string signature = Encode(rsa.SignData(Encoding.UTF8.GetBytes(token), new SHA256Cng()));
+    string SignedAssertion = string.Concat(token, ".", signature);
+    return SignedAssertion;
 }
 ```
 
