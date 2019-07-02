@@ -49,6 +49,19 @@ var result = app.AcquireTokenInteractive(scopes)
                 .Build();
 ```
 
+Error handling
+
+The MsalError class was augmented with the following errors related to the System web browser configuration
+
+```CSharp
+public static class MsalError 
+{
+ ...
+ public const string SystemWebviewOptionsNotApplicable = "embedded_webview_not_compatible_default_browser";
+ public const string WebviewUnavailable = "no_system_webview";
+}
+```
+
 ## Confidential client applications now support client assertions
 
 ### New capabilities for confidential client applications to prove their identity
@@ -101,6 +114,21 @@ app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
 If one of the claims in the dictionary that you pass in is the same as one of the mandatory claims, the additional claims's value will be taken into account (it will override the claims computed by MSAL.NET)
 
 If you want to provide your own claims, including the mandatory claims expected by Azure AD, simply pass in a false for the mergeWithDefaultClaims parameter.
+
+### Error handling
+
+
+The MsalError class was augmented with the following error related to client credentials
+
+```CSharp
+public static class MsalError 
+{
+ ...
+ public const string ClientCredentialAuthenticationTypesAreMutuallyExclusive = "Client_Credential_Authentication_Types_Are_Mutually_Exclusive";
+}
+```
+
+This error will be thrown if you attempt to use several client credentials (certificate, client secret, Signed claims, signed assertion)
 
 ## Better control over Correlation IDs
 
