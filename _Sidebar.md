@@ -15,13 +15,13 @@
     - [.NET Core](System-Browser-on-.Net-Core)
     - [Xamarin Android](Xamarin-Android-specifics)
     - [System Browser on Android](Android-system-browser)
-    - [Xamarin iOS](Xamarin-iOS-specifics) 
+    - [Xamarin iOS](Xamarin-iOS-specifics)
+        - [Leveraging the Broker on iOS](Leveraging-the-broker-on-iOS)
     - [UWP](UWP-specifics)
     - Applying an [AAD B2C policy](AAD-B2C-specifics)
 - [Integrated Windows Authentication](Integrated-Windows-Authentication) for domain or AAD joined machines
 - [Username / Password](Username-Password-Authentication)
 - [Device Code Flow](Device-Code-Flow) for devices without a Web browser
-- [Leveraging the Broker on iOS](Leveraging-the-broker-on-iOS)
 - [ADFS support](ADFS-support)
 
 #### Web Apps / Web APIs / daemon apps
