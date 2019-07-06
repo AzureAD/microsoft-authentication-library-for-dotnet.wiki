@@ -19,7 +19,7 @@ Broker support is enabled on a per-PublicClientApplication basis. It is disabled
 var app = PublicClientApplicationBuilder
                 .Create(ClientId)
                 .WithBroker()
-                .WithReplyUri(redirectUriOnIos) // $"msauth.{Bundle.Id}://auth" (see step 5 below)
+                .WithReplyUri(redirectUriOnIos) // $"msauth.{Bundle.Id}://auth" (see step 6 below)
                 .Build();
 ```
 
