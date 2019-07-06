@@ -33,13 +33,13 @@ public override bool OpenUrl(UIApplication app, NSUrl url,
 {
     if (AuthenticationContinuationHelper.IsBrokerResponse(sourceApplication))
     {
-       AuthenticationContinuationHelper.SetBrokerContinuationEventArgs(url);
-       return true;
+         AuthenticationContinuationHelper.SetBrokerContinuationEventArgs(url);
+         return true;
     }
     
     else if (!AuthenticationContinuationHelper.SetAuthenticationContinuationEventArgs(url))
     {	            
-       return false;	              
+         return false;	              
     }
 	
     return true;	 
