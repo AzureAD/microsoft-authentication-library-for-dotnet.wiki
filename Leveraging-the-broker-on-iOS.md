@@ -6,32 +6,32 @@ On Android and iOS, brokers enable:
 - Device identification. By accessing the device certificate which was created on the device when it was workplace joined.
 - Application identification verification. When an application calls the broker, it passes its redirect url, and the broker verifies it.
 
-To enable one of these features, application developers need to set the `WithBroker()` parameter to true when calling the `PublicClientApplicationBuilder.CreateApplication` method, and follow the steps below for [iOS](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS#brokered-authentication-for-ios) or [Android]() applications.
+To enable one of these features, application developers need to use the `WithBroker()` parameter when calling the `PublicClientApplicationBuilder.CreateApplication` method. `.WithBroker()` is set to true by default. Developers will also need to follow the steps below for [iOS](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS#brokered-authentication-for-ios) or [Android]() applications.
 
 ## Brokered Authentication for iOS
 
 Follow the steps below to enable your Xamarin.iOS app to talk with the [Microsoft Authenticator](https://itunes.apple.com/us/app/microsoft-authenticator/id983156458) app.
 
 ### Step One: Enable broker support
-Broker support is enabled on a per-PublicClientApplication basis. It is disabled by default. You must set the `WithBroker()` parameter to true when creating the PublicClientApplication through the PublicClientApplicationBuilder.
+Broker support is enabled on a per-PublicClientApplication basis. It is disabled by default. You must use the `WithBroker()` parameter (set to true by default) when creating the PublicClientApplication through the PublicClientApplicationBuilder.
 
 ```CSharp
 var app = PublicClientApplicationBuilder
                 .Create(ClientId)
-                .WithBroker(true)
+                .WithBroker()
                 .WithReplyUri(redirectUriOnIos) // $"msauth.{Bundle.Id}://auth" (see step 5 below)
                 .Build();
 ```
 
 ### Step Two: Update AppDelegate to handle the callback
-When MSAL.NET calls the broker, the broker will, in turn, call back to your application through the `OpenUrl` method of the `AppDelegate` class. Since MSAL will wait for the token from the broker, your application needs to cooperate to call MSAL.NET back. You do this by updating the `AppDelegate.cs` file to override the method below.
+When MSAL.NET calls the broker, the broker will, in turn, call back to your application through the `OpenUrl` method of the `AppDelegate` class. Since MSAL will wait for the response from the broker, your application needs to cooperate to call MSAL.NET back. You do this by updating the `AppDelegate.cs` file to override the below method.
 
 ```CSharp
 public override bool OpenUrl(UIApplication app, NSUrl url, 
                              string sourceApplication,
                              NSObject annotation)
 {
-    if(AuthenticationContinuationHelper.IsBrokerResponse(sourceApplication))
+    if (AuthenticationContinuationHelper.IsBrokerResponse(sourceApplication))
     {
        AuthenticationContinuationHelper.SetBrokerContinuationEventArgs(url);
        return true;
@@ -48,16 +48,43 @@ public override bool OpenUrl(UIApplication app, NSUrl url,
 
 This method is invoked every time the application is launched and is used as an opportunity to process the response from the broker and complete the authentication process initiated by MSAL.NET.
 
-### Step Three: Register a URL Scheme
+### Step Three: Set a UIViewController()
+Still in `AppDelegate.cs`, you will need to set an object window. Normally, with Xamarin iOS, you do not need to set the object window, but in order to send and receive responses from broker, you will need an object window. 
+
+To do this, you will need to do two things. 
+1) In `AppDelegate.cs`, set the `App.RootViewController` to a new `UIViewController()`. This will make sure there is a UIViewController with the call to the broker. If it is not set correctly, you may get this error:
+`"uiviewcontroller_required_for_ios_broker":"UIViewController is null, so MSAL.NET cannot invoke the iOS broker. See https://aka.ms/msal-net-ios-broker"`
+2) On the AcquireTokenInteractive call, use the `.WithParentActivityOrWindow(App.RootViewController)` and pass in the reference to the object window you will use.
+
+**For example:**
+
+In `App.cs`:
+```CSharp
+   public static object RootViewController { get; set; }
+```
+In `AppDelegate.cs`:
+```CSharp
+   LoadApplication(new App());
+   App.RootViewController = new UIViewController();
+```
+In the Acquire Token call:
+```CSharp
+result = await app.AcquireTokenInteractive(scopes)
+             .WithParentActivityOrWindow(App.RootViewController)
+             .ExecuteAsync();
+```
+
+### Step Four: Register a URL Scheme
 MSAL.NET uses URLs to invoke the broker and then return the broker response back to your app. To finish the round trip, you need to register a URL scheme for your app in the `Info.plist` file.
 
 The `CFBundleURLSchemes` name must include `msauth.` as a prefix, followed by your `CFBundleURLName`.
 
 `$"msauth.(BundleId)"`
 
-For example:`msauth.com.yourcompany.xforms`
+**For example:**
+`msauth.com.yourcompany.xforms`
 
-Note that this will become part of the RedirectUri used for uniquely identifying your app when receiving the response from the broker.
+**Note** This will become part of the RedirectUri used for uniquely identifying your app when receiving the response from the broker.
 
 ```CSharp
  <key>CFBundleURLTypes</key>
@@ -75,8 +102,10 @@ Note that this will become part of the RedirectUri used for uniquely identifying
     </array>
 ```
 
-### Step Four: LSApplicationQueriesSchemes
-MSAL uses `–canOpenURL:` to check if the broker is installed on the device. In iOS 9, Apple locked down what schemes an application can query for. You will need to add **`msauthv2`** to the `LSApplicationQueriesSchemes` section of your `Info.plist` file.
+### Step Five: LSApplicationQueriesSchemes
+MSAL uses `–canOpenURL:` to check if the broker is installed on the device. In iOS 9, Apple locked down what schemes an application can query for. 
+
+**Add** **`msauthv2`** to the `LSApplicationQueriesSchemes` section of the `Info.plist` file.
 
 ```CSharp 
 <key>LSApplicationQueriesSchemes</key>
@@ -85,15 +114,15 @@ MSAL uses `–canOpenURL:` to check if the broker is installed on the device. In
     </array>
 ```
 
-### Step Five: Register your RedirectUri in the application portal
-Using the broker adds an extra requirement on your redirectUri. The redirectUri must have the following format:
+### Step Six: Register your RedirectUri in the application portal
+Using the broker adds an extra requirement on your redirectUri. The redirectUri _**must**_ have the following format:
 ```CSharp
-$"msauth.{Bundle.Id}://auth"
+$"msauth.{BundleId}://auth"
 ```
-For example:
+**For example:**
 ```CSharp
 public static string redirectUriOnIos = "msauth.com.yourcompany.XForms://auth"; 
 ```
-You'll notice the RedirectUri matches the `CFBundleURLSchemes` name you included in the `Info.plist` file.
+**You'll notice the RedirectUri matches the `CFBundleURLSchemes` name you included in the `Info.plist` file.**
 
 This Redirect URI needs to be registered on the app registration portal (https://portal.azure.com) as a valid redirect URI for your application. 
