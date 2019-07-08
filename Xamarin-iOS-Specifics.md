@@ -49,7 +49,7 @@ The entitlements.plist should be updated to look like the following:
 </plist>
 ```
 
-An example of this using MSAL v2.7.x would be:
+An example of this using MSAL v4.x would be:
 
 ```csharp
 PublicClientApplication.iOSKeychainSecurityGroup = "com.microsoft.msalrocks";
@@ -71,7 +71,7 @@ Earlier, it was mentioned that MSAL added the $(AppIdentifierPrefix) whenever yo
 
 Previously, from MSAL 2.x, developers were forced to include the TeamId prefix when using the `KeychainSecurityGroup` property, which will change between dogfood and development time. 
 
-Now, from MSAL 2.7.x, when using the new `iOSKeychainSecurityGroup` property, MSAL will resolve the TeamId prefix during runtime. When using this property, the value should not contain the TeamId prefix. 
+From MSAL 2.7.x, when using the new `iOSKeychainSecurityGroup` property, MSAL will resolve the TeamId prefix during runtime. When using this property, the value should not contain the TeamId prefix. 
 
 Use the new `iOSKeychainSecurityGroup` property, which does not require developers to provide the TeamId, as the previous `KeychainSecurityGroup` property is now obsolete. 
 
