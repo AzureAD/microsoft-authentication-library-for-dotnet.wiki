@@ -125,4 +125,23 @@ public static string redirectUriOnIos = "msauth.com.yourcompany.XForms://auth";
 ```
 **You'll notice the RedirectUri matches the `CFBundleURLSchemes` name you included in the `Info.plist` file.**
 
+### Step Seven: make sure the redirect URI is registered with your app
+
 This Redirect URI needs to be registered on the app registration portal (https://portal.azure.com) as a valid redirect URI for your application. 
+
+Note that there is a new experience in the app registration portal to help you compute the brokered reply URI from the bundle ID:
+
+1. In the app registration choose **Authentication** and selection **Try-out the new experience**
+   ![image](https://user-images.githubusercontent.com/13203188/60799285-2d031b00-a173-11e9-9d28-ac07a7ae894a.png)
+
+2. Select **Add platform**
+   ![image](https://user-images.githubusercontent.com/13203188/60799366-4c01ad00-a173-11e9-934f-f02e26c9429e.png)
+
+3. When the list of platforms is supported, select **iOS**
+   ![image](https://user-images.githubusercontent.com/13203188/60799411-60de4080-a173-11e9-9dcc-d39a45826d42.png)
+
+4. Enter your bundle ID as requested, and then press **Register**
+   ![image](https://user-images.githubusercontent.com/13203188/60799477-7eaba580-a173-11e9-9f8b-431f5b09344e.png)
+
+5. The redirect URI is computed for you.
+   ![image](https://user-images.githubusercontent.com/13203188/60799538-9e42ce00-a173-11e9-860a-015a1840fd19.png)
