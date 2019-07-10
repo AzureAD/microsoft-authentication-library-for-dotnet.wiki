@@ -34,6 +34,9 @@ To enable this interaction, MSAL.NET leverages a [web browser](MSAL.NET-uses-web
 
 > Some scenarios, involving conditional access related to a device being enrolled require a *broker* (Microsoft Company portal or Microsoft Authenticator) to be installed on a device. MSAL.NET is not yet capable of interacting with these brokers, but this is on the backlog
 
+##### Protecting the app itself with Intune
+Your mobile app (written in Xamarin.iOS or Xamarin.Android) can have app protection policies applied to it, so that it can be [managed by Intune](https://docs.microsoft.com/en-gb/intune/app-sdk) and recognized by Intune as a managed app. The [Intune SDK](https://docs.microsoft.com/en-gb/intune/app-sdk-get-started) is separate from MSAL, and it talks to AAD on its own.
+
 #### Desktop/service daemon application calling Web API in without a user (in its own name)
 
 You can write a daemon app acquiring a token for the app on top using MSAL.NET's ConfidentialClientApplication's [client credentials](Client-credential-flows) acquisition methods. These suppose that the app has previously registered a secret (application password or certificate) with Azure AD, which it then shares with this call.
