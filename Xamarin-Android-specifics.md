@@ -12,6 +12,26 @@ var authResult = AcquireTokenInteractive(scopes)
  .ExecuteAsync();
 ```
 
+You can also set this at the PublicClientApplication level (in MSAL4.2+) via a callback.
+
+```CSharp
+// Requires MSAL.NET 4.2 or above
+var pca = PublicClientApplicationBuilder
+  .Create("<your-client-id-here>")
+  .WithParentActivityOrWindow(() => parentActivity)
+  .Build();
+```
+
+A recommendation is to use the CurrentActivityPlugin [here](https://github.com/jamesmontemagno/CurrentActivityPlugin).  Then your PublicClientApplication builder code would look like this:
+
+```CSharp
+// Requires MSAL.NET 4.2 or above
+var pca = PublicClientApplicationBuilder
+  .Create("<your-client-id-here>")
+  .WithParentActivityOrWindow(() => CrossCurrentActivity.Current)
+  .Build();
+```
+
 ### Ensuring control goes back to MSAL once the interactive portion of the authentication flow ends
 On Android, you need to override the `OnActivityResult` method of the `Activity` and call the SetAuthenticationContinuationEventArgs method of the AuthenticationContinuationHelper MSAL class.
 
