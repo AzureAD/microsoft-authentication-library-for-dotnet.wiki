@@ -441,4 +441,17 @@ TokenCache userTokenCache = _tokenCacheProvider.SerializeCache(app.UserTokenCach
 
 ```
 
+### Invalid Client
+If you receive the following error message from MSAL.NET:
 
+`
+The wrong application (public or confidential) is being used with this authentication flow. Check the configuration of the app being used in the app registration portal. See https://aka.ms/msal-net-invalid-client for details.  Original exception: AADSTS7000218: The request body must contain the following parameter: 'client_assertion' or 'client_secret'.
+`
+
+It means that you have not specifically enabled a public client application in the Azure portal and are attempting to do an authentication flow that is only available on public clients, such as [Username/Password](https://github.com/azuread/microsoft-authentication-library-for-dotnet/wiki/Username-Password-Authentication), [Integrated Windows Auth](https://github.com/azuread/microsoft-authentication-library-for-dotnet/wiki/Integrated-Windows-Authentication), or [Device code flow](https://github.com/azuread/microsoft-authentication-library-for-dotnet/wiki/Device-Code-Flow).
+
+#### Mitigation
+In the AAD Portal, in the App Registration for this client, you will see this in the Portal, 
+
+**Select "Yes" to enable a Public Client:**
+![image](https://user-images.githubusercontent.com/19942418/61164749-fb6cb580-a4cc-11e9-9b1d-2823cda3eebe.png)
