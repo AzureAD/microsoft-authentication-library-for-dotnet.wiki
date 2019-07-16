@@ -31,13 +31,17 @@ IPublicClientApplication application = PublicClientApplicationBuilder.Create(cli
 
 ## New Classification property on MsalUiRequiredException enables you to provide a better user experience in your apps
 
-    public enum UiRequiredExceptionClassification {
-        AcquireTokenSilentFailed = 7,
-        AdditionalAction = 3,
-        BasicAction = 2,
-        ConsentRequired = 4,
-        MessageOnly = 1,
-        None = 0,
-        PromptNeverFailed = 6,
-        UserPasswordExpired = 5,
-    }
+```CSharp
+public enum UiRequiredExceptionClassification
+{
+ None = 0,
+ MessageOnly = 1,
+ BasicAction = 2,
+ AdditionalAction = 3,
+ ConsentRequired = 4,
+ UserPasswordExpired = 5,
+ PromptNeverFailed = 6,
+ AcquireTokenSilentFailed = 7,
+}
+```
+
