@@ -29,9 +29,9 @@ var app = PublicClientApplicationBuilder
 Note: You have to set the validateAuthority flag to false because validation is only made against your custom discovery metadata.
 
 
-## Errors
+## Related MsalError constants
 
-The errors you can get are the following:
+The MsalError you can get when using this feature are the following:
 
 Error | Description
 ----  | ----------
