@@ -73,9 +73,10 @@ var result = await pca.AcquireTokenInteractive(Scopes)
                       .ExecuteAsync();
 ```
 
-Some of you, ask us to allow injecting the UIParent (Parent Activity/Window) when building the public client application. See [#1095](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1095) for details about why this was necessary, and some of the designs we discused. In the end, we proposed two mechanisms:
-- the current mechanism where you can still, if you wish, specify the UiPArent when calling AcquireTokenInteractive
-- a new callback enabling you to specify, at app creation time, a delegate returning the UIParent. 
+Some of you, asked to allow injecting the UI parent (Parent Activity/Window) when building the public client application. See [#1095](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1095) for details about why this was necessary, and some of the designs we discused. In the end, we two mechanisms are proposed:
+
+- the current mechanism where you can still, if you wish, specify the Ui Parent when calling `AcquireTokenInteractive`
+- a new callback enabling you to specify, at app creation time, a delegate returning the UIParent.
 
 
 ```CSharp
