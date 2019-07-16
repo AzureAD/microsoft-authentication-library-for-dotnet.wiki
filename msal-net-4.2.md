@@ -10,11 +10,11 @@ We are excited to announce the release of MSAL.NET 4.2 which brings a number of 
 
 ### What are brokers?
 
-Brokers are applicaitons provided by Microsoft on Android and iOS (Microsoft Authenticator on iOS and Android, InTune Company Portal on Android). They enable:
+Brokers are applications, provided by Microsoft on Android and iOS (Microsoft Authenticator on iOS and Android, InTune Company Portal on Android). They enable:
 
 - Single-Sign-On, 
-- device identification, which is required by some conditional access policies, 
-- and application identification verification (required by MAM)
+- Device identification, which is required by some conditional access policies, 
+- Application identification verification also required in some enterprise scenarios (See for instance [Intune mobile application management](), also named MAM)
 
 ### How to enable them?
 
