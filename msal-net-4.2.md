@@ -51,3 +51,42 @@ public enum UiRequiredExceptionClassification
 
 For details see https://aka.ms/msal-net-UiRequiredException
 
+
+## Improved API on Xamarin
+
+
+```CSharp
+IPublicClientApplication application = PublicClientApplicationBuilder.Create(clientId)
+  .ParentActivityOrWindowFunc(() => parent)
+  .Build();
+```
+
+## Self supportability improvements.
+
+MsalError brings a number of new error messages to help you troubleshooting your application configuration.
+
+```CSharp
+public static class MsalError 
+{
+ ...
+ public const string ClientIdMustBeAGuid = "client_id_must_be_guid";
+ public const string InvalidClient = "invalid_client";
+ public const string InvalidInstance = "invalid_instance";
+ public const string InvalidUserInstanceMetadata = "invalid-custom-instance-metadata";
+ public const string NoClientId = "no_client_id";
+ public const string TelemetryConfigOrTelemetryCallback = "telemetry_config_or_telemetry_callback";
+ public const string ValidateAuthorityOrCustomMetadata = "validate_authority_or_custom_instance_metadata";
+}
+```
+
+## Improved application startup cost, disconnected scenarios and advanced scenarios
+
+In MSAL.NET 4.1, we started work to improve the application startup cost, and support disconnected scenarios (where you want to have access to the accounts without the device being connected to Internet). We are completing this initiative in MSAL 4.2, but letting, in cas  you specify Instance discovery metadata.
+
+string instanceDiscoveryJSon = "";
+
+```CSharp
+IPublicClientApplication application = PublicClientApplicationBuilder.Create(clientId)
+  .WithInstanceDicoveryMetadata(instanceDiscoveryJSon)
+  .Build();
+```
