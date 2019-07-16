@@ -14,7 +14,7 @@ Brokers are applications, provided by Microsoft on Android and iOS (Microsoft Au
 
 - Single-Sign-On, 
 - Device identification, which is required by some conditional access policies, 
-- Application identification verification also required in some enterprise scenarios (See for instance [Intune mobile application management](), also named MAM)
+- Application identification verification also required in some enterprise scenarios (See for instance [Intune mobile application management](https://docs.microsoft.com/en-us/intune/mam-faq), or MAM)
 
 ### How to enable them?
 
