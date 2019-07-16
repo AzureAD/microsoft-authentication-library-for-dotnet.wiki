@@ -2,12 +2,12 @@
 
 We are excited to announce the release of MSAL.NET 4.2 which brings a number of new features:
 
-- [Broker support for Xamarin iOS and Xamarin Android](#broker-support-on-xamarinios-and-xamarinandroid), 
+- [Broker support for Xamarin iOS](#broker-support-on-xamarinios), 
 - [Better control of user experience on invalid grant MsalUiRequiredException](#new-classification-property-on-msaluirequiredexception-enables-you-to-provide-a-better-user-experience-in-your-apps): A new property named `Classification` on `MsalUiRequiredException` to help you providing an optimal user experience when you receive an invalid grant error.
 - [Better usability of the API to set the UI parent in cross platform apps](#improved-api-on-xamarin)  
 - [Startup performance improvements - Custom Instance discovery](#improved-application-startup-cost-disconnected-scenarios-and-advanced-scenarios), 
 
-## Broker support on Xamarin.iOS and Xamarin.Android
+## Broker support on Xamarin.iOS
 
 ### What are brokers?
 
@@ -29,6 +29,10 @@ IPublicClientApplication application = PublicClientApplicationBuilder.Create(cli
   .WithBroker()
   .Build();
 ```
+
+> Broker support is only available on iOS at this time. Microsoft Authenticator is supporting the microsoft
+> identity platform v2.0 endpoint. When brokers are deployed for Android, MSAL.NET will also support brokers
+> on Android with the same mechanism.
 
 ## New Classification property on MsalUiRequiredException enables you to provide a better user experience in your apps
 
@@ -55,7 +59,6 @@ public enum UiRequiredExceptionClassification
 ```
 
 For details on how to handle if, see https://aka.ms/msal-net-UiRequiredException
-
 
 ## Improved API on Xamarin
 
