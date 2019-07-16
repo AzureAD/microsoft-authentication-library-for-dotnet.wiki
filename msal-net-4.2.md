@@ -5,7 +5,7 @@ We are excited to announce the release of MSAL.NET 4.2 which brings a number of 
 - [Broker support for Xamarin iOS and Xamarin Android](#broker-support-on-xamarinios-and-xamarinandroid), 
 - [Better control of user experience on invalid grant MsalUiRequiredException](#new-classification-property-on-msaluirequiredexception-enables-you-to-provide-a-better-user-experience-in-your-apps): A new property named `Classification` on `MsalUiRequiredException` to help you providing an optimal user experience when you receive an invalid grant error.
 - [Better usability of the API on Xamarin](#improved-api-on-xamarin)  
-- [Startup performance improvements](), 
+- [Startup performance improvements - Custom Instance discovery](#improved-application-startup-cost-disconnected-scenarios-and-advanced-scenarios), 
 
 ## Broker support on Xamarin.iOS and Xamarin.Android
 
