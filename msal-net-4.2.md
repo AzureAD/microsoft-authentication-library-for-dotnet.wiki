@@ -81,4 +81,4 @@ Most of you will never need to use this advanced feature, which should be left t
 - performance of a command line tool frequently called by other processes is crucial (Think of Git Credential Manager for instance called frequently from Git command line tools or Visual Studio or Visual Studio Code)
 - you are aware of security implications.
 
-For details, read https://aka.ms/msal-net-custom-instance-metadata)
+For details, read [Msal Custom Authority Aliases](https://aka.ms/msal-net-custom-instance-metadata)
