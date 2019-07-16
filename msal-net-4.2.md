@@ -59,12 +59,42 @@ For details on how to handle if, see https://aka.ms/msal-net-UiRequiredException
 
 ## Improved API on Xamarin
 
+On Android, you need to pass the parent activity. On iOS, when using a broker, you need to pass-in the ViewController. In the same way on UWP and Windows/Forms or WPF application you might want to pass-in the parent window. 
+
+So far, the UI Parent (Window on UWP/Activity on Android) was injected when calling AcquireTokenInteractive:
+
+
+```cs
+var pca = PublicClientApplicationBuilder.Create(options.ClientId)
+                                        .Build();
+
+var result = await pca.AcquireTokenInteractive(Scopes)
+                      .WithParentActivityOrWindow(Parent)
+                      .ExecuteAsync();
+```
+
+Some of you, ask us to allow injecting the UIParent (Parent Activity/Window) when building the public client application. See [#1095](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1095) for details about why this was necessary, and some of the designs we discused. In the end, we proposed two mechanisms:
+- the current mechanism where you can still, if you wish, specify the UiPArent when calling AcquireTokenInteractive
+- a new callback enabling you to specify, at app creation time, a delegate returning the UIParent. 
+
 
 ```CSharp
 IPublicClientApplication application = PublicClientApplicationBuilder.Create(clientId)
-  .ParentActivityOrWindowFunc(() => parent)
+  .ParentActivityOrWindowFunc(() => parentUi)
   .Build();
 ```
+
+On Android, a recommendation is to use the [CurrentActivityPlugin](https://github.com/jamesmontemagno/CurrentActivityPlugin).  Then your PublicClientApplication builder code would look like this:
+
+```CSharp
+// Requires MSAL.NET 4.2 or above
+var pca = PublicClientApplicationBuilder
+  .Create("<your-client-id-here>")
+  .WithParentActivityOrWindow(() => CrossCurrentActivity.Current)
+  .Build();
+```
+
+For details see https://aka.ms/msal-net-android-activity
 
 ## Self troubleshooting improvements.
 
