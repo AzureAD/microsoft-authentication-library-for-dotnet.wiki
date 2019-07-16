@@ -27,59 +27,60 @@ MSAL exposes a `Classification` field, which you can read to provide a better us
 ## Code Example
 
 ```csharp
-
 AuthenticationResult res;
 try
 {
-    res = await application.AcquireTokenSilent(scopes, account)
-                           .ExecuteAsync();
+ res = await application.AcquireTokenSilent(scopes, account)
+        .ExecuteAsync();
 }
-catch (MsalUiRequiredException ex)
+catch (MsalUiRequiredException ex) when (ex.ErrorCode == MsalError.InvalidGrantError)
 {
-    switch (ex.Classification)
-    {
-        case MsalUiRequiredException.MessageOnly:
-            // You might want to call AcquireTokenInteractive() to show a message that explains the condition. 
-            // AcquireTokenInteractive() will return UserCanceled error after the user reads the message 
-            // and closes the window. 
-            // Calling application may choose to hide flows that result in message_only if the user is unlikely to benefit from the message
-            try
-            {
-                res = await application.AcquireTokenInteractive(scopes)
-                                       .ExecuteAsync();
-            }
-            catch (MsalClientException ex2) when (ex2.ErrorCode == MsalError.AuthenticationCanceledError)
-            {
-                // Do nothing. The user has seen the message
-            }
-            break;
+ switch (ex.Classification)
+ {
+  case UiRequiredExceptionClassification.None:
+   break;
+  case UiRequiredExceptionClassification.MessageOnly:
+  // You might want to call AcquireTokenInteractive(). Azure AD will show a message
+  // that explains the condition. AcquireTokenInteractively() will return UserCanceled error
+  // after the user reads the message and closes the window. The calling application may choose
+  // to hide features or data that result in message_only if the user is unlikely to benefit 
+  // from the message
+  try
+  {
+   res = await application.AcquireTokenInteractive(scopes)
+                          .ExecuteAsync();
+  }
+  catch (MsalClientException ex2) when (ex2.ErrorCode == MsalError.AuthenticationCanceledError)
+  {
+   // Do nothing. The user has seen the message
+  }
+  break;
 
-        case MsalUiRequiredException.AdditionalAction:
-        // You might want to call AcquireTokenInteractive() to show a message that explains the remedial action. 
-        // The calling application may choose to hide flows that require additional_action if the user 
-        // is unlikely to complete the remedial action (even if this means a degraded experience)
+  case UiRequiredExceptionClassification.BasicAction:
+  // Call AcquireTokenInteractive() so that the user can, for instance accept terms
+  // and conditions
 
-        case MsalUiRequiredException.BasicAction:
-        // Call AcquireTokenInteractive()
+  case UiRequiredExceptionClassification.AdditionalAction:
+  // You might want to call AcquireTokenInteractive() to show a message that explains the remedial action. 
+  // The calling application may choose to hide flows that require additional_action if the user 
+  // is unlikely to complete the remedial action (even if this means a degraded experience)
 
-        case MsalUiRequiredException.ConsentRequired:
-        // Call AcquireTokenInteractive() for user to give consent.
-
-        case MsalUiRequiredException.UserPasswordExpired:
-        // Call AcquireTokenInteractive() so that user can reset their password
-
-        case "":
-            // Condition may be resolved by user interaction during the interactive authentication flow.
-
-            res = await application.AcquireTokenInteractive(scopes)
-                                                           .ExecuteAsync();
-            break;
-
-        default:
-            break;
-    }
+  case UiRequiredExceptionClassification.ConsentRequired:
+  // Call AcquireTokenInteractive() for user to give consent.
+  
+  case UiRequiredExceptionClassification.UserPasswordExpired:
+  // Call AcquireTokenInteractive() so that user can reset their password
+  
+  case UiRequiredExceptionClassification.PromptNeverFailed:
+  // You used WithPrompt(Prompt.Never) and this failed
+  
+  case UiRequiredExceptionClassification.AcquireTokenSilentFailed:
+  default:
+  // May be resolved by user interaction during the interactive authentication flow.
+  res = await application.AcquireTokenInteractive(scopes)
+                         .ExecuteAsync(); break;
+ }
 }
-
 ```
 
 For full details see Issue #1148
