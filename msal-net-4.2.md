@@ -31,6 +31,10 @@ IPublicClientApplication application = PublicClientApplicationBuilder.Create(cli
 
 ## New Classification property on MsalUiRequiredException enables you to provide a better user experience in your apps
 
+MsalUiRequiredException now exposes a new public property named `Classification` of type `UiRequiredExceptionClassification`. It helps you decide what to do in case of Invalid grant errors, informing the user, or batching conditional access or consent for instance.
+
+The `UiRequiredExceptionClassification` is the following
+
 ```CSharp
 public enum UiRequiredExceptionClassification
 {
@@ -44,4 +48,6 @@ public enum UiRequiredExceptionClassification
  AcquireTokenSilentFailed = 7,
 }
 ```
+
+For details see https://aka.ms/msal-net-UiRequiredException
 
