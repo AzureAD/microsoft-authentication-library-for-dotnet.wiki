@@ -81,12 +81,10 @@ public static class MsalError
 
 ## Improved application startup cost, disconnected scenarios and advanced scenarios
 
-In MSAL.NET 4.1, we started work to improve the application startup cost, and support disconnected scenarios (where you want to have access to the accounts without the device being connected to Internet). We are completing this initiative in MSAL 4.2, but letting, in cas  you specify Instance discovery metadata.
+In MSAL.NET 4.1, we started work to improve the application startup cost, and support disconnected scenarios (where you want to have access to the accounts without the device being connected to Internet). See [GetAccounts and AcquireTokenSilent are now less network chatty](msal-net-4.1#getaccounts-and-acquiretokensilent-are-now-less-network-chatty) for details. With MSAL.NET 4.2, we are completing this initiative but letting you disable [Instance discovery](Msal-Custom-Authority-Aliases#what-is-instance-discovery) and speciy yourself the instance discovery metadata, therefore [disabling the automatic instance discovery](Msal-Custom-Authority-Aliases#disabling-instance-discovery). 
 
-string instanceDiscoveryJSon = "";
+Most of you don't need to use this advanced feature, which should be left to some advanced scenarios where:
+- performance of a command line tool frequently called by other processes is crucial (Think of Git Credential Manager for instance called frequently from Git command line tools or Visual Studio or Visual Studio Code)
+- you are aware of security implications.
 
-```CSharp
-IPublicClientApplication application = PublicClientApplicationBuilder.Create(clientId)
-  .WithInstanceDicoveryMetadata(instanceDiscoveryJSon)
-  .Build();
-```
+For details, read [Msal Custom Authority Aliases](Msal-Custom-Authority-Aliases)
