@@ -63,14 +63,15 @@ IPublicClientApplication application = PublicClientApplicationBuilder.Create(cli
 
 ## Self supportability improvements.
 
-MsalError brings a number of new error messages to help you troubleshooting your application configuration.
+MsalError brings a number of new error messages to help you troubleshooting your application app registration and configuration. For instance, you'll now receive:
+
+- `MsalError.InvalidClient` when you have forgotten to specifiy that your application is a public client during app registration whereas you are using Integrated Windows Authentication, Device Code Flow or Username/Password. The error message also provides a self-troubleshooting aka.ms link: https://aka.ms/msal-net-invalid-client
+- `MsalError.ClientIdMustBeAGuid` if you specify a ClientId at app creation, which is not a `System.Guid`. We hesitated to force MSAL.NET public API to use Guid in the past, but this was not helping the code readability. We prefered to guard you with a meaningfull error message
 
 ```CSharp
 public static class MsalError 
 {
  ...
- public const string ClientIdMustBeAGuid = "client_id_must_be_guid";
- public const string InvalidClient = "invalid_client";
  public const string InvalidInstance = "invalid_instance";
  public const string InvalidUserInstanceMetadata = "invalid-custom-instance-metadata";
  public const string NoClientId = "no_client_id";
