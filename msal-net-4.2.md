@@ -65,20 +65,13 @@ IPublicClientApplication application = PublicClientApplicationBuilder.Create(cli
 
 MsalError brings a number of new error messages to help you troubleshooting your application app registration and configuration. For instance, you'll now receive:
 
-- `MsalError.InvalidClient` when you have forgotten to specifiy that your application is a public client during app registration whereas you are using Integrated Windows Authentication, Device Code Flow or Username/Password. The error message also provides a self-troubleshooting aka.ms link: https://aka.ms/msal-net-invalid-client
-- `MsalError.ClientIdMustBeAGuid` if you specify a ClientId at app creation, which is not a `System.Guid`. We hesitated to force MSAL.NET public API to use Guid in the past, but this was not helping the code readability. We prefered to guard you with a meaningfull error message
-
-```CSharp
-public static class MsalError 
-{
- ...
- public const string InvalidInstance = "invalid_instance";
- public const string InvalidUserInstanceMetadata = "invalid-custom-instance-metadata";
- public const string NoClientId = "no_client_id";
- public const string TelemetryConfigOrTelemetryCallback = "telemetry_config_or_telemetry_callback";
- public const string ValidateAuthorityOrCustomMetadata = "validate_authority_or_custom_instance_metadata";
-}
-```
+Error | Description
+----  | ----------
+`ClientIdMustBeAGuid` | if you specify a ClientId at app creation, which is not a `System.Guid`. We hesitated to force MSAL.NET public API to use Guid in the past, but this was not helping the code readability. We prefered to guard you with a meaningfull error message
+`NoClientId`|` You used `CreateFromOptions()` to build your application but did not provide a clientID. Be sure to use the application ID from the application registration portal.
+`InvalidClient` | when you have forgotten to specifiy that your application is a public client during app registration whereas you are using Integrated Windows Authentication, Device Code Flow or Username/Password. The error message also provides a self-troubleshooting aka.ms link: https://aka.ms/msal-net-invalid-client
+`InvalidInstance` | AAD service error indicating that the configured authority does not exist
+`TelemetryConfigOrTelemetryCallback ` | You have configured both a telememtry callback and a telemetry config. Be sure to configure only one telemetry mechanism
 
 ## Improved application startup cost, disconnected scenarios and advanced scenarios
 
@@ -88,4 +81,4 @@ Most of you will never need to use this advanced feature, which should be left t
 - performance of a command line tool frequently called by other processes is crucial (Think of Git Credential Manager for instance called frequently from Git command line tools or Visual Studio or Visual Studio Code)
 - you are aware of security implications.
 
-For details, read [Msal Custom Authority Aliases](Msal-Custom-Authority-Aliases)
+For details, read [https://aka.ms/msal-net-custom-instance-metadata)
