@@ -31,9 +31,13 @@ IPublicClientApplication application = PublicClientApplicationBuilder.Create(cli
 
 ## New Classification property on MsalUiRequiredException enables you to provide a better user experience in your apps
 
-MsalUiRequiredException now exposes a new public property named `Classification` of type `UiRequiredExceptionClassification`. It helps you decide what to do in case of Invalid grant errors, informing the user, or batching conditional access or consent for instance.
+One of common status codes returned from MSAL.NET when calling `AcquireTokenSilent()` is `MsalError.InvalidGrantError`. This status code means that the application should call the authentication library again, but in interactive mode (AcquireTokenInteractive or AcquireTokenByDeviceCodeFlow for public client applications, and do a challenge in Web apps). This is because additional user interaction is required before authentication token can be issued.
 
-The `UiRequiredExceptionClassification` is the following
+Most of the time when `AcquireTokenSilent` fails, it is because the token cache does not have tokens matching your request. Access tokens expire in 1h, and `AcquireTokenSilent` will try to fetch a new one based on a refresh token (in OAuth2 terms, this is the "Refresh Token' flow). This flow can also fail for various reasons, for example if a tenant admin configures more stringent login policies, the user's password has expired, the user needs to accept term of usage, etc ... the interaction aims at having the user do an action. Some of those conditions are easy for users to resolve (e.g. accept Terms of Use with a single click), and some cannot be resolved with the current configuration (e.g. the machine in question needs to connect to a specific corporate network). Some help the user setting-up Multi-factor authentication, or install Microsoft Authenticator on their device.
+
+To help you guide the end user and provide a very good UX, you needed more data to make a decision on how to handle the exception. MsalUiRequiredException now exposes a new public property named `Classification` of type `UiRequiredExceptionClassification`. It helps you decide what to do in case of Invalid grant errors, informing the user, or batching conditional access or consent for instance.
+
+The `UiRequiredExceptionClassification` is the following:
 
 ```CSharp
 public enum UiRequiredExceptionClassification
@@ -49,7 +53,7 @@ public enum UiRequiredExceptionClassification
 }
 ```
 
-For details see https://aka.ms/msal-net-UiRequiredException
+For details on how to handle if, see https://aka.ms/msal-net-UiRequiredException
 
 
 ## Improved API on Xamarin
