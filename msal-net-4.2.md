@@ -68,6 +68,27 @@ IPublicClientApplication application = PublicClientApplicationBuilder.Create(cli
 
 ## Self troubleshooting improvements.
 
+In each release, based on what we learn interacting with you, and based on your pains, we try to improve the way you can troubleshooting issues yourself without raising issues on GitHub or Stack overflow, and without calling support.
+
+### Automatically providing framework and version
+
+When you provide us logs, we used to ask you the platform you were using and the MSAL.NET version. Now, MSAL.NET exceptions contain this information as `MsalException.ToString()` contains the Framework and version. A typical exception now looks like the following:
+
+```Text
+MSAL.Desktop.4.2.0.0.MsalUiRequiredException:
+ErrorCode: exCode
+Microsoft.Identity.Client.MsalUiRequiredException: exMessage
+StatusCode: 400
+ResponseBody: { "error":"invalid_grant", "suberror":"some_suberror",
+"claims":"some_claims",
+"error_description":"AADSTS90002: Tenant 'x' not found. ", "error_codes":[90002],"timestamp":"2019-01-28 14:16:04Z",
+"trace_id":"43f14373-8d7d-466e-a5f1-6e3889291e00",
+"correlation_id":"6347d33d-941a-4c35-9912-a9cf54fb1b3e"}
+Headers: Retry-After: 0
+```
+
+### Some more error messages, more actionable
+
 MSAL.NET 4.2 brings a number of new MsalError constants with actionalbe error messages to help you troubleshooting your app registration and configuration. For instance, you'll now receive:
 
 Error | Description
