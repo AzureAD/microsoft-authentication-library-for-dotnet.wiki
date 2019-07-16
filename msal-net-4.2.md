@@ -95,7 +95,7 @@ Error | Description
 ----  | ----------
 `ClientIdMustBeAGuid` | if you specify a ClientId at app creation, which is not a `System.Guid`. We hesitated to force MSAL.NET public API to use Guid in the past, but this was not helping the code readability. We prefered to guard you with a meaningfull error message
 `NoClientId`|` You used `CreateFromOptions()` to build your application but did not provide a clientID. Be sure to use the application ID from the application registration portal.
-`InvalidClient` | when you have forgotten to specifiy that your application is a public client during app registration whereas you are using Integrated Windows Authentication, Device Code Flow or Username/Password. The error message also provides a self-troubleshooting aka.ms link: https://aka.ms/msal-net-invalid-client
+`InvalidClient` | when you have forgotten to specifiy that your application is a public client during app registration whereas you are using Integrated Windows Authentication, Device Code Flow or Username/Password. The error message also provides a self-troubleshooting aka.ms link: https://aka.ms/msal-net-invalid-client. Fixes [#1249]
 `InvalidInstance` | AAD service error indicating that the configured authority does not exist
 `TelemetryConfigOrTelemetryCallback ` | You have configured both a telememtry callback and a telemetry config. Be sure to configure only one telemetry mechanism
 
