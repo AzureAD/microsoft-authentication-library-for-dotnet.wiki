@@ -61,9 +61,9 @@ IPublicClientApplication application = PublicClientApplicationBuilder.Create(cli
   .Build();
 ```
 
-## Self supportability improvements.
+## Self troubleshooting improvements.
 
-MsalError brings a number of new error messages to help you troubleshooting your application app registration and configuration. For instance, you'll now receive:
+MSAL.NET 4.2 brings a number of new MsalError constants with actionalbe error messages to help you troubleshooting your app registration and configuration. For instance, you'll now receive:
 
 Error | Description
 ----  | ----------
