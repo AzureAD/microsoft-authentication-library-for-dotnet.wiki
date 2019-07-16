@@ -120,11 +120,11 @@ Headers: Retry-After: 0
 
 ### Some more error messages, more actionable
 
-MSAL.NET 4.2 brings a number of new MsalError constants with actionalbe error messages to help you troubleshooting your app registration and configuration. For instance, you'll now receive:
+MSAL.NET 4.2 brings a number of new MsalError constants with actionalbe error messages to help you troubleshooting your app registration and configuration. Before MSAL 4.2, these used to be more cryptic InvalidOperationException. You'll now receive:
 
 Error | Description
 ----  | ----------
-`ClientIdMustBeAGuid` | if you specify a ClientId at app creation, which is not a `System.Guid`. We hesitated to force MSAL.NET public API to use Guid in the past, but this was not helping the code readability. We prefered to guard you with a meaningfull error message
+`ClientIdMustBeAGuid` | if you specify a ClientId at app creation, which is not a `System.Guid`. We hesitated to force MSAL.NET public API to use Guid in the past, but this was not helping the code readability. We prefered to guard you with a meaningfull error message. Before MSAL 4.2, this used to be a more cryptic InvalidOperationException
 `NoClientId`|` You used `CreateFromOptions()` to build your application but did not provide a clientID. Be sure to use the application ID from the application registration portal.
 `InvalidClient` | when you have forgotten to specifiy that your application is a public client during app registration whereas you are using Integrated Windows Authentication, Device Code Flow or Username/Password. The error message also provides a self-troubleshooting aka.ms link: https://aka.ms/msal-net-invalid-client. Fixes [#1249](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1249)
 `InvalidInstance` | AAD service error indicating that the configured authority does not exist
