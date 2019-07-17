@@ -6,6 +6,7 @@ We are excited to announce the release of MSAL.NET 4.2 which brings a number of 
 - [Better control of user experience on invalid grant MsalUiRequiredException](#new-classification-property-on-msaluirequiredexception-enables-you-to-provide-a-better-user-experience-in-your-apps): A new property named `Classification` on `MsalUiRequiredException` to help you providing an optimal user experience when you receive an invalid grant error.
 - [Better usability of the API to set the UI parent in cross platform apps](#improved-api-on-xamarin)  
 - [Startup performance improvements - Custom Instance discovery](#improved-application-startup-cost-disconnected-scenarios-and-advanced-scenarios), 
+- [General performance improvements - Cache Access](#Cache_is_Accessed_Less_Frequently)
 
 ## Broker support on Xamarin.iOS
 
@@ -142,3 +143,19 @@ Most of you will never need to use this advanced feature, which should be left t
 - you are aware of security implications.
 
 For details, read [Msal Custom Authority Aliases](https://aka.ms/msal-net-custom-instance-metadata)
+
+## Cache is Accessed Less Frequently
+
+MSAL takes care of caching tokens and accounts, with users able to provide persistence mechanisms on some platforms. MSAL refreshes the cache, i.e. read the contents from the persistence layer into memory and write the contents from memory into the persistence layer. 
+
+In MSAL 4.2, we've reduced the number of refreshes for read purposes, by refreshing only once for each `ExecuteAsync()` operation. A comparison chart: 
+
+| Scenario      | Number of reads in 4.1 | Number of reads in 4.2 |
+| ------------- |:----:| :-----:|
+| GetAccountsAsync      | 1 | 1 |
+| AcquireTokenInteractive      | 0 |  0|
+| AcquireTokenSilent with valid AT in cache | 2 |    1 |
+| AcquireTokenSilent without valid AT in cache | 4 |    1 |
+| AcquireTokenForClient | 2 | 1 |
+
+The biggest perf improvement occurs when you have an expired AT in the cache and `AcquireTokenSilent` needs to get a new one by refreshing the RT. Since the default expiration for ATs is 1h, this is a very common scenario. 
