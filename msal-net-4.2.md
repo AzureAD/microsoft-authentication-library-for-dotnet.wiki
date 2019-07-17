@@ -158,4 +158,6 @@ In MSAL 4.2, we've reduced the number of refreshes for read purposes, by refresh
 | AcquireTokenSilent without valid AT in cache | 4 |    1 |
 | AcquireTokenForClient | 2 | 1 |
 
-The biggest perf improvement occurs when you have an expired AT in the cache and `AcquireTokenSilent` needs to get a new one by refreshing the RT. Since the default expiration for ATs is 1h, this is a very common scenario. 
+The biggest perf improvement occurs when you have an expired Access Token (AT) in the cache and `AcquireTokenSilent` needs to get a new one by refreshing the refresh token. Since the default expiration for ATs is 1h, this is a very common scenario. 
+
+TokenCache access performance is highly dependent on the persistence and encryption used. We expect the biggest gains to be felt on Web App scenarios, where token caches are stored on distributed caches or databases. 
