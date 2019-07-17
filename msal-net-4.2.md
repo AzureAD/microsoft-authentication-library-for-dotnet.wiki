@@ -6,7 +6,7 @@ We are excited to announce the release of MSAL.NET 4.2 which brings a number of 
 - [Better control of user experience on invalid grant MsalUiRequiredException](#new-classification-property-on-msaluirequiredexception-enables-you-to-provide-a-better-user-experience-in-your-apps): A new property named `Classification` on `MsalUiRequiredException` to help you providing an optimal user experience when you receive an invalid grant error.
 - [Better usability of the API to set the UI parent in cross platform apps](#improved-api-on-xamarin)  
 - [Startup performance improvements - Custom Instance discovery](#improved-application-startup-cost-disconnected-scenarios-and-advanced-scenarios), 
-- [General performance improvements - Cache Access](#Cache_is_Accessed_Less_Frequently)
+- [General performance improvements - Cache Access](#Cache-is-Accessed-Less-Frequently)
 
 ## Broker support on Xamarin.iOS
 
