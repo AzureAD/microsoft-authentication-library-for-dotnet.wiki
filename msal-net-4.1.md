@@ -73,7 +73,7 @@ This can also be a signed assertion directly.
 
 MSAL.NET 4.1 adds a new capabilities for this advanced scenario: in addition to `.WithClientSecret()` and `.WithCertificate()`, it now provides two new methods: `.WithClientAssertion()` and `.WithClientClaims()`.
 
-### WithSignedAssertion
+### WithClientAssertion
 
 The first method takes a signed client assertion. It's expected to be a Base64 encoding of a JWT token which needs to contain mandatory claims. To use it:
 
