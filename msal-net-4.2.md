@@ -1,4 +1,4 @@
-# MSAL.NET 4.2 will release
+# MSAL.NET 4.2.1 released
 
 We are excited to announce the release of MSAL.NET 4.2 which brings a number of new features:
 
