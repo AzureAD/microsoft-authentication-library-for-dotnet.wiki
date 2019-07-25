@@ -44,7 +44,7 @@ Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *(Not Started)* | *MSAL vFuture* | | Support for WAM on Windows 10, Optional Claims, Managed identity support?
 *(In progress)* | [4.3.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/33) |  [**MSAL 4.3.0**](msal-net-4.3)  | Broker support for Xamarin iOS 
- *(In progress)* | [4.2.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/32) |  [**MSAL 4.2.0**](msal-net-4.2)  | Addressing your feedback on performance improvement, Better error handling, better usability of the API on Xamarin  
+ *(In progress)* | [4.2.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/32) |  [**MSAL 4.2.0**](msal-net-4.2)  | Addressing your feedback on performance improvement, Better error handling, better usability of the API on Xamarin  
 July 1st, 2019| [4.1.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3AFixed++milestone%3A4.1+)| [**MSAL 4.1.0**](msal-net-4.1)  | Addressing your feedback, Adding support for client assertions, explicit default redirect URI based on platforms.
 June 3rd, 2019  |[4.0.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.0.0) | [**MSAL 4.0.0** released](msal-net-4) |  Adding ADFS 2019 support, Enabling asynchronous token cache serialization, Enabling interactive token acquisition on .NET Core (through the OS browser), including on Linux and Mac, improving telemetry customization
 April 30th 2019 | **MSAL 3.0.8** |[3.0.8](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/3.0.8) | Bug fixes - General Availability of MSAL.NET
