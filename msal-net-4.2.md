@@ -1,6 +1,6 @@
 # MSAL.NET 4.2.1 released
 
-We are excited to announce the release of MSAL.NET 4.2 which brings a number of new features:
+We are excited to announce the release of MSAL.NET 4.2.1 which brings a number of new features:
 
 - [Better control of user experience on invalid grant MsalUiRequiredException](#new-classification-property-on-msaluirequiredexception-enables-you-to-provide-a-better-user-experience-in-your-apps): A new property named `Classification` on `MsalUiRequiredException` to help you providing an optimal user experience when you receive an invalid grant error.
 - [Better usability of the API to set the UI parent in cross platform apps](#improved-api-on-xamarin)  
