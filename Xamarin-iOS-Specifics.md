@@ -50,8 +50,7 @@ The entitlements.plist should be updated to look like the following:
 ```
 Please make sure your project is configured to use these entitlements: 
 
-https://user-images.githubusercontent.com/12273384/61951596-6330ff00-afa9-11e9-9203-e4b93d78a8b8.png
-
+![]( https://user-images.githubusercontent.com/12273384/61951596-6330ff00-afa9-11e9-9203-e4b93d78a8b8.png)
 
 An example of this using MSAL v4.x would be:
 
