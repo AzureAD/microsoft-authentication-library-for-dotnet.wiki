@@ -17,6 +17,7 @@
     - [System Browser on Android](Android-system-browser)
     - [Xamarin iOS](Xamarin-iOS-specifics)
         - [Leveraging the Broker on iOS](Leveraging-the-broker-on-iOS)
+        - [How to migrate from using iOS Broker on ADAL.NET to MSAL.NET](How-to-migrate-from-using-iOS-Broker-on-ADAL.NET-to-MSAL.NET)
     - [UWP](UWP-specifics)
     - Applying an [AAD B2C policy](AAD-B2C-specifics)
 - [Integrated Windows Authentication](Integrated-Windows-Authentication) for domain or AAD joined machines
