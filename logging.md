@@ -5,11 +5,11 @@ You write your own logging callback:
 ```CSharp
 void MyLoggingMethod(LogLevel level, string message, bool containsPii)
 {
- Console.WriteLine($"MSAL {level} {containsPii} {message}");
+    Console.WriteLine($"MSAL {level} {containsPii} {message}");
 }
 ```
 
-Logging is initialized per application, and at app instanciation
+Then you provide the callback when you create the `PublicClientApplication` / `ConfidentialClientApplication`:
 
 ```CSharp
 var app = PublicClientApplicationBuilder.Create(config.ClientId)
@@ -19,16 +19,8 @@ var app = PublicClientApplicationBuilder.Create(config.ClientId)
           .Buid();
 ```
 
-### With MSAL.NET 2.x
 
-Logging is set for all applications in the process, and initialized statically
 
-```CSharp
-    Logger.LogCallback = MyLoggingMethod;
-    // In production, consider setting verbosity to Info and PiiLoggingEnabled to false
-    Logger.Level = LogLevel.Verbose;
-    Logger.PiiLoggingEnabled = true; 
-```
 
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to turn this on (See ``PiiLoggingEnabled`` below). By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements and in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
@@ -42,10 +34,6 @@ In MSAL, logging is set per application at app creation using the .WithLogging b
 - ``LogCallback`` is set to a delegate that does the logging. If ``PiiLoggingEnabled`` is true, this method will receive the messages twice: once with the ``containsPii`` parameter equals false and the message without PII, and a second time with the ``containsPii`` parameter equals to true and the message might contain PII. In some cases (when the message does not contain PII), the message will be the same.
 - ``DefaultLoggingEnabled`` enables the default logging for the platform. By default it's ``false``. If you set it to ``true`` it uses Event Tracing in Desktop/UWP applications, NSLog on iOS and logcat on Android.
 
-
-## Logging in MSAL.NET  2.x and 1.x
-
-In MSAL.NET 1.x and 2.x, logging is done through a static class
 
 ### Types involved in Logging
 
