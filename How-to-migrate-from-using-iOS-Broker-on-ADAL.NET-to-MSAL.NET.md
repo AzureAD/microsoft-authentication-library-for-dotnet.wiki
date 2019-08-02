@@ -171,7 +171,7 @@ For example:
 ### **Step Five: LSApplicationQueriesSchemes**
 ADAL.NET and MSAL.NET both use 
 `-canOpenURL:` 
-to check if the broker is installed on the device. 
+to check if the broker is installed on the device. You need to add the correct identifier for the iOS broker to the LSApplicationQueriesSchemes section of the info.plist file. 
 <table>
 <tr><td>Current ADAL code:</td><td>MSAL counterpart:</td></tr>
 <tr><td>
