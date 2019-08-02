@@ -20,7 +20,7 @@ var app = PublicClientApplicationBuilder.Create(config.ClientId)
 ```
 
 
-
+For an example of how logging looks like with PII [logging with pii example](files/example_logging_pii.txt)
 
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to turn this on (See ``PiiLoggingEnabled`` below). By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements and in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
