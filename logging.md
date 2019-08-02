@@ -9,7 +9,7 @@ void MyLoggingMethod(LogLevel level, string message, bool containsPii)
 }
 ```
 
-Then you provide the callback when you create the `PublicClientApplication` / `ConfidentialClientApplication`:
+Then you provide the callback when you create the `PublicClientApplication` or `ConfidentialClientApplication`:
 
 ```CSharp
 var app = PublicClientApplicationBuilder.Create(config.ClientId)
