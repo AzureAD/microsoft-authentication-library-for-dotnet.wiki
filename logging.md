@@ -9,8 +9,6 @@ void MyLoggingMethod(LogLevel level, string message, bool containsPii)
 }
 ```
 
-### With MSAL.NET 3.x
-
 Logging is initialized per application, and at app instanciation
 
 ```CSharp
@@ -35,9 +33,9 @@ Logging is set for all applications in the process, and initialized statically
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to turn this on (See ``PiiLoggingEnabled`` below). By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements and in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
 
-## Logging in MSAL.NET  3.x
+## Logging in MSAL.NET  
 
-In MSAL 3.x, logging is set per application at app creation using the .WithLogging builder modifier. This method takes optional parameters:
+In MSAL, logging is set per application at app creation using the .WithLogging builder modifier. This method takes optional parameters:
 
 - ``Level`` enables you to decide which level of logging you want. Setting it to Errors will only get errors
 - ``PiiLoggingEnabled`` enables you to decide if you want to log PII or not. By default this is set to false, so that your application is compliant with GDPR.
