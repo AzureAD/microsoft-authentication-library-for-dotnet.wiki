@@ -218,4 +218,4 @@ example:
 
 </table>
 
-For more information on registering the redirectUri in the portal, see [this page](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS/_edit#step-seven-make-sure-the-redirect-uri-is-registered-with-your-app) for more details.
+For more information on registering the redirectUri in the portal, see [this page](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS#step-seven-make-sure-the-redirect-uri-is-registered-with-your-app) for more details.
