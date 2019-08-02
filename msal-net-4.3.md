@@ -32,4 +32,4 @@ IPublicClientApplication application = PublicClientApplicationBuilder.Create(cli
 > on Android with the same mechanism.
 
 ### How to migrate from ADAL.NET iOS Broker to MSAL.NET iOS Broker?
-To assist in moving your ADAL.NET Xamarin iOS application to MSAL.NET, please see this [migration page](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/How-to-migrate-from-using-iOS-Broker-on-ADAL.NET-to-MSAL.NET) for the code changes needed between ADAL.NET and MSAL.NET to target the iOS Broker. 
+To assist in moving your ADAL.NET Xamarin iOS application to MSAL.NET, see this [migration page](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/How-to-migrate-from-using-iOS-Broker-on-ADAL.NET-to-MSAL.NET) for the code changes needed between ADAL.NET and MSAL.NET to target the iOS Broker. 
