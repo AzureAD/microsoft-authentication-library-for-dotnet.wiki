@@ -22,8 +22,9 @@ They enable:
 <tr><td>
 In ADAL.NET, broker support was enabled on a per-authentication context basis, it is disabled by default. You had to set a 
 
-`useBroker` 
+`useBroker`
 flag to true in the 
+
 `PlatformParameters`
  constructor in order to call broker:
 
@@ -56,6 +57,7 @@ Then, include the parameters in the acquire token call:
 
 </td><td>
 In MSAL.NET, broker support is enabled on a per-Public Client Application basis. It is disabled by default. You must use the 
+
 `WithBroker()` 
 parameter (set to true by default) in order to call broker:
 
