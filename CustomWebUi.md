@@ -1,6 +1,3 @@
-> This article is about MSAL.NET 3.x. If you are interested in MSAL.NET 2.x go to [Acquiring tokens interactively in MSAL 2.x](Acquiring-tokens-interactively-in-MSAL-2.x)
-
-
 ## Create your own Web UI
 
 MSAL provides Web UI implementations for most platforms, but there are still cases where may want to host the browser yourself: 
