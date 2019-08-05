@@ -10,7 +10,9 @@ MSAL provides Web UI implementations for most platforms, but there are still cas
 - you want to UI test your application and want to use an automated browser that can be used with Selenium 
 - the browser and the app running MSAL are in separate processes
 
-To achieve this, MSAL will gives the developer a `start Url`, which needs to displayed in a browser of choice so that the end-user can enter his username etc. Once authentication completes, the developer needs to pass back to MSAL the `end Url`, which contains a code. The host of the `end Url` is always the `redirectUri`. To intercept the `end Url` you can: 
+### High level overview
+
+To achieve this, MSAL  gives the developer a `start Url`, which needs to displayed in a browser of choice so that the end-user can enter his username etc. Once authentication completes, the developer needs to pass back to MSAL the `end Url`, which contains a code. The host of the `end Url` is always the `redirectUri`. To intercept the `end Url` you can: 
 
 - monitor browser redirects until the `redirect Url` is hit OR
 - have the browser redirect to a socket to which you listen to 
