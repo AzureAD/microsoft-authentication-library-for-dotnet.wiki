@@ -1,6 +1,6 @@
 # MSAL.NET 4.3 will release
 
-We are excited to announce the release of MSAL.NET 4.3 which brings a number of new features:
+We are excited to announce the release of MSAL.NET 4.3 which brings one feature, and fixes bugs.
 
 - [Broker support for Xamarin iOS](#broker-support-on-xamarinios), 
 
