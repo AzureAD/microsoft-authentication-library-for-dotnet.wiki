@@ -81,7 +81,7 @@ static async Task<AuthenticationResult> GetATokenForGraph()
  try
  {
   result = await app.AcquireTokenWithDeviceCode(scopes,
-      deviceCodeCallback =>
+      deviceCodeResult =>
   {
        // This will print the message on the console which tells the user where to go sign-in using 
        // a separate browser and the code to enter once they sign in.
