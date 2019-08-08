@@ -1,4 +1,4 @@
-# MSAL.NET 4.3 will release
+# MSAL.NET 4.3 released
 
 We are excited to announce the release of MSAL.NET 4.3 which brings one feature, and fixes bugs.
 
