@@ -43,6 +43,7 @@
 - [Provide your own Httpclient and proxy](httpclient)
 
 ### News
+- [MSAL.NET 4.3.0](msal-net-4.3)
 - [MSAL.NET 4.0.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/msal-net-4#msalnet-40-released)
 - [MSAL.NET 3.0.0-preview](MSAL.NET-3-released)
 - [MSAL.NET 2.0.0-preview](msal-net-2-released)
