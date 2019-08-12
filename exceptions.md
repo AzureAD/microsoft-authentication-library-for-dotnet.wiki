@@ -49,6 +49,11 @@ In some cases, when the Azure AD tenant admin has enabled conditional access pol
 
 To handle the claim challenge, you will need to use the .WithClaim() method of PublicClientApplicationBuilder class as shown above:
 
+### Retry policy
+
+Developers are expected to implement their own retry policies when calling MSAL. MSAL makes HTTP calls to the AAD service, and occasional failures can occur, for example the network can go down or the server is overloaded.  
+
+
 ### Simple retry for errors with HTTP error codes 500-600
 
 See also [Simple retry for errors with HTTP error codes 500-600](retry-after#simple-retry-for-errors-with-http-error-codes-500-600) and [Http 429 (Retry After)](retry-after#http-429-retry-after)
