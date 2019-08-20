@@ -194,9 +194,9 @@ Uses
 
 ```CSharp
 <key>LSApplicationQueriesSchemes</key>
-    <array>
-      <string>msauthv2</string>
-    </array>
+<array>
+     <string>msauthv2</string>
+</array>
 ```
 </table>
 
