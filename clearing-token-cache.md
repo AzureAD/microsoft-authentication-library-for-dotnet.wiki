@@ -2,7 +2,7 @@ Clearing the cache is achieved by removing the accounts (or the users in MSAL 2.
 
 This does not remove the session cookie which is in the browser, though.
 
-## MSAL 2.x
+## MSAL 2.x+
 
 The code is the following where app is a `IClientApplicationBase`
 
