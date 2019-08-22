@@ -653,7 +653,6 @@ app.AcquireTokenOnBehalfOfWithCertificateAsync(scopes, userAssertion, authority)
 
 ```CSharp
 app=AcquireTokenOnBehalfOfAsync(scopes, userAssertion)
-    .WithAuthority(authority)
     .ExecuteAsync()
     .ConfigureAwait(false);
 ```
