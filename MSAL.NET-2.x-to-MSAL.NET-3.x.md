@@ -468,3 +468,194 @@ brt
 .ConfigureAwait(false);
 ```
 </td></tr>
+
+</table>
+
+## ConfidentialClientApplication
+
+### Constructors of ConfidentialClientApplication
+
+Similar to the PublicClientApplication, use the `ConfidentialClientApplicationBuilder.Create()` or the `ConfidentialClientApplicationBuilder.CreateWithOptions()` methods to construct the ConfidentialClientApplication. The reference documentation page for [ConfidentialClientApplicationBuilder](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.appconfig.publicclientapplicationbuilder?view=azure-dotnet-preview) shows all the options that you can use.
+
+```CSharp
+string clientId;
+ConfidentialClientApplicationOptions options;
+```
+
+<table>
+<tr><td>Instead of</td><td>use</td></tr>
+<tr><td>
+
+```CSharp
+app=new ConfidentialClientApplication(clientId);
+```
+</td><td>
+
+```CSharp
+app=ConfidentialClientApplicationBuilder
+    .Create(clientId)
+    .Build();
+```
+</td></tr>
+
+<tr><td>
+
+```CSharp
+app=new ConfidentialClientApplication(clientId,
+                                authority);
+```
+</td><td>
+
+```CSharp
+app=ConfidentialClientApplicationBuilder
+   .Create(clientId)
+   .WithAuthority(authority)
+   .Build();
+```
+
+or
+```CSharp
+options = new ConfidentialClientApplicationOptions()
+{
+ ClientId = client,
+ Authority = authority
+};
+app=ConfidentialClientApplicationBuilder
+   .CreateWithOptions(options )
+   .Build();
+```
+
+</td></tr>
+</table>
+
+### Acquire Token For Client
+
+MSAL.NET 2.x had twelve overrides of `AcquireTokenForClientAsync`
+
+### Acquire Token For Client
+<table>
+<tr><td>Instead of</td><td>use</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenForClientAsync(scopes)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenForClientAsync(scopes, null)
+    .ExecuteAsync().
+    .ConfigureAwait(false);
+```
+</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenForClientWithCertificateAsync(scopes)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenForClientAsync(scopes)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+</table>
+
+AcquireTokenForClientWithCertificateAsync
+
+<table>
+<tr><td>Instead of</td><td>use</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenByAuthorizationCodeAsync(authorizationCode, scopes)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenByAuthorizationCodeAsync(scopes, null)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+
+<tr><td>
+
+```CSharp
+app.AcquireTokenByAuthorizationCodeAsync(authorizationCode, scopes, authority)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenByAuthorizationCodeAsync(scopes, null)
+    .WithAuthority(authority)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+<tr><td>
+</table>
+
+### Acquire Token On Behalf Of
+
+<table>
+<tr><td>Instead of</td><td>use</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenOnBehalfOfAsync(scopes, userAssertion)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenOnBehalfOfAsync(scopes, userAssertion)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+
+<tr><td>
+
+```CSharp
+app.AcquireTokenOnBehalfOfAsync(scopes, userAssertion, authority)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenOnBehalfOfAsync(scopes, userAssertion)
+    .WithAuthority(authority)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+<tr><td>
+
+```CSharp
+app.AcquireTokenOnBehalfOfWithCertificateAsync(scopes, userAssertion)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenOnBehalfOfAsync(scopes, userAssertion)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+
+<tr><td>
+
+```CSharp
+app.AcquireTokenOnBehalfOfWithCertificateAsync(scopes, userAssertion, authority)
+```
+</td><td>
+
+```CSharp
+app=AcquireTokenOnBehalfOfAsync(scopes, userAssertion)
+    .WithAuthority(authority)
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+</td></tr>
+</table>
