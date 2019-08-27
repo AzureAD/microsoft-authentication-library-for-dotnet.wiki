@@ -563,7 +563,7 @@ app=AcquireTokenForClientAsync(scopes)
 </td></tr>
 </table>
 
-AcquireTokenForClientWithCertificateAsync
+### AcquireTokenByAuthorizationCodeAsync
 
 <table>
 <tr><td>Instead of</td><td>use</td></tr>
