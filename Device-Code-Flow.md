@@ -61,7 +61,7 @@ static async Task<AuthenticationResult> GetATokenForGraph()
     IPublicClientApplication pca = PublicClientApplicationBuilder
             .Create(ClientId)
             .WithAuthority(Authority)
-            .WithRedirectUri("https://login.microsoftonline.com/common/oauth2/nativeclient")
+            .WithDefaultRedirectUri()
             .Build();
            
     var accounts = await pca.GetAccountsAsync();
