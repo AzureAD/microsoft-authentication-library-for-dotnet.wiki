@@ -104,7 +104,7 @@ private void AddAccountToCacheFromJwt(IEnumerable<string> scopes, JwtSecurityTok
 ## Client Assertions
 [Introduced in MSAL.NET 4.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/msal-net-4.1#confidential-client-applications-now-support-client-assertions). 
 
-### New capabilities for confidential client applications to prove their identity
+### Capabilities for confidential client applications to prove their identity
 
 In order to prove their identity, confidential client applications exchange a secret with Azure AD. This can be a:
 - a client secret (application password), 
