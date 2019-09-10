@@ -64,6 +64,8 @@ public static class MsalError
 
 ## Confidential client applications now support client assertions
 
+[Content now available in the obo section of the wiki](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/on-behalf-of#client-assertions)
+
 ### New capabilities for confidential client applications to prove their identity
 
 In order to prove their identity, confidential client applications exchange a secret with Azure AD. This can be a:
