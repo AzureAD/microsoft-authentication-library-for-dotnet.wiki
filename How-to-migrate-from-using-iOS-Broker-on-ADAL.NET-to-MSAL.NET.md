@@ -220,7 +220,7 @@ example:
 
 For more information on registering the redirectUri in the portal, see [this page](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS#step-seven-make-sure-the-redirect-uri-is-registered-with-your-app) for more details.
 
-### **Step Six: Set the Entitlements.plist**
+### **Step Seven: Set the Entitlements.plist**
 Make sure the Entitlements.plist are set to enable keychain access. [More information](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Xamarin-iOS-specifics#enable-keychain-access) on enabling keychain access.
 
 ```CSharp
