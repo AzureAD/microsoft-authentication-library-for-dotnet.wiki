@@ -52,26 +52,27 @@ Then, once the confidential client application is constructed, acquiring the tok
 The following code snippet shows how to acquire a token to call the Microsoft Graph. It uses the **application permissions** that were statically registered for the application. A client secret or a certificate is used depending whether the `VariationWithCertificateCredentials` constant is defined or not. `config.ClientSecret` and `config.CertificateName` are both strings. For more information, see [AuthenticationConfig.cs](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/blob/5199032b352a912e7cc0fce143f81664ba1a8c26/daemon-console/AuthenticationConfig.cs#L67-L87)
 
 ```CSharp
-// Even if this is a console application here, a daemon application is a confidential client application
-IConfidentialClientApplication app;
 
-#if !VariationWithCertificateCredentials
-app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
-           .WithTenantId("{tenantID}")
+var app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
+           .WithAuthority(AzureCloudInstance.AzurePublic, "{tenantID}")
            .WithClientSecret(config.ClientSecret)
            .Build();
-#else
-// Building the client credentials from a certificate
-X509Certificate2 certificate = ReadCertificate(config.CertificateName);
-app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
-    .WithTenantId("{tenantID}")
-    .WithCertificate(certificate)
-    .Build();
-#endif
+```
 
-// With client credentials flows the scopes is ALWAYS of the shape "resource/.default", as the
-// application permissions need to be set statically (in the portal or by PowerShell), and then granted by
-// a tenant administrator
+```csharp
+X509Certificate2 certificate = ReadCertificate(config.CertificateName);
+var app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
+           .WithAuthority(AzureCloudInstance.AzurePublic, "{tenantID}")
+           .WithCertificate(config.ClientSecret)
+           .Build();
+
+```
+
+With client credentials flows the scopes is ALWAYS of the shape "resource/.default", as the
+application permissions need to be set statically (in the portal or by PowerShell), and then granted by
+a tenant administrator
+
+```csharp
 string[] scopes = new string[] { "https://graph.microsoft.com/.default" };
 
 AuthenticationResult result = null;
