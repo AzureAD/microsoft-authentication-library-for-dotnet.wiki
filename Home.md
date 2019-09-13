@@ -43,7 +43,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *(Not Started)* | *MSAL vFuture* | | Support for WAM on Windows 10, Optional Claims, Managed identity support?
-*(In progress)* | [4.3.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/37) |    |  
+*(In progress)* | [4.3.2](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/37) |    |  
 August 7th, 2019 | [4.3.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/35) |  [**MSAL 4.3.0**](msal-net-4.3)  | Broker support for Xamarin iOS 
  July 25th, 2019 | [4.2.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/32) |  [**MSAL 4.2.0**](msal-net-4.2)  | Addressing your feedback on performance improvement, Better error handling, better usability of the API on Xamarin  
 July 1st, 2019| [4.1.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3AFixed++milestone%3A4.1+)| [**MSAL 4.1.0**](msal-net-4.1)  | Addressing your feedback, Adding support for client assertions, explicit default redirect URI based on platforms.
