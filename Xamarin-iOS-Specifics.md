@@ -30,7 +30,8 @@ You can set your keychain access group by using the `WithIosKeychainSecurityGrou
 ```csharp
 var builder = PublicClientApplicationBuilder
      .Create(ClientId)
-     .WithIosKeychainSecurityGroup("com.microsoft.msalrocks")
+      
+     .WithIosKeychainSecurityGroup("com.microsoft.adalcache")
      .Build();
 ```
 
@@ -43,7 +44,7 @@ The entitlements.plist should be updated to look like the following:
 <dict>
   <key>keychain-access-groups</key>
   <array>
-    <string>$(AppIdentifierPrefix)com.microsoft.msalrocks</string>
+    <string>$(AppIdentifierPrefix)com.microsoft.adalcache</string>
   </array>
 </dict>
 </plist>
@@ -55,7 +56,7 @@ Please make sure your project is configured to use these entitlements:
 An example of this using MSAL v4.x would be:
 
 ```csharp
-PublicClientApplication.iOSKeychainSecurityGroup = "com.microsoft.msalrocks";
+PublicClientApplication.iOSKeychainSecurityGroup = "com.microsoft.adalcache";
 ```
 
 When using the `WithIosKeychainSecurityGroup()` api, MSAL will automatically append your security group to the end of the application's "team ID" (AppIdentifierPrefix) because when you build your application using xcode, it will do the same. [See iOS entitlements documentation for more details](https://developer.apple.com/documentation/security/keychain_services/keychain_items/sharing_access_to_keychain_items_among_a_collection_of_apps). This is why you need to update the entitlements to include $(AppIdentifierPrefix) before the keychain access group in the entitlements.plist.
