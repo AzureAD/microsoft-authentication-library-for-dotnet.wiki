@@ -49,7 +49,9 @@ Then, once the confidential client application is constructed, acquiring the tok
 
 ### Code snippet
 
-The following code snippet shows how to acquire a token to call the Microsoft Graph. It uses the **application permissions** that were statically registered for the application. A client secret or a certificate is used depending whether the `VariationWithCertificateCredentials` constant is defined or not. `config.ClientSecret` and `config.CertificateName` are both strings. For more information, see [AuthenticationConfig.cs](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/blob/5199032b352a912e7cc0fce143f81664ba1a8c26/daemon-console/AuthenticationConfig.cs#L67-L87)
+The following code snippet shows how to acquire a token to call the Microsoft Graph. It uses the **application permissions** that were statically registered for the application.  For more information, see [AuthenticationConfig.cs](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/blob/5199032b352a912e7cc0fce143f81664ba1a8c26/daemon-console/AuthenticationConfig.cs#L67-L87)
+
+It is important to specify the tenant. Use of `common` or `organizations` is ambiguous and will be disallowed at some point in the future.
 
 ```CSharp
 
