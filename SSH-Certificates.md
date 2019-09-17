@@ -24,7 +24,7 @@ private string CreateJwk()
      RSACryptoServiceProvider rsa = new RSACryptoServiceProvider(2048);
      RSAParameters rsaKeyInfo = rsa.ExportParameters(false);
 
-     // Algorith behind Base64UrlHelpers.Encode is described here https://www.rfc-editor.org/rfc/rfc7515.html#appendix-C
+     // Algorithm behind Base64UrlHelpers.Encode is described here https://www.rfc-editor.org/rfc/rfc7515.html#appendix-C
      string modulus = Base64UrlHelpers.Encode(rsaKeyInfo.Modulus); 
      string exp = Base64UrlHelpers.Encode(rsaKeyInfo.Exponent);
      string jwk = $"{{\"kty\":\"RSA\", \"n\":\"{modulus}\", \"e\":\"{exp}\"}}";
