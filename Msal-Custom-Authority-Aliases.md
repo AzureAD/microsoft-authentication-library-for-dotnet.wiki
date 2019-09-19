@@ -34,7 +34,6 @@ Assuming that your authority is `https://login.contoso.net` then a valid instanc
 
 ```json
 {
-    "tenant_discovery_endpoint": "https://login.contoso.net/common/v2.0/.well-known/openid-configuration",
     "api-version": "1.1",
     "metadata": [
         {
