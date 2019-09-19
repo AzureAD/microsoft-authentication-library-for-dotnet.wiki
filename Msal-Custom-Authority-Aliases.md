@@ -28,6 +28,25 @@ var app = PublicClientApplicationBuilder
 ```
 Note: You have to set the validateAuthority flag to false because validation is only made against your custom discovery metadata.
 
+### Example instance metadata
+
+Assuming that your authority is `https://login.contoso.net` then a valid instance discovery is shown below. You need to pass this value a string. 
+
+```json
+{
+    "tenant_discovery_endpoint": "https://login.contoso.net/common/v2.0/.well-known/openid-configuration",
+    "api-version": "1.1",
+    "metadata": [
+        {
+            "preferred_network": "login.contoso.net",
+            "preferred_cache": "login.contoso.net",
+            "aliases": [
+                "login.contoso.net"
+            ]
+        }
+    ]
+}
+```
 
 ## Related MsalError constants
 
