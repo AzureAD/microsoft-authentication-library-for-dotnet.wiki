@@ -18,6 +18,7 @@
     - [Xamarin iOS](Xamarin-iOS-specifics)
         - [Leveraging the Broker on iOS](Leveraging-the-broker-on-iOS)
         - [How to migrate from using iOS Broker on ADAL.NET to MSAL.NET](How-to-migrate-from-using-iOS-Broker-on-ADAL.NET-to-MSAL.NET)
+        - [Brokered auth on iOS 13](Brokered-Auth-on-iOS-13)
     - [UWP](UWP-specifics)
     - [Custom Browser](CustomWebUi)
     - Applying an [AAD B2C policy](AAD-B2C-specifics)
