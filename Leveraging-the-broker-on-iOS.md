@@ -9,7 +9,7 @@ To enable one of these features, application developers need to use the `WithBro
 
 ## Brokered Authentication for iOS
 
-Follow the steps below to enable your Xamarin.iOS app to talk with the [Microsoft Authenticator](https://itunes.apple.com/us/app/microsoft-authenticator/id983156458) app.
+Follow the steps below to enable your Xamarin.iOS app to talk with the [Microsoft Authenticator](https://itunes.apple.com/us/app/microsoft-authenticator/id983156458) app. If you are targeting iOS 13, please [read this important section on MSAL.NET and broker auth support for iOS 13](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Brokered-Auth-on-iOS-13)
 
 ### Step One: Enable broker support
 Broker support is enabled on a per-PublicClientApplication basis. It is disabled by default. You must use the `WithBroker()` parameter (set to true by default) when creating the PublicClientApplication through the PublicClientApplicationBuilder.
