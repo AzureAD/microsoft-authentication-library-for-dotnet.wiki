@@ -45,7 +45,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *MSAL vFuture* | | Support for WAM on Windows 10, Optional Claims, Managed identity support?
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestones) |    |  
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases) |    |  
-Oct | [4.4.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/39) | **MSAL 4.4.1** | Improved iOS13 support, [stretch] support for .NET Core 3.0, Proof of possession, telemetry for reliability, and bug fixes
+Oct | [4.4.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/39) | **MSAL 4.4.1** | Improved iOS13 support, Device code flow for MSA, Proof of possession (PoP), service side telemetry for reliability, and bug fixes. [stretch] support for .NET Core 3.0
 Sept 21st, 2019 | [4.4.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/38?closed=1) | **MSAL 4.4.0** | Support for Microsoft Authenticator on iOS 13 and bug fixes
 August 7th, 2019 | [4.3.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/35) |  [MSAL 4.3.0](msal-net-4.3)  | Broker support for Xamarin iOS and bug fixes
  July 25th, 2019 | [4.2.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/32) |  [MSAL 4.2.0](msal-net-4.2)  | Addressing your feedback on performance improvement, Better error handling, better usability of the API on Xamarin  
