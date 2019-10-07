@@ -50,7 +50,7 @@
 - [MSAL.NET 2.0.0-preview](msal-net-2-released)
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)
 - [iOS12 Security Advisory](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/iOS12)
-- [iOS13 With System Browser Issue](microsoft-authentication-library-for-dotnet/wiki/iOS-13-issue-with-system-browser-on-MSAL-.NET)
+- [iOS13 With System Browser Issue](microsoft-authentication-library-for-dotnet/wiki/iOS-13-issue-with-system-browser-on-MSAL-NET)
 
 ### Contribute
 - [Overview](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/Contributing-overview)
