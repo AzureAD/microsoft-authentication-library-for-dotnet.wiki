@@ -33,6 +33,7 @@
 - [Acquiring a token by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) in Web Apps
 
 ### Advanced topics
+- [High Availability](High-availability)
 - [Testing apps that use MSAL](Testing-an-app-using-MSAL)
 - [Exceptions in MSAL](exceptions)
   - [UiRequired exception classification](MsalUiRequiredException-classification)
