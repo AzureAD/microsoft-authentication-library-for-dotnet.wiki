@@ -1,4 +1,9 @@
-When writing application that need to scale, follow this guide. 
+These are some 
+
+# Use the latest MSAL 
+
+MSAL is used by many applications, both Microsoft internal and external. We treat scalability issues as high priority bugs. An issue discovered in an old version of MSAL might have already been fixed.
+
 
 # Retry Policy
 
