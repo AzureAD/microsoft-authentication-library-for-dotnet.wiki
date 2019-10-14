@@ -1,9 +1,6 @@
-These are some 
-
 # Use the latest MSAL 
 
-MSAL is used by many applications, both Microsoft internal and external. We treat scalability issues as high priority bugs. An issue discovered in an old version of MSAL might have already been fixed.
-
+MSAL is used by many applications, both Microsoft internal and external. We treat scalability issues as high priority bugs. Using the latest version of the library ensures it has the latest scalability improvements.
 
 # Retry Policy
 
@@ -26,19 +23,22 @@ In Web App and Web API scenarios, it is recommended to use a new `ConfidentialCl
 
 # Pro-Active Token renewal
 
-By default, access tokens expire after 1h, and if AAD is busy when the tokens expire, your application will become unavailable because you cannot acquire a valid access token. You can improve the availability of your application by acquiring tokens pro-actively. Use the `WithForceRefresh`option. 
+By default, access tokens expire after 1h, and if AAD is busy when the tokens expire, your application will become unavailable because you cannot acquire a valid access token. You can improve the availability of your application by regularly forcing a refresh. We recommend to force a refresh every 30 min, or half the lifetime of the AT when this is a custom lifetime. 
+
+It is important NOT to force refresh every time. Doing so will cause your application to contact AAD every time it needs a token, and the application might get throttled. Do this on a background thread at regular intervals.
 
 This is especially recommended in service to service calls (i.e. the [Client Credential](https://docs.microsoft.com/en-gb/azure/active-directory/develop/msal-authentication-flows#client-credentials) grant):
 
 ```csharp
-// on a background thread, invoke this every 30 min (or half the lifetime of the AT)
+// ***On a background thread, invoke this every 30 min*** 
+// (or half the lifetime of the AT)
 
 IConfidentialClientApplication cca = ... // get or create the app, making sure it is bound to the token cache
 
 try
 {
     await cca.AcquireTokenForClient(scopes)
-             .WithForceRefresh(true) // forces MSAL to ignore the token cache and to contact AAD to fetch a new token
+             .WithForceRefresh(true) // Do NOT force refresh every time!!
              .ExecuteAsync(); 
 }
 catch (MsalServiceException e)
