@@ -41,7 +41,8 @@ try
              .WithForceRefresh(true) // Do NOT force refresh every time!!
              .ExecuteAsync(); 
 
-    // a succesfull call to the above ensures you have a fresh AT that can be used for the next 30 min
+    // a successful call to the above ensures you have 
+    // a fresh AT that can be used for the next 30 min
 
 }
 catch (MsalServiceException e)
