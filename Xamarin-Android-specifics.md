@@ -49,7 +49,7 @@ protected override void OnActivityResult(int requestCode,
 That line ensures that the control goes back to MSAL once the interactive portion of the authentication flow ended.
 
 ### Update the Android manifest
-The `AndroidManifest.xml` should contain the following values:
+The `AndroidManifest.xml` should contain the following values (under the Application node)
 ```CSharp
 <activity android:name="microsoft.identity.client.BrowserTabActivity">
 	<intent-filter>
