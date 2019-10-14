@@ -25,7 +25,7 @@ In Web App and Web API scenarios, it is recommended to use a new `ConfidentialCl
 
 By default, access tokens expire after 1h, and if AAD is busy when the tokens expire, your application will become unavailable because you cannot acquire a valid access token. You can improve the availability of your application by regularly forcing a refresh. We recommend to force a refresh every 30 min, or half the lifetime of the AT when this is a custom lifetime. 
 
-It is important NOT to force refresh every time. Doing so will cause your application to contact AAD every time it needs a token, and the application might get throttled. Do this on a background thread at regular intervals.
+It is important NOT to force refresh every time. Doing so will cause your application to contact AAD every time it needs a token, putting load on the service, and your application might get throttled. Instead, do this on a background thread at regular intervals.
 
 This is especially recommended in service to service calls (i.e. the [Client Credential](https://docs.microsoft.com/en-gb/azure/active-directory/develop/msal-authentication-flows#client-credentials) grant):
 
@@ -40,6 +40,9 @@ try
     await cca.AcquireTokenForClient(scopes)
              .WithForceRefresh(true) // Do NOT force refresh every time!!
              .ExecuteAsync(); 
+
+    // a succesfull call to the above ensures you have a fresh AT that can be used for the next 30 min
+
 }
 catch (MsalServiceException e)
 {
