@@ -13,9 +13,11 @@ Interactive authentication with Azure AD requires a web browser (for details see
 - Device Code Flow is only available on public client applications
 - The authority passed in the `PublicClientApplicationBuilder` needs to be:
   - tenanted (of the form `https://login.microsoftonline.com/{tenant}/` where `tenant` is either the guid representing the tenant ID or a domain associated with the tenant.
-  - or any work and school accounts (`https://login.microsoftonline.com/organizations/`)
 
-  > Microsoft personal accounts are not yet supported by the Azure AD v2.0 endpoint (you cannot use /common or /consumers tenants)
+### Device code flow with Microsoft Personal Accounts
+Starting with MSAL.NET 4.5 release, the device code flow is possible with Microsoft Personal Accounts. This means the device code flow will work with:
+  - Any work and school accounts (`https://login.microsoftonline.com/organizations/`), and
+  - Microsoft personal accounts (`/common` or `/consumers` tenants)
 
 ## How to use it?
 
