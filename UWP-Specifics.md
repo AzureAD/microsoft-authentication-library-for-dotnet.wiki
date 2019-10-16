@@ -29,6 +29,9 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execu
 
 For details see See https://docs.microsoft.com/en-us/windows/uwp/security/web-authentication-broker#fiddler
 
+## Additional Limitations
+UWP doesn't support listening to a port and thus doesn't support System Browsers, [Read more](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/MSAL.NET-uses-web-browser#uwp-does-not-use-the-system-webview).
+
 ## Sample illustrating UWP specific properties
 More details are provided in the following samples:
 
