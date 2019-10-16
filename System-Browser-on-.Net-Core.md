@@ -12,7 +12,9 @@ Generally, we recommend that you use the platform default, and this is typically
 ## Limitations
 
 B2C does not yet allow redirect URIs to localhost, so the system browser cannot be used. 
-ADFS 2019 does not yet implement the "any port" option. So you cannot set "http://localhost" (no port) redirect uri, but only "http://localhost:1234" (with port) uri. This means that you will have to do your own port management, for example you can reserve a few ports and configure them as redirect uris. Then your app can cycle through them until a port is free - this can then be used by MSAL.
+ADFS 2019 does not yet implement the "any port" option. So you cannot set "http://localhost" (no port) redirect uri, but only "http://localhost:1234" (with port) uri. This means that you will have to do your own port management, for example you can reserve a few ports and configure them as redirect uris. Then your app can cycle through them until a port is free - this can then be used by MSAL. 
+
+UWP doesn't support listening to a port and thus doesn't support System Browsers, [Read more](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/MSAL.NET-uses-web-browser#uwp-does-not-use-the-system-webview).
 
 ## System Browser Experience
 
