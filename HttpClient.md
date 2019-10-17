@@ -15,7 +15,7 @@ var pca = PublicClientApplicationBuilder.Create(MsalTestConstants.ClientId)
 
 When you call `.AcquireTokenInteractive`, MSAL pops up a browser and instructs it to navigate to the authorization uri. MSAL does not call the /authorize endpoint on its own, so any HttpClient configuration you've made is not taken into account. 
 
-On .NET classic, MSAL uses the `System.Windows.Forms.WebBrowser` control show UI. You can control the proxy for it by following the hints here-  https://blogs.msdn.microsoft.com/jpsanders/2011/04/26/how-to-set-the-proxy-for-the-webbrowser-control-in-net/
+On .NET classic, MSAL uses the `System.Windows.Forms.WebBrowser` control show UI. You can control the proxy for it by following the technique at:  https://blogs.msdn.microsoft.com/jpsanders/2011/04/26/how-to-set-the-proxy-for-the-webbrowser-control-in-net/
 
 
 #### Dispose guarantee
