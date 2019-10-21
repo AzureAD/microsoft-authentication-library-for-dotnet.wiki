@@ -44,7 +44,8 @@ Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *(Not Started)* | *MSAL vFuture* | | Support for WAM on Windows 10, Optional Claims, Note: Managed identity support is now available in Azure Identity in preview, this means all Azure SDK's will have this support built in)
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestones) | | Such as: [Netcore 3 Support](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1398) and [Android Broker Support](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1402) 
-*Releases* | [All releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases) |    |  
+*Releases* | [All releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases) |    |
+Nov 2019 | | [4.6](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/43) | MSAL.NET 4.6 | Bug fixes
 Oct 17th, 2019 | [4.5.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/42?closed=1) | **MSAL 4.5.1** | Fix a `System.TypeInitializationException` in Xamarin.Android from MSBuildExtrasSdk. [Release notes](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.5.1)
 Oct 15th, 2019 | [4.5.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/40?closed=1) | [MSAL 4.5.0](msal-net-4.5) | Improved iOS13 support, Device code flow for MSA, Device code flow for ADFS 2019, service side telemetry for reliability, and bug fixes. 
 Sept 21st, 2019 | [4.4.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/38?closed=1) | **MSAL 4.4.0** | Support for Microsoft Authenticator on iOS 13 and bug fixes
