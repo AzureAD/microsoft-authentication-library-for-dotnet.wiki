@@ -1,6 +1,10 @@
 # MSAL.NET 4.5 released
 
-We are excited to announce the release of MSAL .NET 4.5.0, which brings improvements to the device code flow both for Azure AD and ADFS, as well as several bug fixes.
+We are excited to announce the release of MSAL .NET 4.5.0, which brings improvements to the device code flow both for Azure AD and ADFS, as well as several bug fixes, in particular around iOS13 and UWP:
+
+- [Device code flow improvements](#device-code-flow-improvements), with support of Microsoft personal accounts and ADFS 2019
+- added [Telemetry](#telemetry-data) to monitor the health of the library and the service
+- [Bug fixes](#bug-fixes)
 
 ## Device code flow improvements
 
