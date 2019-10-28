@@ -112,6 +112,7 @@ MSAL uses `–canOpenURL:` to check if the broker is installed on the device. In
 <key>LSApplicationQueriesSchemes</key>
     <array>
       <string>msauthv2</string>
+      <string>msauthv3</string>
     </array>
 ```
 
