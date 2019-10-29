@@ -262,6 +262,28 @@ A very important thing to remember is that for Web Apps and Web APIs, there shou
 
 Examples of how to use token caches for Web apps and Web APIs are available in the [ASP.NET Core Web app tutorial](https://ms-identity-aspnetcore-webapp-tutorial) in the phase [2-2 Token Cache](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user/2-2-TokenCache). For implementations have a look at the following folder [TokenCacheProviders](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet/tree/master/src/Microsoft.Identity.Client.Extensions.Web/TokenCacheProviders) in the [microsoft-authentication-extensions-for-dotnet](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet) library (in the [Microsoft.Identity.Client.Extensions.Web](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet/tree/master/src/Microsoft.Identity.Client.Extensions.Web) folder. This library could be available in the future as a NuGet package.
 
+### Token cache for a daemon app
+
+When acquiring a token for a service principal, i.e. on behalf of an application, you use the [Confidential Client](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-credential-flows) grant. 
+
+In this case, the token issuer (AAD), only emits Access Tokens. IDTokens are not created because ID Tokens are related to users. Refresh Tokens are not created for security reasons. The structure of the token cache is different, as it only focuses on access tokens, which anyway have short expiration.
+
+To serialize the content of this cache: 
+
+```csharp
+IConfidentialClientApplication cca = ConfidentialClientApplicationBuilder
+       .Create(s_clientIdForConfidentialApp)
+       .WithClientSecret(s_confidentialClientSecret)
+       .Build();
+
+// Instruct MSAL how to serialise the cache, but use AppTokenCache instead of the UserTokenCache
+cca.AppTokenCache.SetBeforeAccess(notificationArgs => ...);
+cca.AppTokenCache.SetAfterAccess(notificationArgs => ...);
+
+var result = await cca.AcquireTokenForClientAsync(...)
+```
+
+
 ## Some of the samples illustrating token cache serialization
 
 Sample | Platform | Description
