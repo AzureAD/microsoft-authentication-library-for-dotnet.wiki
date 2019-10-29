@@ -102,6 +102,7 @@ Instead of a client secret or a certificate, the confidential client application
 `AcquireTokenForClient` uses the **application token cache** (not the user token cache)
 Don't call `AcquireTokenSilent` before calling `AcquireTokenForClient` as `AcquireTokenSilent` uses the **user** token cache. `AcquireTokenForClient` checks the **application** token cache itself and updates it.
 
+
 #### Scopes to request
 
 The scope to request for a client credential flow is the name of the resource followed by `/.default`. This notation tells Azure AD to use the **application level permissions** declared statically during the application registration. Also these API permissions must be granted by a tenant administrator
