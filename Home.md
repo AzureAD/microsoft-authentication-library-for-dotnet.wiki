@@ -37,7 +37,7 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
   - [Retry-After](retry-after)
 - How to customize the [Token cache serialization](token-cache-serialization)
 - How to enable diagnostics and [Logging](logging) in MSAL.NET apps
-- [Differences between ADAL.NET and MSA.NET apps](Adal-to-Msal), and how to migrate and ADAL.NET app to MSAL.NET
+- [Differences between ADAL.NET and MSAL.NET apps](Adal-to-Msal), and how to migrate and ADAL.NET app to MSAL.NET
 
 ## Roadmap
 Date | Release | Blog post| Main features
