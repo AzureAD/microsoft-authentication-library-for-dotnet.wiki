@@ -1,3 +1,5 @@
+We are excited to announce the release of MSAL.NET 4.5.0, which brings improvements to iOS 13 with broker support, to token cache serialiation, as well as several bug fixes, in particular around specification of the authority
+
 ### New Features
 
 **On iOS 13, users of your app leveraging  broker (Microsoft Authenticator) will be promp the end user less**
