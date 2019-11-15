@@ -6,7 +6,7 @@ This can also be a signed assertion directly.
 
 MSAL.NET has 4 methods to provide either credentials or assertions to the confidential client app: `.WithClientSecret()` `.WithCertificate()`, `.WithSignedAssertion()` and `.WithClientClaims()`.
 
-NOTE: While it is possible to use the WithSignedAssertion() api to acquire tokens for the confidential client, we do not recommend using it by default as it is more advanced and is designed to handle very specific scenarios which are not common. Using the `.WithCertificate()` api will allow MSAL.NET to handle this for you. This api offers you the ability to customize your authentication request if needed but the default assertion created by `.WithCertificate()` will suffice for most authentication scenarios. This api can also be used as a workaround in some scenarios where MSAL.NET fails to perform the signing operation internally.
+NOTE: While it is possible to use the `WithSignedAssertion()` api to acquire tokens for the confidential client, we do not recommend using it by default as it is more advanced and is designed to handle very specific scenarios which are not common. Using the `.WithCertificate()` api will allow MSAL.NET to handle this for you. This api offers you the ability to customize your authentication request if needed but the default assertion created by `.WithCertificate()` will suffice for most authentication scenarios. This api can also be used as a workaround in some scenarios where MSAL.NET fails to perform the signing operation internally.
 
 ### Signed Assertions
 
