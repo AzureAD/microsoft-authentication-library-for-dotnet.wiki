@@ -14,7 +14,7 @@
 - [AcquireTokenInteractive](Acquiring-tokens-interactively)
     - [.NET Core](System-Browser-on-.Net-Core)
     - [Xamarin Android](Xamarin-Android-specifics)
-    - [System Browser on Android](Android-system-browser)
+        - [System Browser on Android](Android-system-browser)
     - [Xamarin iOS](Xamarin-iOS-specifics)
         - [Leveraging the Broker on iOS](Leveraging-the-broker-on-iOS)
         - [How to migrate from using iOS Broker on ADAL.NET to MSAL.NET](How-to-migrate-from-using-iOS-Broker-on-ADAL.NET-to-MSAL.NET)
