@@ -18,9 +18,12 @@ Fork the project [on GitHub][] and check out your copy.
 Please see the [Build & Run](build-and-test) wiki page. 
 
 ### Decide on which branch to create
-Now decide if you want your feature or bug fix to go into the current stable version or the next version of the library. 
 
 **Bug fixes for the current stable version need to go to 'master' branch.**
+
+If you need to contribute to a different branch, please contact us first (open an issue).
+
+All details after this point is just standard stuff - make sure your commits have nice messages, and prefer rebase to merge.
 
 In case of doubt, open an issue in the [issue tracker][].
 
@@ -87,20 +90,10 @@ $ git fetch upstream
 $ git rebase upstream/v0.1  # or upstream/master
 ```
 
+### Tests
 
-### Test
+It's all standard stuff, but please note that you won't be able to run integration tests locally because they connect to a KeyVault to fetch some test users and passwords. The CI will run them for you.
 
-Bug fixes and features should come with tests.  Add your tests in the
-test directory. This varies by repository but often follows the same convention of /src/test.  Look at other tests to see how they should be
-structured (license boilerplate, common includes, etc.).
-
-Before you can run tests you will need to enable Skip Verification for on your machine.  Open the 'Developer Command Prompt for VS2017' as an administrator and run the following command:
-
-```
-sn -Vr *,31bf3856ad364e35
-```
-
-Make sure that all tests pass.
 
 
 ### Push
