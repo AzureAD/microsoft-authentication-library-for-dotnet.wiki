@@ -24,7 +24,31 @@ var app = PublicClientApplicationBuilder
                 .Build();
 ```
 
-### Step Two: Update AppDelegate to handle the callback
+### Step Two: Enable keychain access
+To enable keychain access, your application must have a keychain access group.
+You can set your keychain access group by using the `WithIosKeychainSecurityGroup()` api when creating your application as shown below:
+
+```csharp
+var builder = PublicClientApplicationBuilder
+     .Create(ClientId)
+      
+     .WithIosKeychainSecurityGroup("com.microsoft.adalcache")
+     .Build();
+```
+
+The entitlements.plist should be updated to look like the following:
+
+```xml
+<dict>
+  <key>keychain-access-groups</key>
+  <array>
+    <string>$(AppIdentifierPrefix)com.microsoft.adalcache</string>
+  </array>
+</dict>
+```
+Learn more on [enabling keychain access.](https://github.com/azuread/microsoft-authentication-library-for-dotnet/wiki/Xamarin-iOS-specifics#enable-keychain-access)
+
+### Step Three: Update AppDelegate to handle the callback
 When MSAL.NET calls the broker, the broker will, in turn, call back to your application through the `OpenUrl` method of the `AppDelegate` class. Since MSAL will wait for the response from the broker, your application needs to cooperate to call MSAL.NET back. You do this by updating the `AppDelegate.cs` file to override the below method.
 
 ```CSharp
@@ -49,7 +73,7 @@ public override bool OpenUrl(UIApplication app, NSUrl url,
 
 This method is invoked every time the application is launched and is used as an opportunity to process the response from the broker and complete the authentication process initiated by MSAL.NET.
 
-### Step Three: Set a UIViewController()
+### Step Four: Set a UIViewController()
 Still in `AppDelegate.cs`, you will need to set an object window. Normally, with Xamarin iOS, you do not need to set the object window, but in order to send and receive responses from broker, you will need an object window. 
 
 To do this, you will need to do two things. 
@@ -75,7 +99,7 @@ result = await app.AcquireTokenInteractive(scopes)
              .ExecuteAsync();
 ```
 
-### Step Four: Register a URL Scheme
+### Step Five: Register a URL Scheme
 MSAL.NET uses URLs to invoke the broker and then return the broker response back to your app. To finish the round trip, you need to register a URL scheme for your app in the `Info.plist` file.
 
 The `CFBundleURLSchemes` name must include `msauth.` as a prefix, followed by your `CFBundleURLName`.
@@ -103,7 +127,7 @@ The `CFBundleURLSchemes` name must include `msauth.` as a prefix, followed by yo
     </array>
 ```
 
-### Step Five: LSApplicationQueriesSchemes
+### Step Six: LSApplicationQueriesSchemes
 MSAL uses `–canOpenURL:` to check if the broker is installed on the device. In iOS 9, Apple locked down what schemes an application can query for. 
 
 **Add** **`msauthv2`** to the `LSApplicationQueriesSchemes` section of the `Info.plist` file.
@@ -116,7 +140,7 @@ MSAL uses `–canOpenURL:` to check if the broker is installed on the device. In
     </array>
 ```
 
-### Step Six: Register your RedirectUri in the application portal
+### Step Seven: Register your RedirectUri in the application portal
 Using the broker adds an extra requirement on your redirectUri. The redirectUri _**must**_ have the following format:
 ```CSharp
 $"msauth.{BundleId}://auth"
