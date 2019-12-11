@@ -36,7 +36,7 @@ var builder = PublicClientApplicationBuilder
      .Build();
 ```
 
-The entitlements.plist should be updated to look like the following:
+The `Entitlements.plist` should be updated to look like the following:
 
 ```xml
 <dict>
