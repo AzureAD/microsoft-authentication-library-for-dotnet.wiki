@@ -20,10 +20,7 @@ Please see the [Build & Run](build-and-test) wiki page.
 ### Decide on which branch to create
 Now decide if you want your feature or bug fix to go into the current stable version or the next version of the library. 
 
-**Bug fixes for the current stable version need to go to 'servicing' branch.**
-
-The master branch is effectively frozen; patches that change the SDKs
-protocols or API surface area or affect the run-time behavior of the SDK will be rejected.
+**Bug fixes for the current stable version need to go to 'master' branch.**
 
 In case of doubt, open an issue in the [issue tracker][].
 
