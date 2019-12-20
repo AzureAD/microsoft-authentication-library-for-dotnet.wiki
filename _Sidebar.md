@@ -43,6 +43,7 @@
 - [Logging](logging)
 - [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
 - [Provide your own Httpclient and proxy](httpclient)
+- [Experimental Features](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Experimental-Features)
 
 ### News
 - [MSAL.NET 4.6.0](msal-net-4.6)
