@@ -7,7 +7,7 @@
 | ------------- |-------------| -----| ----- |
 | .NET Classic     | Yes | Yes^ | Embedded |
 | .NET Core     | No | Yes^ | System |
-| .NET Standard | No | Yes^ | System |
+| .NET Standard | No | No | NONE |
 | UWP | Yes | No | Embedded |
 | Xamarin.Android | Yes | Yes  | System |
 | Xamarin.iOS | Yes | Yes  | System |
