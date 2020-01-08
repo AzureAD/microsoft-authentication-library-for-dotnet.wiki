@@ -44,6 +44,7 @@
 - [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
 - [Provide your own Httpclient and proxy](httpclient)
 - [Experimental Features](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Experimental-Features)
+- [Proof of Possession (PoP) tokens](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Proof-Of-Possession-(PoP)-tokens)
 
 ### News
 - [MSAL.NET 4.6.0](msal-net-4.6)
