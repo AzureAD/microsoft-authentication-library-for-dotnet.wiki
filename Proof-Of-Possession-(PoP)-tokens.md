@@ -14,7 +14,8 @@ For more details, see [RFC 7800](https://tools.ietf.org/html/rfc7800)
 ## Code sample
 
 ```csharp
-// An Authentication Header with the POP token will be added by MSAL
+
+// The PoP token will be bound to this user / machine and to `GET https://www.contoso.com/tranfers` (the query params are not bound)
 HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, new Uri("https://www.contoso.com/tranfers?user=me"));
           
 var pca = PublicClientApplicationBuilder.Create(CLIENT_ID)
@@ -27,6 +28,7 @@ await pca
       .ExecuteAsync()
       .ConfigureAwait(false);
 
+// An Authentication Header with the POP token will have been added by MSAL
 (new HttpClient()).SendAsync(request);
 ```
 
@@ -48,4 +50,4 @@ We await questions and feedback on this feature. The next steps for this are:
 - allow PoP tokens on other platforms, .NET Core in particular
 - extend support on Confidential Client
 - allow developers to bring their own keys, e.g. certificates
-- protect the Refresh Tokens with the same technique, i.e. PoP refresh tokens
+- protect the Refresh Tokens with the same technique, i.e. PoP refresh tokens.
