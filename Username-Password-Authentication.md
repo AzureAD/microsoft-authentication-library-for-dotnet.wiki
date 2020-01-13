@@ -23,6 +23,15 @@ Apart from the [Integrated Windows Authentication constraints](https://github.co
 - It works only for Work and school accounts (not MSA)
 - The flow is available on .net desktop and .net core, but not on UWP
 
+#### Authority implications
+
+|Tenant|Meaning|supports ROCP|
+|--|--|--|
+|common|corporate and live accounts|no|
+|organizations|corporate accounts|yes|
+|consumers|corporate accounts|no|
+|an actual tenant / directory ID (guid or `contoso.onmicrosoft.com`)|corporate accounts from your tenant only|yes|
+
 ### B2C specifics
 
 [More information on using ROPC with B2C](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/AAD-B2C-specifics#resource-owner-password-credentials-ropc-with-b2c).
