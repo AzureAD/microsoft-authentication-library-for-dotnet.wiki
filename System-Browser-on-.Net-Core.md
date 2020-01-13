@@ -5,7 +5,7 @@ _Note_: this feature is available from version 4.0.0 on .Net Core and from versi
 MSAL is a multi-framework library and has framework specific code to host a browser in a UI control (e.g. on .Net Classic it uses WinForms, on Xamarin it uses native mobile controls etc.). This is called `embedded` web ui. 
 Alternatively, MSAL is also able to kick off the system OS browser. 
 
-Generally, we recommend that you use the platform default, and this is typically the system browser. The system browser is better at remembering the users that have logged in before. If you need to change this behavior, use `WithUseEmbeddedWebView(bool)`
+We recommend that you use the platform default, and this is typically the system browser. The system browser is better at remembering the users that have logged in before. If you need to change this behavior, use `WithUseEmbeddedWebView(bool)`
 
 
 
