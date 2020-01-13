@@ -12,4 +12,3 @@ If you are already familiar with the Azure AD v1.0 endpoint (and ADAL.NET), you 
 
 See also [ADAL.NET to MSAL.NET](adal-to-msal), which explains how to port an application using ADAL.NET to MSAL.NET
 
-> Note that MSAL is work in progress.
