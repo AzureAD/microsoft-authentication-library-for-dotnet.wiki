@@ -189,13 +189,14 @@ Uses
 </td><td>
 Uses 
 
-`msauthv2`
+`msauthv2` and `msauthv3`
 
 
 ```CSharp
 <key>LSApplicationQueriesSchemes</key>
 <array>
      <string>msauthv2</string>
+     <string>msauthv3</string>
 </array>
 ```
 </table>
