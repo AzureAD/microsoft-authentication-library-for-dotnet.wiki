@@ -72,43 +72,22 @@ As a developer using MSAL.NET targeting Xamarin, you may choose to use either em
 As a developer using MSAL.NET, you have several options for displaying the interactive dialog from STS:
 
 - **System browser.** The system browser is set by default in the library. If using Android, please see [system browsers](Android-system-browser) with specific information about which browsers are supported for authentication. Note that when using system browser in Android, we recommend the device have a browser which supports Chrome custom tabs, otherwise, authentication may fail. For more information about these issues, read the section on [Android system browsers](Android-system-browser).
-- **Embedded webview.** To use only embedded webview in MSAL.NET, there are overloads of the `UIParent()` constructor available for Android and iOS.
-
-    > iOS:
-
-    ```CSharp
-    public UIParent(bool useEmbeddedWebview)
-    ```
-
-    > Android:
-
-    ```CSharp
-    public UIParent(Activity activity, bool useEmbeddedWebview)
-    ```
-
-#### Choosing between embedded web browser or system browser on Xamarin.iOS
-
-In your iOS app, in `AppDelegate.cs` you can use either system browser or embedded webview.
+- **Embedded webview.** Enables you to specify if you want to force the usage of an embedded web view. For more details see [Usage of Web browsers](MSAL.NET-uses-web-browser)
 
 ```CSharp
-// Use only embedded webview
-App.UIParent = new UIParent(true);
-
-// Use only system browser
-App.UIParent = new UIParent();
+ result = await app.AcquireTokenInteractive(scopes)
+                   .WithUseEmbeddedWebView(true)
+                   .ExecuteAsync();
 ```
 
-#### Choosing between embedded web browser or system browser on Xamarin.Android
-
-In your Android app, in `MainActivity.cs` you can decide how to implement the webview options.
+`AcquireTokenInteractive` has one specific optional parameters enabling to specify, for platforms supporting it, the parent UI (window in Windows, Activity in Android). This parent UI is specified using `.WithParentActivityOrWindow()`. The UI dialog will typically be centered on that parent. On Android the parent activity is a mandatory parameter.
 
 ```CSharp
-// Use only embedded webview
-App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, true);
+// Android
+WithParentActivityOrWindow(Activity activity)
 
-// or
-// Use only system browser
-App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
+// iOS
+WithParentActivityOrWindow(IUIViewController viewController)
 ```
 
 #### Detecting the presence of custom tabs on Xamarin.Android
