@@ -92,7 +92,7 @@ WithParentActivityOrWindow(IUIViewController viewController)
 
 #### Detecting the presence of custom tabs on Xamarin.Android
 
-If you want to use the system web browser to enable SSO with the apps running in the browser, but are worried about the user experience for Android devices not having a browser with custom tab support, you have the option to decide by calling the `IsSystemWebViewAvailable()` method in `UIParent`. This method returns `true` if the PackageManager detects custom tabs and `false` if they are not detected on the device.
+If you want to use the system web browser to enable SSO with the apps running in the browser, but are worried about the user experience for Android devices not having a browser with custom tab support, you have the option to decide by calling `IsSystemWebViewAvailable`. This method returns `true` if the PackageManager detects custom tabs and `false` if they are not detected on the device.
 
 Based on the value returned by this method, and your requirements, as the developer, you can make a decision:
 
@@ -102,21 +102,12 @@ Based on the value returned by this method, and your requirements, as the develo
 The code below shows how you would do the later:
 
 ```CSharp
-bool useSystemBrowser = UIParent.IsSystemWebviewAvailable();
-if (useSystemBrowser)
-{
-    // A browser with custom tabs is present on device, use system browser
-    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
-}
-else
-{
-    // A browser with custom tabs is not present on device, use embedded webview
-    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, true);
-}
+bool useEmbeddedWebView = !app.IsSystemWebViewAvailable;
 
-// Alternative:
-App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, !useSystemBrowser);
-
+var authResult = AcquireTokenInteractive(scopes)
+ .WithParentActivityOrWindow(parentActivity)
+ .WithEmbeddedWebView(useEmbeddedWebView)
+ .ExecuteAsync();
 ```
 
 ## .NET Core does not support embedded browser
