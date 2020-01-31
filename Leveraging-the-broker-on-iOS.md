@@ -173,4 +173,101 @@ Note that there is a new experience in the app registration portal to help you c
    ![image](https://user-images.githubusercontent.com/13203188/60799538-9e42ce00-a173-11e9-860a-015a1840fd19.png)
 
 ## Brokered Authentication for Android
->Coming in a future release of MSAL.NET v4.x
+### Step One: Enable broker support
+Broker support is enabled on a per-PublicClientApplication basis. It is disabled by default. You must use the `WithBroker()` parameter (set to true by default) when creating the PublicClientApplication through the PublicClientApplicationBuilder.
+
+```CSharp
+var app = PublicClientApplicationBuilder
+                .Create(ClientId)
+                .WithBroker()
+                .WithReplyUri(redirectUriOnAndroid) // "" (see step 6 below)
+                .Build();
+```
+
+### Step Two: Update AppDelegate to handle the callback
+When MSAL.NET calls the broker, the broker will, in turn, call back to your application with the OnActivityResult() method. Since MSAL will wait for the response from the broker, your application needs to route the result to MSAL.NET.
+This can be achieved by routing the result to the `SetAuthenticationContinuationEventArgs(int requestCode, Result resultCode, Intent data)` by overriding the OnActivityResult() method as shown below
+
+
+```CSharp
+        protected override void OnActivityResult(int requestCode, Result resultCode, Intent data)
+        {
+            base.OnActivityResult(requestCode, resultCode, data);
+            AuthenticationContinuationHelper.SetAuthenticationContinuationEventArgs(requestCode, resultCode, data);
+        }
+```
+
+This method is invoked every time the broker application is launched and is used as an opportunity to process the response from the broker and complete the authentication process initiated by MSAL.NET.
+
+### Step Three: Set a UIViewController()
+For brokered authentication to work you will need to set an object window so that MSAL can send and recieve the response from broker.
+
+To do this, you will need to provide the MainActivity to the `WithParentActivityOrWindow(object parent)` as the parent object. 
+
+**For example:**
+
+
+In the Acquire Token call:
+```CSharp
+result = await app.AcquireTokenInteractive(scopes)
+             .WithParentActivityOrWindow((Activity)context))
+             .ExecuteAsync();
+```
+
+### Step Four: Register your RedirectUri in the application portal
+MSAL uses URLs to invoke the broker and then return back to your app. To finish that round trip you need to register a URL scheme for your app. This Redirect URI needs to be registered on the app registration portal (https://portal.azure.com) as a valid redirect URI for your application.
+
+
+The redirect URI needed for your application is dependent on the certificate used to sign the APK. 
+````
+Example: msauth://com.microsoft.xforms.testApp/hgbUYHVBYUTvuvT&Y6tr554365466=
+````
+The last part of the URI, hgbUYHVBYUTvuvT&Y6tr554365466=, is the signature that the APK is signed with, base64 encoded.
+However, during the development phase of your application using Visual Studio, if you are debugging your code without signing the apk with a specific certificate, Visual Studio will sign the apk for you for debugging purposes, giving the APK a unique signature for the machine that it is built on. Thus, each time you build your app on a different machine, you will need to update the redirect URI in the application’s code and the application’s registration in the azure portal in order to authenticate with MSAL. 
+
+While debugging, you may encounter an MSAL exception (or log message) stating the redirect URI provided is incorrect. This exception will also provide you with the redirect URI that you should be using with the current machine you are debugging on. You can use this redirect URI to continue developing for the time being.
+
+Once you are ready to finalize your code, be sure to update the redirect URI in the code and on the application's registration in the azure portal to use the signature of the certificate you will be signing the APK with. 
+
+The following methods demonstrate how you can get the current redirect URI for the APK
+
+````CSharp
+        private string GetRedirectUriForBroker()
+        {
+            string packageName = Application.Context.PackageName;
+            string signatureDigest = this.GetCurrentSignatureForPackage(packageName);
+            if (!string.IsNullOrEmpty(signatureDigest))
+            {
+                return string.Format(CultureInfo.InvariantCulture, "{0}://{1}/{2}", RedirectUriScheme,
+                    packageName.ToLowerInvariant(), signatureDigest);
+            }
+
+            return string.Empty;
+        }
+
+        private string GetCurrentSignatureForPackage(string packageName)
+        {
+            try
+            {
+                PackageInfo info = Application.Context.PackageManager.GetPackageInfo(packageName,
+                    PackageInfoFlags.Signatures);
+                if (info != null && info.Signatures != null && info.Signatures.Count > 0)
+                {
+                    // First available signature. Applications can be signed with multiple signatures.
+                    // The order of Signatures is not guaranteed.
+                    Signature signature = info.Signatures[0];
+                    MessageDigest md = MessageDigest.GetInstance("SHA");
+                    md.Update(signature.ToByteArray());
+                    return Convert.ToBase64String(md.Digest(), Base64FormattingOptions.None);
+                    // Server side needs to register all other tags. ADAL will
+                    // send one of them.
+                }
+            }
+            catch (Exception ex)
+            {
+                //Handle Exception
+            }
+
+            return null;
+        }
+````
