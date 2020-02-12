@@ -6,13 +6,6 @@ through the process.
 Please visit [https://cla.microsoft.com/](https://cla.microsoft.com/) and sign the Contributor License
 Agreement.  You only need to do that once. We can not look at your code until you've submitted this request.
 
-
-### Fork
-> Important node: 
-Because Nuget brings very long assemblies file names, you'd want to clone MSAL.NET in a folder which has a short name and is very close to the root of your hard drive (for instance C:\msal).
-
-Fork the project [on GitHub][] and check out your copy.
-
 ### Setup, Building and Testing 
 
 Please see the [Build & Run](build-and-test) wiki page. 
