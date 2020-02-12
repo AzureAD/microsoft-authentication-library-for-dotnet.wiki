@@ -34,15 +34,16 @@
 
 ### Advanced topics
 - [High Availability](High-availability)
-- [Testing apps that use MSAL](Testing-an-app-using-MSAL)
-- [Exceptions in MSAL](exceptions)
-  - [UiRequired exception classification](MsalUiRequiredException-classification)
-  - [Retry-After](retry-after)
 - [Token cache serialization](token-cache-serialization)
 - [Clearing the cache](clearing-token-cache)
 - [Logging](logging)
-- [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
+- [Exceptions in MSAL](exceptions)
+  - [UiRequired exception classification](MsalUiRequiredException-classification)
+  - [Retry-After](retry-after)
 - [Provide your own Httpclient and proxy](httpclient)
+- [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
+- [PowerShell support](PowerShell-support)
+- [Testing apps that use MSAL](Testing-an-app-using-MSAL)
 - [Experimental Features](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Experimental-Features)
 - [Proof of Possession (PoP) tokens](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Proof-Of-Possession-(PoP)-tokens)
 
