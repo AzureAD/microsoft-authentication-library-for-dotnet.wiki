@@ -1,19 +1,19 @@
-## Minimal Visual Studio 2017 installation
+## Fast build 
+
+MSAL .Net supports MANY target frameworks (seven!), but most of the time contributors are only interested in one. To get MSAL to build for all the frameworks, you'll need a pretty hefty Visual Studio 2019 installation plus several Windows SDKs. 
+To workaround against this, open [this file](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Directory.Build.props#L5) and comment out the targets you are not interested in. 
+
+Visual Studio gets a bit confused when you do this, so close it, go to a dev command line run `msbuild /t:restore LibsAndSamples.sln`. Reopen Visual Studio.
+
+Feel free to unload all the projects in the solution except Microsoft.Identity.Client and the unit tests. 
+
+## Full Visual Studio 2019 installation
 
 * Install or update VS with the following workloads: 
   * .Net Desktop Development
   * Universal Windows Platform Development
   * Mobile Development with .Net
   * .Net Core cross-platform development
-
-* Then from the "Individual Components" tab, make sure these additional items are selected:
-  * .NET Framework 4.5 targeting pack
-  * .NET Framework 4.5.2 targeting pack
-  * .NET Framework 4.6.1 SDK 
-  * .NET Framework 4.6.1 targeting pack
-  * .NET Framework 4.6.2 targeting pack
-  * Android SDK setup (API level 27)
-  * Windows 10 SDK (10.0.17134.0)
 
 * Android SDK level 28 (pie), and Android SDK build tools are required. If these are not installed through the VS Installer, use the Android SDK Manager (Visual Studio > Tools > Android > Android SDK Manager…)
 
