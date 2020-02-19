@@ -91,7 +91,7 @@ page.BrokerParameters = new PlatformParameters(
           PromptBehavior.SelectAccount);
 ```
 </td><td>
-In MSAL.NET, you will need to do two things to set the object window for Android:
+In MSAL.NET, you will need to do two things to set the activity for Android:
 
 1) In 
 `MainActivity.cs`
