@@ -77,12 +77,12 @@ result = await app.AcquireTokenInteractive(scopes)
 ```
 </table>
 
-### **Step Two: Set a UIViewController()**
-In ADAL.NET, you passed in the UIViewController as part of the PlatformParameters (see example in Step One). However, in MSAL.NET, to give the developer more flexibility, an object window is used, but not required in regular Android usage. However, in order to use the broker, you will need to set the object window in order to send and receive responses from broker. 
+### **Step Two: Set a Activity**
+In ADAL.NET, you passed in an activity(usually the MainActivity) as part of the PlatformParameters (see example in Step One). However, in MSAL.NET, to give the developer more flexibility, an activity is used, but not required in regular Android usage. However, in order to use the broker, you will need to set the activity in order to send and receive responses from broker. 
 <table>
 <tr><td>Current ADAL code:</td><td>MSAL counterpart:</td></tr>
 <tr><td>
-The UIViewController is passed into the PlatformParamters in the Android specific platform.
+The activity is passed into the PlatformParamters in the Android specific platform.
 
 ```CSharp
 page.BrokerParameters = new PlatformParameters(
@@ -94,16 +94,16 @@ page.BrokerParameters = new PlatformParameters(
 In MSAL.NET, you will need to do two things to set the object window for Android:
 
 1) In 
-`AppDelegate.cs`
+`MainActivity.cs`
 , set the 
 `App.RootViewController`
- to a new 
-`UIViewController()`. 
-This will make sure there is a UIViewController with the call to the broker. If it is not set correctly, you may get this error:
-`"uiviewcontroller_required_for_android_broker":"UIViewController is null, so MSAL.NET cannot invoke the Android broker. See https://aka.ms/Brokered-Authentication-for-Android"`
+ to the  
+`MainActivity`. 
+This will make sure there is a activity with the call to the broker. If it is not set correctly, you may get this error:
+`"Activity_required_for_android_broker":"Activity is null, so MSAL.NET cannot invoke the Android broker. See https://aka.ms/Brokered-Authentication-for-Android"`
 2) On the AcquireTokenInteractive call, use the 
 `.WithParentActivityOrWindow(App.RootViewController)`
- and pass in the reference to the object window you will use.
+ and pass in the reference to the activity you will use. This example will use the MainActivity.
 
 **For example:**
 
@@ -111,10 +111,10 @@ In `App.cs`:
 ```CSharp
    public static object RootViewController { get; set; }
 ```
-In `AppDelegate.cs`:
+In `MainActivity.cs`:
 ```CSharp
    LoadApplication(new App());
-   App.RootViewController = new UIViewController();
+   App.RootViewController = this;
 ```
 In the Acquire Token call:
 ```CSharp
