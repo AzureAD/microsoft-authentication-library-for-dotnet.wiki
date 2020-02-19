@@ -126,7 +126,7 @@ result = await app.AcquireTokenInteractive(scopes)
 </table>
 
 ### **Step Three: Update AppDelegate to handle the callback**
-Both ADAL and MSAL will call the broker, and broker will, in turn, call back to your application through the `OpenUrl` method of the `AppDelegate` class. More information available [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS/_edit#step-two-update-appdelegate-to-handle-the-callback)
+Both ADAL and MSAL will call the broker, and broker will, in turn, call back to your application through the `OpenUrl` method of the `AppDelegate` class. More information available [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS#step-two-update-appdelegate-to-handle-the-callback)
 
 :heavy_check_mark:**There are no changes here between ADAL.NET and MSAL.NET**
 
