@@ -4,6 +4,8 @@ We are excited to announce the release of MSAL.NET 4.9, which includes one new f
 
 - [Broker support for Xamarin Android](#broker-support-on-xamarinandroid) 
 
+Broker support for Xamarin iOS was released in MSAL.NET 4.3.
+
 ## Broker support on Xamarin.Android
 
 ### What are brokers?
