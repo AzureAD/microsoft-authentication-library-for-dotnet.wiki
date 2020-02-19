@@ -11,7 +11,7 @@ We are excited to announce the release of MSAL.NET 4.9, which includes one new f
 Brokers are applications, provided by Microsoft on Android and iOS (Microsoft Authenticator on iOS and Android, Intune Company Portal on Android). They enable:
 
 - Single-Sign-On - your users will not have to individually sign-in to each app
-- Device identification - which is required by some [conditional access](https://docs.microsoft.com/azure/active-directory/conditional-access/overview) policies (See [Device management](https://docs.microsoft.com/azure/active-directory/conditional-access/conditions#device-platforms)
+- Device identification - which is required by some [conditional access](https://docs.microsoft.com/azure/active-directory/conditional-access/overview) policies (See [Device management](https://docs.microsoft.com/azure/active-directory/conditional-access/conditions#device-platforms))
 - Application identification - app verification is also required in some enterprise scenarios (See [Intune mobile application management or MAM](https://docs.microsoft.com/en-us/intune/mam-faq))
 
 We highly recommend the use of a broker for a smooth app sign-in experience. A broker is required for conditional access scenarios and can also provide value in other identification scenarios.
