@@ -131,6 +131,6 @@ Both ADAL and MSAL will call the broker, and broker will, in turn, call back to 
 :heavy_check_mark:**There are no changes here between ADAL.NET and MSAL.NET**
 
 ### **Step Four: Register your RedirectUri in the application portal**
-ADAL.NET and MSAL.NET use URLs to invoke the broker and return the broker response back to the app. Fortunatly, the URL schemes are the same for ADAL and MSAL so you will not need to make any changes here.
+ADAL.NET and MSAL.NET use URLs to invoke the broker and return the broker response back to the app. Fortunatly, the URL schemes are the same for ADAL and MSAL so you will not need to make any changes here. More information available [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS#step-four-register-your-redirecturi-in-the-application-portal)
 
 :heavy_check_mark:**There are no changes here between ADAL.NET and MSAL.NET**
