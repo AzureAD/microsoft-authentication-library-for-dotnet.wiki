@@ -31,7 +31,7 @@ flag to true in the
 
 ```CSharp
 public PlatformParameters(
-        UIViewController callerViewController, 
+        Activity callerActivity, 
         bool useBroker)
 ```
 Also, in the platform specific code, in this example, in the page renderer for Android, set the 
