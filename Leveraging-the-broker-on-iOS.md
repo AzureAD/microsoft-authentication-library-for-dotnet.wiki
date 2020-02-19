@@ -199,10 +199,10 @@ This can be achieved by routing the result to the `SetAuthenticationContinuation
 
 This method is invoked every time the broker application is launched and is used as an opportunity to process the response from the broker and complete the authentication process initiated by MSAL.NET.
 
-### Step Three: Set a UIViewController()
-For brokered authentication to work you will need to set an object window so that MSAL can send and recieve the response from broker.
+### Step Three: Set an Activity
+For brokered authentication to work you will need to set an activity so that MSAL can send and receive the response from broker.
 
-To do this, you will need to provide the MainActivity to the `WithParentActivityOrWindow(object parent)` as the parent object. 
+To do this, you will need to provide the activity(usually the MainActivity) to the `WithParentActivityOrWindow(object parent)` as the parent object. 
 
 **For example:**
 
