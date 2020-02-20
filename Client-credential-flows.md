@@ -65,7 +65,7 @@ var app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
 X509Certificate2 certificate = ReadCertificate(config.CertificateName);
 var app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
            .WithAuthority(AzureCloudInstance.AzurePublic, "{tenantID}")
-           .WithCertificate(config.ClientSecret)
+           .WithCertificate(certificate)
            .Build();
 
 ```
