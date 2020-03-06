@@ -271,3 +271,9 @@ The following methods demonstrate how you can get the current redirect URI for t
             return null;
         }
 ````
+
+You also have the option of generating the signature for your package by using the keytool with the following commands:
+
+For Windows: `keytool.exe -list -v -keystore "%LocalAppData%\Xamarin\Mono for Android\debug.keystore" -alias androiddebugkey -storepass android -keypass android`
+
+For Mac: `keytool -exportcert -alias androiddebugkey -keystore ~/.android/debug.keystore | openssl sha1 -binary | openssl base64`
