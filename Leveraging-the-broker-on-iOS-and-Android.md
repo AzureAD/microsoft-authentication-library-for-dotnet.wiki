@@ -272,7 +272,7 @@ The following methods demonstrate how you can get the current redirect URI for t
         }
 ````
 
-You also have the option of generating the signature for your package by using the keytool with the following commands:
+You also have the option of acquiring the signature for your package by using the keytool with the following commands:
 
 For Windows: `keytool.exe -list -v -keystore "%LocalAppData%\Xamarin\Mono for Android\debug.keystore" -alias androiddebugkey -storepass android -keypass android`
 
