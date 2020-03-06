@@ -50,12 +50,6 @@
 - [Proof of Possession (PoP) tokens](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Proof-Of-Possession-(PoP)-tokens)
 
 ### News
-- [MSAL.NET 4.6.0](msal-net-4.6)
-- [MSAL.NET 4.5.0](msal-net-4.5)
-- [MSAL.NET 4.3.0](msal-net-4.3)
-- [MSAL.NET 4.0.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/msal-net-4#msalnet-40-released)
-- [MSAL.NET 3.0.0-preview](MSAL.NET-3-released)
-- [MSAL.NET 2.0.0-preview](msal-net-2-released)
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)
 - [iOS12 Security Advisory](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/iOS12)
 
