@@ -18,7 +18,7 @@
         - [How to migrate from using Android Broker on ADAL.NET to MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/How-to-migrate-from-using-Android-Broker-on-ADAL.NET-to-MSAL.NET)
         - [System Browser on Android](Android-system-browser)
     - [Xamarin iOS](Xamarin-iOS-specifics)
-        - [Leveraging the Broker on iOS](Leveraging-the-broker-on-iOS)
+        - [Leveraging the Broker on iOS](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS-and-Android#brokered-authentication-for-ios)
         - [How to migrate from using iOS Broker on ADAL.NET to MSAL.NET](How-to-migrate-from-using-iOS-Broker-on-ADAL.NET-to-MSAL.NET)
         - [Brokered auth on iOS 13](Brokered-Auth-on-iOS-13)
     - [UWP](UWP-specifics)
