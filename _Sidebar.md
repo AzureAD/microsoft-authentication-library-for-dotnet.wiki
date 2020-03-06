@@ -14,7 +14,7 @@
 - [AcquireTokenInteractive](Acquiring-tokens-interactively)
     - [.NET Core](System-Browser-on-.Net-Core)
     - [Xamarin Android](Xamarin-Android-specifics)
-        - [Leveraging the Broker on Android](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS#brokered-authentication-for-android)
+        - [Leveraging the Broker on Android](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Leveraging-the-broker-on-iOS-and-Android#brokered-authentication-for-android)
         - [How to migrate from using Android Broker on ADAL.NET to MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/How-to-migrate-from-using-Android-Broker-on-ADAL.NET-to-MSAL.NET)
         - [System Browser on Android](Android-system-browser)
     - [Xamarin iOS](Xamarin-iOS-specifics)
