@@ -65,7 +65,7 @@ parameter (set to true by default) in order to call broker:
 var app = PublicClientApplicationBuilder
                 .Create(ClientId)
                 .WithBroker()
-                .WithReplyUri(redirectUriOnIos)
+                .WithRedirectUri(redirectUriOnIos)
                 .Build();
 ```
 In the Acquire Token call:
