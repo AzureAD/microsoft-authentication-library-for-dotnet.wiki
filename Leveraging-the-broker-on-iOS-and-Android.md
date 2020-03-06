@@ -180,7 +180,7 @@ Broker support is enabled on a per-PublicClientApplication basis. It is disabled
 var app = PublicClientApplicationBuilder
                 .Create(ClientId)
                 .WithBroker()
-                .WithReplyUri(redirectUriOnAndroid) //(see step 4 below)
+                .WithRedirectUri(redirectUriOnAndroid) //(see step 4 below)
                 .Build();
 ```
 
