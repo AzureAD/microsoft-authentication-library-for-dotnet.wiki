@@ -29,7 +29,7 @@ For platform-specific details on how this works, see [the docs here](https://aka
 var app = PublicClientApplicationBuilder
   .Create(ClientId)
   .WithBroker()
-  .WithReplyUri(redirectUriOnAndroid)
+  .WithRedirectUri(redirectUriOnAndroid)
   .Build();
 ```
 
