@@ -289,5 +289,11 @@ It can be a bit challenging to get the brokered authentication scenario to work 
     4) Press "View Logs"
     5) Press "Copy All" at the bottom
     6) At this point you should have the broker logs copied to the device's clipboard. The best way to debug with these logs is to email them to yourself and view them on a computer. This will make it much easier to digest the logs as opposed to looking at them on the device directly. You can also use a test editor on android to save the logs as a text file and use a USB cable to copy the file to a computer.
+    
+ - For Intune Company Portal you can follow the steps below
+    
+    1) Press the menu button on the top left corner of the app. 
+    2) Press "Settings"
+    3) Scroll down to "Diagnostic Data" and press "Copy Logs". This will copy the broker logs to a file on SD Card that you can access with a USB cable on a conputer
 
     Once you have the logs you can search through them for your authentication attempts via correlation id. The correlation id is attached to every authentication request and each phase of the authentication attempts will have the correlation id attached to it. To find errors returned from the AAD authentication endpoint, you can look for "AADSTS".
