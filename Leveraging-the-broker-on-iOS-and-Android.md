@@ -273,7 +273,7 @@ For Windows: `keytool.exe -list -v -keystore "%LocalAppData%\Xamarin\Mono for An
 For Mac: `keytool -exportcert -alias androiddebugkey -keystore ~/.android/debug.keystore | openssl sha1 -binary | openssl base64`
 
 ## Troubleshooting tips for Android brokered authentication
-It can be a bit challenging to get the brokered authentication scenario to work properly so here are some tips on avoiding issues during brokered authentication
+It can be a bit challenging to get the brokered authentication scenario to work properly so here are some tips on avoiding issues
 
  - Make sure to register your redirect URI in your application's registration in the Azure [Portal](https://portal.azure.com/). This is a very common issue that developers run into.
 
