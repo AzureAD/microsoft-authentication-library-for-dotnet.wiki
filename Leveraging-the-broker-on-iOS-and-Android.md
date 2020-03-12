@@ -271,3 +271,23 @@ You also have the option of acquiring the signature for your package by using th
 For Windows: `keytool.exe -list -v -keystore "%LocalAppData%\Xamarin\Mono for Android\debug.keystore" -alias androiddebugkey -storepass android -keypass android`
 
 For Mac: `keytool -exportcert -alias androiddebugkey -keystore ~/.android/debug.keystore | openssl sha1 -binary | openssl base64`
+
+## Troubleshooting tips for Android brokered authentication
+It can be a bit challenging to get the brokered authentication scenario to work properly so here are some tips on avoiding issues during brokered authentication
+
+ - Make sure to register your redirect URI in your application's registration in the Azure [Portal](https://portal.azure.com/). This is a very common issue that developers run into.
+
+- Make sure you have installed the minimum required version of either **Intune Company Portal** [Link](https://play.google.com/store/apps/details?id=com.microsoft.windowsintune.companyportal) (Version 5.0.4689.0 or greater) or **Microsoft Authenticator** [Link](https://play.google.com/store/apps/details?id=com.azure.authenticator) (Version 6.2001.0140 or greater). Either of these two apps can be used for brokered authentication on Android.
+
+- If you have installed both applications on your device, The default broker that MSAL will communicate with will be the first broker installed on the device. This means if you install Microsoft Authenticator first and then Intune Company Portal afterwards, brokered authentication will only happen on the Microsoft Authenticator.
+
+- If you run into issues with brokered authentication and you need more information to diagnose and resolve your issue, you have the ability to view the broker's logs which may be able to help. To view the broker logs on the Microsoft Authenticator, follow the steps below:
+    
+    1) Press the menu button on the top right corner of the app. 
+    2) Press "Help"
+    3) Press "Send Logs"
+    4) Press "View Logs"
+    5) Press "Copy All" at the bottom
+    6) At this point you should have the broker logs copied to the device's clipboard. The best way to debug with these logs is to email them to yourself and view them on a computer. This will make it much easier to digest the logs as opposed to looking at them on the device directly. You can also use a test editor on android to save the logs as a text file and use a USB cable to copy the file to a computer.
+
+    Once you have the logs you can search through them for your authentication attempts via correlation id. The correlation id is attached to every authentication request and each phase of the authentication attempts will have the correlation id attached to it. To find errors returned from the AAD authentication endpoint, you can look for "AADSTS".
