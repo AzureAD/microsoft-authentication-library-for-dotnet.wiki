@@ -54,6 +54,13 @@ private static IDictionary<string, string> GetClaims()
                 { "sub", ConfidentialClientID }
             };
 }
+
+private static long ConvertToTimeT(DateTime time)
+{
+     var startTime = new DateTime(1970, 1, 1, 0, 0, 0, 0);
+     TimeSpan diff = time - startTime;
+     return (long)diff.TotalSeconds;
+}
 ```
 Here is how to craft a signed client assertion
 ```CSharp
