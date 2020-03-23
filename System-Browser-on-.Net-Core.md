@@ -29,7 +29,7 @@ await pca.AcquireTokenInteractive(s_scopes)
 
 MSAL cannot detect if the user navigates away or simply closes the browser. Apps using this technique are encouraged to define a timeout (via `CancellationToken`). We recommend a timeout of at least a few minutes, to take into account cases where the user is prompted to change password or perform 2FA.
 
-## How to use the Default OS Browser
+## How to use the System Browser (i.e. the default browser of the OS)
 
 MSAL needs to listen on on `http://localhost:port` and intercept the code that AAD sends when the user is done authenticating. 
 
