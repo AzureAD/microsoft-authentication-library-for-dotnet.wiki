@@ -2,6 +2,19 @@
 
 MSAL is used by many applications, both Microsoft internal and external. We treat scalability issues as high priority bugs. Using the latest version of the library ensures it has the latest scalability improvements.
 
+
+# Use the token cache 
+
+**Default behaviour:** MSAL builds an in-memory cache of tokens when it fetches tokens from AAD
+
+**Recommendation:** Use this token cache by making sure you call `AcquireTokenSilent`. For service-to-service calls, `AcquireTokenForClient` uses the token cache by default.
+
+# Serialize your token cache
+
+**Default behaviour:** MSAL stores the token cache in memory. One cache per ConfidentialClientApplication object.
+
+**Recommendation:** Take control of the token cache - you decide where it is going to be stored. Customers have reported good results when using Redis and other distributed cache stores. Details [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization).
+
 # Retry Policy
 
 **Default behaviour**: MSAL will retry failed 5xx requests once. 
