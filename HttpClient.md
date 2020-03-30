@@ -27,10 +27,12 @@ It is recommended to adapt [ASP.NET Core's IHttpClientFactory](https://docs.micr
 #### Proxy Troubleshooting
 
 **Problem**: I need to use a proxy different from the IE proxy
+
 **Solution**: On .NET classic, by default, MSAL uses the `System.Windows.Forms.WebBrowser` control show UI. You can control the proxy for it by following the technique at:  https://blogs.msdn.microsoft.com/jpsanders/2011/04/26/how-to-set-the-proxy-for-the-webbrowser-control-in-net/
 This cannot be achived on .NET Core, where only the system browser is available. MSAL has no control over the system browser.
 
 **Problem**: My browser can connect to the proxy, but I get 407 errors from MSAL
+
 **Solution**: 407 shows a proxy authentication issue. .NET framework uses the proxy settings from IE, which by default does not include the "useDefaultCredential" setting. Some users have reported fixing this issue by adding the following to their .config file: 
 
 ```xml
