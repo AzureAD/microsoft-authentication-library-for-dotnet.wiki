@@ -35,7 +35,6 @@ This cannot be achived on .NET Core, where only the system browser is available.
 
 ```xml
 <system.net>
-        <defaultProxy enabled="true" useDefaultCredentials="true">  
-        </defaultProxy>
+        <defaultProxy enabled="true" useDefaultCredentials="true" />  
 </system.net>
 ```
