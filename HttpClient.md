@@ -10,7 +10,39 @@ var pca = PublicClientApplicationBuilder.Create(MsalTestConstants.ClientId)
                                         .Build();
 
 ```
+A simple implementation of `IMsalHttpClientFactory`
 
+```csharp
+
+    public class StaticClientWithProxyFactory : IMsalHttpClientFactory
+    {
+        private static readonly HttpClient s_httpClient;
+
+        static StaticClientWithProxyFactory()
+        {
+            var webProxy = new WebProxy(
+                new Uri("http://my.proxy"),
+                BypassOnLocal: false);
+
+            webProxy.Credentials = new NetworkCredential("user", "pass");
+
+            var proxyHttpClientHandler = new HttpClientHandler
+            {
+                Proxy = webProxy,
+                UseProxy = true,
+            };
+
+            s_httpClient = new HttpClient(proxyHttpClientHandler);
+           
+        }
+
+        public HttpClient GetHttpClient()
+        {
+            return s_httpClient;
+        }
+    }
+
+```
 #### Interactive Auth with proxy
 
 When you call `.AcquireTokenInteractive`, MSAL pops up a browser and instructs it to navigate to the authorization uri. MSAL does not call the /authorize endpoint on its own, so any HttpClient configuration you've made is not taken into account. However, for all the other required calls, MSAL uses HttpClient.
