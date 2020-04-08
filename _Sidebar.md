@@ -43,6 +43,7 @@
   - [UiRequired exception classification](MsalUiRequiredException-classification)
   - [Retry-After](retry-after)
 - [Provide your own Httpclient and proxy](httpclient)
+- [Provide your own WebUI / browser](CustomWebUi)
 - [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
 - [PowerShell support](PowerShell-support)
 - [Testing apps that use MSAL](Testing-an-app-using-MSAL)
