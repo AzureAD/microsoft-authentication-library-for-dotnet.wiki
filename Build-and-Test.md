@@ -9,13 +9,18 @@ Feel free to unload all the projects in the solution except Microsoft.Identity.C
 
 ## Full Visual Studio 2019 installation
 
-* Install or update VS with the following workloads: 
-  * .Net Desktop Development
-  * Universal Windows Platform Development
-  * Mobile Development with .Net
-  * .Net Core cross-platform development
+* Use Visual Studio Installer to update or add these workloads: 
+  * Web & Cloud
+    * ASP.NET and web development
+    * Azure development
+  * Desktop & Mobile
+    * .NET desktop development
+    * Universal Windows Platform Development
+    * Mobile Development with .NET
+  * Other Toolsets
+    * .NET Core cross-platform development
 
-* Android SDK level 28 (pie), and Android SDK build tools are required. If these are not installed through the VS Installer, use the Android SDK Manager (Visual Studio > Tools > Android > Android SDK Manager…)
+* Android SDK level 28 (Pie) and Android SDK build tools are required. If these are not installed through the VS Installer, use the Android SDK Manager (Visual Studio > Tools > Android > Android SDK Manager…)
 
 ### Visual Studio for Mac
 
