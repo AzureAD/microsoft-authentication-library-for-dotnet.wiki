@@ -39,7 +39,7 @@ Here is an example of how to craft these claims:
         private static IDictionary<string, string> GetClaims(string authority, string clientID)
         {
             //Audience is concatenated with the token endpoint "https://login.microsoftonline.com/common" + "/oauth2/token"
-            string aud = authority + "/token/v2.0";
+            string aud = authority + "/v2.0";
             const uint JwtToAadLifetimeInSeconds = 60 * 10; // Ten minutes
             DateTime validFrom = DateTime.UtcNow;
             var nbf = ConvertToTimeT(validFrom);
