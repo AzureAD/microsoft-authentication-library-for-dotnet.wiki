@@ -32,11 +32,77 @@ sub | {ClientID} | The "sub" (subject) claim identifies the subject of the JWT. 
 
 Here is an example of how to craft these claims:
 
-
 ### Creating a singed assertion manually
+
+```CSharp
+        //Using .NET Framework 4.7.2 apis
+        private static IDictionary<string, string> GetClaims(string authority, string clientID)
+        {
+            //Audience is concatenated with the token endpoint "https://login.microsoftonline.com/common" + "/oauth2/token"
+            string aud = authority + "/token/v2.0";
+            const uint JwtToAadLifetimeInSeconds = 60 * 10; // Ten minutes
+            DateTime validFrom = DateTime.UtcNow;
+            var nbf = ConvertToTimeT(validFrom);
+            var exp = ConvertToTimeT(validFrom + TimeSpan.FromSeconds(JwtToAadLifetimeInSeconds));
+
+            return new Dictionary<string, string>()
+           {
+                { "aud", aud },
+                { "exp", exp.ToString() },
+                { "iss", clientID },
+                { "jti", Guid.NewGuid().ToString() },
+                { "nbf", nbf.ToString() },
+                { "sub", clientID }
+            };
+        }
+
+        string Encode(byte[] arg)
+        {
+            char Base64PadCharacter = '=';
+            char Base64Character62 = '+';
+            char Base64Character63 = '/';
+            char Base64UrlCharacter62 = '-';
+            char Base64UrlCharacter63 = '_';
+            string s = Convert.ToBase64String(arg);
+            s = s.Split(Base64PadCharacter)[0]; // RemoveAccount any trailing padding
+            s = s.Replace(Base64Character62, Base64UrlCharacter62); // 62nd char of encoding
+            s = s.Replace(Base64Character63, Base64UrlCharacter63); // 63rd char of encoding
+            return s;
+        }
+
+        string GetSignedClientAssertion(X509Certificate2 certificate, string authority, string clientID)
+        {
+            string signedClientAssertion = "";
+            RSACng rsa = certificate.GetRSAPrivateKey() as RSACng;
+
+            //alg represents the desired signing algorithm, which is SHA-256 in this case
+            //kid represents the certificate thumbprint
+            var header = new Dictionary<string, string>()
+            { 
+              { "alg", "RS256"},
+              { "kid", Encode(certificate.GetCertHash()) }
+            };
+
+            string token = Encode(Encoding.UTF8.GetBytes(JObject.FromObject(header).ToString())) + "." + Encode(Encoding.UTF8.GetBytes(JObject.FromObject(GetClaims(authority, clientID)).ToString()));
+            string signature = Encode(rsa.SignData(Encoding.UTF8.GetBytes(token), HashAlgorithmName.SHA256, System.Security.Cryptography.RSASignaturePadding.Pkcs1));
+            signedClientAssertion = string.Concat(token, ".", signature);
+            return signedClientAssertion;
+        }
+		
+	private static async Task<string> GetAccessTokenAsync(string resource, string authority, string clientId, X509Certificate2 clientCertificate)
+        {
+	     X509Certificate2 cert = new X509Certificate2(@"C:\Git\TestCert.pfx", "", X509KeyStorageFlags.EphemeralKeySet);
+	     var assertion = GetSignedClientAssertion(cert, authority, clientID);
+	     var result = await new AuthenticationContext(authority)
+                                    .AcquireTokenAsync(resource, new ClientAssertion(clientID, assertion));
+			
+	     return result.AccessToken;
+	}
+```
 
 You also have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www.nuget.org/packages/Microsoft.IdentityModel.JsonWebTokens/) to create the assertion for you. The code will be a more elegant as shown in the example below
 ```CSharp
+
         string GetSignedClientAssertion()
         {
             var cert = new X509Certificate2("Certificate.pfx", "Password", X509KeyStorageFlags.EphemeralKeySet);
