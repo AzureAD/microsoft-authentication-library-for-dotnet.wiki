@@ -67,9 +67,6 @@ You can set the following properties on the static class named ``Logger``:
 
 ### Example
 
-#### Sample for Logging in MSAL 3.x
-
-
 ```CSharp
 class Program
  {
@@ -98,63 +95,3 @@ class Program
 
 ```
 
-#### Sample for Logging in MSAL 2.x
-
-Here is the same code in MSAL.2.x
-
-```CSharp
-class Program
- {
-  private static void Log(LogLevel level, string message, bool containsPii)
-  {
-     if (containsPii)
-     {
-        Console.ForegroundColor = ConsoleColor.Red;
-     }
-     Console.WriteLine($"{level} {message}");
-     Console.ResetColor();
-  }
-
-  static void Main(string[] args)
-  {
-    PublicClientApplication application = new PublicClientApplication("<clientID>");
-    Logger.LogCallback = Log;
-    Logger.Level = LogLevel.Info;
-    Logger.PiiLoggingEnabled = true;
-    AuthenticationResult result = application.AcquireTokenAsync(
-                                                 new string[] { "User.Read" })
-      .Result;
-  }
- }
-
-```
-#### Sample for Logging in MSAL 1.x
-
-Here is an example of logging code for MSAL 1.x:
-
-```CSharp
-class Program
- {
-  private static void Log(Logger.LogLevel level, string message, bool containsPii)
-  {
-     if (containsPii)
-     {
-        Console.ForegroundColor = ConsoleColor.Red;
-     }
-     Console.WriteLine($"{level} {message}");
-     Console.ResetColor();
-  }
-
-  static void Main(string[] args)
-  {
-    PublicClientApplication application = new PublicClientApplication("<clientID>");
-    Logger.LogCallback = Log;
-    Logger.Level = Logger.LogLevel.Info;
-    Logger.PiiLoggingEnabled = true;
-    AuthenticationResult result = application.AcquireTokenAsync(
-                                                 new string[] { "User.Read" })
-      .Result;
-  }
- }
-
-```
