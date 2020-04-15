@@ -132,6 +132,10 @@ static async Task GetATokenForGraph()
  Console.WriteLine(result.Account.Username);
 }
 ```
+Note: if you encounter the following error: 
+_"Microsoft.Identity.Client.MsalClientException: Failed to get user name ---> System.ComponentModel.Win32Exception: No mapping between account names and security IDs was done"_
+
+It means that you may be singed into the device with a local computer account as opposed to an Active Directory(AD) account. Please ensure that the device is added to the domain and that the currently signed in user backed by AD. It is not enough to have a computer joined to a domain alone as local accounts on the device wont be able to access your AD credentials.
 
 ## Sample illustrating acquiring tokens through Integrated Windows Authentication with MSAL.NET
 Sample | Platform | Description 
