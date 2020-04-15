@@ -22,6 +22,17 @@ var app = PublicClientApplicationBuilder.Create(config.ClientId)
 
 Example logs: [logs with pii example](files/example_logging_pii.txt) and [logs without pii example](files/example_logging_no_pii.txt) 
 
+## Correlation ID
+
+Logs help understand MSAL's behaviour. To understand what's happening on the service side, the team needs a `correlation id`. This traces an authentication request through the various back-end services. 
+
+The correlation ID can be obtained in 3 ways: 
+
+1. From a successful auth result `AuthenticationResult.CorrelationId`
+2. From a service service exception `MsalServiceException.CorrelationId`
+3. You can start the auth flow by passing your own correlation Id `.WithCorrelationId(Guid)`
+
+
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to turn this on (See ``PiiLoggingEnabled`` below). By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements and in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
 
