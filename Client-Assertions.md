@@ -88,16 +88,6 @@ Here is an example of how to craft these claims:
             signedClientAssertion = string.Concat(token, ".", signature);
             return signedClientAssertion;
         }
-		
-	private static async Task<string> GetAccessTokenAsync(string resource, string authority, string clientId, X509Certificate2 clientCertificate)
-        {
-	     X509Certificate2 cert = new X509Certificate2(@"C:\Git\TestCert.pfx", "", X509KeyStorageFlags.EphemeralKeySet);
-	     var assertion = GetSignedClientAssertion(cert, authority, clientID);
-	     var result = await new AuthenticationContext(authority)
-                                    .AcquireTokenAsync(resource, new ClientAssertion(clientID, assertion));
-			
-	     return result.AccessToken;
-	}
 ```
 
 You also have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www.nuget.org/packages/Microsoft.IdentityModel.JsonWebTokens/) to create the assertion for you. The code will be a more elegant as shown in the example below
@@ -107,7 +97,7 @@ You also have the option of using [Microsoft.IdentityModel.JsonWebTokens](https:
         {
             var cert = new X509Certificate2("Certificate.pfx", "Password", X509KeyStorageFlags.EphemeralKeySet);
 
-            //aud = https://login.microsoftonline.com/ + Tenant ID + /v2.0
+            //aud = https://login.microsoftonline.com/ + (common/organizations or Tenant ID) + /v2.0
             string aud = "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0";
 
             // client_id
@@ -141,6 +131,9 @@ Once you have your signed client assertion you can use it with the MSAL apis as 
                 .WithClientAssertion(signedClientAssertion)
                 .Build();
 ```
+
+In order to reduce the amount of overhead needed to perform this authentication, it is recommended to cache the assertion for the duration of the expiration time. The value of `JwtToAadLifetimeInSeconds` above can be adjusted to the desired expiration time of the assertion. It is in milliseconds and is set to 10 minutes which is what MSAL.NET uses internally by default. 
+
 ### WithClientClaims
 
 WithClientClaims(X509Certificate2 certificate, IDictionary<string, string> claimsToSign, bool mergeWithDefaultClaims = true) by default will produce a signed assertion containing the claims expected by Azure AD plus additional client claims that you want to send. Here is a code snippet on how to do that.
