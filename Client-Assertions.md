@@ -64,7 +64,7 @@ Here is an example of how to craft these claims:
             char Base64UrlCharacter62 = '-';
             char Base64UrlCharacter63 = '_';
             string s = Convert.ToBase64String(arg);
-            s = s.Split(Base64PadCharacter)[0]; // RemoveAccount any trailing padding
+            s = s.Split.TrimEnd(Base64PadCharacter); // Remove any trailing padding
             s = s.Replace(Base64Character62, Base64UrlCharacter62); // 62nd char of encoding
             s = s.Replace(Base64Character63, Base64UrlCharacter63); // 63rd char of encoding
             return s;
