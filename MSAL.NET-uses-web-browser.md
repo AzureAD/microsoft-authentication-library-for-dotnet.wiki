@@ -80,7 +80,7 @@ As a developer using MSAL.NET, you have several options for displaying the inter
                    .ExecuteAsync();
 ```
 
-`AcquireTokenInteractive` has one specific optional parameters enabling to specify, for platforms supporting it, the parent UI (window in Windows, Activity in Android). This parent UI is specified using `.WithParentActivityOrWindow()`. The UI dialog will typically be centered on that parent. On Android the parent activity is a mandatory parameter.
+`AcquireTokenInteractive` has one specific optional parameter enabling it to specify, for platforms supporting it, the parent UI (window in Windows, Activity in Android). This parent UI is specified using `.WithParentActivityOrWindow()`. The UI dialog will typically be centered on that parent. On Android the parent activity is a mandatory parameter.
 
 ```CSharp
 // Android
