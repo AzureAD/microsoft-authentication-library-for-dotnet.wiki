@@ -14,6 +14,6 @@ If AAD is having problems it may respond with an HTTP 5xx error code with no Ret
 
 #### Application is ignoring `MsalUiRequiredException`
 
-MSAL throws `MsalUiRequiredException` when authentication cannot be resolved silently and the end-user needs to use a browser. This is a common occurrence when a tenant admin introduced 2FA or when a user password expires. Retrying the silent authentication cannot succeed. Affects only the `AcquireTokenSilent`. Introduced in 4.14.0
+MSAL throws `MsalUiRequiredException` when authentication cannot be resolved silently and the end-user needs to use a browser. This is a common occurrence when a tenant admin introduced 2FA or when a user password expires. Retrying the silent authentication cannot succeed. The throttling state is maintained for 2 minutes. Affects only the `AcquireTokenSilent`. Introduced in 4.14.0
 
 
