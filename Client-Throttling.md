@@ -6,7 +6,7 @@ MSAL detects certain conditions (see below) where the application should not mak
 
 #### AAD is telling the application to back off
 
-If the server is having problems or if an application is requesting tokens too often, AAD will responds with an HTTP code 429 and with header of `Retry-After X seconds`. The application will see an `MsalServiceException` with [header details](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/retry-after). The throttling state is maintained for the X seconds. Affects all flows. Introduced in 4.13.0.
+If the server is having problems or if an application is requesting tokens too often, AAD will respond with HTTP 429 (Too Many Requests) and with Retry-After header, `Retry-After X seconds`. The application will see an `MsalServiceException` with [header details](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/retry-after). The throttling state is maintained for the X seconds. Affects all flows. Introduced in 4.13.0.
 
 #### AAD is having problems
 
