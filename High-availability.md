@@ -8,6 +8,11 @@ MSAL is used by many applications, both Microsoft internal and external. We trea
 
 **Recommendation:** Use this token cache by making sure you call `AcquireTokenSilent`. For service-to-service calls, `AcquireTokenForClient` uses the token cache by default.
 
+# Use one token cache
+
+**Default behaviour:** Each `PublicClientApplication` or `ConfidentialClientApplication` maintains a token cache in memory
+
+**Recommendation:** Don't re-create the application object each time or make all application objects use the same cache (see next point).
 
 # Serialize your token cache
 
