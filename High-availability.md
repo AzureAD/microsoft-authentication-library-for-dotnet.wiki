@@ -2,12 +2,12 @@
 
 MSAL is used by many applications, both Microsoft internal and external. We treat scalability issues as high priority bugs. Using the latest version of the library ensures it has the latest scalability improvements.
 
-
 # Use the token cache 
 
 **Default behaviour:** MSAL builds an in-memory cache of tokens when it fetches tokens from AAD
 
 **Recommendation:** Use this token cache by making sure you call `AcquireTokenSilent`. For service-to-service calls, `AcquireTokenForClient` uses the token cache by default.
+
 
 # Serialize your token cache
 
