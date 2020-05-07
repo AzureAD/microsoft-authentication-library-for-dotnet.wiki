@@ -14,11 +14,12 @@ Then you provide the callback when you create the `PublicClientApplication` or `
 ```CSharp
 var app = PublicClientApplicationBuilder.Create(config.ClientId)
           .WithLogging(MyLoggingMethod, LogLevel.Info,
-                       enablePiiLogging: false, 
+                       enablePiiLogging: true, 
                        enableDefaultPlatformLogging: true)
           .Buid();
 ```
 
+Note: exception messages are not captured if enablePiiLogging is set to false (PII = personal identifiable info). If you need to contact support, please try to send PII logs. Do not post PII logs on GitHub!
 
 Example logs: [logs with pii example](files/example_logging_pii.txt) and [logs without pii example](files/example_logging_no_pii.txt) 
 
