@@ -1,3 +1,20 @@
+## Update the Android manifest
+If you're using the system browser (on by default in MSAL .NET) and the redirection back to your application after sign-in is not occurring, it may be because the android manifest is not configured correctly. 
+Make sure you have these settings in the android manifest, especially note the `android:scheme` and `android:host` values:
+
+The `AndroidManifest.xml` should contain the following values:
+```CSharp
+<activity android:name="microsoft.identity.client.BrowserTabActivity">
+	<intent-filter>
+		<action android:name="android.intent.action.VIEW" />
+		<category android:name="android.intent.category.DEFAULT" />
+		<category android:name="android.intent.category.BROWSABLE" />
+		<data android:scheme="msal{client_id}" android:host="auth" />
+         </intent-filter>
+</activity>
+```
+
+## Custom Tabs
 Starting with MSAL.NET 2.4.0-preview, MSAL.NET supports browsers other than Chrome and no longer requires Chrome be installed on the Android device for authentication.
 
 It is recommended to use browsers which support custom tabs, such as the following browsers:
