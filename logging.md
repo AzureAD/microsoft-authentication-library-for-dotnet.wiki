@@ -25,7 +25,9 @@ Example logs: [logs with pii example](files/example_logging_pii.txt) and [logs w
 
 ## Correlation ID
 
-Logs help understand MSAL's behaviour. To understand what's happening on the service side, the team needs a `correlation id`. This traces an authentication request through the various back-end services. 
+Logs help understand MSAL's behaviour, client side.
+
+To understand what's happening on the service side, the team needs a `correlation id`. This traces an authentication request through the various back-end services. 
 
 The correlation ID can be obtained in 3 ways: 
 
