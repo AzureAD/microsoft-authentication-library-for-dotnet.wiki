@@ -33,7 +33,7 @@ The correlation ID can be obtained in 3 ways:
 
 1. From a successful auth result `AuthenticationResult.CorrelationId`
 2. From a service service exception `MsalServiceException.CorrelationId`
-3. You can start the auth flow by passing your own correlation Id `.WithCorrelationId(Guid)`
+3. You can start the auth flow by passing your own correlation Id `.WithCorrelationId(Guid)`. Don't use a constant or we won't be able to differentiate requests.
 
 
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
