@@ -273,7 +273,7 @@ For Windows: `keytool.exe -list -v -keystore "%LocalAppData%\Xamarin\Mono for An
 For Mac: `keytool -exportcert -alias androiddebugkey -keystore ~/.android/debug.keystore | openssl sha1 -binary | openssl base64`
 
 ### Step Five (optional):
-It is possible to run into the scenario where you have configured your application to use brokered authentication but the device does not have broker installed. In this scenario, MSAL will try to authenticate using the default system browser in the device. This will fail out of the box because the redirect URI is configured for broker and the system browser would know how to use it to navigate back to MSAL. To resolve this, you can configure what's know as an intent filter with the broker redirect URI that you used in step four. You will need to modify your application's manifest to add the intent filter as shown below.
+It is possible to run into the scenario where you have configured your application to use brokered authentication but the device does not have broker installed. In this scenario, MSAL will try to authenticate using the default system browser in the device. This will fail out of the box because the redirect URI is configured for broker and the system browser does not know how to use it to navigate back to MSAL. To resolve this, you can configure what's know as an intent filter with the broker redirect URI that you used in step four. You will need to modify your application's manifest to add the intent filter as shown below.
 
 ```
 //NOTE: the slash before your signature value added to the path attribute
