@@ -25,7 +25,7 @@ Apart from the [Integrated Windows Authentication constraints](https://github.co
 
 #### Authority implications
 
-|Tenant|Meaning|supports ROCP|
+|Tenant|Meaning|supports ROPC|
 |--|--|--|
 |common|corporate and live accounts|no|
 |organizations|corporate accounts|yes|
