@@ -29,7 +29,7 @@ Apart from the [Integrated Windows Authentication constraints](https://github.co
 |--|--|--|
 |common|corporate and live accounts|no|
 |organizations|corporate accounts|yes|
-|consumers|corporate accounts|no|
+|consumers|live accounts|no|
 |an actual tenant / directory ID (guid or `contoso.onmicrosoft.com`)|corporate accounts from your tenant only|yes|
 
 ### B2C specifics
