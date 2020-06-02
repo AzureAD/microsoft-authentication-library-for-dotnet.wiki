@@ -297,8 +297,6 @@ for example, if you have a redirect URI of `msauth://com.microsoft.xforms.testAp
 ```
 **Please be sure to add a / in front of the signature in the "android:path" value**
 
-You will also need to register this URL as a redirect Uri in the application portal.
-
 As an alternative, you can configure MSAL to fallback to the embedded browser, which does not rely on a redirect URI: 
 
 ```csharp
