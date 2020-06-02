@@ -273,9 +273,10 @@ For Windows: `keytool.exe -list -v -keystore "%LocalAppData%\Xamarin\Mono for An
 For Mac: `keytool -exportcert -alias androiddebugkey -keystore ~/.android/debug.keystore | openssl sha1 -binary | openssl base64`
 
 ### Step Five (optional): Fall-back to the system browser
+
 If MSAL is configured to use the broker, but the broker is not installed, MSAL will fall back to using a web view (a browser). MSAL will try to authenticate using the default system browser in the device. This will fail out of the box because the redirect URI is configured for broker and the system browser does not know how to use it to navigate back to MSAL. To resolve this, you can configure what's know as an intent filter with the broker redirect URI that you used in step four. You will need to modify your application's manifest to add the intent filter as shown below.
 
-```
+```xml
 //NOTE: the slash before your signature value added to the path attribute
 //This uses the base64 encoded signature produced above.
 <intent-filter>
@@ -286,7 +287,7 @@ If MSAL is configured to use the broker, but the broker is not installed, MSAL w
 
 for example, if you have a redirect URI of `msauth://com.microsoft.xforms.testApp/hgbUYHVBYUTvuvT&Y6tr554365466=` your manifest should look something like 
 
-```
+```xml
 //NOTE: the slash before your signature value added to the path attribute
 //This uses the base64 encoded signature produced above.
 <intent-filter>
@@ -295,6 +296,8 @@ for example, if you have a redirect URI of `msauth://com.microsoft.xforms.testAp
                     android:path="/hgbUYHVBYUTvuvT&Y6tr554365466="/>
 ```
 **Please be sure to add a / in front of the signature in the "android:path" value**
+
+You will also need to register this URL as a redirect Uri in the application portal.
 
 As an alternative, you can configure MSAL to fallback to the embedded browser, which does not rely on a redirect URI: 
 
