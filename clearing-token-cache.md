@@ -1,4 +1,4 @@
-Clearing the cache is achieved by removing the accounts (or the users in MSAL 2.x) from the cache.
+Clearing the cache is achieved by removing the accounts (or the users in MSAL 2.x+) from the cache.
 
 This does not remove the session cookie which is in the browser, though.
 
