@@ -50,7 +50,7 @@ In Azure AD B2C, each policy, or user flow, is a separate authorization server. 
 
 Acquiring a token for an Azure AD B2C protected API in a public client application requires you to use:
 - the override of GetAccountsAsync() with a user flow before calling AcquireTokenSilent,
-- the overrides AcquireTokenXXX with a B2C authority:
+- the overrides AcquireTokenInteractive with a B2C authority:
 
 ```csharp
 IEnumerable<IAccount> accounts = await application.GetAccountsAsync(B2CConstants.PolicySignUpSignIn);
