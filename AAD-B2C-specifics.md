@@ -44,35 +44,47 @@ application = PublicClientApplicationBuilder.Create(ClientID)
 
 ### Acquiring a token to apply a policy
 
-Acquiring a token for an Azure AD B2C protected API in a public client application requires you to use the overrides with an authority:
+> Starting with MSAL .NET 4.15.0, developers will no longer have to write their own cache filtering logic.
 
-```CSharp
-IEnumerable<IAccount> accounts = await application.GetAccountsAsync();
-AuthenticationResult ar = await application .AcquireToken(scopes, parentWindow)
-                                            .WithAccount(GetAccountByPolicy(accounts, policy))
-                                            .ExecuteAsync();
+In Azure AD B2C, each policy, or user flow, is a separate authorization server. They issue their own tokens. So a token acquired using the `b2c_1_editprofile` user flow will not work with a resource protected behind a `b2c_1_susi` user flow. Therefore, when calling a protected API, application developers must let MSAL know which token to use from the cache, based on the user flow that will be targeted.
+
+Acquiring a token for an Azure AD B2C protected API in a public client application requires you to use the overrides with an authority:
+```csharp
+IEnumerable<IAccount> accounts = await application.GetAccountsAsync(B2CConstants.PolicySignUpSignIn);
+AuthenticationResult ar = await application.AcquireTokenInteractive(B2CConstants.Scopes)
+                                           .WithAccount(accounts.FirstOrDefault())
+                                           .ExecuteAsync();
+
 ```
 
-with:
+In versions > 4.15.0, developers had to write their own cache filtering logic. This is no longer the case in >= 4.15.0, as developers only need to specify the policy, or user flow, and MSAL will return the corresponding account for that specific user flow.
 
-- `policy` being one of the strings above (for instance PolicySignUpSignIn)
-- `GetAccountByPolicy(IEnumerable<IAccount>, string)` is a method that finds an account for a given policy. For instance:
+<table>
+<tr><td>In MSAL < 4.15.0, developers would need to write:</td><td>In MSAL >= 4.15.0, developers now only write:</td></tr>
+<tr><td>
 
-  ```CSharp
-  private IAccount GetAccountByPolicy(IEnumerable<IAccount> accounts, string policy)
-  {
-   foreach (var account in accounts)
-   {
-    string userIdentifier = account.HomeAccountId.ObjectId.Split('.')[0];
-    if (userIdentifier.EndsWith(policy.ToLower()))
-     return account;
-   }
-   return null;
-  }
-  ```
+```csharp
+private IAccount GetAccountByPolicy(IEnumerable<IAccount> accounts, string policy)
+{
+ foreach (var account in accounts)
+ {
+  string userIdentifier = account.HomeAccountId.ObjectId.Split('.')[0];
+  if (userIdentifier.EndsWith(policy.ToLower()))
+   return account;
+ }
+ return null;
+}
+```
 
-Applying a policy (for instance letting the end user edit their profile or reset their password) is currently done by calling `AcquireTokenInteractive`.
+</td><td>
 
+```csharp
+var accounts = await app.GetAccountsAsync(App.PolicySignUpSignIn);
+```
+
+</table>
+
+Applying a policy (for instance letting the end user edit their profile or reset their password) is currently done by calling AcquireTokenInteractive.
 > Note that in the case of these two policies you don't use the returned token / authentication result.
 
 ### Special case of EditProfile and ResetPassword policies
