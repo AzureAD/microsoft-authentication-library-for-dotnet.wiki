@@ -16,6 +16,9 @@ By default, on UWP the browser does not maintain the history of logged in users.
                 .Build();
 ```
 
+MSAL will internally use the URI you just registered and the browser will remember previous logged in users. It will not however remember their passwords.
+
+
 ### Integrated Windows Authentication 
 
 On UWP, `PublicClientApplication` has the following property ``UseCorporateNetwork``. This is a boolean which enables the UWP application to benefit from Integrated Windows Authentication (and therefore SSO with the user signed-in with the operating system) if this user is signed-in with an account in a federated Azure AD tenant. 
