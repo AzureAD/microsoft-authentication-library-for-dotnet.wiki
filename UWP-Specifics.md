@@ -8,7 +8,7 @@ By default, on UWP the browser does not maintain the history of logged in users.
 
 2. Run your app in Debug mode and capture the Uri. 
 3. Register this URI in the Application Portal, in Azure
-4. Back in your app, configure a redirect URI of `https://sso`
+4. Back in your app, delete the temporary line and configure a redirect URI of `https://sso`
 
 ```csharp
        var pca = PublicClientApplicationBuilder.Create(ClientID)        
