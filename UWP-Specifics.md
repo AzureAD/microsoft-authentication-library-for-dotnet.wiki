@@ -1,4 +1,4 @@
-### Make the browser remember the previous user
+### Make the browser remember previous usernames
 
 By default, on UWP the browser does not maintain the history of logged in users. To enable this functionality, perform the following: 
 
