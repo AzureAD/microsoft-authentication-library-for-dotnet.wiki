@@ -1,5 +1,24 @@
-### Properties of PlatformParameter specific to WinRT and UWP (Corporate network)
-In the WinRT platform, `PublicClientApplication` has the following property ``UseCorporateNetwork``. This is a boolean which enables the Win8.1 and UWP application to benefit from Integrated Windows Authentication (and therefore SSO with the user signed-in with the operating system) if this user is signed-in with an account in a federated Azure AD tenant. This leverages WAB (Web Authentication Broker). 
+### Make the browser remember the previous user
+
+By default, on UWP the browser does not maintain the history of logged in users. To enable this functionality, perform the following: 
+
+1. Somewhere in your app, temporarily add: 
+
+```  Uri uriToRegister = WebAuthenticationBroker.GetCurrentApplicationCallbackUri(); ```
+
+2. Run your app in Debug mode and capture the Uri. 
+3. Register this URI in the Application Portal, in Azure
+4. Back in your app, configure a redirect URI of `https://sso`
+
+```csharp
+       var pca = PublicClientApplicationBuilder.Create(ClientID)        
+                .WithRedirectUri("https://sso")
+                .Build();
+```
+
+### Integrated Windows Authentication 
+
+On UWP, `PublicClientApplication` has the following property ``UseCorporateNetwork``. This is a boolean which enables the UWP application to benefit from Integrated Windows Authentication (and therefore SSO with the user signed-in with the operating system) if this user is signed-in with an account in a federated Azure AD tenant. 
 
 **Important:**
 Setting this property to true assumes that the application developer has enabled Integrated Windows Authentication (IWA) in the application. For this:
