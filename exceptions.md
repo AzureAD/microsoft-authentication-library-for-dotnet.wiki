@@ -17,6 +17,9 @@ On Android, this exception can also occur if a [browser with tabs](https://githu
 
 MSAL does not handle HTTP errors. Public Client apps are encouraged check if an internet connection is available before calling `AcquireToken*` methods.
 
+3. Known Issues
+
+On Android, see https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Android-system-browser#known-issues
 
 ### Exception types
 
