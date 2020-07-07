@@ -58,6 +58,3 @@ Developers are expected to implement their own retry policies when calling MSAL.
 
 See also [Simple retry for errors with HTTP error codes 500-600](retry-after#simple-retry-for-errors-with-http-error-codes-500-600) and [Http 429 (Retry After)](retry-after#http-429-retry-after)
 
-### Error Codes
-
-<img alt="MSAL.NET Exception" src="https://user-images.githubusercontent.com/13203188/55964069-4e3b9480-5c74-11e9-8d8c-cbd9ec08603b.png" width="60%"/>
