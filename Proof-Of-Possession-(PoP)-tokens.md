@@ -13,6 +13,8 @@ For more details, see [RFC 7800](https://tools.ietf.org/html/rfc7800)
 
 ## Code sample
 
+See the full code sample: https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/4.-Console-app-calls-web-API-with-PoP (console app calling a Web API using PoP)
+
 ```csharp
 
 // The PoP token will be bound to this user / machine and to `GET https://www.contoso.com/tranfers` (the query params are not bound)
