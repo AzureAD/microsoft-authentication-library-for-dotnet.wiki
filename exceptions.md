@@ -1,10 +1,22 @@
-> This page is for MSAL 3.x
-> 
-> If you are interested in MSAL 2.x, please see [exceptions 2.x](exceptions-2.x)
-
 ## Exceptions in MSAL.NET
 
 Exceptions in MSAL.NET are intended for app developers to troubleshoot and not for displaying to end-users. Exception messages are not localized. 
+MSAL throws `MsalClientException` for things that go wrong inside the library (e.g. bad configuration) and `MsalServiceException` for things that go wrong service side or in the broker (e.g. a secret expired).
+
+Client exceptions have an error code which you can use to handle the exception. The error codes are explained [in the MsalError class](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/c49e2c6f85408df3d207f05cf0214430ab83bda6/src/client/Microsoft.Identity.Client/MsalError.cs#L11).
+
+### Common exceptions 
+
+1. User cancelled authentication (public client only)
+
+When calling `AcquireTokenInteractive`, a browser or the broker is invoked to handle user interaction. If the user closes this process or if they hit the browser back button, MSAL generates an `MsalClientException` with the error code `authentication_canceled` (`MsalError.AuthenticationCanceledError`).
+
+On Android, this exception can also occur if a [browser with tabs](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Android-system-browser#known-issues) is not available. 
+
+2. HTTP errors
+
+MSAL does not handle HTTP errors. Public Client apps are encouraged check if an internet connection is available before calling `AcquireToken*` methods.
+
 
 ### Exception types
 
@@ -43,18 +55,22 @@ catch(MsalUiRequiredException ex)
 
 ```
 
+### HTTP Exceptions
+
+Developers are expected to implement their own retry policies when calling MSAL. MSAL makes HTTP calls to the AAD service, and occasional failures can occur, for example the network can go down or the server is overloaded. HTTP 5xx status code responses are retried once. 
+
+MSAL does not rethrow HTTP exceptions as MsalException.
+
+See also [Simple retry for errors with HTTP error codes 500-600](retry-after#simple-retry-for-errors-with-http-error-codes-500-600) and [Http 429 (Retry After)](retry-after#http-429-retry-after)
+
+
+
 ### Handling Claim challenge exceptions in MSAL.NET
 
 In some cases, when the Azure AD tenant admin has enabled conditional access policies, your application will need to handle claim challenge exceptions. This will appear as an `MsalServiceException` which `Claims` property won't be empty. For instance if the conditional access policy is to have a managed device (Intune) the error will be something like `AADSTS53000: Your device is required to be managed to access this resource` or something similar.
 
-To handle the claim challenge, you will need to use the .WithClaim() method of PublicClientApplicationBuilder class as shown above:
-
-### Retry policy
-
-Developers are expected to implement their own retry policies when calling MSAL. MSAL makes HTTP calls to the AAD service, and occasional failures can occur, for example the network can go down or the server is overloaded.  
+To handle the claim challenge, you will need to use the .WithClaim() method of PublicClientApplicationBuilder class as shown above.
 
 
-### Simple retry for errors with HTTP error codes 500-600
 
-See also [Simple retry for errors with HTTP error codes 500-600](retry-after#simple-retry-for-errors-with-http-error-codes-500-600) and [Http 429 (Retry After)](retry-after#http-429-retry-after)
 
