@@ -32,7 +32,7 @@ sub | {ClientID} | The "sub" (subject) claim identifies the subject of the JWT. 
 
 Here is an example of how to craft these claims:
 
-### Creating a singed assertion manually
+### Creating a signed assertion manually
 
 ```CSharp
         //Using .NET Framework 4.7.2 apis
