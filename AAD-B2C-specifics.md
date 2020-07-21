@@ -156,7 +156,7 @@ We will provide an update to the wiki and this [issue](https://github.com/AzureA
 
 ### Known issue with Azure B2C:
 
-MSAL.Net supports a [token cache] (https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.tokencache?view=azure-dotnet). The token caching key is based on the claims returned by the Identity Provider. Currently MSAL.Net needs two claims to build a token cache key: : 
+MSAL.Net supports a [token cache](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.tokencache?view=azure-dotnet). The token caching key is based on the claims returned by the Identity Provider. Currently MSAL.Net needs two claims to build a token cache key: : 
 1) `tid` which is the Azure AD Tenant Id and 
 2) `preferred_username` 
 
@@ -168,12 +168,12 @@ The customer impact is that when trying to display the username field, are you g
 
 #### Mitigation of the lack of `tid`
 
-The suggested workaround  is to use the [Caching by Policy] (https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/AAD-B2C-specifics#acquiring-a-token-to-apply-a-policy)
+The suggested workaround  is to use the [Caching by Policy](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/AAD-B2C-specifics#acquiring-a-token-to-apply-a-policy).
 
-Alternatively, you can use the `tid` claim, if you are using the [B2C custom policies] (https://aka.ms/ief), because it provides the capability to return additional claims to the application. To learn more about [Claims Transformation]( https://docs.microsoft.com/en-us/azure/active-directory-b2c/claims-transformation-technical-profile)
+Alternatively, you can use the `tid` claim, if you are using the [B2C custom policies](https://aka.ms/ief), because it provides the capability to return additional claims to the application. To learn more about [Claims Transformation](https://docs.microsoft.com/en-us/azure/active-directory-b2c/claims-transformation-technical-profile).
 
 #### Mitigation for "Missing from the token response"
-One option is to use the "name" claim as the preferred username. The process is generally mentioned in this [B2C doc](https://docs.microsoft.com/en-us/azure/active-directory-b2c/active-directory-b2c-reference-policies#frequently-asked-questions) -> 
+One option is to use the "name" claim as the preferred username. The process is generally mentioned in this [B2C doc](https://docs.microsoft.com/en-us/azure/active-directory-b2c/active-directory-b2c-reference-policies#frequently-asked-questions):
 > "In the Return claim column, choose the claims you want returned in the authorization tokens sent back to your application after a successful profile editing experience. For example, select Display Name, Postal Code.”
 
 ## Samples illustrating acquiring tokens interactively with MSAL.NET for B2C applications
