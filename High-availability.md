@@ -21,6 +21,7 @@ MSAL is used by many applications, both Microsoft internal and external. We trea
 # Retry Policy
 
 **Default behaviour**: MSAL will retry failed 5xx requests once, then block similar requests for 1 minute.
+
 **Recommendation**: 
 
 - Add your own retry logic around `AcquireToken*` methods, using a library like Poly. 
