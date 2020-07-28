@@ -1,0 +1,1 @@
+Placeholder for master page of resources once all wiki contents have been migrated to the docs.
