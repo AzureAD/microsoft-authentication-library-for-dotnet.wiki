@@ -1,5 +1,5 @@
 # Xamarin
-- [How to migrate ADAL apps to MSAL](https://docs.microsoft.com/azure/active-directory/develop/msal-net-migration-ios-broker)
+- [How to migrate Xamarin ADAL apps to MSAL for iOS and Android](https://docs.microsoft.com/azure/active-directory/develop/msal-net-migration-ios-broker)
 
 # Platform Specific: Xamarin Android
 - [Xamarin Android Configuration Tips + Troubleshooting](https://docs.microsoft.com/azure/active-directory/develop/msal-net-xamarin-android-considerations)
