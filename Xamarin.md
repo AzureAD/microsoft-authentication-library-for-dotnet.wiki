@@ -1,1 +1,1 @@
-Placeholder for master page of resources once all wiki contents have been migrated to the docs.
+[Xamarin Android Configuration Tips + Troubleshooting](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-xamarin-android-considerations)
