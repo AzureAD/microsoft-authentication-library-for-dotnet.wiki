@@ -7,4 +7,4 @@
 - [Xamarin Android System Browser Info](https://docs.microsoft.com/azure/active-directory/develop/msal-net-system-browser-android-considerations)
 
 # Platform Specific: Xamarin iOS
-- [Xamarin Android Configuration Tips + Troubleshooting](https://docs.microsoft.com/azure/active-directory/develop/msal-net-xamarin-ios-considerations)
+- [Xamarin iOS Configuration Tips + Troubleshooting](https://docs.microsoft.com/azure/active-directory/develop/msal-net-xamarin-ios-considerations)
