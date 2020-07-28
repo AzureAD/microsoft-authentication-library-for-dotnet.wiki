@@ -1,1 +1,1 @@
-[Xamarin Android Configuration Tips + Troubleshooting](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-xamarin-android-considerations)
+[Xamarin Android Configuration Tips + Troubleshooting](https://docs.microsoft.com/azure/active-directory/develop/msal-net-xamarin-android-considerations)
