@@ -1,5 +1,5 @@
 # Xamarin
-- placeholder
+- [How to migration ADAL apps to MSAL](https://docs.microsoft.com/azure/active-directory/develop/msal-net-migration-ios-broker)
 
 # Platform Specific: Xamarin Android
 - [Xamarin Android Configuration Tips + Troubleshooting](https://docs.microsoft.com/azure/active-directory/develop/msal-net-xamarin-android-considerations)
