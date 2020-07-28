@@ -13,7 +13,7 @@
 #### Desktop/Mobile apps
 - [AcquireTokenInteractive](Acquiring-tokens-interactively)
 - [.NET Core](System-Browser-on-.Net-Core)
-- [Xamarin](Xamarin)
+- [Xamarin Docs](Xamarin-Docs)
 - [Xamarin Android](Xamarin-Android-specifics)
   - [Leveraging the Broker on Android](Leveraging-the-broker-on-iOS-and-Android#brokered-authentication-for-android)
   - [How to migrate from using Android Broker on ADAL.NET to MSAL.NET](How-to-migrate-from-using-Android-Broker-on-ADAL.NET-to-MSAL.NET)
