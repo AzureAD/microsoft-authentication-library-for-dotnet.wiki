@@ -1,2 +1,0 @@
-[Xamarin Android Configuration Tips + Troubleshooting](https://docs.microsoft.com/azure/active-directory/develop/msal-net-xamarin-android-considerations)
-[Xamarin Android System Browser Info](https://docs.microsoft.com/azure/active-directory/develop/msal-net-system-browser-android-considerations)
