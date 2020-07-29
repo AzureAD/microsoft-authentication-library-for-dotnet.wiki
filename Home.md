@@ -1,9 +1,10 @@
 MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client)) is an authentication library which enables you to acquire tokens from Azure AD, to access protected Web APIs (Microsoft APIs or applications registered with Azure Active Directory). MSAL.NET is available on several .NET platforms (Desktop, Universal Windows Platform, Xamarin Android, Xamarin iOS, Windows 8.1, and .NET Core).
 
-- [Conceptual documentation](#conceptual-documentation)
+- [Getting Started](#conceptual-documentation)
     - [Getting started with MSAL.NET](#getting-started-with-msalnet)
     - [Details on the ways to acquire tokens](#details-on-the-ways-to-acquire-tokens)
-    - [Advanced topics.](#advanced-topics)
+    - [Advanced topics](#advanced-topics)
+    - [Testimonials](#testimonials)
 - [Roadmap](#roadmap)
 - [Samples](#samples)
 - [FAQ](#faq)
@@ -29,12 +30,14 @@ MSAL.NET ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.I
 - Acquiring a token [on behalf of a user](on-behalf-of) in services to services calls
 - Acquiring a token for the signed-in user [by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) in Web Apps
 
-### Advanced topics.
+### Advanced topics
 - [Handling Exceptions in MSAL](exceptions) in MSAL.Net
   - [Retry-After](retry-after)
 - How to customize the [Token cache serialization](token-cache-serialization)
 - How to enable diagnostics and [Logging](logging) in MSAL.NET apps
 - [Differences between ADAL.NET and MSAL.NET apps](Adal-to-Msal), and how to migrate and ADAL.NET app to MSAL.NET
+
+### Testimonials
 
 ## Roadmap
 Date | Release | Blog post| Main features
