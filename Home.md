@@ -44,7 +44,7 @@ We've seen a lot of successful ADAL to MSAL migrations from a wide variety of pa
 _-Akshay, Azure Portal Team_
 
 “Our success rate went up about 8% overall but the biggest gain was for Android with over 10% gain thanks to the added support for broker scenarios.” 
-_– Benoit_
+_– Benoit_, Azure Mobile App
 
 "Converting Visual Studio from ADAL to MSAL has allowed us to better support Conditional access and Multi-factor authentication. Converting Visual Studio from ADAL to MSAL was made possible through the great support of the MSAL team. MSAL provides us a path forward for accessing new AAD features which benefit our customers."
 _- Chris, Visual Studio_
