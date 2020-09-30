@@ -1,9 +1,11 @@
 This documentation is in preview. WAM integration progress is outlined in PR https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/1962
 
-# Major known issues / limitationis
+A first preview version is available via this release: https://www.nuget.org/packages/Microsoft.Identity.Client/4.20.0-wampreview1
+
+# Major known issues / limitations
 - the account picker fails to be displayed on win32 console apps, making `AcquireTokenInteractive` mostly unusable
 - no support for passthrough MSA (a legacy feature available to some Microsoft 1st party apps only)
-- currently not added to .net core (only available on .net fx and UWP)
+- no .net core support 
 
 # WAM calling pattern 
 
