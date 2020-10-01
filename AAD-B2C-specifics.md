@@ -1,7 +1,3 @@
-> This page is for MSAL 3.x onwards
-> 
-> If you are interested in MSAL 2.x, please see [AAD B2C specifics in MSAL 2.x](AAD-B2C-Specifics-MSAL-2.x)
-
 ## Use MSAL.NET to sign-in users with social identities
 
 You can use MSAL.NET to sign-in users with social identities by using [Azure AD B2C](https://aka.ms/aadb2c). AAD B2C is built around the notion of policies. In MSAL.NET, specifying a policy translates to providing an authority.
@@ -175,6 +171,9 @@ Alternatively, you can use the `tid` claim, if you are using the [B2C custom pol
 #### Mitigation for "Missing from the token response"
 One option is to use the "name" claim as the preferred username. The process is generally mentioned in this [B2C doc](https://docs.microsoft.com/en-us/azure/active-directory-b2c/active-directory-b2c-reference-policies#frequently-asked-questions):
 > "In the Return claim column, choose the claims you want returned in the authorization tokens sent back to your application after a successful profile editing experience. For example, select Display Name, Postal Code.”
+
+## Customizing the UI
+[Customize the user interface with AAD B2C](https://docs.microsoft.com/en-us/azure/active-directory-b2c/customize-ui-overview).
 
 ## Samples illustrating acquiring tokens interactively with MSAL.NET for B2C applications
 
