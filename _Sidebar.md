@@ -35,6 +35,7 @@
 - [Exceptions in MSAL](exceptions)
   - [UiRequired exception classification](MsalUiRequiredException-classification)
   - [Retry-After](retry-after)
+  - [State Mismatch Error](StateMismatchError)
 - [Provide your own Httpclient and proxy](httpclient)
 - [Provide your own WebUI / browser](CustomWebUi)
 - [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
