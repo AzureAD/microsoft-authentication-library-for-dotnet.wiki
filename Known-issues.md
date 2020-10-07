@@ -8,7 +8,7 @@ Please read the guide on [High Availability](https://github.com/AzureAD/microsof
 
 When running in a **tight loop**, the crypto API sometimes throws the exception above. We have experienced this on .NET classic version 4.6 and lower. .NET classic 4.6.1 and above, as well as .NET Core seem to have these APIs fixed. 
 
-The issue is mostly seen in Client Credential flow. Mitigation is to upgrade the framework or to break the tight loop.
+The issue is mostly seen in Client Credential flow. Mitigation is to upgrade the framework or to break the tight loop (usually by restarting the affected server).
 
 
 # Public Client
