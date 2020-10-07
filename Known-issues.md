@@ -30,5 +30,5 @@ https://docs.microsoft.com/en-gb/azure/active-directory/develop/msal-net-uwp-con
 
 ### Desktop
 
-On a Desktop app, a `StateMismatchError` exception is thrown when the using a long Facebook ID (via B2C) in conjuction with the embedded browser.
+On a Desktop app, a `StateMismatchError` exception is thrown when the using a long Facebook ID (via B2C) in conjunction with the embedded browser.
 For more details, please refer: https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/StateMismatchError
