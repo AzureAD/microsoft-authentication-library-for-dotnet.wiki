@@ -27,3 +27,8 @@ Please see: https://docs.microsoft.com/en-gb/azure/active-directory/develop/msal
 Most issues on UWP occur due to network problems, such as proxies that block the traffic etc. Integrated Windows Auth may also be blocked by admins. For more details see: 
 
 https://docs.microsoft.com/en-gb/azure/active-directory/develop/msal-net-uwp-considerations#troubleshooting
+
+### Desktop
+
+On Desktop app, an `StateMismatchError` exception is thrown when the using a long Facebook ID. 
+https://docs.microsoft.com/en-gb/azure/active-directory/develop/msal-net-system-browser-android-considerations#known-issues. For more details, please refer: https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/StateMismatchError
