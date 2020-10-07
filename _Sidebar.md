@@ -6,6 +6,7 @@
 - [Client Applications](Client-Applications)
 - [Acquiring Tokens](Acquiring-Tokens)
 - [MSAL Samples](https://docs.microsoft.com/en-us/azure/active-directory/develop/sample-v2-code)
+- [Known Issues](known%20issues)
 
 ### Acquiring tokens
 - [AcquireTokenSilent](AcquireTokenSilentAsync-using-a-cached-token)
