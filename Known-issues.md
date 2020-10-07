@@ -6,7 +6,7 @@ Please read the guide on [High Availability](https://github.com/AzureAD/microsof
 
 ## System.Security.Cryptography.CryptographicException: A device attached to the system is not functioning.
 
-When running in a **tight loop**, the crypto sometimes API throws the exception above. We have experienced this on .NET classic version 4.6 and lower. .NET classic 4.6.1 and above, as well as .net core seems to have these APIs fixed. 
+When running in a **tight loop**, the crypto API sometimes throws the exception above. We have experienced this on .NET classic version 4.6 and lower. .NET classic 4.6.1 and above, as well as .NET Core seem to have these APIs fixed. 
 
 The issue is mostly seen in Client Credential flow. Mitigation is to upgrade the framework or to break the tight loop.
 
