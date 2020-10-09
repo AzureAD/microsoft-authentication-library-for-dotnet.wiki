@@ -13,6 +13,7 @@
 
 #### Desktop/Mobile apps
 - [AcquireTokenInteractive](Acquiring-tokens-interactively)
+- [Using Windows Authentication Manager ](wam) 
 - [.NET Core](System-Browser-on-.Net-Core)
 - [Xamarin Docs](Xamarin-Docs)
 - [UWP](UWP-specifics)
