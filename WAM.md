@@ -1,13 +1,19 @@
-This documentation is in preview. WAM integration progress is outlined in PR https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/1962
+WAM is experimentally available starting with MSAL 4.20.0 in .NET Classic, .NET Core and UWP.
 
-A first preview version is available via this release: https://www.nuget.org/packages/Microsoft.Identity.Client/4.20.0-wampreview1
+## Major known issues / limitations
 
-# Major known issues / limitations
-- the account picker fails to be displayed on win32 console apps, making `AcquireTokenInteractive` mostly unusable
-- no support for passthrough MSA (a legacy feature available to some Microsoft 1st party apps only)
-- no .net core support 
+1. the account picker fails to be displayed on win32 console apps, making `AcquireTokenInteractive` mostly unusable
+1. no support for passthrough MSA (a legacy feature available to some Microsoft 1st party apps only)
 
-# WAM calling pattern 
+## WAM value proposition
+
+* Integration with Windows' "Email and Accounts" view
+* Support for Windows Hello 
+* Support for Conditional Access rules involving Device Authentication 
+* Better SSO capabilities than MSAL's built-in browser
+* Better support on UWP, since WAM is actively developed.
+
+## WAM calling pattern 
 
 ```csharp
 
