@@ -1,8 +1,6 @@
-> This article is about MSAL.NET 3.x. If you are interested in MSAL.NET 2.x go to [Acquiring tokens interactively in MSAL 2.x](Acquiring-tokens-interactively-in-MSAL-2.x)
-
 ## AcquireTokenInteractive
 
-In MSAL.NET 3.x, the method to use to acquire a token interactively is `IPublicClientApplication.AcquireTokenInteractive`
+The method to use to acquire a token interactively is `IPublicClientApplication.AcquireTokenInteractive`
 
 ![image](https://user-images.githubusercontent.com/13203188/56017770-94d6d080-5d00-11e9-89f3-f3a7a1d6f2e8.png)
 
