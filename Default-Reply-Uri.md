@@ -6,7 +6,7 @@ Platform  | Redirect URI
 ---------  | --------------
 desktop app (.NET FW) | `https://login.microsoftonline.com/common/oauth2/nativeclient` 
 UWP | value of `WebAuthenticationBroker.GetCurrentApplicationCallbackUri()`
-.NET Core | `https://localhost`
+.NET Core | `http://localhost`
 
 For the UWP platform, we want to enhance the experience by enabling SSO with the browser by setting the value to the result of WebAuthenticationBroker.GetCurrentApplicationCallbackUri(). 
 
