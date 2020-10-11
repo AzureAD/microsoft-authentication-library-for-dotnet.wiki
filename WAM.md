@@ -1,4 +1,4 @@
-WAM is experimentally available starting with MSAL 4.20.0 in .NET Classic, .NET Core and UWP.
+WAM is experimentally available starting with MSAL 4.20.0 in .NET Classic (>=.NET Framework 4.6.1), .NET Core and UWP.
 
 ## Major known issues / limitations
 
