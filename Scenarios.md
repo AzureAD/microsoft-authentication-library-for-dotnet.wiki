@@ -32,8 +32,6 @@ To enable this interaction, MSAL.NET leverages a [web browser](MSAL.NET-uses-web
 
 ![image](https://user-images.githubusercontent.com/13203188/44857487-c2b14e00-ac24-11e8-95bc-55d559c7c17b.png)
 
-> Some scenarios, involving conditional access related to a device being enrolled require a *broker* (Microsoft Company portal or Microsoft Authenticator) to be installed on a device. MSAL.NET is not yet capable of interacting with these brokers, but this is on the backlog
-
 ##### Protecting the app itself with Intune
 Your mobile app (written in Xamarin.iOS or Xamarin.Android) can have app protection policies applied to it, so that it can be [managed by Intune](https://docs.microsoft.com/en-gb/intune/app-sdk) and recognized by Intune as a managed app. The [Intune SDK](https://docs.microsoft.com/en-gb/intune/app-sdk-get-started) is separate from MSAL, and it talks to AAD on its own.
 
