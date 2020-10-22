@@ -59,11 +59,8 @@ The redirect URI required for WAM are below. Developer does **not need** to conf
 ### UWP
 
 ```csharp
-            // returns smth like s-1-15-2-2601115387-131721061-1180486061-1362788748-631273777-3164314714-2766189824
-            string sid = WebAuthenticationBroker.GetCurrentApplicationCallbackUri().Host;
-
-            // use uppercase S
-            sid = sid.Replace('s', 'S');
+            // returns smth like S-1-15-2-2601115387-131721061-1180486061-1362788748-631273777-3164314714-2766189824
+            string sid = WebAuthenticationBroker.GetCurrentApplicationCallbackUri().Host.ToUpper();
 
             // the redirect uri you need to register
             string redirectUri = $"ms-appx-web://microsoft.aad.brokerplugin/{sid}";
