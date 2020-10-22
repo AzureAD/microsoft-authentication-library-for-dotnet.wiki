@@ -120,8 +120,6 @@ MSAL tries to see if it can associate a WAM account to the MSAL account.  It wil
 1. the MSAL account was originally obtained via WAM (i.e. via `AcquireTokenInteractive` with picker) OR
 1. WAM is able to list accounts (see `GetAccounts` paragraph for restrictions) and is able to match the given MSAL account 
 
-Note: `WithLoginHint` can also be used, but MSAL can only associate a list-able WAM account with it, so this is discouraged.
-
 ### 6.1 Interactive without Account Picker
 
 If you have an account, but it cannot be refreshed (e.g. password expired, tenant admin forces users to relogin, AAD detects a security anomaly etc.), then AcquireTokenInteractive looks like this:
