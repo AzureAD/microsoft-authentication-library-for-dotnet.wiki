@@ -1,17 +1,14 @@
-WAM is experimentally available starting with MSAL 4.20.0 in .NET Classic (>=.NET Framework 4.6.1), .NET Core and UWP.
-
-## Major known issues / limitations
-
-1. the account picker fails to be displayed on win32 console apps, making `AcquireTokenInteractive` mostly unusable
-1. no support for passthrough MSA (a legacy feature available to some Microsoft 1st party apps only)
+WAM is experimentally available starting with MSAL 4.22.0 on UWP
 
 ## WAM value proposition
 
+* Get the "latest" authentication experience that Windows can offer, without upgrading your app / MSAL (because WAM is updated with Windows)
 * Integration with Windows' "Email and Accounts" view
 * Support for Windows Hello 
 * Support for Conditional Access rules involving Device Authentication 
 * Better SSO capabilities than MSAL's built-in browser
-* Better support on UWP, since WAM is actively developed.
+* Improved stability on UWP
+
 
 ## WAM calling pattern 
 
@@ -29,7 +26,8 @@ var accountToLogin = // choose an account or NULL
 
 try
 {
-    // 4. AcquireTokenSilent (no change)
+    // 4. AcquireTokenSilent 
+    // Major change - if accountToLogin is null, WAM will attempt to log in the current Windows user
     var authResult = await pca.AcquireTokenSilent(new[] { "User.Read" }, accountToLogin)
                               .ExecuteAsync();
 }
@@ -73,20 +71,25 @@ The redirect URI required for WAM are below. Developer does **not need** to conf
 
 ## 2. Token Cache persistence
 
-It's important to persist MSAL's token cache on .NET Fx and .NET Core because MSAL will save WAM account IDs there. Without it, restarting the app means that `GetAccounts` API will miss some of the accounts. 
+It's important to persist MSAL's token cache (on .NET Fx and .NET Core) because MSAL will save WAM account IDs there. Without it, restarting the app means that `GetAccounts` API will miss some of the accounts. 
 
 ## 3. GetAccounts
 
-`GetAccounts` returns both MSAL's accounts, the broker accounts and MSAL's accounts with associated wam_account_id. 
+`GetAccounts` returns accounts of users who will have previously logged in interactively. 
 
-WAM is able to list the "work and school" accounts configured in Windows for Win32 apps but not for UWP apps. 
-MSA accounts will not be listed in Win32 nor UWP.
+In addition to this, WAM is able to list the "work and school" accounts configured in Windows for Win32 apps but not for UWP apps. 
+
+Note: Microsoft (i.e. outlook.com etc.) accounts will not be listed in Win32 nor UWP.
 
 ## 4. AcquireTokenSilent
 
-MSAL first tries to serve this request using its own cache. Access tokens obtained through WAM are persisted there, so the call should succeed relatively fast. 
+### 4.1. If an account or login hint is supplied to AcquireTokenSilent
 
-If MSAL's cache does not have a valid access token, MSAL leverages WAM to obtain one. 
+MSAL first tries to serve this request using its own cache. Access tokens obtained through WAM are persisted there, so the call should succeed relatively fast. If MSAL's cache does not have a valid access token, MSAL leverages WAM to obtain one. 
+
+### 4.2. If an account / login hint is not supplied to AcquireTokenSilent
+
+MSAL lets WAM log in the current Windows user, if possible. 
 
 ## 5. Move back to the UI thread
 
