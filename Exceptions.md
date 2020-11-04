@@ -17,11 +17,7 @@ On Android, this exception can also occur if a [browser with tabs](https://githu
 
 Developers are expected to implement their own retry policies when calling MSAL. MSAL makes HTTP calls to the AAD service, and occasional failures can occur, for example the network can go down or the server is overloaded. HTTP 5xx status code responses are retried once. 
 
-MSAL does not rethrow HTTP exceptions as MsalException.
-
 See also [Simple retry for errors with HTTP error codes 500-600](retry-after#simple-retry-for-errors-with-http-error-codes-500-600) and [Http 429 (Retry After)](retry-after#http-429-retry-after)
-
-
 
 ### Exception types
 
