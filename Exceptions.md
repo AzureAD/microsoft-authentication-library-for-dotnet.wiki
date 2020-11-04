@@ -15,9 +15,14 @@ On Android, this exception can also occur if a [browser with tabs](https://githu
 
 2. HTTP errors
 
-MSAL uses `HttpClient` to make web calls. `HttpClient` can fail with exception when the network is unavailable. Otherwise, `HttpClient` calls do not fail. Public Client apps are encouraged check if an internet connection is available before calling `AcquireToken*` methods.
+### HTTP Exceptions
 
-In cases where an response other than 200 OK is received, MSAL will throw an `MsalServiceException` and you can check the HttpStatuScode for details.
+Developers are expected to implement their own retry policies when calling MSAL. MSAL makes HTTP calls to the AAD service, and occasional failures can occur, for example the network can go down or the server is overloaded. HTTP 5xx status code responses are retried once. 
+
+MSAL does not rethrow HTTP exceptions as MsalException.
+
+See also [Simple retry for errors with HTTP error codes 500-600](retry-after#simple-retry-for-errors-with-http-error-codes-500-600) and [Http 429 (Retry After)](retry-after#http-429-retry-after)
+
 
 
 ### Exception types
@@ -56,14 +61,6 @@ catch(MsalUiRequiredException ex)
 }
 
 ```
-
-### HTTP Exceptions
-
-Developers are expected to implement their own retry policies when calling MSAL. MSAL makes HTTP calls to the AAD service, and occasional failures can occur, for example the network can go down or the server is overloaded. HTTP 5xx status code responses are retried once. 
-
-MSAL does not rethrow HTTP exceptions as MsalException.
-
-See also [Simple retry for errors with HTTP error codes 500-600](retry-after#simple-retry-for-errors-with-http-error-codes-500-600) and [Http 429 (Retry After)](retry-after#http-429-retry-after)
 
 
 
