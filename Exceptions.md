@@ -7,13 +7,13 @@ Client exceptions have an error code which you can use to handle the exception. 
 
 ### Common exceptions 
 
-### User cancelled authentication (public client only)
+1. User cancelled authentication (public client only)
 
 When calling `AcquireTokenInteractive`, a browser or the broker is invoked to handle user interaction. If the user closes this process or if they hit the browser back button, MSAL generates an `MsalClientException` with the error code `authentication_canceled` (`MsalError.AuthenticationCanceledError`).
 
 On Android, this exception can also occur if a [browser with tabs](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Android-system-browser#known-issues) is not available. 
 
-### HTTP Exceptions
+2. HTTP Exceptions
 
 Developers are expected to implement their own retry policies when calling MSAL. MSAL makes HTTP calls to the AAD service, and occasional failures can occur, for example the network can go down or the server is overloaded. HTTP 5xx status code responses are retried once. 
 
