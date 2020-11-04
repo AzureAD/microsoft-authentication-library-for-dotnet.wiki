@@ -15,7 +15,9 @@ On Android, this exception can also occur if a [browser with tabs](https://githu
 
 2. HTTP errors
 
-MSAL does not handle HTTP errors. Public Client apps are encouraged check if an internet connection is available before calling `AcquireToken*` methods.
+MSAL uses `HttpClient` to make web calls. `HttpClient` can fail with exception when the network is unavailable. Otherwise, `HttpClient` calls do not fail. Public Client apps are encouraged check if an internet connection is available before calling `AcquireToken*` methods.
+
+In cases where an response other than 200 OK is received, MSAL will throw an `MsalServiceException` and you can check the HttpStatuScode for details.
 
 
 ### Exception types
