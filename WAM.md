@@ -1,7 +1,5 @@
 WAM is experimentally available starting with MSAL 4.22.0 on UWP
 
-WAM is a broker application, meaning that it handles the interaction between the user and the application (AcquireTokenInteractive), and it handles token caching (AcquireTokenSilent). 
-
 ## WAM value proposition
 
 * Get the "latest" authentication experience that Windows can offer, without upgrading your app / MSAL (because WAM is updated with Windows)
@@ -10,6 +8,17 @@ WAM is a broker application, meaning that it handles the interaction between the
 * Support for Conditional Access rules involving Device Authentication 
 * Better SSO capabilities than MSAL's built-in browser
 * Improved stability on UWP
+
+## When not to use WAM
+
+Brokers are not yet able to handle B2C scenarios.
+
+## Is MSAL still needed?
+
+WAM is a Windows component with an [API](https://github.com/Microsoft/Windows-universal-samples/tree/master/Samples/WebAccountManagement) that can be called like any other WinRT API. You may choose to call it directly. 
+
+- WAM handles "Work and School" and "Microsoft" (i.e. @outlook.com etc.) accounts differently (the requests and response payloads are different)
+- WAM does not offer an account picker experience, another Windows API is responsible for that
 
 
 ## WAM calling pattern 
