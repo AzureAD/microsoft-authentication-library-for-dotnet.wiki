@@ -1,5 +1,7 @@
 WAM is experimentally available starting with MSAL 4.22.0 on UWP
 
+WAM is a broker application, meaning that it handles the interaction between the user and the application (AcquireTokenInteractive), and it handles token caching (AcquireTokenSilent). 
+
 ## WAM value proposition
 
 * Get the "latest" authentication experience that Windows can offer, without upgrading your app / MSAL (because WAM is updated with Windows)
