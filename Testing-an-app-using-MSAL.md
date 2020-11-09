@@ -25,7 +25,7 @@ Pros: no ui automation
 
 Cons: Does not work for Live accounts, where ROPC is not supported. 
 
-**Strategy 3**: Login manually and save the token cache in un-encrypted format to disk. Then save it to a secure location like KeyVault. Next, have your integration tests download the cache from KeyVault and use it to seed MSAL. Call `AcquireTokenSilent` to get a fresh access token based on the refresh token **silently**. Refresh tokens are valid for 90 days, but they are also refreshed. 
+**Strategy 3**: Login manually to prepopulate the token cache. Call `AcquireTokenSilent` to get a fresh access token based on the refresh token **silently**. Refresh tokens are valid for 90 days, but they are also refreshed. 
 
 Pros: no ui automation; works for both "Live" and "Work and School" accounts;
 
