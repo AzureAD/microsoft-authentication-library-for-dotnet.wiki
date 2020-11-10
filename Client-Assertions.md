@@ -32,7 +32,42 @@ sub | {ClientID} | The "sub" (subject) claim identifies the subject of the JWT. 
 
 Here is an example of how to craft these claims:
 
-### Creating a signed assertion manually
+### Option 1 - using Microsoft.IdentityModel.JsonWebTokens library
+
+You have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www.nuget.org/packages/Microsoft.IdentityModel.JsonWebTokens/) to create the assertion for you. 
+```CSharp
+
+        string GetSignedClientAssertion()
+        {
+            var cert = new X509Certificate2("Certificate.pfx", "Password", X509KeyStorageFlags.EphemeralKeySet);
+
+            //aud = https://login.microsoftonline.com/ + (common/organizations or Tenant ID) + /v2.0
+            string aud = "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0";
+
+            // client_id
+            string confidentialClientID = "00000000-0000-0000-0000-000000000000";
+
+            // no need to add exp, nbf as JsonWebTokenHandler will add them by default.
+            var claims = new Dictionary<string, object>()
+            {
+                { "aud", aud },
+                { "iss", confidentialClientID },
+                { "jti", Guid.NewGuid().ToString() },
+                { "sub", confidentialClientID }
+            };
+
+            var securityTokenDescriptor = new SecurityTokenDescriptor
+            {
+                Claims = claims,
+                SigningCredentials = new X509SigningCredentials(cert)
+            };
+
+            var handler = new JsonWebTokenHandler();
+            var signedClientAssertion = handler.CreateToken(securityTokenDescriptor);
+        }
+```
+
+### Option 2 - creating a signed assertion manually
 
 ```CSharp
         //Using .NET Framework 4.7.2 apis
@@ -89,39 +124,8 @@ Here is an example of how to craft these claims:
             return signedClientAssertion;
         }
 ```
+### Using the signed assertion
 
-You also have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www.nuget.org/packages/Microsoft.IdentityModel.JsonWebTokens/) to create the assertion for you. The code will be a more elegant as shown in the example below
-```CSharp
-
-        string GetSignedClientAssertion()
-        {
-            var cert = new X509Certificate2("Certificate.pfx", "Password", X509KeyStorageFlags.EphemeralKeySet);
-
-            //aud = https://login.microsoftonline.com/ + (common/organizations or Tenant ID) + /v2.0
-            string aud = "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0";
-
-            // client_id
-            string confidentialClientID = "00000000-0000-0000-0000-000000000000";
-
-            // no need to add exp, nbf as JsonWebTokenHandler will add them by default.
-            var claims = new Dictionary<string, object>()
-            {
-                { "aud", aud },
-                { "iss", confidentialClientID },
-                { "jti", Guid.NewGuid().ToString() },
-                { "sub", confidentialClientID }
-            };
-
-            var securityTokenDescriptor = new SecurityTokenDescriptor
-            {
-                Claims = claims,
-                SigningCredentials = new X509SigningCredentials(cert)
-            };
-
-            var handler = new JsonWebTokenHandler();
-            var signedClientAssertion = handler.CreateToken(securityTokenDescriptor);
-        }
-```
 Once you have your signed client assertion you can use it with the MSAL apis as shown below.
 ```CSharp
             string signedClientAssertion = GetSignedClientAssertion();
