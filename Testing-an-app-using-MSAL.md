@@ -31,6 +31,8 @@ Pros: no ui automation; works for both "Live" and "Work and School" accounts;
 
 Cons: some Conditional Access policies will not work cross machine; some manual setup at first;
 
+Sample showcasing token cache sharing between apps: https://github.com/Azure-Samples/ms-identity-dotnet-advanced-token-cache
+
 ## Daemon Apps
 
 Daemon apps use pre-deployed secrets (passwords or certificates) to talk to AAD. You can deploy a secret to your test environment or use the token caching technique to provision your tests. Note that the Client Credential Grant, used by daemon apps, does NOT fetch refresh tokens, just access tokens, which expire in 1h.
