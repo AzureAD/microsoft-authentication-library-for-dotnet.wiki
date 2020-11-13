@@ -15,13 +15,13 @@ When running in a **tight loop**, the crypto API sometimes throws the exception 
 
 Users are unable to login interactively and a "Device is not compliant" error is shown when:
 
-- the tenant admin has enabled the "Require device to be marked as compliant" Conditional Access policy
-- the app is invoking public client flows (i.e. rich client apps, not web sites)
-- the app is using the embedded browser control available in ADAL or MSAL (this is the default for .NET Framework apps)
+* the tenant admin has enabled the "Require device to be marked as compliant" Conditional Access policy
+* the app is invoking public client flows (i.e. rich client apps, not web sites)
+* the app is using the embedded browser control available in ADAL or MSAL (this is the default for .NET Framework apps)
 
 #### Mitigation
-*configure MSAL to use with the system (Default OS) browser (details [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-web-browsers#how-to-use-the-default-os-browser)). Both Chrome and Microsoft Edge browsers are able to satisfy the device policy. 
-*if using ADAL, migrate to MSAL first. There is no mitigation for ADAL use.
+* configure MSAL to use with the system (Default OS) browser (details [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-web-browsers#how-to-use-the-default-os-browser)). Both Chrome and Microsoft Edge browsers are able to satisfy the device policy. 
+* if using ADAL, migrate to MSAL first. There is no mitigation for ADAL use.
 
 #### Long term fixes
 - MSAL library will use a more capable embedded browser control, which is based on Microsoft Edge, once this is publicly available. [Tracking issue](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1398). Applications will need to package the browser runtime (details [here](https://docs.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution))
