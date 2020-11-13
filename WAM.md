@@ -1,4 +1,5 @@
-WAM is experimentally available starting with MSAL 4.22.0 on UWP
+WAM is experimentally available starting with MSAL 4.22.0 on UWP. 
+WAM support on .NET Fwk is tracked [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues?q=is%3Aissue+is%3Aopen+wam); on .NET core [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2124).
 
 ## WAM value proposition
 
