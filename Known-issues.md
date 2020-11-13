@@ -20,7 +20,7 @@ Users are unable to login interactively and a "Device is not compliant" error is
 * the app is using the embedded browser control available in ADAL or MSAL (this is the default for .NET Framework apps)
 
 #### Mitigation
-* configure MSAL to use with the system (Default OS) browser (details [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-web-browsers#how-to-use-the-default-os-browser)). Both Chrome and Microsoft Edge browsers are able to satisfy the device policy. 
+* configure MSAL to use the system (default OS) browser (details [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-web-browsers#how-to-use-the-default-os-browser)). Both Chrome and Microsoft Edge browsers are able to satisfy the device policy. 
 * if using ADAL, migrate to MSAL first. There is no mitigation for ADAL use.
 
 #### Long term fixes
