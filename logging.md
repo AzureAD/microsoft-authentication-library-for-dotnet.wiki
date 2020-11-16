@@ -1,4 +1,4 @@
-## At a glance
+## Logging in MSAL
 
 You write your own logging callback:
 
@@ -25,8 +25,10 @@ Example logs: [logs with pii example](files/example_logging_pii.txt) and [logs w
 
 ## Network traces
 
+When posting an issue to GitHub, you may be asked for a network trace to help the MSAL team repro the problem.
+
 You can get a network trace using tools like [Fiddler](https://www.telerik.com/fiddler). 
-If such a tool is not possible to use, for example on mobile, you can modify the HttpClient used by MSAL to log the Http traffic. Example HttpClient [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/5a61d0c7adb2d30ffd6c61ac75501f7af1bfa063/tests/Microsoft.Identity.Test.Common/Core/Helpers/HttpSnifferClientFactory.cs#L11) and usage: 
+If such a tool is not possible to use, for example on mobile, you can modify the HttpClient used by MSAL to log the HTTP traffic. Example HttpClient with logging [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/5a61d0c7adb2d30ffd6c61ac75501f7af1bfa063/tests/Microsoft.Identity.Test.Common/Core/Helpers/HttpSnifferClientFactory.cs#L11) and usage: 
 
 ```csharp          
 var msalPublicClient = PublicClientApplicationBuilder
@@ -51,7 +53,7 @@ The correlation ID can be obtained in 3 ways:
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to turn this on (See ``PiiLoggingEnabled`` below). By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements and in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
 
-## Logging in MSAL.NET  
+## Logging in MSAL.NET - detailed
 
 In MSAL, logging is set per application at app creation using the .WithLogging builder modifier. This method takes optional parameters:
 
