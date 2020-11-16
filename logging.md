@@ -19,9 +19,21 @@ var app = PublicClientApplicationBuilder.Create(config.ClientId)
           .Buid();
 ```
 
-Note: exception messages are not captured if enablePiiLogging is set to false (PII = personal identifiable info). If you need to contact support, please try to send PII logs. Do not post PII logs on GitHub!
+*Important*: exception messages are not captured if enablePiiLogging is set to false (PII = personal identifiable info). If you need to contact support, please try to send PII logs. Do not post PII logs on GitHub!
 
 Example logs: [logs with pii example](files/example_logging_pii.txt) and [logs without pii example](files/example_logging_no_pii.txt) 
+
+## Network traces
+
+You can get a network trace using tools like [Fiddler](https://www.telerik.com/fiddler). 
+If such a tool is not possible to use, for example on mobile, you can modify the HttpClient used by MSAL to log the Http traffic. Example HttpClient [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/5a61d0c7adb2d30ffd6c61ac75501f7af1bfa063/tests/Microsoft.Identity.Test.Common/Core/Helpers/HttpSnifferClientFactory.cs#L11) and usage: 
+
+```csharp          
+var msalPublicClient = PublicClientApplicationBuilder
+       .Create(ClientId)
+       .WithHttpClientFactory(new HttpSnifferClientFactory())
+       .Build();
+```
 
 ## Correlation ID
 
@@ -68,33 +80,4 @@ You can set the following properties on the static class named ``Logger``:
 - ``LogCallback`` is set to a delegate that does the logging. If ``PiiLoggingEnabled`` is true, this method will receive the messages twice: once with the ``containsPii`` parameter equals false and the message without PII, and a second time with the ``containsPii`` parameter equals to true and the message might contain PII. In some cases (when the message does not contain PII), the message will be the same.
 - ``DefaultLoggingEnabled`` enables the default logging for the platform. By default it's ``false``. If you set it to ``true`` it uses Event Tracing in Desktop/UWP applications, NSLog on iOS and logcat on Android.
 
-### Example
-
-```CSharp
-class Program
- {
-  private static void Log(LogLevel level, string message, bool containsPii)
-  {
-     if (containsPii)
-     {
-        Console.ForegroundColor = ConsoleColor.Red;
-     }
-     Console.WriteLine($"{level} {message}");
-     Console.ResetColor();
-  }
-
-  static void Main(string[] args)
-  {
-    var scopes = new string[] { "User.Read" };
-
-    var application = PublicClientApplicationBuilder.Create("<clientID>")
-                      .WithLogging(Log, LogLevel.Info, true)
-                      .Build();
-
-    AuthenticationResult result = application.AcquireTokenInteractive(scopes)
-                                             .ExecuteAsnc();
-  }
- }
-
-```
 
