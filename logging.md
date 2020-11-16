@@ -28,7 +28,7 @@ Example logs: [logs with pii example](files/example_logging_pii.txt) and [logs w
 **Important**: Network traces typically contain PII information. Please remove sensitive details before posting on GitHub.
 
 You can get a network trace using tools like [Fiddler](https://www.telerik.com/fiddler). 
-If such a tool is not possible to use, for example on mobile, you can modify the HttpClient used by MSAL to log the HTTP traffic. Example HttpClient with logging [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/5a61d0c7adb2d30ffd6c61ac75501f7af1bfa063/tests/Microsoft.Identity.Test.Common/Core/Helpers/HttpSnifferClientFactory.cs#L11) and usage: 
+If such a tool is not possible to use, for example on mobile, you can modify the HttpClient used by MSAL to log the HTTP traffic. Example HttpClient with logging [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/5a61d0c7adb2d30ffd6c61ac75501f7af1bfa063/tests/Microsoft.Identity.Test.Common/Core/Helpers/HttpSnifferClientFactory.cs#L11) (this should not be used in production, but only for logging) and usage: 
 
 ```csharp          
 var msalPublicClient = PublicClientApplicationBuilder
