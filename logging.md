@@ -25,7 +25,7 @@ Example logs: [logs with pii example](files/example_logging_pii.txt) and [logs w
 
 ## Network traces
 
-When posting an issue to GitHub, you may be asked for a network trace to help the MSAL team repro the problem.
+**Important**: Network traces typically contain PII information. Please remove sensitive details before posting on GitHub.
 
 You can get a network trace using tools like [Fiddler](https://www.telerik.com/fiddler). 
 If such a tool is not possible to use, for example on mobile, you can modify the HttpClient used by MSAL to log the HTTP traffic. Example HttpClient with logging [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/5a61d0c7adb2d30ffd6c61ac75501f7af1bfa063/tests/Microsoft.Identity.Test.Common/Core/Helpers/HttpSnifferClientFactory.cs#L11) and usage: 
