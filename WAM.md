@@ -16,11 +16,12 @@ Brokers are not yet able to handle B2C scenarios.
 
 ## Is MSAL still needed?
 
-WAM is a Windows component with an [API](https://github.com/Microsoft/Windows-universal-samples/tree/master/Samples/WebAccountManagement) that can be called like any other WinRT API. You may choose to call it directly. 
+Yes.
 
-- WAM handles "Work and School" and "Microsoft" (i.e. @outlook.com etc.) accounts differently (the requests and response payloads are different)
-- WAM does not offer an account picker experience, another Windows API is responsible for that
-
+* When WAM is not available (e.g. Mac, Linux, Win 8 ) MSAL will fallback to a using a browser.
+* WAM WinRT APIs need complex COM interop to be called outside UWP. 
+* WAM does not offer an account picker experience
+* WAM handles "Work and School" and "Microsoft" accounts differently.
 
 ## WAM calling pattern 
 
