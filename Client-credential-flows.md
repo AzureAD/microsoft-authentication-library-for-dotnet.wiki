@@ -1,7 +1,5 @@
 ## Client credential flows in MSAL.NET
 
-> This article is for MSAL.NET 3.x. If you are interested in MSAL.NET 2.x, please visit [Client credential flows in MSAL 2.x](Client-credential-flows-2x)
-
 ### Availability by platform
 
 MSAL is a multi-framework library. All Confidential Client flows, including the one presented here, **are available on**: .NET Core, .NET Desktop .NET Standard. They are not available on the mobile platforms (UWP, Xamarin.iOS, and Xamarin.Android) as these only support public client applications which don't know how to prove the application's identity to the Identity Provider. This secure connection can be achieved on web app or web API back-ends by deploying a certificate. 
