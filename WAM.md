@@ -10,9 +10,11 @@ WAM support on .NET Fwk is tracked [here](https://github.com/AzureAD/microsoft-a
 * Better SSO capabilities than MSAL's built-in browser
 * Improved stability on UWP
 
-## When not to use WAM
+## WAM Known issues
 
-Brokers are not yet able to handle B2C scenarios.
+WAM is not able to handle B2C scenarios.
+WAM does not work with console apps #2196
+WAM does not work with Microsoft 1st party MSA-passthrough apps #2126
 
 ## Is MSAL still needed?
 
