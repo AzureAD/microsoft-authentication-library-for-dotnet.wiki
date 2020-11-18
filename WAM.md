@@ -12,9 +12,9 @@ WAM support on .NET Fwk is tracked [here](https://github.com/AzureAD/microsoft-a
 
 ## WAM Known issues
 
-WAM is not able to handle B2C scenarios.
-WAM does not work with console apps [#2196](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2196)
-WAM does not work with Microsoft 1st party MSA-passthrough apps [#2126](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2126)
+* WAM is not able to handle B2C scenarios.
+* WAM does not work with console apps [#2196](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2196)
+* WAM does not work with Microsoft 1st party MSA-passthrough apps [#2126](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2126)
 
 ## Is MSAL still needed?
 
