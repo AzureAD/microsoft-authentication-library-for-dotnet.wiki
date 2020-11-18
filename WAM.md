@@ -16,15 +16,6 @@ WAM support on .NET Fwk is tracked [here](https://github.com/AzureAD/microsoft-a
 * WAM does not work with console apps [#2196](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2196)
 * WAM does not work with Microsoft 1st party MSA-passthrough apps [#2126](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2126)
 
-## Is MSAL still needed?
-
-Yes.
-
-* When WAM is not available (e.g. Mac, Linux, Win 8 ) MSAL will fallback to a using a browser.
-* WAM WinRT APIs need complex COM interop to be called outside UWP. 
-* WAM does not offer an account picker experience
-* WAM handles "Work and School" and "Microsoft" accounts differently.
-
 ## WAM calling pattern 
 
 ```csharp
