@@ -123,6 +123,13 @@ You have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www
             signedClientAssertion = string.Concat(token, ".", signature);
             return signedClientAssertion;
         }
+
+        private static long ConvertToTimeT(DateTime time)
+        {
+            var startTime = new DateTime(1970, 1, 1, 0, 0, 0, 0);
+            TimeSpan diff = time - startTime;
+            return (long)diff.TotalSeconds;
+        }
 ```
 ### Using the signed assertion
 
