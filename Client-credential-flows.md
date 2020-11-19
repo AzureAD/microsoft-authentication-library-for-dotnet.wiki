@@ -6,11 +6,14 @@ MSAL is a multi-framework library. All Confidential Client flows, including the 
 
 ### Overview of MSAL.NET public API for client credentials
 
-MSAL.NET supports three types of client credentials:
+MSAL.NET supports 2 types of client credentials:
 
 - Application secrets
 - Certificates
-- Optimized client assertions
+
+For advanced scenarios, 2 more types of credentials can be used
+- Signed client assertions 
+- Certification + additional claims
 
 These client credentials need to be:
 
@@ -41,7 +44,7 @@ The [active-directory-dotnetcore-daemon-v2](https://github.com/Azure-Samples/act
 
 ### Construction of ConfidentialClientApplication with client credentials
 
-In MSAL.NET client credentials are similar to what they are in ADAL.NET, except that the Client Credentials are passed as a parameter at the application construction
+In MSAL.NET client credentials are passed as a parameter at the application construction
 
 Then, once the confidential client application is constructed, acquiring the token is a question of calling overrides of ``AcquireTokenForClient``, passing the scope, and forcing or not a refresh of the token.
 
