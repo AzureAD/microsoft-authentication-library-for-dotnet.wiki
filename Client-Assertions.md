@@ -141,7 +141,10 @@ You have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www
 
 Once you have your signed client assertion you can use it with the MSAL apis as shown below.
 ```CSharp
-            string signedClientAssertion = GetSignedClientAssertion();
+            string signedClientAssertion = GetSignedClientAssertionUsingWilson(
+                issuer: "16dab2ba-145d-4b1b-8569-bf4b9aed4dc8", 
+                aud: "https://login.windows.net/72f988bf-86f1-41af-91ab-2d7cd011db47/oauth2/v2.0/token",
+                cert);
 
             var confidentialApp = ConfidentialClientApplicationBuilder
                 .Create(ConfidentialClientID)
