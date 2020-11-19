@@ -32,7 +32,7 @@ sub | {ClientID} | The "sub" (subject) claim identifies the subject of the JWT. 
 
 Here is an example of how to craft these claims:
 
-### Option 1 - using Microsoft.IdentityModel.JsonWebTokens library
+### Option 1 - using Microsoft.IdentityModel.JsonWebTokens library (Recommended)
 
 You have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www.nuget.org/packages/Microsoft.IdentityModel.JsonWebTokens/) to create the assertion for you. 
 
