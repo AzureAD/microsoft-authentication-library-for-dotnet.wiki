@@ -35,25 +35,21 @@ Here is an example of how to craft these claims:
 ### Option 1 - using Microsoft.IdentityModel.JsonWebTokens library
 
 You have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www.nuget.org/packages/Microsoft.IdentityModel.JsonWebTokens/) to create the assertion for you. 
+
 ```CSharp
 
-        string GetSignedClientAssertion()
+         private static string GetSignedClientAssertionUsingWilson(
+            string issuer, // client ID
+            string aud, // $"{authority}/oauth2/v2.0/token" for AAD, $"{authority}/oauth2/token" for ADFS
+            X509Certificate2 cert)
         {
-            var cert = new X509Certificate2("Certificate.pfx", "Password", X509KeyStorageFlags.EphemeralKeySet);
-
-            //aud = https://login.microsoftonline.com/ + (common/organizations or Tenant ID) + /v2.0
-            string aud = "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0";
-
-            // client_id
-            string confidentialClientID = "00000000-0000-0000-0000-000000000000";
-
             // no need to add exp, nbf as JsonWebTokenHandler will add them by default.
             var claims = new Dictionary<string, object>()
             {
                 { "aud", aud },
-                { "iss", confidentialClientID },
+                { "iss", issuer },
                 { "jti", Guid.NewGuid().ToString() },
-                { "sub", confidentialClientID }
+                { "sub", issuer }
             };
 
             var securityTokenDescriptor = new SecurityTokenDescriptor
@@ -64,66 +60,76 @@ You have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www
 
             var handler = new JsonWebTokenHandler();
             var signedClientAssertion = handler.CreateToken(securityTokenDescriptor);
+
+            return signedClientAssertion;
         }
 ```
 
 ### Option 2 - creating a signed assertion manually
 
 ```CSharp
-        //Using .NET Framework 4.7.2 apis
-        private static IDictionary<string, string> GetClaims(string authority, string clientID)
+         private string GetSignedClientAssertionDirectly(
+            string issuer, // client ID
+            string audience, // ${authority}/oauth2/v2.0/token for AAD or ${authority}/oauth2/token for ADFS
+            X509Certificate2 certificate)
         {
-            //Audience is concatenated with the token endpoint "https://login.microsoftonline.com/common" + "/oauth2/token"
-            string aud = authority + "/v2.0";
             const uint JwtToAadLifetimeInSeconds = 60 * 10; // Ten minutes
             DateTime validFrom = DateTime.UtcNow;
             var nbf = ConvertToTimeT(validFrom);
             var exp = ConvertToTimeT(validFrom + TimeSpan.FromSeconds(JwtToAadLifetimeInSeconds));
 
-            return new Dictionary<string, string>()
-           {
-                { "aud", aud },
-                { "exp", exp.ToString() },
-                { "iss", clientID },
+            var payload = new Dictionary<string, string>()
+            {
+                { "aud", audience },
+                { "exp", exp.ToString(CultureInfo.InvariantCulture) },
+                { "iss", issuer },
                 { "jti", Guid.NewGuid().ToString() },
-                { "nbf", nbf.ToString() },
-                { "sub", clientID }
+                { "nbf", nbf.ToString(CultureInfo.InvariantCulture) },
+                { "sub", issuer }
             };
+
+            RSACng rsa = certificate.GetRSAPrivateKey() as RSACng;
+
+            //alg represents the desired signing algorithm, which is SHA-256 in this case
+            //kid represents the certificate thumbprint
+            var header = new Dictionary<string, string>()
+            {
+              { "alg", "RS256"},
+              { "kid", Base64UrlEncode(certificate.GetCertHash()) }
+            };
+
+            string token = Base64UrlEncode(
+                Encoding.UTF8.GetBytes(JObject.FromObject(header).ToString())) + 
+                "." + 
+                Base64UrlEncode(Encoding.UTF8.GetBytes(JObject.FromObject(payload).ToString()));
+
+            string signature = Base64UrlEncode(
+                rsa.SignData(
+                    Encoding.UTF8.GetBytes(token),
+                    HashAlgorithmName.SHA256, 
+                    System.Security.Cryptography.RSASignaturePadding.Pkcs1));
+            return string.Concat(token, ".", signature);
         }
 
-        string Encode(byte[] arg)
+        private static string Base64UrlEncode(byte[] arg)
         {
             char Base64PadCharacter = '=';
             char Base64Character62 = '+';
             char Base64Character63 = '/';
             char Base64UrlCharacter62 = '-';
             char Base64UrlCharacter63 = '_';
+
+
             string s = Convert.ToBase64String(arg);
-            s = s.Split.TrimEnd(Base64PadCharacter); // Remove any trailing padding
+            s = s.Split(Base64PadCharacter)[0]; // RemoveAccount any trailing padding
             s = s.Replace(Base64Character62, Base64UrlCharacter62); // 62nd char of encoding
             s = s.Replace(Base64Character63, Base64UrlCharacter63); // 63rd char of encoding
+
             return s;
         }
+        
 
-        string GetSignedClientAssertion(X509Certificate2 certificate, string authority, string clientID)
-        {
-            string signedClientAssertion = "";
-            RSACng rsa = certificate.GetRSAPrivateKey() as RSACng;
-
-            //alg represents the desired signing algorithm, which is SHA-256 in this case
-            //kid represents the certificate thumbprint
-            var header = new Dictionary<string, string>()
-            { 
-              { "alg", "RS256"},
-              { "kid", Encode(certificate.GetCertHash()) }
-            };
-
-            string token = Encode(Encoding.UTF8.GetBytes(JObject.FromObject(header).ToString())) + "." + Encode(Encoding.UTF8.GetBytes(JObject.FromObject(GetClaims(authority, clientID)).ToString()));
-            string signature = Encode(rsa.SignData(Encoding.UTF8.GetBytes(token), HashAlgorithmName.SHA256, System.Security.Cryptography.RSASignaturePadding.Pkcs1));
-            signedClientAssertion = string.Concat(token, ".", signature);
-            return signedClientAssertion;
-        }
-
+       
         private static long ConvertToTimeT(DateTime time)
         {
             var startTime = new DateTime(1970, 1, 1, 0, 0, 0, 0);
