@@ -13,7 +13,7 @@ MSAL.NET supports 2 types of client credentials:
 
 For advanced scenarios, 2 more types of credentials can be used
 - Signed client assertions 
-- Certification + additional claims
+- Certificate + additional claims to be sent 
 
 These client credentials need to be:
 
