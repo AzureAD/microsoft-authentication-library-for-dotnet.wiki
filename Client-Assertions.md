@@ -119,16 +119,13 @@ You have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www
             char Base64UrlCharacter62 = '-';
             char Base64UrlCharacter63 = '_';
 
-
             string s = Convert.ToBase64String(arg);
             s = s.Split(Base64PadCharacter)[0]; // RemoveAccount any trailing padding
             s = s.Replace(Base64Character62, Base64UrlCharacter62); // 62nd char of encoding
             s = s.Replace(Base64Character63, Base64UrlCharacter63); // 63rd char of encoding
 
             return s;
-        }
-        
-
+        }        
        
         private static long ConvertToTimeT(DateTime time)
         {
