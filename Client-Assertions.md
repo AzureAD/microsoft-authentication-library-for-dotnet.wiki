@@ -147,7 +147,7 @@ Once you have your signed client assertion you can use it with the MSAL apis as 
                 cert);
 
             var confidentialApp = ConfidentialClientApplicationBuilder
-                .Create(ConfidentialClientID)
+                .Create("16dab2ba-145d-4b1b-8569-bf4b9aed4dc8")
                 .WithClientAssertion(signedClientAssertion)
                 .Build();
 ```
