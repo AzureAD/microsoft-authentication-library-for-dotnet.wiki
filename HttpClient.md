@@ -72,3 +72,7 @@ This cannot be achived on .NET Core, where only the system browser is available.
         <defaultProxy enabled="true" useDefaultCredentials="true" />  
 </system.net>
 ```
+
+#### Additional Information
+
+* Prior to the changes needed in order to make MSAL's httpClients thread safe (https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2046/files), the httpClient had the possibility to throw an exception stating "Properties can only be modified before sending the first request". MSAL's httpClient will no longer throw this exception after 4.19.0 (https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.19.0)
