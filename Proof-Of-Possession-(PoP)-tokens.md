@@ -1,4 +1,4 @@
-This is a new feature introduced in MSAL 4.8. Currently it is supported only in .net 45 and for public client flows.
+This is a new feature introduced in MSAL 4.8. Currently it is supported only in .net 45 and for confidential client flows.
 
 # Proof of Possession Access Tokens
 
@@ -16,22 +16,32 @@ For more details, see [RFC 7800](https://tools.ietf.org/html/rfc7800)
 See the full code sample: https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/4.-Console-app-calls-web-API-with-PoP (console app calling a Web API using PoP)
 
 ```csharp
+//The PoP token will be bound to this user / machine and to `GET https://www.contoso.com/tranfers` (the query params are not bound)
+//Request URI is required in the PopAuthenticationConfiguration constructor
+PopAuthenticationConfiguration popConfig = new PopAuthenticationConfiguration(new Uri("https://www.contoso.com/tranfers?user=me"));
 
-// The PoP token will be bound to this user / machine and to `GET https://www.contoso.com/tranfers` (the query params are not bound)
-HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, new Uri("https://www.contoso.com/tranfers?user=me"));
+//HttpMethod is optional
+popConfig.HttpMethod = HttpMethod.Get;
+
+//PopCryptoProvider is optional. Do not set to use MSAL'S internal implementation.
+popConfig.PopCryptoProvider = new ECDCertificatePopCryptoProvider();
           
-var pca = PublicClientApplicationBuilder.Create(CLIENT_ID)
+var cca = ConfidentialClientApplicationBuilder.Create(CLIENT_ID)
     .WithExperimentalFeatures()     // Currently POP is marked as an experimental feature
     .Build();
 
-await pca
-      .AcquireTokenInteractive (new[] { "scope"})
-      .WithProofOfPosession(request)
+
+result = await cca
+      .AcquireTokenForClient (new[] { "scope"})
+      .WithProofOfPosession(popConfig)
       .ExecuteAsync()
       .ConfigureAwait(false);
 
-// An Authentication Header with the POP token will have been added by MSAL
-(new HttpClient()).SendAsync(request);
+//The PoP token will be available on the AuthenticationResult returned form the acquireToken call
+result.AccessToken;
+
+//To create the auth header
+var authHeader = new AuthenticationHeaderValue(result.TokenType, result.AccessToken);
 ```
 
 ## How does MSAL manage the keys
@@ -45,11 +55,22 @@ To use PoP, you first need to protect an API with PoP. More details in the [wiki
 If you are writing a new API, you protected using PoP exclusively and require clients to generate PoP tokens. 
 If you are upgrading an existing API, consider supporting both Bearer and PoP tokens for a while, to allow clients to migrate. MSAL supports requesting both Bearer and PoP tokens for the same resource.
 
+## Bring your own key
+
+The POP feature in MSAL allows users to provide their own key management for additional control over cryptograpgic operations in POP.
+The interface is An abstraction over an the asymmetric key operations needed by POP, that encapsulates a pair of public and private keys and some typical crypto operations. All symetric operations are SHA256.
+
+Important: The 2 properties and the sign method on this interface will be called at different times but MUST return details of the same private / public key pair, i.e. do not change to a different key pair mid way. Best to have this class immutable. Ideally there should be a single public / private key pair associated with a machine, so implementers of this interface should consider exposing a singleton. Please click the links below for more information.
+
+[IPoPCryptoProvider Interface](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Microsoft.Identity.Client/AuthScheme/PoP/IPoPCryptoProvider.cs)
+
+[Example RSA key implementation](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/tests/Microsoft.Identity.Test.Integration.netfx/HeadlessTests/PoPTests.cs#L391)
+
+[Example ECD key implementation](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/tests/Microsoft.Identity.Test.Common/Core/Helpers/ECDCertificatePopCryptoProvider.cs)
+
 ## Future work
 
 We await questions and feedback on this feature. The next steps for this are: 
 
 - allow PoP tokens on other platforms, .NET Core in particular
-- extend support on Confidential Client
-- allow developers to bring their own keys, e.g. certificates
 - protect the Refresh Tokens with the same technique, i.e. PoP refresh tokens.
