@@ -1,16 +1,16 @@
-WAM is experimentally available starting with MSAL 4.22.0 on UWP. 
-WAM support on .NET Fwk is tracked [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues?q=is%3Aissue+is%3Aopen+wam); on .NET core [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2124).
+MSAL is now able to call Windows Authentication Manager, a Win10 component that ships with the OS. 
+
+WAM integration is experimentally available starting with MSAL 4.23.0 on UWP and .NET Framework.
+WAM integration with .NET 5 is tracked here [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2124).
 
 ## WAM value proposition
 
 * Get the "latest" authentication experience that Windows can offer, without upgrading your app / MSAL (because WAM is updated with Windows)
 * Integration with Windows' "Email and Accounts" view
-* Support for Windows Hello 
-* Support for Conditional Access rules involving Device Authentication 
+* Support for Windows Hello and Conditional Access 
 * Better SSO capabilities than MSAL's built-in browser
-* Improved stability on UWP
 
-## WAM Known issues
+## WAM Limitations and Known issues
 
 * WAM is not able to handle B2C scenarios.
 * WAM does not work with console apps [#2196](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2196)
@@ -23,21 +23,21 @@ WAM support on .NET Fwk is tracked [here](https://github.com/AzureAD/microsoft-a
 // 1. Configuration - read below about redirect URI
 var pca = PublicClientApplicationBuilder.Create("client_id").WithBroker(true);
 
-// 2. Token cache persistence (not required on UWP)
+// 2. Token cache persistence (not required on UWP as MSAL does it for you)
 CacheHelper.BindCache(pca.UserTokenCache); 
 
 // 3. GetAccounts
 var accounts = await pca.GetAccountsAsync();
-var accountToLogin = // choose an account or NULL
+var accountToLogin = // choose an account, or null, or use PublicClientApplication.OperatingSystemAccount for the default OS account
+
 
 try
 {
     // 4. AcquireTokenSilent 
-    // Major change - if accountToLogin is null, WAM will attempt to log in the current Windows user
     var authResult = await pca.AcquireTokenSilent(new[] { "User.Read" }, accountToLogin)
                               .ExecuteAsync();
 }
-catch (MsalUiRequiredException) // (no change)
+catch (MsalUiRequiredException) // no change in the pattern
 {
     // 5. Switch to the UI thread for next call (wasn't required before)
     await SwitchToUiThreadAsync(); // not actual code, this is different on each platform / tech
@@ -56,9 +56,9 @@ The `.WithBroker` api already exists on Android and iOS, so this is a natural ad
 
 ## Redirect Uri
 
-The redirect URI required for WAM are below. Developer does **not need** to configure these in MSAL, however they need to add them to app registration.
+The redirect URI required for WAM are below. Developers do **not need** to configure these in MSAL, however they must add them to app registration in Azure Portal.
 
-### Win32 (.net classic / .net core) 
+### Win32 (.Net framework / .Net 5) 
 
 ```ms-appx-web://microsoft.aad.brokerplugin/{client_id}```
 
@@ -74,7 +74,7 @@ The redirect URI required for WAM are below. Developer does **not need** to conf
 
 ## 2. Token Cache persistence
 
-It's important to persist MSAL's token cache (on .NET Fx and .NET Core) because MSAL will save WAM account IDs there. Without it, restarting the app means that `GetAccounts` API will miss some of the accounts. 
+It's important to persist MSAL's token cache because MSAL needs to save internal WAM account IDs there. Without it, restarting the app means that `GetAccounts` API will miss some of the accounts. Note that on UWP, MSAL knows where to save the token cache.
 
 ## 3. GetAccounts
 
