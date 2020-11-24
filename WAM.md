@@ -138,3 +138,6 @@ If `.WithAccount` is not used, or if an associated WAM account is not found, the
 
 Note that the user has the ability to add a new account to the list, not present in Windows. 
 
+## Sample
+
+UWP sample that uses WAM: https://github.com/Azure-Samples/active-directory-xamarin-native-v2/tree/master/2-With-broker
