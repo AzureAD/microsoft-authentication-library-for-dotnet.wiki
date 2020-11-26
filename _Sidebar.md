@@ -43,8 +43,9 @@
 - [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
 - [PowerShell support](PowerShell-support)
 - [Testing apps that use MSAL](Testing-an-app-using-MSAL)
-- [Experimental Features](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Experimental-Features)
-- [Proof of Possession (PoP) tokens](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Proof-Of-Possession-(PoP)-tokens)
+- [Experimental Features](Experimental-Features)
+- [Proof of Possession (PoP) tokens](Proof-Of-Possession-(PoP)-tokens)
+- Using in [Azure functions](msal-net-in-azure-functions)
 
 ### News
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)
