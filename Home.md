@@ -55,6 +55,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *MSAL Future* | | Support for WAM on Windows 10, Optional Claims, Note: Managed identity support is now available in Azure Identity in preview, this means all Azure SDK's will have this support built in)
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestones) | | Such as: [Netcore 3 Support](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1398) 
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases) |   |
+December, 4th, 2020 | [4.24.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/69?closed=1) | **MSAL 4.24.0** | Cache performance improvement, more telemetry and bug fixes
 November, 24th, 2020 | [4.23.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/68?closed=1) | **MSAL 4.23.0** | WAM support for .NET classic. PoP on confidential client applications, removal of reference assemblies + bug fixes
 October, 27th, 2020 | [4.22.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestone/67?closed=1) | **MSAL 4.22.0** | WAM support for UWP + bug fixes 
 October, 19th, 2020 | [4.21.1]() | MSAL 4.21.1 | Fix the URI for IMDS regional auth. See [Release Notes](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.21.1) |
