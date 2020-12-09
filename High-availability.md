@@ -4,19 +4,25 @@ MSAL is used by many applications, both Microsoft internal and external. We trea
 
 # Use the token cache 
 
-**Default behaviour:** MSAL builds an in-memory cache of tokens when it fetches tokens from AAD
+**Default behaviour:** MSAL builds an internal in-memory cache of tokens when it fetches tokens from AAD.
 
-**Recommendation:** Use this token cache by making sure you call `AcquireTokenSilent`. For service-to-service calls, `AcquireTokenForClient` uses the token cache by default.
+**Recommendation:** Make sure you call `AcquireTokenSilent` method which first checks the cache for a valid token before making a call to AAD. For service-to-service calls, `AcquireTokenForClient` uses the token cache by default.
 
-**Default behaviour:** Each `PublicClientApplication` or `ConfidentialClientApplication` maintain a token cache in memory
+**Default behaviour:** Each `PublicClientApplication` (PCA) or `ConfidentialClientApplication` (CCA) maintains a token cache in memory.
 
-**Recommendation:** Don't re-create the application object each time or make all application objects use the same cache (see next point).
+**Recommendation:** Do not re-create a new application object for each token request, unless cache serialization is enabled (see next point), because once the application instance is garbage collected, the internal cache will be disposed of too.
+
+**Default behaviour:** Using a singleton `ConfidentialClientApplication` tends to lead to slower performance, as each request has to search through many cache items. Based on the performed testing `AcquireTokenForClient` takes ~5ms with 10k cache items and ~95ms with 100k cache items. [Performance testing wiki.](https://aka.ms/msal-net-performance-testing)
+
+**Recommendation:** General strategy is to partition the cached data into smaller equal buckets, so that search is performed across the fewer number of cache items. The partition key could be anything that can equally divide the tokens, for example, tenant ID, client ID. Examples:
+- Instead of one CCA, create a collection of CCA instances partitioned by your chosen data point.
+- Add a serialization cache to the CCA instance, and use your chosen partition key as a key into the cache. This will make sure the internal CCA cache is reloaded with only the partitioned data (and not the whole set).
 
 # Serialize your token cache
 
-**Default behaviour:** MSAL stores the token cache in memory. One cache per ConfidentialClientApplication object.
+**Default behaviour:** MSAL caches the tokens in memory. Each `ConfidentialClientApplication` instance has its own internal token cache. In-memory cache can be lost, for example, if the object instance is disposed or the whole application is stopped. 
 
-**Recommendation:** Take control of the token cache - you decide where it is going to be stored. Customers have reported good results when using Redis and other distributed cache stores. Details [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization).
+**Recommendation:** Use the cache read and write callbacks, exposed by MSAL, to persist the internal cache. Customers have reported good results when using Redis and other distributed cache stores. Details [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization).
 
 # Retry Policy
 
@@ -29,11 +35,11 @@ MSAL is used by many applications, both Microsoft internal and external. We trea
 
 # One Confidential Client per session
 
-In Web App and Web API scenarios, it is recommended to use a new `ConfidentialClientApplication` on each session and to serialize in the same way - one token cache per session. This scales well and also increases security. The [official samples](https://docs.microsoft.com/en-gb/azure/active-directory/develop/sample-v2-code) show how to do this.
+In web app and web API scenarios, it is recommended to use a new `ConfidentialClientApplication` on each session and to serialize in the same way - one token cache per session. This scales well and also increases security. The [official samples](https://docs.microsoft.com/en-gb/azure/active-directory/develop/sample-v2-code) show how to do this.
 
 # HttpClient 
 
-**Default behaviour**: An HttpClient is created for each `PublicClientApplication` / `ConfidentialClientApplication`. This does not scale well for web sites / web api where we recommend to have a `ClientApplication` object for each user session.
+**Default behaviour**: An HttpClient is created for each `PublicClientApplication` / `ConfidentialClientApplication`. This does not scale well for web sites / web API where we recommend to have a `ClientApplication` object for each user session.
 
 **Recommendation**: Provide your own scalable HttpClientFactory. On .NET Core we recommend that you inject the [System.Net.Http.IHttpClientFactory](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-3.0). This is described in more detail [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/HttpClient).
 
