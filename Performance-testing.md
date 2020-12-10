@@ -2,7 +2,7 @@
 
 This performance test project is a console app. Behind the scenes when the project is run, BenchmarkDotNet builds and outputs this test project into a temporary working directory. Then it spawns a separate process where all the benchmarking measurements are done. 
 
-BenchmarkDotNet is pretty customizable.  BenchmarkDotNet tests are set up similarly to unit tests, using attributes. Benchmarks can be parametrized. There are global and iteration setup and cleanup methods that can be used to setup the environment before running actual tests. The number of times that a benchmark should run can be customized, although it is recommended to use the defaults, as the BenchmarkDotNet does it's own pre-processing to find the optimal number of runs.
+BenchmarkDotNet is pretty customizable.  BenchmarkDotNet tests are set up similarly to unit tests, using attributes. Benchmarks can be parametrized. There are global and iteration [setup and cleanup](https://benchmarkdotnet.org/articles/features/setup-and-cleanup.html) methods that can be used to setup the environment before running actual tests. The number of times that a benchmark should run can be customized, although it is recommended to use the defaults, as the BenchmarkDotNet does it's own pre-processing to find the optimal number of runs. [How it works](https://benchmarkdotnet.org/articles/guides/how-it-works.html) guide describes the steps that BenchmarkDotNet takes to run the benchmarks. BenchmarkDotNet supports running tests on [multiple frameworks](https://benchmarkdotnet.org/articles/configs/toolchains.html#multiple-frameworks-support).
 
 ### Running tests
 There are multiple ways to run the tests.
@@ -16,13 +16,14 @@ Another one:
 
 `BenchmarkDotNet.Artifacts` folder with the exported results will be created in the directory from which the executable was run from.
 
-The test project can be ran multiple times using the methods above and then the results aggregated manually.
+The test project can be ran multiple times using the methods above and then the results aggregated manually. Second way is to call `WithLaunchCount(this Job job, int count)` method in `Program.cs` when setting up the BenchmarkDotNet job. This will specify how many times the BenchmarkDotNet will launch the benchmark process.
 
 #### Testing code changes
 - Build and run the perf project to establish baseline numbers.
 - Make desired MSAL code changes.
 - Again build and run the perf project.
 - Compare the results between the runs.
+- Include the before and after results in the pull request that includes these changes. Also mention the PR and the improvements in the Improvements and test results section below.
 
 #### Viewing results
 Sample table with summary results:
