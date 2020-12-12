@@ -295,15 +295,22 @@ namespace CommonCacheMsalV3
 
 ### Token cache for a Web app (confidential client application)
 
-In the case of Web Apps or Web APIs, the cache can be very different, leveraging the session, or a Redis cache, or a database.
+In the case of Web Apps or Web APIs, caching should be handled differently than for public client applications. It's highly recommended to leverage a distributed cache e.g. Redis, Cosmos or SQL.
 
-A very important thing to remember is that for Web Apps and Web APIs, there should be one token cache per user (per account). You need to serialize the token cache for each account. If you are using ASP.NET Core or ASP.NET on .NET Framework, Microsoft.Identity.Web provides token cache serialization for you:
+> **Important:**
+> 
+> For Web Apps and Web APIs, there should be one token cache per user (per account) and thus the cache should be serialized per account. The token cache notification args contains a cache key which can be used to partition the cache. 
+> 
+> For S2S scenarios, you will typically be using AcquireTokenForClient and the TokenCache key is not (yet) optimized for proper partitioning if you have a large number of resources you call. For most scenarios only a few resources are called, however there are scenarios where the resource count can be significant. If you are having a model where you don't fully control the number of resources and the number is higher than 10 it's highly recommended that you use the resource tenant as a partitioning key.
 
-- If you are using ASP.NET Core, the best is to leverage Microsoft.Identity.Web which already does the right thing. See https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization
+If you are using ASP.NET Core or ASP.NET on .NET Framework, [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web) provides token cache serialization for you:
+ - ASP.NET Core: The best is to leverage Microsoft.Identity.Web which already does the right thing. See https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization
+ - ASP.NET classic (MVC): See [Token cache serialization for MSAL.NET in ASP.NET apps](https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net#token-cache-serialization-for-msalnet)
+ - The details described for usage with ASP.NET classic (MVC) can be used to leverage Microsoft.Identity.Web for distributed caching if you are not using a framework. 
 
-- If you are using ASP.NET classic (MVC), see [Token cache serialization for MSAL.NET in ASP.NET apps](https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net#token-cache-serialization-for-msalnet)
+Examples of how to use token caches for Web apps and Web APIs are available in the [ASP.NET Core Web app tutorial](https://docs.microsoft.com/en-us/samples/azure-samples/active-directory-aspnetcore-webapp-openidconnect-v2/enable-webapp-signin/) in the phase [2-2 Token Cache](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user/2-2-TokenCache). For implementations have a look at the following folder [TokenCacheProviders](https://github.com/AzureAD/microsoft-identity-web/tree/master/src/Microsoft.Identity.Web/TokenCacheProviders) in the [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web) repo.
 
-Examples of how to use token caches for Web apps and Web APIs are available in the [ASP.NET Core Web app tutorial](https://docs.microsoft.com/en-us/samples/azure-samples/active-directory-aspnetcore-webapp-openidconnect-v2/enable-webapp-signin/) in the phase [2-2 Token Cache](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user/2-2-TokenCache). For implementations have a look at the following folder [TokenCacheProviders](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet/tree/master/src/Microsoft.Identity.Client.Extensions.Web/TokenCacheProviders) in the [microsoft-authentication-extensions-for-dotnet](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet) library (in the [Microsoft.Identity.Client.Extensions.Web](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet/tree/master/src/Microsoft.Identity.Client.Extensions.Web) folder. This library could be available in the future as a NuGet package.
+Microsoft.Identity.Web is available as a [nuget package](https://www.nuget.org/packages/Microsoft.Identity.Web/).
 
 ### Token cache for a daemon app
 
