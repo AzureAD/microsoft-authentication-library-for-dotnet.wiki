@@ -38,3 +38,5 @@ Results are consolidated across all the iterations and launches.. They are writt
 
 ### Improvements and test results
 PR [#2261](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2261) includes improvements for `AcquireTokenForClient` method, especially when an internal token cache is large (100k+ items). Testing showed 10% - 30% speed improvement. Released in MSAL [4.24.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.24.0).
+
+PR [#2309](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2309) includes a way to disable legacy caching with `WithLegacyCacheCompatibility` builder method. Disabling legacy cache, if not used, speeds up MSAL cache operations, especially for large caches. Released in MSAL [4.25.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.25.0).
