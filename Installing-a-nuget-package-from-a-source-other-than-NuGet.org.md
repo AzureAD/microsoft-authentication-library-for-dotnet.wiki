@@ -1,7 +1,6 @@
 There are times when you need to take a dependency on a non official version of MSAL: 
 
-- an MSAL developer hands has put in a fix for a bug and would like you to validate it
-- you want to try out a nightly MSAL build from [MyGet](https://www.myget.org/feed/aad-clients-nightly/package/nuget/Microsoft.Identity.Client)
+- an MSAL developer hands has put in a fix for a bug and would like you to validate it* * 
 - you are making changes to MSAL on your own, package MSAL and want to try it out with an app
 
 ## Install a package from a different source 
