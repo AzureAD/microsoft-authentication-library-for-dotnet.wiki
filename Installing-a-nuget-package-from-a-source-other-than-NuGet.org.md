@@ -1,7 +1,7 @@
 There are times when you need to take a dependency on a non official version of MSAL: 
 
-- an MSAL developer hands has put in a fix for a bug and would like you to validate it* * 
-- you are making changes to MSAL on your own, package MSAL and want to try it out with an app
+* an MSAL developer hands has put in a fix for a bug and would like you to validate it
+* you are making changes to MSAL on your own, package MSAL and want to try it out with an app
 
 ## Install a package from a different source 
 
