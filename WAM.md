@@ -13,7 +13,6 @@ WAM integration with .NET 5 is tracked here [here](https://github.com/AzureAD/mi
 ## WAM Limitations and Known issues
 
 * WAM is not able to handle B2C scenarios.
-* WAM does not work with console apps [#2196](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2196)
 * WAM does not work with Microsoft 1st party MSA-passthrough apps [#2126](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2126)
 
 ## WAM calling pattern 
