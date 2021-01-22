@@ -1,4 +1,4 @@
-[Microsoft.Client.Test.Performance](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/tree/master/tests/Microsoft.Identity.Client.Performance) project uses [BenchmarkDotNet](https://benchmarkdotnet.org/articles/overview.html) library for performance testing of MSAL methods. `AcquireTokenForClientLargeCacheTests.cs` has a benchmark for `AcquireTokenForClient` method and a `ConfidentialClientApplication` with 100k cache items.
+[Microsoft.Identity.Test.Performance](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/tree/master/tests/Microsoft.Identity.Test.Performance) project uses [BenchmarkDotNet](https://benchmarkdotnet.org/articles/overview.html) library for performance testing of MSAL methods. `AcquireTokenForClientLargeCacheTests.cs` has a benchmark for `AcquireTokenForClient` method and a `ConfidentialClientApplication` with 100k cache items.
 
 This performance test project is a console app. Behind the scenes when the project is run, BenchmarkDotNet builds and outputs this test project into a temporary working directory. Then it spawns a separate process where all the benchmarking measurements are done. 
 
