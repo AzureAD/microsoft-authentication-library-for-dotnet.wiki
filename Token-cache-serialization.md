@@ -293,24 +293,24 @@ namespace CommonCacheMsalV3
 }
 ```
 
-### Token cache for a Web app (confidential client application)
+### Token cache for a web app (confidential client application)
 
-In the case of Web Apps or Web APIs, caching should be handled differently than for public client applications. It's highly recommended to leverage a distributed cache e.g. Redis, Cosmos or SQL.
+In the case of web apps or web APIs, caching should be handled differently than for public client applications. It's highly recommended to leverage a distributed cache, e.g. Redis, Cosmos, or SQL Server.
 
 > **Important:**
 > 
-> For Web Apps and Web APIs, there should be one token cache per user (per account) and thus the cache should be serialized per account. The token cache notification args contains a cache key which can be used to partition the cache. 
+> For web apps and web APIs, there should be one token cache per user (per account) and thus the cache should be serialized per account. The `TokenCacheNotificationArgs` contains a cache key which can be used to partition the cache. 
 > 
-> For S2S scenarios, you will typically be using AcquireTokenForClient and the TokenCache key is not (yet) optimized for proper partitioning if you have a large number of resources you call. For most scenarios only a few resources are called, however there are scenarios where the resource count can be significant. If you are having a model where you don't fully control the number of resources and the number is higher than 10 it's highly recommended that you use the resource tenant as a partitioning key.
+> For service-to-service scenarios, you will typically be using `AcquireTokenForClient` and the `TokenCache` key is not (yet) optimized for proper partitioning if you have a large number of resources you call. For most scenarios only a few resources are called, however there are scenarios where the resource count can be significant. If you are having a model where you don't fully control the number of resources and the number is higher than 10, it's highly recommended that you use the resource tenant as a partitioning key.
 
 If you are using ASP.NET Core or ASP.NET on .NET Framework, [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web) provides token cache serialization for you:
- - ASP.NET Core: The best is to leverage Microsoft.Identity.Web which already does the right thing. See https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization
- - ASP.NET classic (MVC): See [Token cache serialization for MSAL.NET in ASP.NET apps](https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net#token-cache-serialization-for-msalnet)
- - The details described for usage with ASP.NET classic (MVC) can be used to leverage Microsoft.Identity.Web for distributed caching if you are not using a framework. An example of the usage without a framework can be found in [the ConfidentialClientTokenCache sample](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/tree/master/ConfidentialClientTokenCache).
+ - ASP.NET Core: The best is to leverage Microsoft.Identity.Web which already does the right thing. See [Token cache serialization](https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization).
+ - ASP.NET classic (MVC): See [Token cache serialization for MSAL.NET in ASP.NET apps](https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net#token-cache-serialization-for-msalnet).
+ - The details described for usage with ASP.NET classic (MVC) can be used to leverage Microsoft.Identity.Web for distributed caching if you are not using a framework. An example of the usage without a framework can be found in the [ConfidentialClientTokenCache sample](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/tree/master/ConfidentialClientTokenCache).
 
-Examples of how to use token caches for Web apps and Web APIs are available in the [ASP.NET Core Web app tutorial](https://docs.microsoft.com/en-us/samples/azure-samples/active-directory-aspnetcore-webapp-openidconnect-v2/enable-webapp-signin/) in the phase [2-2 Token Cache](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user/2-2-TokenCache). For implementations have a look at the following folder [TokenCacheProviders](https://github.com/AzureAD/microsoft-identity-web/tree/master/src/Microsoft.Identity.Web/TokenCacheProviders) in the [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web) repo.
+Examples of how to use token caches for web apps and web APIs are available in the [ASP.NET Core web app tutorial](https://docs.microsoft.com/en-us/samples/azure-samples/active-directory-aspnetcore-webapp-openidconnect-v2/enable-webapp-signin/) in the phase [2-2 Token Cache](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user/2-2-TokenCache). For implementations have a look at the [TokenCacheProviders](https://github.com/AzureAD/microsoft-identity-web/tree/master/src/Microsoft.Identity.Web/TokenCacheProviders) folder in the [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web) repository.
 
-Microsoft.Identity.Web is available as a [nuget package](https://www.nuget.org/packages/Microsoft.Identity.Web/).
+Microsoft.Identity.Web is available as a [NuGet package](https://www.nuget.org/packages/Microsoft.Identity.Web/).
 
 ### Token cache for a daemon app
 
@@ -333,6 +333,16 @@ cca.AppTokenCache.SetAfterAccess(notificationArgs => ...);
 var result = await cca.AcquireTokenForClientAsync(...)
 ```
 
+### Disabling legacy token cache
+MSAL has some internal code specifically to enable the ability to interact with legacy ADAL cache. When MSAL and ADAL are not used side by side (therefore the legacy cache is not used), the related legacy cache code is unnecessary. MSAL [4.25.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.25.0) adds the ability to disable legacy ADAL cache code and improve cache usage performance. See pull request [#2309](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2309) for performance comparison before and after disabling the legacy cache. Call `.WithLegacyCacheCompatibility(false)` on an application builder like below.
+
+```csharp
+var builder = ConfidentialClientApplicationBuilder
+			.Create(clientId)
+			.WithClientSecret(clientSecret)
+			.WithLegacyCacheCompatibility(false)
+			.Build();
+```
 
 ## Some of the samples illustrating token cache serialization
 
