@@ -1,6 +1,6 @@
-# Using MSAL.NET with Unity (HoloLens 2
+# Using MSAL.NET with Unity IL2CPP (including HoloLens 2)
 
-On HoloLens 2, you'll need to add the following lines to the `Assets/Links.xml`:
+When working with Unity, you'll need to add the following lines to the `Assets/Links.xml`:
 
 ```XML
 <assembly fullname="System" preserve="all" />
