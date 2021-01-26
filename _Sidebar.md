@@ -23,7 +23,7 @@
 - [Username / Password](Username-Password-Authentication)
 - [Device Code Flow](Device-Code-Flow) for devices without a Web browser
 - [ADFS support](ADFS-support)
-- [Hololens 2](hololens2)
+- [MSAL with Unity](hololens2)
 
 #### Web Apps / Web APIs / daemon apps
 - [Acquiring a token for the app](Client-credential-flows)
