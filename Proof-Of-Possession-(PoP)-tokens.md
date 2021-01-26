@@ -13,7 +13,8 @@ For more details, see [RFC 7800](https://tools.ietf.org/html/rfc7800)
 
 ## Code sample
 
-See the full code sample: https://github.com/Azure-Samples/active-directory-dotnet-native-aspnetcore-v2/tree/master/4.-Console-app-calls-web-API-with-PoP (console app calling a Web API using PoP)
+See the full code sample show casing a daemon app using AcquireTokenForClient with Pop to call an API protected with Pop:
+https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/4-Call-OwnApi-Pop
 
 ```csharp
 //The PoP token will be bound to this user / machine and to `GET https://www.contoso.com/tranfers` (the query params are not bound)
@@ -74,8 +75,3 @@ We await questions and feedback on this feature. The next steps for this are:
 
 - allow PoP tokens on other platforms, .NET Core in particular
 - protect the Refresh Tokens with the same technique, i.e. PoP refresh tokens.
-
-## Code sample
-
-The following sample shows how a daemon app uses AcquireTokenForClient with Pop to call an API protected with Pop:
-https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/4-Call-OwnApi-Pop
