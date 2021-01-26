@@ -1,4 +1,4 @@
-This is a new feature introduced in MSAL 4.8. Currently it is supported only in .net 45 and for confidential client flows.
+This is a new feature introduced in MSAL 4.8. Currently it is supported only for confidential client flows.
 
 # Proof of Possession Access Tokens
 
