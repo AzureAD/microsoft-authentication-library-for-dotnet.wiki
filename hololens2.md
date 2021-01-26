@@ -1,4 +1,4 @@
-# HoloLens 2
+# Using MSAL.NET with Unity (HoloLens 2
 
 On HoloLens 2, you'll need to add the following lines to the `Assets/Links.xml`:
 
