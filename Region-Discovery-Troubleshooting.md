@@ -28,6 +28,6 @@ The API WithAzureRegion is marked as experimental and you should be mindful abou
 In case you get the following exception:
  ```Text
  MsalClientException: ErrorCode: region_discovery_failed
- Microsoft.Identity.Client.MsalClientException: Region discovery for the instance failed. Region discovery can only be made if the service resides in Azure function or Azure VM and **fallbackToGlobal** is set to false. MSAL cannot detect the region in case the service is deployed on Azure cloud services. Make sure to either provide region if known using **regionUsedIfAutoDetectFails**. 
+ Microsoft.Identity.Client.MsalClientException: Region discovery for the instance failed. Region discovery can only be made if the service resides in Azure function or Azure VM. 
  ```
- The region can only be detected when the service is running either in Azure function where the region can be found in Environment variable. Or the service is running inside an Azure VM for which a call to Local IMDS is made to detect the region. The above exception comes when region could not be discovered from either way mentioned above.
+ The region can only be detected when the service is running either in Azure function where the region can be found in Environment variable and **fallbackToGlobal** is set to false. Or the service is running inside an Azure VM for which a call to Local IMDS is made to detect the region. The above exception comes when region could not be discovered from either way mentioned above. MSAL cannot detect the region in case the service is deployed on Azure cloud services. Make sure to provide region if known using **regionUsedIfAutoDetectFails**.
