@@ -13,8 +13,8 @@ This is a conditional access policy applied by the tenant admin. For details see
 
 ## How to fix this?
 
-To satisfy this requirement you will have to leverage WAM on Windows or the system browser (Edge on Chromium). 
+To satisfy this requirement you will have to leverage WAM on Windows or the system browser (Edge on Chromium). On mobile platform, you'll need to enable the brokers (Microsoft Authenticator and Company portal)
 
-- If you are writing a desktop application, see [WAM integration for Desktop applications](wam). 
-- On iOS and Android, just use the broker
+- If you are writing a desktop application running on Windows, see [WAM integration for Desktop applications](wam). 
+- On iOS and Android, just enable the broker
 - The same principles apply to Web Applications, though given you are in a browser you must leverage a browser which can “talk to” WAM (that is either Edge on Chromium or Chrome with the Azure AD extensions. For details see [Conditional access conditions | Chrome support](https://docs.microsoft.com/azure/active-directory/conditional-access/concept-conditional-access-conditions#chrome-support)
