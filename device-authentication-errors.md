@@ -8,7 +8,7 @@ You get errors like "AADSTS50097" or "Device authentication is required".
 
 This error happens when a conditional access policy is applied to the resource you are accessing, which required that the device from which the token is acquired be managed by the organization, and that MSAL.NET proves this identity.
 
-This is a conditional access policy applied by the tenant admin. 
+This is a conditional access policy applied by the tenant admin. For details see [How To: Require managed devices for cloud app access with Conditional Access](https://docs.microsoft.com/azure/active-directory/conditional-access/require-managed-devices)
 
 
 ## How to fix this?
