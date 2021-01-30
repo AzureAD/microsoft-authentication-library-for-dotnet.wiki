@@ -58,6 +58,7 @@
 - [Submitting Bugs and Feature Requests](Submitting-Bugs-and-Feature-Requests)
 
 ### FAQ
+- [Device authentication]
 - [Moving from MSAL 2.x to MSAL 3.x and above](MSAL.NET-2.x-to-MSAL.NET-3.x)
 - [Usage of Web browsers](MSAL.NET-uses-web-browser)
 - Troubleshooting [Unity issues with MSAL.NET](./Troubleshooting-unity)
