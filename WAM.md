@@ -21,7 +21,7 @@ For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) 
 ## WAM Limitations and Known issues
 
 * B2C authorities are not supported
-* FIDO support for MSA accounts 
+* FIDO support for MSA accounts is not yet available 
 
 ## WAM calling pattern 
 
