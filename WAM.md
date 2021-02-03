@@ -1,19 +1,27 @@
-MSAL is now able to call Windows Authentication Manager, a Win10 component that ships with the OS. 
+MSAL is now able to call Windows Authentication Manager, a Win10 component that ships with the OS. This mechanism is in public preview.
 
-WAM integration is experimentally available starting with MSAL 4.23.0 on UWP and .NET Framework.
-WAM integration with .NET 5 is tracked here [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2124).
+## Availability
+
+MSAL 4.25+ supports WAM on UWP, .NET Classic, .NET Core 3.x and .NET 5
+
+
+For .NET Classic and .NET Core 3.x, please install [this package](https://www.nuget.org/packages/Microsoft.Identity.Client.Desktop/) alongside MSAL.
+
+For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) and not just `net5.0`
 
 ## WAM value proposition
 
-* Get the "latest" authentication experience that Windows can offer, without upgrading your app / MSAL (because WAM is updated with Windows)
+* Get the "latest" authentication experience that Windows can offer
 * Integration with Windows' "Email and Accounts" view
 * Support for Windows Hello and Conditional Access 
 * Better SSO capabilities than MSAL's built-in browser
+* FIDO support (e.g. login with Yubi keys)
+* Enhanced security
 
 ## WAM Limitations and Known issues
 
-* WAM is not able to handle B2C scenarios.
-* WAM does not work with Microsoft 1st party MSA-passthrough apps [#2126](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2126)
+* B2C authorities are not supported
+* FIDO support for MSA accounts 
 
 ## WAM calling pattern 
 
