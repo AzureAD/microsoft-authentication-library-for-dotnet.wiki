@@ -2,13 +2,6 @@
 
 MSAL is used by many applications, both Microsoft internal and external. We treat scalability issues as high priority bugs. Using the latest version of the library ensures it has the latest scalability improvements.
 
-## Disable ADAL caching
-**Default behaviour:** MSAL maintains a secondary ADAL token cache for migration scenarios between ADAL and MSAL. ADAL cache operations are very slow.
-**Recommendation:** Disable ADAL cache if you are not interested in migrating from ADAL. This will make a **BIG** perf improvement - see perf measurements [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2309). 
-
-Just call `WithLegacyCacheCompatibility(false)` when constructing your app.
-
-
 # Use the token cache 
 
 **Default behaviour:** MSAL builds an internal in-memory cache of tokens when it fetches tokens from AAD.
@@ -24,6 +17,11 @@ Just call `WithLegacyCacheCompatibility(false)` when constructing your app.
 **Recommendation:** General strategy is to partition the cached data into smaller equal buckets, so that search is performed across the fewer number of cache items. The partition key could be anything that can equally divide the tokens, for example, tenant ID, client ID. Examples:
 - Instead of one CCA, create a collection of CCA instances partitioned by your chosen data point.
 - Add a serialization cache to the CCA instance, and use your chosen partition key as a key into the cache. This will make sure the internal CCA cache is reloaded with only the partitioned data (and not the whole set).
+
+**Default behaviour:** MSAL maintains a secondary ADAL token cache for migration scenarios between ADAL and MSAL. ADAL cache operations are very slow.
+**Recommendation:** Disable ADAL cache if you are not interested in migrating from ADAL. This will make a **BIG** perf improvement - see perf measurements [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2309). 
+
+Add `WithLegacyCacheCompatibility(false)` when constructing your app to disable ADAL caching.
 
 # Serialize your token cache
 
