@@ -13,7 +13,7 @@ Error on deserializing read-only members in the class: No set method for propert
 
 ### Cause and solution
 
-When working on IL2CPP backend - it is connected to IL2CPP stripping the assemblies.
+The issue comes from Unity IL2CPP. When optimizing code (using code stripping), it removes needed dependencies for reflection to work (because it can't properly detect that usage). The MSAL.NET team investigated removing reflection related code from MSAL but it proved to be very impractical. Unity themselves have this documented in their [docs Managed code stripping](https://docs.unity3d.com/Manual/ManagedCodeStripping.html#LinkXML) and recommend to use Link XML method as one of the solutions to this issue. This is our recommendation as well.
 
 Add a `link.xml` file in your `Assets` folder, it should contain:
 ```XML
