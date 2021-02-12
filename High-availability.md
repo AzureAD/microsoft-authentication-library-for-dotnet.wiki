@@ -2,6 +2,11 @@
 
 MSAL is used by many applications, both Microsoft internal and external. We treat scalability issues as high priority bugs. Using the latest version of the library ensures it has the latest scalability improvements.
 
+## Disable ADAL caching
+**Default behaviour:** MSAL maintains a secondary ADAL token cache for migration scenarios between ADAL and MSAL. ADAL cache operations are very slow.
+**Recommendation:** Disable ADAL cache if you are not interested in migrating from ADAL. This will make a **BIG** perf improvement - see perf measurements [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2309). Just call `WithLegacyCacheCompatibility(false)` when constructing your app.
+
+
 # Use the token cache 
 
 **Default behaviour:** MSAL builds an internal in-memory cache of tokens when it fetches tokens from AAD.
