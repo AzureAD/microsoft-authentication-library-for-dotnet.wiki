@@ -93,19 +93,11 @@ Note: Microsoft (i.e. outlook.com etc.) accounts will not be listed in Win32 nor
 
 ## 4. AcquireTokenSilent
 
-### 4.1. If an account or login hint is supplied to AcquireTokenSilent
-
-MSAL first tries to serve this request using its own cache. Access tokens obtained through WAM are persisted there, so the call should succeed relatively fast. If MSAL's cache does not have a valid access token, MSAL leverages WAM to obtain one. 
-
-### 4.2. If an account / login hint is not supplied to AcquireTokenSilent
-
-MSAL lets WAM log in the current Windows user, if possible. 
+There are no changes to how this API should be used.
 
 ## 5. Move back to the UI thread
 
-WAM's interactive operations generally require being on the UI thread. MSAL throws a meaningful exception when not on UI thread.
-
-TBD: console apps, for which there is "no ui thread"
+WAM's interactive operations require being on the UI thread. MSAL throws a meaningful exception when not on UI thread. This does NOT apply to console apps.
 
 A general purpose method for getting back on the UI thread (this is what MSAL does at the moment):
 
