@@ -180,6 +180,7 @@ In order to construct the x5c claim and add it to the header, please refer to th
 ```CSharp
             Dictionary<string, string> GetClientAssertionHeaders(X509Certificate2 certificate))
             {
+                //If using .NET Core, use Convert.ToBase64String(certificate.RawData)
                 var X509CertPublicCertValue = Convert.ToBase64String(certificate.GetRawCertData();
 
                 //alg represents the desired signing algorithm, which is SHA-256 in this case
