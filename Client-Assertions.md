@@ -29,6 +29,8 @@ iss | {ClientID} | The "iss" (issuer) claim identifies the principal that issued
 jti | (a Guid) | The "jti" (JWT ID) claim provides a unique identifier for the JWT. The identifier value MUST be assigned in a manner that ensures that there is a negligible probability that the same value will be accidentally assigned to a different data object; if the application uses multiple issuers, collisions MUST be prevented among values produced by different issuers as well. The "jti" claim can be used to prevent the JWT from being replayed. The "jti" value is a case-sensitive string. [RFC 7519, Section 4.1.7]
 nbf | Thu Jun 27 2019 14:54:17 GMT+0200 (Romance Daylight Time) | The "nbf" (not before) claim identifies the time before which the JWT MUST NOT be accepted for processing. [RFC 7519, Section 4.1.5]
 sub | {ClientID} | The "sub" (subject) claim identifies the subject of the JWT. The claims in a JWT are normally statements about the subject. The subject value MUST either be scoped to be locally unique in the context of the issuer or be globally unique. The See [RFC 7519, Section 4.1.2]
+kid | {Certificate Thumbprint} | The X.509 certificate hash's (also known as the cert's SHA-1 thumbprint) Hex representation encoded as a Base64url string value. For example, given an X.509 certificate hash of 84E05C1D98BCE3A5421D225B140B36E86A3D5534 (Hex), the kid claim would be hOBcHZi846VCHSJbFAs26Go9VTQ= (Base64url).
+x5c | {Certificate Public Key Value} | The "x5c" (X.509 certificate chain) Header Parameter contains the X.509 public key certificate or certificate chain [RFC5280] corresponding to the key used to digitally sign the JWS. The certificate or certificate chain is represented as a JSON array of certificate value strings. Each string in the array is a base64-encoded (not base64url-encoded) DER [ITU.X690.2008] PKIX certificate value.
 
 Here is an example of how to craft these claims:
 
@@ -169,3 +171,25 @@ app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
 If one of the claims in the dictionary that you pass in is the same as one of the mandatory claims, the additional claims's value will be taken into account (it will override the claims computed by MSAL.NET)
 
 If you want to provide your own claims, including the mandatory claims expected by Azure AD, simply pass in a false for the mergeWithDefaultClaims parameter.
+
+### Subject Name Issuer Authentication
+Sending the x5c enables application developers to achieve easy certificate roll-over in Azure AD via subject name issuer authentication. Sending the public certificate to Azure AD along with the token request, will enable Azure AD to use it to validate the subject name based on a trusted issuer policy. This saves the application admin from the need to explicitly manage the certificate rollover (either via portal or PowerShell/CLI operation).
+
+In order to construct the x5c claim and add it to the header, please refer to the following code snippet:
+
+```CSharp
+            Dictionary<string, string> GetClientAssertionHeaders(X509Certificate2 certificate))
+            {
+                var X509CertPublicCertValue = Convert.ToBase64String(certificate.GetRawCertData();
+
+                //alg represents the desired signing algorithm, which is SHA-256 in this case
+                //kid represents the certificate thumbprint
+                //x5c represents the public key value of the certificate
+                return new Dictionary<string, string>()
+                {
+                    { "alg", "RS256"},
+                    { "kid", Base64UrlEncode(certificate.GetCertHash()) },
+                    { "x5c", X509CertPublicCertValue}
+                };
+            }
+```
