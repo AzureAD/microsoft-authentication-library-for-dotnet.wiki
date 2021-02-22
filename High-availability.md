@@ -50,38 +50,39 @@ In web app and web API scenarios, it is recommended to use a new `ConfidentialCl
 
 # Pro-Active Token renewal
 
-MSAL.NET supports auto refreshing longer lived tokens for several of the Microsoft services which supports Continuous Access Evaluation (CAE). Thus before writing your own background refresh please ensure you validate if your scenario is already covered with built-in MSAL capabilities.
+### Goal
 
-By default, access tokens expire after 1h, and if AAD is busy when the tokens expire, your application will become unavailable because you cannot acquire a new access token and the old one is expired. You can improve the availability of your application by regularly forcing a refresh. We recommend to force a refresh every 30 min, or half the lifetime of the AT when this is a custom lifetime. 
+Increase application availability by issuing longer lived access tokens and implementing a pro-active renewal strategy.
 
-It is important NOT to force refresh every time. Doing so will cause your application to add significant load to AAD, and AAD will throttle you. Instead, do this on a background thread at regular intervals.
+## Status quo 
+By default, AAD issues access tokens with a 1h expiration. MSAL considers the token as expired 5 min before and will request a new token from AAD. This is a silent operation. If an AAD outage occurs when a refresh is needed, MSAL will fail. The failure propagates to the calling application and impacts availability.
 
-This is especially recommended in service to service calls (i.e. the [Client Credential](https://docs.microsoft.com/en-gb/azure/active-directory/develop/msal-authentication-flows#client-credentials) grant):
+## Pro-active token renewal
+To overcome this MSAL tries to ensure than an app always has fresh tokens. AAD outages rarely take more than a few hours, so if MSAL can guarantee that a token always has at least a few hours of availability left, the application will not be impacted by the AAD outage. 
 
-```csharp
-// ***On a background thread, invoke this every 30 min*** 
-// (or half the lifetime of the AT)
+### Conditions for use
+- Use MSAL.NET 
+- [Configure](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-configurable-token-lifetimes) a token lifetime of more than 1h 
 
-IConfidentialClientApplication cca = ... // get or create the app, making sure it is bound to the token cache
+Then observe the `refresh_in` field in the response from ESTS:
 
-try
-{
-    await cca.AcquireTokenForClient(scopes)
-             .WithForceRefresh(true) // Do NOT force refresh every time!!
-             .ExecuteAsync(); 
+![image](https://user-images.githubusercontent.com/12273384/108714872-05acbd80-7512-11eb-855d-a42b6ff01b0c.png)
 
-    // a successful call to the above ensures you have 
-    // a fresh AT that can be used for the next 30 min
+## Internal MSAL Algorithm
 
-}
-catch (MsalServiceException e)
-{
-   // log the exception, but do not throw, 
-   // in case AAD is busy, try again later   
-}
-```
+- ESTS issues `expires_in` and `refresh_in` along with a token response. These are in seconds. They are cached by MSAL.
+- Any request that involves the token cache `AcquireTokenSilent`, `AcquireTokenForClient`, `AcquireTokenOnBehalfOf` looks in the token cache for a token
+- If a token is found, and it is not expired but should be refreshed, then MSAL will make a call to ESTS to get a new token. 
+- If this call fails because ESTS is down (5xx error), then MSAL will return the old token, which is still valid.
 
-For user flows, this can be done in a similar way by calling `AcquireTokenSilent` plus `WithForceRefresh` from a background thread.
+### Known issues
+
+- MSAL only refreshes the token when the app calls one of the `AcquireToken*` methods. It does not execute background requests. 
+- `AcqreuiTokenOnBehalfOf` does not implement this logic yet - tracking [issue](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2389)
+
+
+
+
 
 
 
