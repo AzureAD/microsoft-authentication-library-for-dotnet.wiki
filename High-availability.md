@@ -71,14 +71,11 @@ Then observe the `refresh_in` field in the response from ESTS:
 ### Internal MSAL Algorithm
 
 - ESTS issues `expires_in` and `refresh_in` along with a token response. These are in seconds. They are cached by MSAL.
-- Any request that involves the token cache `AcquireTokenSilent`, `AcquireTokenForClient`, `AcquireTokenOnBehalfOf` looks in the token cache for a token
-- If a token is found, and it is not expired but should be refreshed, then MSAL will make a call to ESTS to get a new token. 
-- If this call fails because ESTS is down (5xx error), then MSAL will return the old token, which is still valid.
-
-### Known issues
-
-- MSAL only refreshes the token when the app calls one of the `AcquireToken*` methods. It does not execute background requests. 
-- `AcqreuiTokenOnBehalfOf` does not implement this logic yet - tracking [issue](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2389)
+- `AcquireTokenSilent`, `AcquireTokenForClient`, `AcquireTokenOnBehalfOf` looks in the token cache for a token
+- If a token is found, it is not expired and should be refreshed, then MSAL will make a call to ESTS to get a new token. 
+- If this call fails because ESTS is down (i.e. HTTP 5xx error), then MSAL will return the old token, which is still valid.
+- Note that MSAL only refreshes the token when the app calls one of these `AcquireToken*` methods. It does not schedule background requests, as it would not be feasible for most application types.
+- `AcquireTokenOnBehalfOf` does not implement this logic yet - tracking [issue](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2389)
 
 
 
