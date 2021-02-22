@@ -68,7 +68,7 @@ Then observe the `refresh_in` field in the response from ESTS:
 
 ![image](https://user-images.githubusercontent.com/12273384/108714872-05acbd80-7512-11eb-855d-a42b6ff01b0c.png)
 
-## Internal MSAL Algorithm
+### Internal MSAL Algorithm
 
 - ESTS issues `expires_in` and `refresh_in` along with a token response. These are in seconds. They are cached by MSAL.
 - Any request that involves the token cache `AcquireTokenSilent`, `AcquireTokenForClient`, `AcquireTokenOnBehalfOf` looks in the token cache for a token
