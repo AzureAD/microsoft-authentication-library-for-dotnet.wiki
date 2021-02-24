@@ -181,7 +181,7 @@ When using certificate credentials (`.WithCertificate`), MSAL.NET handles this a
 In order to construct the x5c claim and add it to the header, please refer to the following code snippet:
 
 ```CSharp
-            Dictionary<string, string> GetClientAssertionHeaders(X509Certificate2 certificate))
+            Dictionary<string, string> GetClientAssertionHeaders(X509Certificate2 certificate)
             {
                 //If using .NET Core, use Convert.ToBase64String(certificate.RawData)
                 var X509CertPublicCertValue = Convert.ToBase64String(certificate.GetRawCertData();
@@ -196,4 +196,84 @@ In order to construct the x5c claim and add it to the header, please refer to th
                     { "x5c", X509CertPublicCertValue}
                 };
             }
+```
+
+Here is code that shows how to use the previous method:
+
+```CSharp
+        Dictionary<string, string> GetClientAssertionHeaders(X509Certificate2 certificate)
+        {
+            //If using .NET Core, use Convert.ToBase64String(certificate.RawData)
+            var X509CertPublicCertValue = Convert.ToBase64String(certificate.GetRawCertData();
+
+            //alg represents the desired signing algorithm, which is SHA-256 in this case
+            //kid represents the certificate thumbprint
+            //x5c represents the public key value of the certificate
+            return new Dictionary<string, string>()
+            {
+                { "alg", "RS256"},
+                { "kid", Base64UrlEncode(certificate.GetCertHash()) },
+                { "x5c", X509CertPublicCertValue}
+            };
+        }
+
+         private string GetSignedClientAssertionDirectly(
+            string issuer, // client ID
+            string audience, // ${authority}/oauth2/v2.0/token for AAD or ${authority}/oauth2/token for ADFS
+            X509Certificate2 certificate)
+        {
+            const uint JwtToAadLifetimeInSeconds = 60 * 10; // Ten minutes
+            DateTime validFrom = DateTime.UtcNow;
+            var nbf = ConvertToTimeT(validFrom);
+            var exp = ConvertToTimeT(validFrom + TimeSpan.FromSeconds(JwtToAadLifetimeInSeconds));
+
+            var payload = new Dictionary<string, string>()
+            {
+                { "aud", audience },
+                { "exp", exp.ToString(CultureInfo.InvariantCulture) },
+                { "iss", issuer },
+                { "jti", Guid.NewGuid().ToString() },
+                { "nbf", nbf.ToString(CultureInfo.InvariantCulture) },
+                { "sub", issuer }
+            };
+
+            RSACng rsa = certificate.GetRSAPrivateKey() as RSACng;
+
+            var header = GetClientAssertionHeaders(certificate);
+
+            string token = Base64UrlEncode(
+                Encoding.UTF8.GetBytes(JObject.FromObject(header).ToString())) + 
+                "." + 
+                Base64UrlEncode(Encoding.UTF8.GetBytes(JObject.FromObject(payload).ToString()));
+
+            string signature = Base64UrlEncode(
+                rsa.SignData(
+                    Encoding.UTF8.GetBytes(token),
+                    HashAlgorithmName.SHA256, 
+                    System.Security.Cryptography.RSASignaturePadding.Pkcs1));
+            return string.Concat(token, ".", signature);
+        }
+
+        private static string Base64UrlEncode(byte[] arg)
+        {
+            char Base64PadCharacter = '=';
+            char Base64Character62 = '+';
+            char Base64Character63 = '/';
+            char Base64UrlCharacter62 = '-';
+            char Base64UrlCharacter63 = '_';
+
+            string s = Convert.ToBase64String(arg);
+            s = s.Split(Base64PadCharacter)[0]; // RemoveAccount any trailing padding
+            s = s.Replace(Base64Character62, Base64UrlCharacter62); // 62nd char of encoding
+            s = s.Replace(Base64Character63, Base64UrlCharacter63); // 63rd char of encoding
+
+            return s;
+        }        
+       
+        private static long ConvertToTimeT(DateTime time)
+        {
+            var startTime = new DateTime(1970, 1, 1, 0, 0, 0, 0);
+            TimeSpan diff = time - startTime;
+            return (long)diff.TotalSeconds;
+        }
 ```
