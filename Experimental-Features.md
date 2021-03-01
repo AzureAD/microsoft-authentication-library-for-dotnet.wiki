@@ -13,9 +13,6 @@ Starting with MSAL 4.8, developers need to add a flag to be able to use experime
                 .Create(clientId)
                 .WithExperimentalFeatues()
                 .Build();
-```
-# Current experimental features
 
-- `WithProofOfPosession`, which allows use of POP tokens. Details [here](https://aka.ms/msal-net-pop).
 
 
