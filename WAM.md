@@ -139,5 +139,5 @@ Note that the user has the ability to add a new account to the list, not present
 
 ## Sample
 
-WPF sample that uses WAM: https://github.com/azure-samples/active-directory-dotnet-desktop-msgraph-v2
-UWP sample that uses WAM (along with Xamarin): https://github.com/Azure-Samples/active-directory-xamarin-native-v2/tree/master/2-With-broker
+[WPF sample that uses WAM](https://github.com/azure-samples/active-directory-dotnet-desktop-msgraph-v2)
+[UWP sample that uses WAM, along Xamarin](https://github.com/Azure-Samples/active-directory-xamarin-native-v2/tree/master/2-With-broker)
