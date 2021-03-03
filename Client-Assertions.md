@@ -19,6 +19,14 @@ app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
                                           .Build();
 ```
 
+There is also an override taking a delegate that will be called by MSAL.NET whenever it needs a signed assertion from your app:
+```CSharp
+string signedClientAssertion = ComputeAssertion();
+app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
+                                          .WithClientAssertion(() => { ComputeSignedAssertion() })
+                                          .Build();
+```
+
 The claims expected by Azure AD are:
 
 Claim type | Value | Description
