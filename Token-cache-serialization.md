@@ -17,25 +17,6 @@ In the case of .NET Framework and .NET core, if you don't do anything extra, the
 
 ## Custom token cache serialization in MSAL.NET
 
-> Remember:
->
-> This feature is not available on mobile platforms (UWP, Xamarin.iOS, Xamarin.Android) because MSAL already defines a secure and performant serialization mechanism. .NET desktop and .NET Core applications, on the other hand, have varied architectures, and MSAL cannot implement a serialization mechanism that fits all purposes (e.g. web sites may choose to store tokens in a Redis cache, desktop apps in an encrypted file etc.)
-
-The classes and interfaces involved in token cache serialization are the following:
-
-- ``ITokenCache``, which defines events to subscribe to token cache serialization requests, as well as methods to serialize or de-serialize the cache at various formats (ADAL v3.0, MSAL 2.x and MSAL 3.x = ADAL v5.0)
-- ``TokenCacheCallback`` is a callback passed to the events so that you can handle the serialization. they will be called with arguments of type ``TokenCacheNotificationArgs``.
-- ``TokenCacheNotificationArgs`` only provides the ``ClientId`` of the application and a reference to the user for which the token is available
-
-  ![image](https://user-images.githubusercontent.com/13203188/56027172-d58d1480-5d15-11e9-8ada-c0292f1800b3.png)
-
-**Important**
-MSAL.NET creates token caches for you and provides you with the `IToken` cache. Then, you read the caches using the application's `UserTokenCache` and `AppTokenCache` properties. You are not supposed to implement the interface yourself. Your responsibility, when you implement a custom token cache serialization, is to:
-
-- React to `BeforeAccess` and `AfterAccess` "events". The`BeforeAccess` delegate is responsible to deserialize the cache, whereas the `AfterAccess` one is responsible for serializing the cache.
-- Part of these events store or load blobs, which are passed through the event argument to whatever storage you want.
-
-The strategies are different depending on if you are writing a token cache serialization for a public client application (Desktop), or a confidential client application (Web App / Web API, Daemon app).
 
 ### Token cache for a public client application
 
@@ -141,6 +122,29 @@ var app = ConfidentialClientApplicationBuilder
 	.WithLegacyCacheCompatibility(false)
 	.Build();
 ```
+
+### Write your own token cache serializer
+
+> Remember:
+>
+> This feature is not available on mobile platforms (UWP, Xamarin.iOS, Xamarin.Android) because MSAL already defines a secure and performant serialization mechanism. .NET desktop and .NET Core applications, on the other hand, have varied architectures, and MSAL cannot implement a serialization mechanism that fits all purposes (e.g. web sites may choose to store tokens in a Redis cache, desktop apps in an encrypted file etc.)
+
+The classes and interfaces involved in token cache serialization are the following:
+
+- ``ITokenCache``, which defines events to subscribe to token cache serialization requests, as well as methods to serialize or de-serialize the cache at various formats (ADAL v3.0, MSAL 2.x and MSAL 3.x = ADAL v5.0)
+- ``TokenCacheCallback`` is a callback passed to the events so that you can handle the serialization. they will be called with arguments of type ``TokenCacheNotificationArgs``.
+- ``TokenCacheNotificationArgs`` only provides the ``ClientId`` of the application and a reference to the user for which the token is available
+
+  ![image](https://user-images.githubusercontent.com/13203188/56027172-d58d1480-5d15-11e9-8ada-c0292f1800b3.png)
+
+**Important**
+MSAL.NET creates token caches for you and provides you with the `IToken` cache. Then, you read the caches using the application's `UserTokenCache` and `AppTokenCache` properties. You are not supposed to implement the interface yourself. Your responsibility, when you implement a custom token cache serialization, is to:
+
+- React to `BeforeAccess` and `AfterAccess` "events". The`BeforeAccess` delegate is responsible to deserialize the cache, whereas the `AfterAccess` one is responsible for serializing the cache.
+- Part of these events store or load blobs, which are passed through the event argument to whatever storage you want.
+
+The strategies are different depending on if you are writing a token cache serialization for a public client application (Desktop), or a confidential client application (Web App / Web API, Daemon app).
+
 
 ## Some of the samples illustrating token cache serialization
 
