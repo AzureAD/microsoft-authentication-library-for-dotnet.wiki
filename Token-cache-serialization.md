@@ -1,8 +1,6 @@
 # Token Cache serialization
 
-> This article is for MSAL.NET 3.x. If you are still interested in MSAL.NET 2.x, see [Token cache serialization in MSAL.NET 2.x](Token-cache-serialization-2x)
-
-## An in memory token cache is provided by default
+## A non-partitioned in-memory token cache is provided by default
 
 In MSAL.NET, an in-memory token cache is provided by default. To take advantage of the in memory cache you will have to keep the Client Application in memory as MSAL.NET doesn't have any statics for the cache. **Please note this is different from ADAL!**
 
@@ -11,12 +9,11 @@ In MSAL.NET, an in-memory token cache is provided by default. To take advantage 
 Additionally, the serialization is provided by default for a certain number of platforms where a secure storage is available for a user as part of the platform. This is the case of UWP, Xamarin.iOS, Xamarin.Android.
 > Note that when you migrate a Xamarin.Android project from MSAL.NET 1.x to MSAL.NET 3.x, you might want to add | `android:allowBackup="false"` to your project to avoid old cached tokens from coming back because Visual Studio deployments are triggering a restore of local storage. See [#659](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/659#issuecomment-436181938)
 
-#### Serialization is customizable in Windows desktop apps and Web apps / Web Apis
+### Serialization is customizable in Windows desktop apps and Web apps / Web APIs
 
 In the case of .NET Framework and .NET core, if you don't do anything extra, the in-memory token cache lasts for the duration of the application. To understand why serialization is not provided out of the box, remember MSAL .NET desktop/core applications can be console or Windows applications (which would have access to the file system), **but also** Web applications or Web API, which might use some specific cache mechanisms like databases, distributed caches, Redis caches, etc. To have a persistent token cache application in .NET Desktop or Core, you will need to customize the serialization.
 
-## Custom token cache serialization in MSAL.NET
-
+## Custom token cache serializers for MSAL.NET
 
 ### Token cache for a public client application
 
@@ -26,16 +23,15 @@ The customization of Token cache serialization to share the SSO state between AD
 
 > Note: The MSAL.NET 1.1.4-preview token cache format is no longer supported in MSAL 2.x. If you have applications leveraging MSAL.NET 1.x, your users will have to re-sign-in. On the other hand, the migration from ADAL 4.x (and 3.x) is supported.
 
-
 #### Cross platform token cache (MSAL only)
 
 MSAL.NET provides a cross platform token cache in a separate library named Microsoft.Identity.Client.Extensions.Msal, which source code is available from https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet.
 
-#### Referencing the NuGet package
+##### Referencing the NuGet package
 
 Add the [Microsoft.Identity.Client.Extensions.Msal](https://www.nuget.org/packages/Microsoft.Identity.Client.Extensions.Msal/) NuGet package to your project.
 
-#### Configuring the token cache
+##### Configuring the token cache
 
 See See https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet/wiki/Cross-platform-Token-Cache for details. Here is an example of usage of the cross platform token cache.
 
@@ -65,10 +61,6 @@ cacheHelper.RegisterCache(pca.UserTokenCache);
          
 ```
 
-#### Examples of token cache custom serialization for public client applications
-
-See [Custom token cache in public client applications](custom-token-cache-in-public-client-applications) for implementations of custom serialization of a token cache for desktop applications
-
 ### Token cache for a web app (confidential client application)
 
 In the case of web apps or web APIs, caching should be handled differently than for public client applications. It's highly recommended to leverage a token cache serializer, which can be distributed cache, (e.g. Redis, Cosmos, or SQL Server, distributed in memory cache), or a correctly partitioned in memory cache.
@@ -90,27 +82,6 @@ If you are using ASP.NET Core or ASP.NET on .NET Framework, [Microsoft.Identity.
 Examples of how to use token caches for web apps and web APIs are available in the [ASP.NET Core web app tutorial](https://docs.microsoft.com/en-us/samples/azure-samples/active-directory-aspnetcore-webapp-openidconnect-v2/enable-webapp-signin/) in the phase [2-2 Token Cache](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user/2-2-TokenCache). For implementations have a look at the [TokenCacheProviders](https://github.com/AzureAD/microsoft-identity-web/tree/master/src/Microsoft.Identity.Web/TokenCacheProviders) folder in the [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web) repository.
 
 Microsoft.Identity.Web is available as a [NuGet package](https://www.nuget.org/packages/Microsoft.Identity.Web/).
-
-### Token cache for a daemon app
-
-When acquiring a token for a service principal, i.e. on behalf of an application, you use the [Confidential Client](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-credential-flows) grant. 
-
-In this case, the token issuer (AAD), only emits Access Tokens. IDTokens are not created because ID Tokens are related to users. Refresh Tokens are not created for security reasons. The structure of the token cache is different, as it only focuses on access tokens, which anyway have short expiration.
-
-To serialize the content of this cache: 
-
-```csharp
-IConfidentialClientApplication cca = ConfidentialClientApplicationBuilder
-       .Create(s_clientIdForConfidentialApp)
-       .WithClientSecret(s_confidentialClientSecret)
-       .Build();
-
-// Instruct MSAL how to serialise the cache, but use AppTokenCache instead of the UserTokenCache
-cca.AppTokenCache.SetBeforeAccess(notificationArgs => ...);
-cca.AppTokenCache.SetAfterAccess(notificationArgs => ...);
-
-var result = await cca.AcquireTokenForClientAsync(...)
-```
 
 ### Disabling legacy token cache
 MSAL has some internal code specifically to enable the ability to interact with legacy ADAL cache. When MSAL and ADAL are not used side by side (therefore the legacy cache is not used), the related legacy cache code is unnecessary. MSAL [4.25.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.25.0) adds the ability to disable legacy ADAL cache code and improve cache usage performance. See pull request [#2309](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2309) for performance comparison before and after disabling the legacy cache. Call `.WithLegacyCacheCompatibility(false)` on an application builder like below.
@@ -145,6 +116,29 @@ MSAL.NET creates token caches for you and provides you with the `IToken` cache. 
 
 The strategies are different depending on if you are writing a token cache serialization for a public client application (Desktop), or a confidential client application (Web App / Web API, Daemon app).
 
+#### Token cache for a daemon app
+
+When acquiring a token for a service principal, i.e. on behalf of an application, you use the [Confidential Client](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-credential-flows) grant. 
+
+In this case, the token issuer (AAD), only emits Access Tokens. IDTokens are not created because ID Tokens are related to users. Refresh Tokens are not created for security reasons. The structure of the token cache is different, as it only focuses on access tokens, which anyway have short expiration.
+
+To serialize the content of this cache: 
+
+```csharp
+IConfidentialClientApplication cca = ConfidentialClientApplicationBuilder
+       .Create(s_clientIdForConfidentialApp)
+       .WithClientSecret(s_confidentialClientSecret)
+       .Build();
+
+// Instruct MSAL how to serialise the cache, but use AppTokenCache instead of the UserTokenCache
+cca.AppTokenCache.SetBeforeAccess(notificationArgs => ...);
+cca.AppTokenCache.SetAfterAccess(notificationArgs => ...);
+
+var result = await cca.AcquireTokenForClientAsync(...)
+```
+#### Examples of token cache custom serialization for public client applications
+
+See [Custom token cache in public client applications](custom-token-cache-in-public-client-applications) for implementations of custom serialization of a token cache for desktop applications
 
 ## Some of the samples illustrating token cache serialization
 
