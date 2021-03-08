@@ -90,13 +90,16 @@ See [Custom token cache in public client applications](custom-token-cache-in-pub
 
 ### Token cache for a web app (confidential client application)
 
-In the case of web apps or web APIs, caching should be handled differently than for public client applications. It's highly recommended to leverage a distributed cache, e.g. Redis, Cosmos, or SQL Server.
+In the case of web apps or web APIs, caching should be handled differently than for public client applications. It's highly recommended to leverage a token cache serializer, which can be distributed cache, (e.g. Redis, Cosmos, or SQL Server, distributed in memory cache), or a correctly partitioned in memory cache.
 
 > **Important:**
 > 
 > For web apps and web APIs, there should be one token cache per user (per account) and thus the cache should be serialized per account. The `TokenCacheNotificationArgs` contains a cache key which can be used to partition the cache. 
 > 
-> For service-to-service scenarios, you will typically be using `AcquireTokenForClient` and the `TokenCache` key is not (yet) optimized for proper partitioning if you have a large number of resources you call. For most scenarios only a few resources are called, however there are scenarios where the resource count can be significant. If you are having a model where you don't fully control the number of resources and the number is higher than 10, it's highly recommended that you use the resource tenant as a partitioning key.
+
+Indeed, by default MSAL's cache has all the accounts with their tokens in memory. By using token cache serializers you partition the token caches depending on the cache key that is used because the cache is swapped between the storage (which can be memory) and MSAL memory each time it's needed. This means MSAL.NET only has very small caches at once in its memory. This is safer (you can only access what you should access to), and more performant. The partition is key-ed by the `TokenCacheNotificationArgs.SuggestedCacheKey`
+
+![image](https://user-images.githubusercontent.com/13203188/110296678-e2ded680-7ff2-11eb-9712-103d6b5b4ddb.png)
 
 If you are using ASP.NET Core or ASP.NET on .NET Framework, [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web) provides token cache serialization for you:
  - ASP.NET Core: The best is to leverage Microsoft.Identity.Web which already does the right thing. See [Token cache serialization](https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization).
