@@ -61,7 +61,7 @@ cacheHelper.RegisterCache(pca.UserTokenCache);
          
 ```
 
-### Token cache for a web app (confidential client application)
+### Token cache for a web app or web API (confidential client application)
 
 In the case of web apps or web APIs, caching should be handled differently than for public client applications. It's highly recommended to leverage a token cache serializer, which can be distributed cache, (e.g. Redis, Cosmos, or SQL Server, distributed in memory cache), or a correctly partitioned in memory cache.
 
