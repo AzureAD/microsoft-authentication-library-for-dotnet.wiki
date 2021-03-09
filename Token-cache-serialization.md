@@ -72,7 +72,7 @@ In the case of web apps or web APIs, caching should be handled differently than 
 
 Indeed, by default MSAL's cache has all the accounts with their tokens in memory. By using token cache serializers you partition the token caches depending on the cache key that is used because the cache is swapped between the storage (which can be memory) and MSAL memory each time it's needed. This means MSAL.NET only has very small caches at once in its memory. This is safer (you can only access what you should access to), and more performant. The partition is key-ed by the `TokenCacheNotificationArgs.SuggestedCacheKey`
 
-![image](https://user-images.githubusercontent.com/13203188/110296678-e2ded680-7ff2-11eb-9712-103d6b5b4ddb.png)
+![image](https://user-images.githubusercontent.com/13203188/110454488-9618ff80-80c7-11eb-86a1-48ccd8ddaea4.png)
 
 If you are using ASP.NET Core or ASP.NET on .NET Framework, [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web) provides token cache serialization for you:
  - ASP.NET Core: The best is to leverage Microsoft.Identity.Web which already does the right thing. See [Token cache serialization](https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization).
