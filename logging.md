@@ -63,23 +63,4 @@ In MSAL, logging is set per application at app creation using the .WithLogging b
 - ``DefaultLoggingEnabled`` enables the default logging for the platform. By default it's ``false``. If you set it to ``true`` it uses Event Tracing in Desktop/UWP applications, NSLog on iOS and logcat on Android.
 
 
-### Types involved in Logging
-
-In MSAL.NET, there is public class named ``Logger``. You will need to:
-- Set the ``LogCallback`` to a method of the proper signature to process and possibly display or store the log messages the way you want.
-- Set the logging level you expect
-- Set if you want to see PII information logged or not (by default it's not)
-
-The picture below presents the types involved in logging in MSAL 1.x
-![image](https://user-images.githubusercontent.com/13203188/37083135-7fbd06c0-21e6-11e8-9935-c878b5c12ddc.png)
-
-whereas this one presents the types involved in logging in MSAL 2.x. They are the same except that the `LogLevel` enumeration is no longer a nested type of `Logger`
-![image](https://user-images.githubusercontent.com/13203188/44194274-c4afe300-a135-11e8-8671-28f0c67a1a37.png)
-
-You can set the following properties on the static class named ``Logger``:
-- ``Level`` enables you to decide which level of logging you want. Setting it to Errors will only get errors
-- ``PiiLoggingEnabled`` enables you to decide if you want to log PII or not. By default this is set to false, so that your application is compliant with GDPR.
-- ``LogCallback`` is set to a delegate that does the logging. If ``PiiLoggingEnabled`` is true, this method will receive the messages twice: once with the ``containsPii`` parameter equals false and the message without PII, and a second time with the ``containsPii`` parameter equals to true and the message might contain PII. In some cases (when the message does not contain PII), the message will be the same.
-- ``DefaultLoggingEnabled`` enables the default logging for the platform. By default it's ``false``. If you set it to ``true`` it uses Event Tracing in Desktop/UWP applications, NSLog on iOS and logcat on Android.
-
 
