@@ -2,33 +2,34 @@ MSAL is now able to call Windows Authentication Manager, a Win10 component that 
 
 ## Availability
 
-MSAL 4.25+ supports WAM on UWP, .NET Classic, .NET Core 3.x and .NET 5
+MSAL 4.25+ supports WAM on UWP, .NET Classic, .NET Core 3.x and .NET 5 
 
+For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) and not just `net5.0`. Your app will still run on older versions of Windows if you add `<SupportedOSPlatformVersion>7</SupportedOSPlatformVersion>` in the csproj. 
 
-For .NET Classic and .NET Core 3.x, please install [this package](https://www.nuget.org/packages/Microsoft.Identity.Client.Desktop/) alongside MSAL.
+For .NET Classic and .NET Core 3.x, please install [this package](https://www.nuget.org/packages/Microsoft.Identity.Client.Desktop/) alongside MSAL and call `WithDeasktopFeatures()`.
 
-For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) and not just `net5.0`
 
 ## WAM value proposition
 
-* Get the "latest" authentication experience that Windows can offer
-* Integration with Windows' "Email and Accounts" view
+* Enhanced security (your app does not have access to the RT)
 * Support for Windows Hello and Conditional Access 
-* Better SSO capabilities than MSAL's built-in browser
-* FIDO support (e.g. login with Yubi keys)
-* Enhanced security
+* Integration with Windows' "Email and Accounts" view
+* Single Sing On 
+* FIDO support (e.g., login with Yubi keys)
+* Most bug fixes and enhancements will be shipped with Windows
 
-## WAM Limitations and Known issues
+
+## WAM Limitations 
 
 * B2C authorities are not supported
-* FIDO support for MSA accounts is not yet available 
 
 ## WAM calling pattern 
 
 ```csharp
 
 // 1. Configuration - read below about redirect URI
-var pca = PublicClientApplicationBuilder.Create("client_id").WithBroker(true);
+var pca = PublicClientApplicationBuilder.Create("client_id")
+.WithBroker(true);
 
 // 2. Token cache persistence (not required on UWP as MSAL does it for you)
 CacheHelper.BindCache(pca.UserTokenCache); 
@@ -36,7 +37,6 @@ CacheHelper.BindCache(pca.UserTokenCache);
 // 3. GetAccounts
 var accounts = await pca.GetAccountsAsync();
 var accountToLogin = // choose an account, or null, or use PublicClientApplication.OperatingSystemAccount for the default OS account
-
 
 try
 {
@@ -52,6 +52,7 @@ catch (MsalUiRequiredException) // no change in the pattern
     // 6. AcquireTokenInteractive
     var authResult = await pca.AcquireTokenInteractive(new[] { "User.Read" })
                               .WithAccount(accountToLogin)  // this already exists in MSAL, but it is more important for WAM
+                              .WithParentActivityOrWindow(myWindowHandle) // to be able to parent WAM's windows to your app (optional, but highly recommended; not needed on UWP)
                               .ExecuteAsync();
 }
 
@@ -59,7 +60,7 @@ catch (MsalUiRequiredException) // no change in the pattern
 
 ## 1. Configuration
 
-The `.WithBroker` api already exists on Android and iOS, so this is a natural addition.
+Call `.WithBroker(true)`. If a broker is not present (e.g. Win8.1, Mac or Linux), then MSAL will fallback to a browser! Redirect uri rules apply to the browser.
 
 ## Redirect Uri
 
@@ -87,7 +88,7 @@ It's important to persist MSAL's token cache because MSAL needs to save internal
 
 `GetAccounts` returns accounts of users who will have previously logged in interactively. 
 
-In addition to this, WAM is able to list the "work and school" accounts configured in Windows for Win32 apps but not for UWP apps. 
+In addition to this, WAM can list the "work and school" accounts configured in Windows for Win32 apps but not for UWP apps. 
 
 Note: Microsoft (i.e. outlook.com etc.) accounts will not be listed in Win32 nor UWP.
 
@@ -99,43 +100,28 @@ There are no changes to how this API should be used.
 
 WAM's interactive operations require being on the UI thread. MSAL throws a meaningful exception when not on UI thread. This does NOT apply to console apps.
 
-A general purpose method for getting back on the UI thread (this is what MSAL does at the moment):
+## 6. AcquireTokenInteractive 
 
-- include this [class](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/530d9f08b2c5f59edc2ad1dd82ca0729114e271e/src/client/Microsoft.Identity.Client/Platforms/Features/WamBroker/SyncronizationHelper.cs#L13) that makes the SyncronizationContext awaitable 
+### 6.1 WithAccount
 
-```csharp
-// when on the UI thread, capture the SyncronizationContext
-var syncContext = SyncronizationContext.Current;
-
-// do some stuff, possibly moving away from the UI thread
-
-await syncContext; // moves you back to the UI thread
-
-// call AcquireTokenInteractive
-
-```
-
-## 6. AcquireTokenInteractive + WithAccount
-
-MSAL tries to see if it can associate a WAM account to the MSAL account.  It will succeed if: 
+Provides an "accelerated" authentication experience if:
 
 1. the MSAL account was originally obtained via WAM (i.e. via `AcquireTokenInteractive` with picker) OR
-1. WAM is able to list accounts (see `GetAccounts` paragraph for restrictions) and is able to match the given MSAL account 
+1. WAM and find a Work and School account in Windows
 
-### 6.1 Interactive without Account Picker
+### 6.2 Interactive + login hint
 
-If you have an account, but it cannot be refreshed (e.g. password expired, tenant admin forces users to relogin, AAD detects a security anomaly etc.), then AcquireTokenInteractive looks like this:
+WAM is not able to pre-populate the username field with a login hint, unless an Work and School account with the same username is found in Windows.
 
 ![interactive](https://user-images.githubusercontent.com/12273384/94662498-612aa480-0300-11eb-9e3c-80909e4ddc07.png)
 
+### 6.3 Interactive with Account Picker
 
-### 6.2 Interactive with Account Picker
-
-If `.WithAccount` is not used, or if an associated WAM account is not found, then MSAL will display the account picker:
+In all other caess MSAL will display the account picker:
 
 ![account_picker](https://user-images.githubusercontent.com/12273384/94662380-37717d80-0300-11eb-9b26-299ce826eeca.png)
 
-Note that the user has the ability to add a new account to the list, not present in Windows. 
+Note that the user can add a new account to the list, not present in Windows. 
 
 ## Sample
 
