@@ -49,6 +49,9 @@ The correlation ID can be obtained in 3 ways:
 2. From a service service exception `MsalServiceException.CorrelationId`
 3. You can start the auth flow by passing your own correlation Id `.WithCorrelationId(Guid)`. Don't use a constant or we won't be able to differentiate requests.
 
+## WAM logging
+
+If you are using WAM, collect the MSAL verbose logs first. If more investigation is needed, follow: https://aka.ms/wamhot - this will use a tool created by Office that collects WAM traces. You can use the tool with any program.
 
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to turn this on (See ``PiiLoggingEnabled`` below). By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements and in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
