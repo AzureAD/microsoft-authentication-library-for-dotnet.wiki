@@ -1,12 +1,12 @@
-## Follow the decision tree to see if MSAL.NET alone is enough, or if you need [Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web), or both.
+### Follow the decision tree to see if MSAL.NET alone is enough, or if you need [Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web), or both.
 
 ![image](https://user-images.githubusercontent.com/19942418/110971276-83910700-830f-11eb-8c89-35bf10291ef3.png)
 
-## Use MSAL.NET
+# Use MSAL.NET
 
 You're building a desktop or mobile app. Use MSAL.NET directly and start [acquiring tokens](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively) for your public client application.
 
-## Use **hybrid model** MSAL.NET and [Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web/)
+# Use **hybrid model** MSAL.NET and [Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web/)
 
 You're on .NET Framework or pure .NET Core. You are a web app or a web API, or a daemon application, which is a confidential client. 
 In MSAL.NET, an in-memory token cache is provided by default. To take advantage of the in memory cache you will have to keep the Client Application in memory as MSAL.NET doesn't have any statics for the cache. 
@@ -26,7 +26,7 @@ Examples of how to use token caches for web apps and web APIs are available in t
 
 Microsoft Identity Web also helps with [certificate loading](https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net#help-loading-certificates). 
 
-## Use [Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web/)
+# Use [Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web/)
 
 I'm using ASP.NET Core. See what Microsoft Identity Web has to offer:
 
