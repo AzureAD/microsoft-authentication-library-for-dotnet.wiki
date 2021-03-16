@@ -1,7 +1,7 @@
 ## Fast build 
 
 MSAL .Net supports MANY target frameworks (seven!), but most of the time contributors are only interested in one. To get MSAL to build for all the frameworks, you'll need a pretty hefty Visual Studio 2019 installation plus several Windows SDKs. 
-To workaround against this, open [this file](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Directory.Build.props#L5) and comment out the targets you are not interested in. 
+To workaround against this, open [this file](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Microsoft.Identity.Client.csproj#L5) and comment out the targets you are not interested in. 
 
 Visual Studio gets a bit confused when you do this, so close it, go to a dev command line run `msbuild /t:restore LibsAndSamples.sln`. Reopen Visual Studio.
 
