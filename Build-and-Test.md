@@ -1,26 +1,9 @@
 ## Fast build 
 
-MSAL .Net supports MANY target frameworks (seven!), but most of the time contributors are only interested in one. To get MSAL to build for all the frameworks, you'll need a pretty hefty Visual Studio 2019 installation plus several Windows SDKs. 
-To workaround against this, open [this file](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Microsoft.Identity.Client/Microsoft.Identity.Client.csproj#L3) and comment out the targets you are not interested in. 
+MSAL .Net supports MANY target frameworks (seven!), but most of the time contributors are only interested in one or two. To get MSAL to build for all the frameworks, you'll need a hefty Visual Studio 2019 installation plus several Windows SDKs. 
+To work around against this, open [this file](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Microsoft.Identity.Client/Microsoft.Identity.Client.csproj#L3) and comment out the targets you are not interested in. Keeping the pure .NET targets and eliminating UWP and Xamarin results in a fast build and you can run all unit tests.
 
-Visual Studio gets a bit confused when you do this, so close it, go to a dev command line run `msbuild /t:restore LibsAndSamples.sln`. Reopen Visual Studio.
-
-Feel free to unload all the projects in the solution except Microsoft.Identity.Client and the unit tests. 
-
-## Full Visual Studio 2019 installation
-
-* Use Visual Studio Installer to update or add these workloads: 
-  * Web & Cloud
-    * ASP.NET and web development
-    * Azure development
-  * Desktop & Mobile
-    * .NET desktop development
-    * Universal Windows Platform Development
-    * Mobile Development with .NET
-  * Other Toolsets
-    * .NET Core cross-platform development
-
-* Android SDK level 28 (Pie) and Android SDK build tools are required. If these are not installed through the VS Installer, use the Android SDK Manager (Visual Studio > Tools > Android > Android SDK Manager…)
+You may need to restart VS after you comment out targets.
 
 ### Visual Studio for Mac
 
