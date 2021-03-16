@@ -20,11 +20,6 @@ Note: if you run into strong name validation issues, please log a bug. Workaroun
 
 You won't be able to run the Integration test or Automation tests because they require access to a Microsoft KeyVault which is locked down. These tests will run as part of our DevOps pipelines though.
 
-Run the unit tests from the assemblies: 
-
-- Microsoft.Identity.Test.Unit.net45 
-- Microsoft.Identity.Test.Unit.netcore
-
 ## Package
 
 From VS or from the command line if you wish to control the versioning:
