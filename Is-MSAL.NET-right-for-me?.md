@@ -10,12 +10,10 @@ You're building a desktop or mobile app. Use MSAL.NET directly and start acquiri
 
 # Use **hybrid model** MSAL.NET and [Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web/)
 
-You're on .NET Framework or pure .NET Core. You are a web app or a web API, or a daemon application, which is a confidential client. 
-In MSAL.NET, an in-memory token cache is provided by default. To take advantage of the in memory cache you will have to keep the Client Application in memory as MSAL.NET doesn't have any statics for the cache. 
+You're building a web app or a web API, or a daemon application (a confidential client application) running on .NET Framework or pure .NET Core (not ASP.NET Core). In MSAL.NET, an in-memory token cache is provided by default, however, in the case of web apps or web APIs, caching should be handled differently than for public client applications (desktop or mobile apps) as it requires to be partitioned correctly. It's highly recommended to leverage a token cache serializer, which can be a distributed cache, (e.g. Redis, Cosmos, or SQL Server, distributed in memory cache), or a correctly partitioned in memory cache.
 
-However, in the case of web apps or web APIs, caching should be handled differently than for public client applications (desktop or mobile apps). It's highly recommended to leverage a token cache serializer, which can be a distributed cache, (e.g. Redis, Cosmos, or SQL Server, distributed in memory cache), or a correctly partitioned in memory cache.
+By using token cache serializers you partition the token caches depending on the cache key that is used because the cache is swapped between the storage and MSAL's memory. This cache key is computed by MSAL.NET as a function of the flow you use
 
-By using token cache serializers you partition the token caches depending on the cache key that is used because the cache is swapped between the storage.
 ![image](https://user-images.githubusercontent.com/13203188/110454488-9618ff80-80c7-11eb-86a1-48ccd8ddaea4.png)
 
 ### Why do I need Microsoft Identity Web?
