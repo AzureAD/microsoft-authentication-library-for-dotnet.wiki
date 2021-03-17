@@ -4,7 +4,9 @@
 
 # Use MSAL.NET
 
-You're building a desktop or mobile app. Use MSAL.NET directly and start [acquiring tokens](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Acquiring-tokens-interactively) for your public client application.
+You're building a desktop or mobile app. Use MSAL.NET directly and start acquiring tokens for your public client application. For details see:
+- [Acquiring token in a desktop app](https://docs.microsoft.com/azure/active-directory/develop/scenario-desktop-acquire-token?tabs=dotnet), and using [WAM](wam)
+- [Acquiring token in a mobile application](https://docs.microsoft.com/azure/active-directory/develop/scenario-mobile-acquire-token)
 
 # Use **hybrid model** MSAL.NET and [Microsoft Identity Web](https://github.com/AzureAD/microsoft-identity-web/)
 
