@@ -6,7 +6,29 @@ A modern embedded browser based on Microsoft Edge, capable of performing Windows
 
 - All Windows versions
 - MSAL version 4.28.0 or higher
-- [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) installed on the machine 
+- [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) must be installed on the machine 
+
+## Evergreen runtime
+WebView2 runtime is not available on Windows by default. Applications should install it or guide end users to install it. Installing it requires admin access.
+
+## Fixed runtime
+As an alternative to the evergreen runtime, apps can bundle a fixed runtime. 
+
+```csharp
+var builder = pca.AcquireTokenInteractive(scopes)
+  .WithUseEmbeddedWebView(true);
+
+// checks for the evergreen WebView2 runtime 
+if (!pca.IsEmbeddedWebViewAvailable())
+{
+    builder = builder.WithEmbeddedWebViewOptions(
+        new EmbeddedWebViewOptions()
+        {
+            WebView2BrowserExecutableFolder = @"c:\my_app\webview2\fixed_version"
+        });
+}
+
+```
 
 # Changes to call pattern
 
