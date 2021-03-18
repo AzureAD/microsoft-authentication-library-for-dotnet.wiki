@@ -16,7 +16,7 @@ For .NET Classic and .NET Core 3.x, please install [this package](https://www.nu
 * Integration with Windows' "Email and Accounts" view
 * Single Sing On 
 * FIDO support (e.g., login with Yubi keys)
-* Most bug fixes and enhancements will be shipped with Windows
+* Most bug fixes and enhancements will be shipped with Windows 
 
 
 ## WAM Limitations 
