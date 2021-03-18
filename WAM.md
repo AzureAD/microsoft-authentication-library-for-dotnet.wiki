@@ -28,7 +28,10 @@ For .NET Classic and .NET Core 3.x, please install [this package](https://www.nu
 ```csharp
 
 // 1. Configuration - read below about redirect URI
-var pca = PublicClientApplicationBuilder.Create("client_id").WithBroker(true).Build();
+var pca = PublicClientApplicationBuilder.Create("client_id")
+          .WithExperimentalFeatures() // in public preview
+          .WithBroker()
+          .Build();
 
 // 2. Token cache persistence (not required on UWP as MSAL does it for you)
 CacheHelper.BindCache(pca.UserTokenCache); 
