@@ -11,7 +11,7 @@ For .NET Classic and .NET Core 3.x, please install [this package](https://www.nu
 
 ## WAM value proposition
 
-* Enhanced security (your app does not have access to the RT)
+* Enhanced security (your app does not have to manage the powerful refresh token)
 * Support for Windows Hello and Conditional Access 
 * Integration with Windows' "Email and Accounts" view
 * Single Sing On 
