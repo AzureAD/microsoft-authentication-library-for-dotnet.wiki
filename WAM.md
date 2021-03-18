@@ -88,7 +88,7 @@ It's important to persist MSAL's token cache because MSAL needs to save internal
 
 `GetAccounts` returns accounts of users who will have previously logged in interactively. 
 
-In addition to this, WAM can list the "work and school" accounts configured in Windows for Win32 apps but not for UWP apps. This is an opt-in feature, see Advanced Features below.
+In addition to this, WAM can list the "work and school" accounts configured in Windows for Win32 apps but not for UWP apps. This is an opt-in feature, see [Advanced Options](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#advanced-options) below.
 
 Note: Microsoft (i.e. outlook.com etc.) accounts will not be listed in Win32 nor UWP.
 
