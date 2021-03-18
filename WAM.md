@@ -88,7 +88,7 @@ It's important to persist MSAL's token cache because MSAL needs to save internal
 
 `GetAccounts` returns accounts of users who will have previously logged in interactively. 
 
-In addition to this, WAM can list the "work and school" accounts configured in Windows for Win32 apps but not for UWP apps. 
+In addition to this, WAM can list the "work and school" accounts configured in Windows for Win32 apps but not for UWP apps. This is an opt-in feature, see Advanced Features below.
 
 Note: Microsoft (i.e. outlook.com etc.) accounts will not be listed in Win32 nor UWP.
 
@@ -122,6 +122,19 @@ In all other caess MSAL will display the account picker:
 ![account_picker](https://user-images.githubusercontent.com/12273384/94662380-37717d80-0300-11eb-9b26-299ce826eeca.png)
 
 Note that the user can add a new account to the list, not present in Windows. 
+
+## Advanced Features
+
+```csharp
+.WithWindowsBrokerOptions(new WindowsBrokerOptions()
+{
+    // GetAccounts will return Work and School accounts from Windows
+    ListWindowsWorkAndSchoolAccounts = true,
+
+    // Legacy support for 1st party apps only
+    MsaPassthrough = true
+})
+```
 
 ## Sample
 
