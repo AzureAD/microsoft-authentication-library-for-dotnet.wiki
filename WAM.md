@@ -123,7 +123,7 @@ In all other caess MSAL will display the account picker:
 
 Note that the user can add a new account to the list, not present in Windows. 
 
-## Advanced Features
+## Advanced Options
 
 ```csharp
 .WithWindowsBrokerOptions(new WindowsBrokerOptions()
