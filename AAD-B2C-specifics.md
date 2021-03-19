@@ -109,6 +109,21 @@ private async void EditProfileButton_Click(object sender, RoutedEventArgs e)
   . . .
 }
 ```
+
+Now in preview, is [Self-service password reset](https://docs.microsoft.com/en-us/azure/active-directory-b2c/add-password-reset-policy?pivots=b2c-user-flow#self-service-password-reset-recommended), which means the new password reset experience is now part of the sign-in or sign-up/sign-in (Recommended) user flows. This also means, once you have enabled this preview feature, you can remove this section of code:
+
+```csharp
+ if (ex.Message.Contains("AADB2C90118"))
+{
+       authResult = await app.AcquireTokenInteractive(App.ApiScopes)
+              .WithParentActivityOrWindow(new WindowInteropHelper(this).Handle)
+              .WithPrompt(Prompt.SelectAccount)
+              .WithB2CAuthority(App.AuthorityResetPassword)
+              .ExecuteAsync();
+}
+```
+Or whichever special logic you were doing to process the `AADB2C90118` error.
+
 ### Resource Owner Password Credentials (ROPC) With B2C
 For more details on the ROPC flow, please see this [documentation](Username-Password-Authentication).
 
