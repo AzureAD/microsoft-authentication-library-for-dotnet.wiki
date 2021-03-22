@@ -1,5 +1,9 @@
 # Token Cache serialization
 
+## Should I use MSAL.NET or Microsoft.Identity.Web ?
+
+See [Is MSAL.NET right for me](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Is-MSAL.NET-right-for-me%3F) to understand the decision tree.
+
 ## A non-partitioned in-memory token cache is provided by default
 
 In MSAL.NET, an in-memory token cache is provided by default. To take advantage of the in memory cache you will have to keep the Client Application in memory as MSAL.NET doesn't have any statics for the cache. **Please note this is different from ADAL!**
