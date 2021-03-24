@@ -1,4 +1,4 @@
-MSAL is now able to call Windows Authentication Manager, a Win10 component that ships with the OS. This mechanism is in public preview.
+MSAL is now able to call Web Account Manager, a Win10 component that ships with the OS. This component acts an authentication broker. This mechanism is in public preview.
 
 ## Availability
 
