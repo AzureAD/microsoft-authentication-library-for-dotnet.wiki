@@ -22,4 +22,4 @@ Authority validation is not currently supported for regional Azure authorities. 
 
 ## Known errors
 
-`AADSTS700023: Client assertion audience claim does not match Realm issuer.` is thrown if an invalid regional authority is used.
+`AADSTS700023: Client assertion audience claim does not match Realm issuer.` is thrown if an invalid regional authority is used. 
