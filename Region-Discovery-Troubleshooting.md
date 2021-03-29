@@ -19,3 +19,7 @@ var cca = ConfidentialClientApplicationBuilder(client_id)
 ## Authority validation
 
 Authority validation is not currently supported for regional Azure authorities. You can set the validateAuthority flag to false to use Azure Regional authority. Do not disable authority validation if you read the authority from an untrusted source, for example from the WWWAuthenticate header of an HTTP request that resulted in a 401 response. Disable authority validation if the authority comes from a trusted source such as Config file, or if you hardcode it to "https://login.microsoftonline.com/<tenant>" or similar.
+
+## Known errors
+
+`AADSTS700023: Client assertion audience claim does not match Realm issuer.` is thrown if an invalid regional authority is used.
