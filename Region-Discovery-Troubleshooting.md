@@ -1,12 +1,12 @@
-AAD is adding support for regional STS (ESTS-Regional). Currently only S2S (client_credentials) flow and available via opt-in.
+AAD is adding support for regional STS (ESTS-Regional). Currently only the service to service flow (client_credentials / AcquireTokenForClient) is available via opt-in.
 
 ## Region detection 
 
 If you know the region - use it.
-If you don't know the region, MSAL can attempt auto-discovery. This works for some Azure systems, such as some VMs and Azure Functions. If the auto-detection fails, the non-regional authority is used.
+If you don't know the region, MSAL can attempt auto-discovery. This works for some Azure systems, such as some VMs (through IDMS) and Azure Functions (using environment variables are defined). If the auto-detection fails, the non-regional authority is used.
 
 ```csharp
-// if app knows the region, use it as MSAL cannot reliably detect it
+// if app knows the region, use it as MSAL cannot always reliably detect it depending on the cases
 string region = Config.Region ?? ConfidentialClientApplication.AttemptRegionDiscovery;
 
 var cca = ConfidentialClientApplicationBuilder(client_id)
