@@ -67,6 +67,7 @@
 - [Getting scopes / consent for several Web APIs](Acquiring-tokens-interactively#how-to-get-consent-for-several-resources)
 - [TLS issues](tls-issues)
 - [Don't!](do-not)
+- [Troubleshooting](troubleshooting)
 
 ### Other resources
 - [MSAL.NET reference documentation](https://docs.microsoft.com/active-directory/adal/microsoft.identity.client)
