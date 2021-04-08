@@ -6,6 +6,8 @@ You also want to check if you should use Microsoft Identity Web, a higher level 
 
 # Use the token cache 
 
+> Note: if you use Microsoft.Identity.Web, you don't need to worry about the cache, as it implements the right cache behavior. If you don't use Microsoft.Identity.Web but are building a web app or web API, you'd want to consider an [hybrid approach](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Is-MSAL.NET-right-for-me%3F#use-hybrid-model-msalnet-and-microsoft-identity-web)
+
 **Default behaviour:** MSAL builds an internal in-memory cache of tokens when it fetches tokens from AAD.
 
 **Recommendation:** Make sure you call `AcquireTokenSilent` method which first checks the cache for a valid token before making a call to AAD. For service-to-service calls, `AcquireTokenForClient` uses the token cache by default.
