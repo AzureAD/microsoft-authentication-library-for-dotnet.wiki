@@ -48,6 +48,8 @@ Add `WithLegacyCacheCompatibility(false)` when constructing your app to disable 
 
 In web app and web API scenarios, it is recommended to use a new `ConfidentialClientApplication` on each session and to serialize in the same way - one token cache per session. This scales well and also increases security. The [official samples](https://docs.microsoft.com/en-gb/azure/active-directory/develop/sample-v2-code) show how to do this.
 
+> Note: Microsoft.Identity.Web does this.
+
 # HttpClient 
 
 **Default behaviour**: An HttpClient is created for each `PublicClientApplication` / `ConfidentialClientApplication`. This does not scale well for web sites / web API where we recommend to have a `ClientApplication` object for each user session.
