@@ -189,7 +189,7 @@ The redirect URI is the URI where the identity provider will send the security t
 For public client application developers using MSAL.NET:
 - You don't need to pass the ``RedirectUri`` as it's automatically computed by MSAL.NET. This RedirectUri is set to the following values depending on the platform:
 
-- ``urn:ietf:wg:oauth:2.0:oob`` for all the Windows platforms
+- ``https://login.microsoftonline.com/common/oauth2/nativeclient`` for all the Windows platforms
 - ``msal{ClientId}://auth`` for Xamarin Android and iOS
 
 However, the redirect URI needs to be configured in the [App Registration Preview](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredAppsPreview)
