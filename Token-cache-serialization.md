@@ -42,7 +42,7 @@ See See https://github.com/AzureAD/microsoft-authentication-extensions-for-dotne
 
 ```csharp
  var storageProperties =
-     new StorageCreationPropertiesBuilder(Config.CacheFileName, Config.CacheDir, Config.ClientId)
+     new StorageCreationPropertiesBuilder(Config.CacheFileName, Config.CacheDir)
      .WithLinuxKeyring(
          Config.LinuxKeyRingSchema,
          Config.LinuxKeyRingCollection,
