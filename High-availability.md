@@ -1,3 +1,5 @@
+For client credential (app 2 app) flow, please see https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-credential-flows which has a topic on High-Availablity first.
+
 # Use the latest MSAL 
 
 MSAL is used by many applications, both Microsoft internal and external. We treat scalability issues as high priority bugs. Using the latest version of the library ensures it has the latest scalability improvements.
@@ -10,17 +12,15 @@ You also want to check if you should use Microsoft Identity Web, a higher level 
 
 **Default behaviour:** MSAL builds an internal in-memory cache of tokens when it fetches tokens from AAD.
 
-**Recommendation:** Make sure you call `AcquireTokenSilent` method which first checks the cache for a valid token before making a call to AAD. For service-to-service calls, `AcquireTokenForClient` uses the token cache by default.
+**Recommendation:** Make sure you call `AcquireTokenSilent` method which first checks the cache for a valid token before making a call to AAD. 
 
 **Default behaviour:** Each `PublicClientApplication` (PCA) or `ConfidentialClientApplication` (CCA) maintains a token cache in memory.
 
 **Recommendation:** Do not re-create a new application object for each token request, unless cache serialization is enabled (see next point), because once the application instance is garbage collected, the internal cache will be disposed of too.
 
-**Default behaviour:** Using a singleton `ConfidentialClientApplication` tends to lead to slower performance, as each request has to search through many cache items. Based on the performed testing `AcquireTokenForClient` takes ~5ms with 10k cache items and ~95ms with 100k cache items. [Performance testing wiki.](https://aka.ms/msal-net-performance-testing)
+**Default behaviour:** Using a singleton `ConfidentialClientApplication` tends to lead to slower performance, as each request has to search through many cache items. This does not apply to `AcquireTokenForClient` / app cache.
 
-**Recommendation:** General strategy is to partition the cached data into smaller equal buckets, so that search is performed across the fewer number of cache items. The partition key could be anything that can equally divide the tokens, for example, tenant ID, client ID. Examples:
-- Instead of one CCA, create a collection of CCA instances partitioned by your chosen data point.
-- Add a serialization cache to the CCA instance, and use your chosen partition key as a key into the cache. This will make sure the internal CCA cache is reloaded with only the partitioned data (and not the whole set).
+**Recommendation:** See [token caching](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization#token-cache-for-a-web-app-or-web-api-confidential-client-application)
 
 **Default behaviour:** MSAL maintains a secondary ADAL token cache for migration scenarios between ADAL and MSAL. ADAL cache operations are very slow.
 **Recommendation:** Disable ADAL cache if you are not interested in migrating from ADAL. This will make a **BIG** perf improvement - see perf measurements [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2309). 
