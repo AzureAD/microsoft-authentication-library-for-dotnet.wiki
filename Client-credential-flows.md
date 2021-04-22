@@ -51,9 +51,10 @@ Please see [distributed cache implementations](https://github.com/AzureAD/micros
 ## High Availability 
 
 **Problem:**
-A single token is a few kilobytes long. If your service needs to handle tokens for many tenants, the token cache will store them all and may go out of memory. 
+My service is running out of memory. 
 **Solution:** 
-Provision enough RAM on the machines running your service or use a distributed cache.
+Provision enough RAM on the machines running your service or use a distributed cache. 
+A single token is a only a few KB in size, but there is 1 token for each tenant! A multi-tenant service sometimes needs tokens for 0.5M tenants. 
 
 **Problem:** How can I avoid requesting new tokens on each machine of my distributed service?
 **Solution:** Use a distributed cache like Redis.
