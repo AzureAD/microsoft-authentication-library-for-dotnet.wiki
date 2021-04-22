@@ -25,6 +25,9 @@ var singletonApp = ConfidentialClientApplicationBuilder.Create(config.ClientId)
            .WithCertificate(certificate) // or .WithSecret(secret)
            .Build();
 
+// If instead you need to re-create the ConfidentialClientApplication on each request, you MUST customize 
+// the cache serialization (see below)
+
 // when making the request, specify the tenanted authority
 var authResult = await app.AcquireTokenForClient(scopes: new [] {  "some_app_id_uri/.default"})        // uses the token cache automatically, which is optimized for multi-tenant access
                    .WithAuthority(AzureCloudInstance.AzurePublic, "{tenantID}")  // do not use "common" or "organizations"!
@@ -38,7 +41,9 @@ Important: Token cache performance was significantly improved in MSAL 4.30
 
 ### Custom Cache Serialization
 
-You can serialize the token cache to a location of your choice, for example to a Redis service. Please see [distributed cache implementations](https://github.com/AzureAD/microsoft-identity-web/tree/master/src/Microsoft.Identity.Web/TokenCacheProviders/Distributed) and [binding the token cache](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization#token-cache-for-a-daemon-app).
+You can serialize the token cache to a location of your choice, for example in-memory or in distributed location like Redis. 
+
+Please see [distributed cache implementations](https://github.com/AzureAD/microsoft-identity-web/tree/master/src/Microsoft.Identity.Web/TokenCacheProviders/Distributed) and [binding the token cache](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization#token-cache-for-a-daemon-app).
 
 ## High Availability 
 
