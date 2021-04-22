@@ -41,7 +41,10 @@ Important: Token cache performance was significantly improved in MSAL 4.30
 
 ### Custom Cache Serialization
 
-You can serialize the token cache to a location of your choice, for example in-memory or in distributed location like Redis. 
+You can serialize the token cache to a location of your choice for example in-memory or in distributed location like Redis. You would do this to: 
+
+- share the token cache between several instances of ConfidentialClientApplication 
+- persist the token cache to Redis to share it between different machines
 
 Please see [distributed cache implementations](https://github.com/AzureAD/microsoft-identity-web/tree/master/src/Microsoft.Identity.Web/TokenCacheProviders/Distributed) and [binding the token cache](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization#token-cache-for-a-daemon-app).
 
