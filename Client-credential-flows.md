@@ -52,17 +52,14 @@ Please see [distributed cache implementations](https://github.com/AzureAD/micros
 
 **Problem:**
 My service is running out of memory. 
-
 **Solution:** 
 Provision enough RAM on the machines running your service or use a distributed cache. 
 A single token is a only a few KB in size, but there is 1 token for each tenant! A multi-tenant service sometimes needs tokens for 0.5M tenants. 
 
 **Problem:** How can I avoid requesting new tokens on each machine of my distributed service?
-
 **Solution:** Use a distributed cache like Redis.
 
 **Problem:** I customized my cache. How can I monitor the hit rate?
-
 **Solution:** The result object will tell you if the token comes from the cache or not: 
 
 ```csharp
@@ -70,11 +67,9 @@ authResult.AuthenticationResultMetadata.TokenSource == TokenSource.Cache
 ```
 
 **Problem:** I am getting "loop detected" errors
-
 **Solution:** You are calling AAD for a token to often and AAD is throttling you. You need to use a cache - either the in-memory one (as per the sample above) or a persisted one. 
 
 **Problem:** `AcquireTokenClient` latency is too high
-
 **Possible Solutions:** Please ensure you have a high token cache hit rate. 
 The in-memory cache is optimized for searching through tokens that come from different client_id or different tenant_id. It is not optimized for storing tokens with different scopes. You need to use a different cache key that includes the scope. See https://aka.ms/msal-net-performance-testing
 
