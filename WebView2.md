@@ -35,11 +35,12 @@ if (!pca.IsEmbeddedWebViewAvailable())
 - On NET5-windows, there is no change
 - On NET Classic and .NET Core 3.1, add a reference to [Microsoft.Identity.Client.Desktop]( https://www.nuget.org/packages/Microsoft.Identity.Client.Desktop/) and call `.WithDesktopFeatures()`
 
-```csarph
+```CSharp
 
-var pca = PublicClienntApplicationBuilder.Create("client_id")
-.WithDesktopFeatures()
-.Build()
+var pca = PublicClienntApplicationBuilder
+    .Create("client_id")
+    .WithDesktopFeatures()
+    .Build()
 ```
 
 ## Behaviour 
@@ -48,5 +49,7 @@ var pca = PublicClienntApplicationBuilder.Create("client_id")
 |  	|  Embedded WebView	| Default WebView 	|  	
 |-	|-	|-	|
 |  NET Fx         | WebView2, fallback to Legacy |  Embedded 		|  
-|  NET Core 	| WebView2 only	| Embedded |  	
-|  NET 5 | WebView2 only	| Embedded |  	
+|  NET Core 	| WebView2, fallback to Legacy* | Embedded |  	
+|  NET 5 | WebView2, fallback to Legacy* | Embedded |  	
+
+*_In .NET Core and .NET 5, fallback to legacy WebView is available starting in MSAL 4.30.0._
