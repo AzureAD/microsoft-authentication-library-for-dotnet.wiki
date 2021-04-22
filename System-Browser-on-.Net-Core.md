@@ -1,15 +1,15 @@
-_Note_: this feature is available from version 4.0.0 on .Net Core and from version 4.1.0 on .Net Classic. 
+_Note_: this feature is available from version 4.0.0 on .NET Core and from version 4.1.0 on .NET Classic. 
 
 ## Embedded vs System Web UI
 
-MSAL is a multi-framework library and has framework specific code to host a browser in a UI control (e.g. on .Net Classic it uses WinForms, on Xamarin it uses native mobile controls etc.). This is called `embedded` web ui. 
+MSAL is a multi-framework library and has framework specific code to host a browser in a UI control (e.g. on .NET Classic it uses WinForms, on Xamarin it uses native mobile controls etc.). This is called `embedded` web UI. 
 Alternatively, MSAL is also able to kick off the system OS browser. 
 
 We recommend that you use the platform default, and this is typically the system browser. The system browser is better at remembering the users that have logged in before. If you need to change this behavior, use `WithUseEmbeddedWebView(bool)`
 
 ## Limitations
 
-B2C and ADFS 2019 do not yet implement the "any port" option. So you cannot set "http://localhost" (no port) redirect uri, but only "http://localhost:1234" (with port) uri. This means that you will have to do your own port management, for example you can reserve a few ports and configure them as redirect uris. Then your app can cycle through them until a port is free - this can then be used by MSAL. 
+B2C and ADFS 2019 do not yet implement the "any port" option. So you cannot set "http://localhost" (no port) redirect URI, but only "http://localhost:1234" (with port) URI. This means that you will have to do your own port management, for example you can reserve a few ports and configure them as redirect URIs. Then your app can cycle through them until a port is free - this can then be used by MSAL. 
 
 UWP doesn't support listening to a port and thus doesn't support System Browsers, [Read more](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/MSAL.NET-uses-web-browser#uwp-does-not-use-the-system-webview).
 
@@ -32,8 +32,8 @@ MSAL needs to listen on on `http://localhost:port` and intercept the code that A
 
 To achieve this: 
 
-1. During app registration, configure `http://localhost` as a redirect uri (not currently supported by B2C)
-2. When you construct your PubliClientApplication, specify this redirect uri:
+1. During app registration, configure `http://localhost` as a redirect URI (not currently supported by B2C)
+2. When you construct your PubliClientApplication, specify this redirect URI:
 
 ```csharp
 IPublicClientApplication pca = PublicClientApplicationBuilder
@@ -51,10 +51,10 @@ WAM - Windows Authentication Manager is a Windows component that can provide add
 
 MSAL does not not yet integrate directly with WAM, however some browsers (Chrome and Edge) do have WAM integration. So using a system browser can satisfy the requirements of Conditional Access.
 
-## Linux and MAC ## 
+## Linux and Mac ## 
 
-On Linux, MSAL will open the default OS browser using the xdg-open tool. To troubleshoot, run the tool from a terminal e.g. `xdg-open "https://www.bing.com"`  
-On Mac, the browser is opened by invoking `open <url>`
+On Linux, MSAL will open the default OS browser using the xdg-open, gnome-open, or kfmclient utilities. To troubleshoot, run the tool from a terminal e.g. `xdg-open "https://www.bing.com"`  .
+On Mac, the browser is opened by invoking `open <url>`.
 
 ## Customizing the experience ##
 
