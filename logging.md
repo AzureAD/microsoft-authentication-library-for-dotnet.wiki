@@ -53,6 +53,17 @@ The correlation ID can be obtained in 3 ways:
 
 If you are using WAM, collect the MSAL verbose logs first. If more investigation is needed, follow: https://aka.ms/wamhot - this will use a tool created by Office that collects WAM traces. You can use the tool with any program.
 
+## WAM network traces
+
+If using Fiddler, please configure it as if capturing from an UWP app:
+
+1. Enable AppContainer loopback in Fiddler UI -> WinConfig -> Exempt All -> Save Changes 
+![image](https://user-images.githubusercontent.com/12273384/116380660-11677980-a80c-11eb-8989-bbf4985bde1c.png)
+
+2. Enable HTTPS decryption, but exclude AD FS from HTTPS decryption: 
+![image](https://user-images.githubusercontent.com/12273384/116380787-35c35600-a80c-11eb-88a2-210431148c0b.png)
+
+
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to turn this on (See ``PiiLoggingEnabled`` below). By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements and in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
 
