@@ -1,25 +1,7 @@
-### Make the browser remember previous usernames
-
-By default, on UWP the browser does not maintain the history of logged in users. To enable this functionality, perform the following: 
-
-1. Somewhere in your app, temporarily add: 
-
-```  Uri uriToRegister = WebAuthenticationBroker.GetCurrentApplicationCallbackUri(); ```
-
-2. Run your app in Debug mode and capture the Uri. 
-3. Register this URI in the Application Portal, in Azure
-4. Back in your app, delete the temporary line and configure a redirect URI of `https://sso`
-
-```csharp
-       var pca = PublicClientApplicationBuilder.Create(ClientID)        
-                .WithRedirectUri("https://sso")
-                .Build();
-```
-
-MSAL will internally use the URI you just registered and the browser will remember previous logged in users. It will not however remember their passwords.
+Please see https://aka.ms/msal-net-wam for how to configure your UWP app to handle auth. 
 
 
-### Integrated Windows Authentication 
+### UseCorporateNetwork
 
 On UWP, `PublicClientApplication` has the following property ``UseCorporateNetwork``. This is a boolean which enables the UWP application to benefit from Integrated Windows Authentication (and therefore SSO with the user signed-in with the operating system) if this user is signed-in with an account in a federated Azure AD tenant. 
 
