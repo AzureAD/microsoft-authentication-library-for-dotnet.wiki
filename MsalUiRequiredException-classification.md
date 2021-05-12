@@ -83,4 +83,4 @@ catch (MsalUiRequiredException ex) when (ex.ErrorCode == MsalError.InvalidGrantE
 }
 ```
 
-For full details see Issue #1148
+For full details see Issue [#1148](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/1148).
