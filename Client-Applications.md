@@ -194,7 +194,7 @@ For public client application developers using MSAL.NET:
 
 However, the redirect URI needs to be configured in the [App Registration Preview](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredAppsPreview)
 
-![image](https://user-images.githubusercontent.com/13203188/48255596-801ea580-e40d-11e8-8c26-cf167388d5c4.png)
+![image](https://user-images.githubusercontent.com/19942418/118163279-a6ef3580-b3d6-11eb-92be-528e6326daba.png)
 
 
 It is possible to override the Redirect Uri using the ``RedirectUri`` property, for instance if you use brokers. Here are some examples of redirect URIs in that case:
