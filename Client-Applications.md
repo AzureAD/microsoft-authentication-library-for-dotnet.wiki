@@ -31,6 +31,9 @@ It's immediately obvious that:
 
 ## Instantiating an Application
 
+### ASP.NET Core web apps or web APIs
+
+If you are building an ASP.NET Core web app or web API, use [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web/wiki)
 ### Pre-requisites
 
 Before instantiating your app, you'll need to [register](Register-your-application-with-Azure-Active-Directory) it. You will therefore know:
