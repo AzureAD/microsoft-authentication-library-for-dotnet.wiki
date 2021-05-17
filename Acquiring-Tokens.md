@@ -52,9 +52,9 @@ Windows, MacOS, Linux | <img src="https://docs.microsoft.com/en-us/azure/active-
 Windows	| <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_net.svg" width="40"/> <br/> .NET Framework | ![image](https://user-images.githubusercontent.com/13203188/53402143-74052680-39b1-11e9-9c8e-57cdca0a9c1d.png) <br/> (windows service) | Y | |
 Windows, MacOS, Linux | <img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/index/logo_netcore.svg" width="40" /> <br/> .NET Core | ![image](https://user-images.githubusercontent.com/13203188/53426315-0bd13780-39e7-11e9-8ac2-0ae9f6746370.png)| Y | | 	
 
-### Pattern to acquire tokens in MSAL 3.x
+### Pattern to acquire tokens in MSAL.NET
 
-All the Acquire Token methods in MSAL 3.x have the following pattern:
+All the Acquire Token methods in MSAL.NET have the following pattern:
 - from the application, you call the AcquireToken*XXX* method corresponding to the flow you want to use, passing the mandatory parameters for this flow (in general flow)
 - this returns a command builder, on which you can add optional parameters using .With*YYY* methods
 - then you call ExecuteAsync() to get your authentication result.
@@ -80,9 +80,9 @@ When the token is delivered in the name of a user, ``AuthenticationResult`` also
 - The ``Scopes`` for which the token was issued (See [Scopes not resources](Adal-to-Msal#scopes-not-resources))
 - The unique Id for the user.
 
-### IAccount (MSAL 2.x+)
+### IAccount
 
-MSAL.NET 2.x now defines the notion of Account (through the `IAccount` interface). This breaking change provides the right semantics: the fact that the same user can have several accounts, in different Azure AD directories. Also MSAL.NET provides better information in the case of guest scenarios, as home account information is provided.
+MSAL.NET defines the notion of Account (through the `IAccount` interface). This breaking change provides the right semantics: the fact that the same user can have several accounts, in different Azure AD directories. Also MSAL.NET provides better information in the case of guest scenarios, as home account information is provided.
 The following diagram shows the structure of the `IAccount` interface:
 
 ![image](https://user-images.githubusercontent.com/13203188/44657759-4f2df780-a9fe-11e8-97d1-1abbffade340.png)
@@ -102,13 +102,3 @@ Property | Description
 `Username` | A string containing the displayable value in UserPrincipalName (UPN) format, for example, john.doe@contoso.com. This can be null, whereas the HomeAccountId and HomeAccountId.Identifier won’t be null. This property replaces the `DisplayableId` property of `IUser` in previous versions of MSAL.NET.
 `Environment` | A string containing the identity provider for this account, for example, `login.microsoftonline.com`. This property replaces the `IdentityProvider` property of `IUser`, except that `IdentityProvider` also had information about the tenant (in addition to the cloud environment), whereas here this is only the host.
 `HomeAccountId` | AccountId of the home account for the user. This uniquely identifies the user across AAD tenants.
-
-
-### IUser (MSAL 1.x)
-The information about the user is also simpler than in ADAL.NET:
-- The displayable id
-- The unique identifier (named Identifier)
-- The identity provider
-- And the name (given name)
-
-![image](https://user-images.githubusercontent.com/13203188/37058781-7a0914e8-2183-11e8-92cd-41d1ca94390c.png)
