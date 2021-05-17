@@ -11,7 +11,7 @@
 | UWP | Yes | No | Embedded |
 | Xamarin.Android | Yes | Yes  | System |
 | Xamarin.iOS | Yes | Yes  | System |
-| Xamarin.Mac| Yes | No | Embedded |
+| Xamarin.Mac| Yes | Yes^ | Embedded |
 
 ^ Requires "http://localhost" redirect URI 
 
@@ -50,10 +50,8 @@ For desktop applications, however, launching a System Webview leads to a sub-par
 
 ## You can also enable Embedded Webviews in Xamarin.iOS and Xamarin.Android apps
 
-Starting with MSAL.NET 2.0.0-preview, MSAL.NET also supports using the **embedded** webview option. Note that for ADAL.NET, embedded webview is the only option supported.
-As a developer using MSAL.NET targeting Xamarin, you may choose to use either embedded webviews or system browsers. This is your choice depending on the user experience and security concerns you want to target.
-
-> Note that as of today, MSAL.NET does not yet support the Android and iOS brokers. Therefore if you need to provide Single Sign On (SSO), the system browser might still be a better option. Supporting brokers with the embedded web browser is on the MSAL.NET backlog.
+MSAL.NET also supports using the **embedded** webview option. Note that for ADAL.NET, embedded webview is the only option supported.
+As a developer using MSAL.NET targeting Xamarin, you may choose to use either embedded webviews or system browsers. This is your choice depending on the user experience and security concerns you want to target, but it's not recommended for B2C as some integrated identity providers don't allow it.
 
 ### Visual Differences Between Embedded Webview and System Browser in MSAL.NET
 
