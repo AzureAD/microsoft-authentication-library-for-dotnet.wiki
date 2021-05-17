@@ -1,8 +1,10 @@
 # Token Cache serialization
 
-## A non-partitioned in-memory token cache is provided by default
+## A non-partitioned in-memory token cache is provided by default except for the App token cache.
 
 In MSAL.NET, an in-memory token cache is provided by default. To take advantage of the in memory cache you will have to keep the Client Application in memory as MSAL.NET doesn't have any statics for the cache. **Please note this is different from ADAL!**
+
+The app token cache provides a portioning out of the box. The User token cache doesn't.
 
 ### Serialization is provided out of the box on mobile platforms
 
