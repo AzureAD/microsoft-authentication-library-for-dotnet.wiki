@@ -1,7 +1,3 @@
-> This page is for MSAL 2.3 and later
-> 
-> If you are interested in MSAL 2.x, please see [on behalf of 2.x](on-behalf-of-2.x)
-
 ## If you are using ASP.NET Core.
 
 If you are building a web API on to of ASP.NET Core, we recommend that you use Microsoft.Identity.Web. See [Web APIs with Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web/wiki/web-apis).
