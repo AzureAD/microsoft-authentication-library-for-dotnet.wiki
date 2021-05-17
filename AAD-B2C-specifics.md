@@ -59,8 +59,14 @@ AuthenticationResult ar = await application.AcquireTokenInteractive(B2CConstants
 In versions > 4.15.0, developers had to write their own cache filtering logic. This is no longer the case in >= 4.15.0, as developers only need to specify the policy, or user flow, and MSAL will return the corresponding account for that specific user flow.
 
 <table>
-<tr><td>In MSAL < 4.15.0, developers would need to write:</td><td>In MSAL >= 4.15.0, developers now only write:</td></tr>
+<tr><td>In MSAL.NET, you only write:</td><td>In MSAL < 4.15.0, you had to write:</td></tr>
 <tr><td>
+
+```csharp
+var accounts = await app.GetAccountsAsync(App.PolicySignUpSignIn);
+```
+
+</td><td>
 
 ```csharp
 private IAccount GetAccountByPolicy(IEnumerable<IAccount> accounts, string policy)
@@ -75,12 +81,7 @@ private IAccount GetAccountByPolicy(IEnumerable<IAccount> accounts, string polic
 }
 ```
 
-</td><td>
-
-```csharp
-var accounts = await app.GetAccountsAsync(App.PolicySignUpSignIn);
-```
-
+</td>
 </table>
 
 Applying a policy (for instance letting the end user edit their profile or reset their password) is currently done by calling AcquireTokenInteractive.
