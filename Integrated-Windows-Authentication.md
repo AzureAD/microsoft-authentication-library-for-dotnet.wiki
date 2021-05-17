@@ -1,7 +1,3 @@
-> This page is for MSAL 3.x
-> 
-> If you are interested in MSAL 2.x, please see [Integrated Windows Authentication in MSAL](Integrated-Windows-Authentication-in-MSAL-2.x)
-
 ## Integrated Windows Authentication
 
 If your desktop or mobile application runs on Windows, and on a machine connected to a Windows domain - AD or AAD joined - it is possible to use the Integrated Windows Authentication (IWA) to acquire a token silently. No UI is required when using the application.
