@@ -125,7 +125,7 @@ The Authority can be:
 Azure Active directory Cloud authorities have two parts:
 - the identity provider **instance**
 - the sign-in **audience** for the application
-Both can be concatenated and provided as the authority URL. In versions of MSAL.NET prior to MSAL 3.x, you had to compose the authority yourself depending on the cloud you wanted to target, and the sign-in audience.
+Both can be concatenated and provided as the authority URL.
 
 #### Cloud Instance
 
@@ -381,7 +381,7 @@ and of course, you understand that before the .Build(), you can override your co
 
 The case of an ASP.NET Core application is similar, except that this time you will use `ConfidentialClientApplicationOptions`, which holds client secrets, in addition to the options you've seen so far, and ASP.NET Core will probably handle the configuration for you and provide you directly with the data structure
 
-In designing MSAL.NET 3.x, we made sure that the name of the properties of the Options in MSAL match the name of the properties of the AzureADOptions in ASP.NET Core so that you don't need to write any glue code.
+In designing MSAL.NET, we made sure that the name of the properties of the Options in MSAL match the name of the properties of the AzureADOptions in ASP.NET Core so that you don't need to write any glue code.
 
 ### Configuring the application straight from the configuration file
 
