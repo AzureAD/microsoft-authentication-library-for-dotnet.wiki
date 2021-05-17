@@ -1,5 +1,3 @@
-> This article is about MSAL.NET 3.x. If you are interested in MSAL.NET 2.x please to [Device Code Flow in MSAL 2.x](Device-Code-Flow-in-MSAL-2.x)
-
 ## Why would you use Device Code Flow?
 
 Interactive authentication with Azure AD requires a web browser (for details see [Usage of web browsers](MSAL.NET-uses-web-browser)). However, in the case of devices and operating systems that do not provide a Web browser, Device code flow lets the user use another device (for instance another computer or a mobile phone) to sign-in interactively. By using the device code flow, the application obtains tokens through a two-step process especially designed for these devices/OS. Examples of such applications are applications running on iOT, or Command-Line tools (CLI). The idea is that:
