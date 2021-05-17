@@ -4,11 +4,6 @@ MSAL throws a few types of exceptions, please see [here](https://github.com/Azur
 
 Please read the guide on [High Availability](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/High-availability)
 
-## System.Security.Cryptography.CryptographicException: A device attached to the system is not functioning.
-
-When running in a **tight loop**, the crypto API sometimes throws the exception above. The root cause seems to be Windows API and affects all .NET versions, although higher .NET versions (4.6+) seem to encounter this more. We are working on finding a workaround. The issue is mostly seen in Client Credential flow. 
-
-
 # Public Client
 
 ### Device Compliance failures on Windows 10
