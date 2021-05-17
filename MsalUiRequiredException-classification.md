@@ -1,4 +1,3 @@
-_Note:_ Feature available from: 4.2
 
 ## Understanding `MsalUiRequiredException`
 
