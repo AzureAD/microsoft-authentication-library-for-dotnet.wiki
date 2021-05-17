@@ -174,6 +174,8 @@ This error will be thrown if you attempt to use several client credentials (cert
 
 ## Practical usage of OBO in an ASP.NET / ASP.NET Core application
 
+If you are building a web API on to of ASP.NET Core, we recommend that you use Microsoft.Identity.Web. See [Web APIs with Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web/wiki/web-apis).
+
 In an ASP.NET / ASP.NET Core Web API, OBO is typically called on the `OnTokenValidated` event of the `JwtBearerOptions`. The token is then not used immediately, but this call has the effect of populating the user token cache. Later, the controllers will call `AcquireTokenSilent`, which will have the effect of hitting the cache, refreshing the access token if needed, or getting a new one for a new resource, but for still for the same user.
 
 Here is what happens when a Jwt bearer token is received end validated by the Web API:
