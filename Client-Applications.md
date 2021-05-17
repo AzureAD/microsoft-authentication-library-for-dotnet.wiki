@@ -1,7 +1,3 @@
-> This page is about MSAL.NET 3.x. 
-> - For client applications in MSAL.NET 2.x, see [Clients applications in MSAL 2.x](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications-in-MSAL-2.x). For a summary of the differences see https://aka.ms/msal-net-3x
-> - For client applications in MSAL.NET 1.x, see [Clients applications in MSAL.NET 1.x](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Applications-in-MSAL-1.x). For a summary of the differences see https://aka.ms/msal-net-msal-2-released
-
 ## Public Client and Confidential Client applications 
 
 Contrary to ADAL.NET (which proposes the notion of [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD), which is a connection to Azure AD), MSAL.NET, proposes a clean separation between public client applications, and [confidential client applications](https://tools.ietf.org/html/rfc6749):
@@ -46,7 +42,7 @@ Before instantiating your app, you'll need to [register](Register-your-applicati
 
 ### Using the builders to instantiate an app
 
-With MSAL.NET 3.x, the recommended way to instantiate an application is by using the application builders: `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder`. They offer a powerful mechanism to configure the application either from the code, or from a configuration file, or even by mixing both approaches.
+With MSAL.NET, the recommended way to instantiate an application is by using the application builders: `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder`. They offer a powerful mechanism to configure the application either from the code, or from a configuration file, or even by mixing both approaches.
 
 #### Instantiating a public client application from code
 
@@ -409,7 +405,7 @@ ASP.NET Core applications propose to describe the application configuration in `
 }
 ```
 
-MSAL.NET, from 3.x, enables you to benefit from this configuration file and configure your Confidential client application.
+MSAL.NET, enables you to benefit from this configuration file and configure your Confidential client application.
 
 Then in the class where you want to benefit from the configuration, you need to declare a `ConfidentialClientApplicationOptions` and bind the configuration read from whatever source (including the appconfig.json file) to the instance of 
 
