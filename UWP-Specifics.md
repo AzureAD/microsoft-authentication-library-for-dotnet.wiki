@@ -1,3 +1,5 @@
+## Recommended approach use WAM (broker)
+
 Please see https://aka.ms/msal-net-wam for how to configure your UWP app to handle auth. 
 
 ## Legacy scenarios that do not use the broker / WAM
