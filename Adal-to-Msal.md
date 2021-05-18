@@ -50,7 +50,7 @@ ADAL.NET:
 ```CSharp
 catch(AdalException exception)
 {
- if (exception.ErrorCode == ““user_interaction_required”)
+ if (exception.ErrorCode == “user_interaction_required”)
  {
   try
   {“try to authenticate interactively”}}
