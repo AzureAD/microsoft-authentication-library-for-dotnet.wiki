@@ -43,8 +43,7 @@ var pca = PublicClienntApplicationBuilder
     .Build()
 ```
 
-## Behaviour 
-
+## Behaviour
 
 |  	|  Embedded WebView	| Default WebView 	|  	
 |-	|-	|-	|
@@ -53,3 +52,7 @@ var pca = PublicClienntApplicationBuilder
 |  .NET 5 | WebView2, fallback to Legacy* | Embedded |  	
 
 *_In .NET Core and .NET 5, fallback to legacy WebView is available starting in MSAL 4.30.0._
+
+## Troubleshooting
+
+Apps that target .NET Framework and try to open a WebView2 embedded browser can get `System.BadImageFormatException: An attempt was made to load a program with an incorrect format.` or `System.DllNotFoundException: 'Unable to load DLL 'WebView2Loader.dll': The specified module could not be found.` exceptions. This occurs because of an existing bug in the WebView2 SDK on .NET Classic platform. One possible workaround is to add a `<PlatformTarget>` with values `AnyCPU`, `x86`, or `x64` to your app's project file. (`x86` or `x64` have to match the target framework of the WebView2 installed on the machine.) For details, see issue [#730](https://github.com/MicrosoftEdge/WebView2Feedback/issues/730#issuecomment-803132248) in WebView2Feedback repository.
