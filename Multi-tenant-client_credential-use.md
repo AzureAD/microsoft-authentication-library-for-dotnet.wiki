@@ -44,6 +44,7 @@ bool cacheHit = result.AuthenticationResult.AuthenticationResultMetadata.TokenSo
 
 
 - [MSAL does not](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2645) evict items from the cache, and at 2KB size per token, you could eventually go out of memory. 
+- MSAL 4.30+ only
 - But if you are migrating from ADAL and haven't run out of memory, this will have the same memory profile.
 - If you need to use different client_ids, then maintain a dictionary of <client_id> -> ConfidentialClientApplication
 
