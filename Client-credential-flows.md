@@ -41,6 +41,8 @@ Important: Token cache performance was significantly improved in MSAL 4.30
 
 ### Custom Cache Serialization
 
+If your service is multi-tenant (i.e. it needs tokens for a resource that is in different tenants), see https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Multi-tenant-client_credential-use
+
 You can serialize the token cache to a location of your choice for example in-memory or in distributed location like Redis. You would do this to: 
 
 - share the token cache between several instances of ConfidentialClientApplication OR
