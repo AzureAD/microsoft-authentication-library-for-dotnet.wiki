@@ -1,8 +1,8 @@
 # Pattern for using MSAL for client credential flow in multi-tenant services
 
-## Decision point - Mirosoft.Identity.Web or Microsoft.Identity.Client (MSAL)?
+## Decision point - Microsoft.Identity.Web or Microsoft.Identity.Client (MSAL)?
 
-If you use ASP.NET Core, you are encouraged to adopt [Microsoft.Indentity.Web](https://github.com/AzureAD/microsoft-identity-web/wiki/asp-net), which provides a higher level API over token acquisition and has better defaults.
+If you use ASP.NET Core, you are encouraged to adopt [Microsoft.Indentity.Web](https://github.com/AzureAD/microsoft-identity-web/wiki), which provides a higher level API over token acquisition and has better defaults.
 
 ## Decision point - token caching
 
