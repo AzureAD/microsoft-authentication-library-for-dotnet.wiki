@@ -14,7 +14,7 @@ For .NET Classic and .NET Core 3.x, please install [Microsoft.Identity.Client.De
 * Enhanced security (your app does not have to manage the powerful refresh token)
 * Support for Windows Hello and Conditional Access 
 * Integration with Windows' "Email and Accounts" view
-* Single Sing On 
+* Single Sing-On 
 * FIDO support (e.g., login with Yubi keys)
 * Most bug fixes and enhancements will be shipped with Windows 
 
@@ -62,11 +62,11 @@ catch (MsalUiRequiredException) // no change in the pattern
 
 ## 1. Configuration
 
-Call `.WithBroker(true)`. If a broker is not present (e.g. Win8.1, Mac or Linux), then MSAL will fallback to a browser! Redirect uri rules apply to the browser.
+Call `.WithBroker(true)`. If a broker is not present (e.g. Win8.1, Mac, or Linux), then MSAL will fallback to a browser! Redirect URI rules apply to the browser.
 
-## Redirect Uri
+### Redirect URI
 
-The redirect URI required for WAM are below. Developers do **not need** to configure these in MSAL, however they must add them to app registration in Azure Portal.
+The redirect URIs required for WAM are shown below. Developers do **not need** to configure these in MSAL, however they must add them to app registration in Azure Portal.
 
 ### Win32 (.NET framework / .NET 5) 
 
@@ -119,7 +119,7 @@ WAM is not able to pre-populate the username field with a login hint, unless an 
 
 ### 6.3 Interactive with Account Picker
 
-In all other caess MSAL will display the account picker:
+In all other cases MSAL will display the account picker:
 
 ![account_picker](https://user-images.githubusercontent.com/12273384/94662380-37717d80-0300-11eb-9b26-299ce826eeca.png)
 
@@ -137,6 +137,10 @@ Note that the user can add a new account to the list, not present in Windows.
     MsaPassthrough = true
 })
 ```
+
+## Troubleshooting
+### Using WAM in an elevated process
+Internally MSAL.NET uses native Windows methods ([COM](https://docs.microsoft.com/en-us/windows/win32/com/the-component-object-model)) to integrate with WAM. When an app that uses MSAL is run as an elevated process, some of these calls within WAM may fail due to different process security levels. Starting with version 4.32.0, MSAL will display a descriptive error message when it detects that the app process is elevated and WAM returned no accounts. A potential workaround is to call `WindowsNativeUtils.InitializeProcessSecurity` method when the app starts up. This will set the security of the processes used by WAM to the same levels. See [this sample app](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/86b5115783fccb2f55dbe4e0535bae6dbc4f4fa8/tests/devapps/WAM/NetCoreWinFormsWam/Program.cs#L18-L21) for an example. However, note, that this workaround is not guaranteed to succeed to due external factors like the underlying CLR behavior. In that case, an `MsalClientException` will be thrown.
 
 ## Sample
 
