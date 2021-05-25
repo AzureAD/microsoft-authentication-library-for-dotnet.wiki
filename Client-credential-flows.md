@@ -57,6 +57,7 @@ This [sample](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/
 **Problem:**
 My service is running out of memory. 
 **Solution:** 
+See https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Multi-tenant-client_credential-use
 Provision enough RAM on the machines running your service or use a distributed cache. 
 A single token is a only a few KB in size, but there is 1 token for each tenant! A multi-tenant service sometimes needs tokens for 0.5M tenants. 
 
