@@ -23,6 +23,7 @@ var result = cca.AcquireTokenForClient().WithSendX5C(true) // for SNI
 The problem is that you'd be missing out on the pro-active refresh feature MSALs implement. With this feature, services receive tokens available for a long time (12h) and are instructed to refresh them for half that time (6h). This ensures that even if AAD / ESTS goes down, your service has a fresh token that is available for a long time. It is improbable that AAD goes down for more than 6h.
 
 ## Pattern 1 - let MSAL do it
+Note: does not work for OBO.
 
 ```csharp
 
@@ -49,7 +50,7 @@ bool cacheHit = result.AuthenticationResult.AuthenticationResultMetadata.TokenSo
 
 ## Pattern 2 - take control of the cache
 
-This is the North Star.
+This is the North Star and works for OBO as well.
 
 ```
 // In your app initialization define a cache 
