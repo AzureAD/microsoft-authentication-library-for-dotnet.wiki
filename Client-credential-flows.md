@@ -11,7 +11,7 @@ MSAL.NET supports 2 types of client credentials, which must be registered in the
 - Application secrets (not recommended for production scenarios)
 - Certificates
 
-For advanced scenarios, 2 more types of credentials can be used. See details at [Client assertions](Client-Assertions)
+For advanced scenarios, 2 more types of credentials can be used. See details at [Client assertions](Client-Assertions).
 - Signed client assertions 
 - Certificate + additional claims to be sent 
 
@@ -41,7 +41,7 @@ Important: Token cache performance was significantly improved in MSAL 4.30
 
 ### Custom Cache Serialization
 
-If your service is multi-tenant (i.e. it needs tokens for a resource that is in different tenants), see https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Multi-tenant-client_credential-use
+If your service is multi-tenant (i.e. it needs tokens for a resource that is in different tenants), see [MSAL for client credential flow in multi-tenant services](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Multi-tenant-client_credential-use).
 
 You can serialize the token cache to a location of your choice for example in-memory or in distributed location like Redis. You would do this to: 
 
@@ -57,7 +57,7 @@ This [sample](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/
 **Problem:**
 My service is running out of memory. 
 **Solution:** 
-See https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Multi-tenant-client_credential-use
+See [MSAL for client credential flow in multi-tenant services](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Multi-tenant-client_credential-use).
 Provision enough RAM on the machines running your service or use a distributed cache. 
 A single token is a only a few KB in size, but there is 1 token for each tenant! A multi-tenant service sometimes needs tokens for 0.5M tenants. 
 
@@ -136,8 +136,8 @@ In the case where your confidential client application uses **only** client cred
 
 Sample | Platform | Description
 ------ | -------- | -----------
-[active-directory-dotnetcore-daemon-v2](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2) | .NET Core 2.1 Console | ![topology](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/blob/master/ReadmeFiles/topology.png) A simple .NET Core application that displays the users of a tenant querying the Microsoft Graph using the identity of the application, instead of on behalf of a user. ![topology](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/blob/master/ReadmeFiles/topology-certificates.png ) The sample also illustrates the variation with certificates
-[active-directory-dotnet-daemon-v2](https://github.com/Azure-Samples/active-directory-dotnet-daemon-v2) | ASP.NET MVC | ![topology](https://github.com/Azure-Samples/active-directory-dotnet-daemon-v2/blob/master/ReadmeFiles/topology.png)A web application that sync's data from the Microsoft Graph using the identity of the application, instead of on behalf of a user.
+[active-directory-dotnetcore-daemon-v2](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2) | .NET Core 2.1 Console | <p>A simple .NET Core application that displays the users of a tenant querying the Microsoft Graph using the identity of the application, instead of on behalf of a user.</p> ![topology](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/blob/master/1-Call-MSGraph/ReadmeFiles/topology.png) <p>The sample also illustrates the variation with certificates.<p/> ![topology](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/blob/master/1-Call-MSGraph/ReadmeFiles/topology-certificates.png)
+[active-directory-dotnet-daemon-v2](https://github.com/Azure-Samples/active-directory-dotnet-daemon-v2) | ASP.NET MVC | <p>A web application that sync's data from the Microsoft Graph using the identity of the application, instead of on behalf of a user.<p/>![topology](https://github.com/Azure-Samples/active-directory-dotnet-daemon-v2/blob/master/ReadmeFiles/topology.png)
 
 ## More info
 
