@@ -2,7 +2,7 @@
 
 ## Decision point - Microsoft.Identity.Web or Microsoft.Identity.Client (MSAL)?
 
-If you use ASP.NET Core, you are encouraged to adopt [Microsoft.Indentity.Web](https://github.com/AzureAD/microsoft-identity-web/wiki), which provides a higher level API over token acquisition and has better defaults.
+If you use ASP.NET Core, you are encouraged to adopt [Microsoft.Indentity.Web](https://github.com/AzureAD/microsoft-identity-web/wiki), which provides a higher level API over token acquisition and has better defaults. See [Is MSAL.NET right for me?](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Is-MSAL.NET-right-for-me%3F)
 
 ## Decision point - token caching
 
@@ -11,7 +11,7 @@ MSAL maintains a token cache which grows with each token acquired. MSAL manages 
 ## Anti-pattern - do it yourself
 
 ```csharp
-// each ConfidentiClientApplication object maintains its own cache 
+// each ConfidentiClientApplication object maintains its own internal cache 
 ConfidentiClientApplication cca = ConfidentiClientApplicationBuilder
               .WithCertificate(x509certificate)
               .Create("client_id"); 
@@ -24,7 +24,7 @@ var result = cca.AcquireTokenForClient().WithSendX5C(true) // for SNI
 
 ```
 
-The problem is that you'd be missing out on the pro-active refresh feature MSALs implement. With this feature, services receive tokens available for a long time (12h) and are instructed to refresh them for half that time (6h). This ensures that even if AAD / ESTS goes down, your service has a fresh token that is available for a long time. It is improbable that AAD goes down for more than 6h.
+The problem is that you'd be missing out on the pro-active refresh feature MSALs implement. With this feature, services receive tokens available for a long time (12h) and are instructed to refresh them for half that time (6h). This ensures that even if AAD / ESTS goes down, your service has a fresh token that is available for a long time. Although it is improbable that AAD goes down for more than 6h.
 
 ## Pattern 1 - let MSAL do it
 Note: does not work for OBO.
@@ -50,7 +50,7 @@ bool cacheHit = result.AuthenticationResult.AuthenticationResultMetadata.TokenSo
 - [MSAL does not](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2645) evict items from the cache, and at 2KB size per token, you could eventually go out of memory. 
 - MSAL 4.30+ only
 - But if you are migrating from ADAL and haven't run out of memory, this will have the same memory profile.
-- If you need to use different client_ids, then maintain a dictionary of <client_id> -> ConfidentialClientApplication
+- If you need to use different client IDs, then maintain a dictionary of <client_id> -> ConfidentialClientApplication
 
 
 ## Pattern 2 - take control of the cache
