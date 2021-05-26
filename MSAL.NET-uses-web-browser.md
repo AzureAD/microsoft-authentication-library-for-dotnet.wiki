@@ -7,12 +7,12 @@ Note that username / password, integrated windows auth and device code flow CANN
 
 | Platform     | embedded webview | system webview | Broker (Authenticator / Company Portal / WAM) | MSAL default |
 | ------------ | ---------------- | -------------- | --------------------------------------------- | ------------ |
-| Android      | ADAL + MSAL      | MSAL           | MSAL + ADAL (very buggy on ADAL)              | system       |
+| Android      | ADAL + MSAL      | MSAL           | MSAL + ADAL (broken on ADAL due to OS updates)              | system       |
 | iOS          | ADAL + MSAL      | MSAL           | MSAL + ADAL                                   | system       |
 | UWP          | ADAL + MSAL      | N/A            | MSAL                                          | embedded     |
-| .net classic | ADAL + MSAL      | MSAL           | MSAL                                          | embedded     |
-| .net core    | ADAL + MSAL      | MSAL           | MSAL                                          | system       |
-| .net5        | MSAL             | MSAL           | MSAL                                          | embedded     |
+| Net classic | ADAL + MSAL      | MSAL           | MSAL                                          | embedded     |
+| Net core    | ADAL + MSAL      | MSAL           | MSAL                                          | system       |
+| Net5        | MSAL             | MSAL           | MSAL                                          | embedded     |
 
 ###
 
@@ -21,9 +21,9 @@ Note that username / password, integrated windows auth and device code flow CANN
 | Android               | no               | no             | yes                                           |
 | iOS                   | no               | no             | yes                                           |
 | UWP                   | no               | no             | yes                                           |
-| .net classic          | yes, but buggy   | yes            | yes                                           |
-| .net core             | yes, but buggy   | yes            | yes                                           |
-| .net5                 | yes, but buggy   | yes            | yes                                           |
+| Net classic          | yes, but buggy   | yes            | yes                                           |
+| Net core             | yes, but buggy   | yes            | yes                                           |
+| Net5                 | yes, but buggy   | yes            | yes                                           |
 
 
 
