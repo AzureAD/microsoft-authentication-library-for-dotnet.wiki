@@ -1,19 +1,30 @@
-
-
 ## At a glance  ##
 
+The following tables focus on public client availability of webview and how "is device managed" CA policy can be satisfied by these webviews.
+Note that username / password, integrated windows auth and device code flow CANNOT satisfy the "is deviced managed" CA policy 
 
-| Framework        | Embedded | System | Default |
-| ------------- |-------------| -----| ----- |
-| .NET Classic     | Yes | Yes^ | Embedded |
-| .NET Core     | No | Yes^ | System |
-| .NET Standard | No | No | NONE |
-| UWP | Yes | No | Embedded |
-| Xamarin.Android | Yes | Yes  | System |
-| Xamarin.iOS | Yes | Yes  | System |
-| Xamarin.Mac| Yes | Yes^ | Embedded |
+### Availability per platform
 
-^ Requires "http://localhost" redirect URI 
+| Platform     | embedded webview | system webview | Broker (Authenticator / Company Portal / WAM) | MSAL default |
+| ------------ | ---------------- | -------------- | --------------------------------------------- | ------------ |
+| Android      | ADAL + MSAL      | MSAL           | MSAL + ADAL (very buggy on ADAL)              | system       |
+| iOS          | ADAL + MSAL      | MSAL           | MSAL + ADAL                                   | system       |
+| UWP          | ADAL + MSAL      | N/A            | MSAL                                          | embedded     |
+| .net classic | ADAL + MSAL      | MSAL           | MSAL                                          | embedded     |
+| .net core    | ADAL + MSAL      | MSAL           | MSAL                                          | system       |
+| .net5        | MSAL             | MSAL           | MSAL                                          | embedded     |
+
+###
+
+| Device is Managed CA? | embedded webview | system webview | Broker (Authenticator / Company Portal / WAM) |
+| --------------------- | ---------------- | -------------- | --------------------------------------------- |
+| Android               | no               | no             | yes                                           |
+| iOS                   | no               | no             | yes                                           |
+| UWP                   | no               | no             | yes                                           |
+| .net classic          | yes, but buggy   | yes            | yes                                           |
+| .net core             | yes, but buggy   | yes            | yes                                           |
+| .net5                 | yes, but buggy   | yes            | yes                                           |
+
 
 
 ## Summary 
