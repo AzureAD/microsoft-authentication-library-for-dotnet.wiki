@@ -14,18 +14,19 @@ Note that username / password, integrated windows auth and device code flow CANN
 | Net core    | ADAL + MSAL      | MSAL           | MSAL                                          | system       |
 | Net5        | MSAL             | MSAL           | MSAL                                          | embedded     |
 
-###
+### Can it satisfy the "Device is managed" CA?
 
 | Device is Managed CA? | embedded webview | system webview | Broker (Authenticator / Company Portal / WAM) |
 | --------------------- | ---------------- | -------------- | --------------------------------------------- |
 | Android               | no               | no             | yes                                           |
 | iOS                   | no               | no             | yes                                           |
 | UWP                   | no               | no             | yes                                           |
-| Net classic          | yes, but buggy   | yes            | yes                                           |
-| Net core             | yes, but buggy   | yes            | yes                                           |
-| Net5                 | yes, but buggy   | yes            | yes                                           |
+| Net classic          | yes, but buggy (1)   | yes (2)            | yes                                           |
+| Net core             | yes, but buggy (1)   | yes (2)           | yes                                           |
+| Net5                 | yes, but buggy (1)  | yes  (2)          | yes                                           |
 
-
+(1) - doesn't work well on older, but supported, operating systems like Win Server 2016
+(2) - works with IE, Edge and Chrome + Windows 10 accounts extension (usually installed by Office)
 
 ## Summary 
 On Xamarin.Android and Xamarin.iOS, MSAL is able to use app specific urls to intercept a code from AAD.
