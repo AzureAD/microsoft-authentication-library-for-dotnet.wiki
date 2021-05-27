@@ -14,7 +14,7 @@ For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) 
 * Enhanced security (your app does not have to manage the powerful refresh token)
 * Better support for Windows Hello, Conditional Access and FIDO keys
 * Integration with Windows' "Email and Accounts" view
-* Single Sing-On 
+* Better Single Sing-On (users don't have to re-enter passwords)
 * Most bug fixes and enhancements will be shipped with Windows 
 
 
