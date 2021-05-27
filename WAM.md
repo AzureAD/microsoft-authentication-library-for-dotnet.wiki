@@ -4,9 +4,9 @@ MSAL is now able to call Web Account Manager, a Windows 10 component that ships 
 
 MSAL 4.25+ supports WAM on UWP, .NET Classic, .NET Core 3.x, and .NET 5.
 
-For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) and not just `net5.0`. Your app will still run on older versions of Windows if you add `<SupportedOSPlatformVersion>7</SupportedOSPlatformVersion>` in the csproj. 
+For .NET Classic and .NET Core 3.x, WAM functionality is fully supported but you have to add a reference to [Microsoft.Identity.Client.Desktop](https://www.nuget.org/packages/Microsoft.Identity.Client.Desktop/) package alongside MSAL and call `.WithDesktopFeatures()`.
 
-For .NET Classic and .NET Core 3.x, please install [Microsoft.Identity.Client.Desktop](https://www.nuget.org/packages/Microsoft.Identity.Client.Desktop/) package alongside MSAL and call `WithDesktopFeatures()`.
+For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) and not just `net5.0`. Your app will still run on older versions of Windows if you add `<SupportedOSPlatformVersion>7</SupportedOSPlatformVersion>` in the csproj. 
 
 
 ## WAM value proposition
