@@ -12,10 +12,9 @@ For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) 
 ## WAM value proposition
 
 * Enhanced security (your app does not have to manage the powerful refresh token)
-* Better support for Windows Hello and Conditional Access 
+* Better support for Windows Hello, Conditional Access and FIDO keys
 * Integration with Windows' "Email and Accounts" view
 * Single Sing-On 
-* FIDO support (e.g., login with Yubi keys)
 * Most bug fixes and enhancements will be shipped with Windows 
 
 
