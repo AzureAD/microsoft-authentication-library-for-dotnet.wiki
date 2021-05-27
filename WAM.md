@@ -21,6 +21,7 @@ For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) 
 ## WAM Limitations 
 
 * B2C authorities are not supported
+* Available on Win10, Win Server 2016, Win Server 2019 (on Mac, Linux and earlier Windows MSAL will fallback to a browser)
 
 ## WAM calling pattern 
 
