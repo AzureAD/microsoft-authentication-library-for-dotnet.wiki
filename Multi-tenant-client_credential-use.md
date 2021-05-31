@@ -20,11 +20,12 @@ var result = cca.AcquireTokenForClient().WithSendX5C(true) // for SNI
                       .ExecuteAsync();
 
 // use result.AccessToken and result.ExpiresOn to cache your own token
-// cca goes out of scope and MSAL's internal cache is lost
+
+// Problem: cca goes out of scope and MSAL's internal cache is lost
 
 ```
 
-The problem is that you'd be missing out on the pro-active refresh feature MSALs implement. With this feature, services receive tokens available for a long time (12h) and are instructed to refresh them for half that time (6h). This ensures that even if AAD / ESTS goes down, your service has a fresh token that is available for a long time. Although it is improbable that AAD goes down for more than 6h.
+The problem is that you'd be missing out on the pro-active refresh feature MSALs implement. With this feature, services receive tokens available for a long time (12h) and are instructed to refresh them for half that time (6h). This ensures that even if AAD / ESTS goes down, your service has a fresh token that is available for a long time. 
 
 ## Pattern 1 - let MSAL do it
 Note: does not work for OBO.
