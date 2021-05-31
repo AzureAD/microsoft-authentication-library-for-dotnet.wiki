@@ -8,6 +8,7 @@ For .NET Classic and .NET Core 3.x, WAM functionality is fully supported but you
 
 For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) and not just `net5.0`. Your app will still run on older versions of Windows if you add `<SupportedOSPlatformVersion>7</SupportedOSPlatformVersion>` in the csproj. 
 
+Win 10, Win Server 2019 and Win Server 2016.
 
 ## WAM value proposition
 
