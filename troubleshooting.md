@@ -10,3 +10,20 @@ add this to the csproj:
 ```Xml
 <UseDotNetNativeSharedAssemblyFrameworkPackage>false</UseDotNetNativeSharedAssemblyFrameworkPackage>
 ```
+
+## GetAccountAsync doesn't return any account in clouds scenarios
+
+### Symptom
+
+- You are building an application which acquires tokens for a sovereign clouds, using AcquireTokenXXX().WithAuthority().. 
+- When you try to get an account for a given account ID, the method GetAccountAsync of the application returns null.
+
+### Solution
+
+When building your application, even if you don't know the tenant yet, be sure to use an authority of the same cloud as the one for which you'll acquire tokens.
+
+### Explanation
+When you create your ConfidentialClientApplicaiton object, if you do not specify the authority, it defaults to https://login.microsoftonline.com/common. You then override this at the request level. This works fine for getting tokens.
+The problem is that when you call app.GetAccountsAsync(), MSAL needs to filter by the environment (public cloud, Fairfax etc.) but it doesn’t have this information, so it uses the default (public cloud). Hence GetAccountsAsync() returns 0 accounts, because all your accounts are Fairfax.
+
+To solve this, just add WithAuthority to the ConfidentialClientApplicationBuilder, even if you don’t know the tenant (e.g. use “common”), since you override it anyway at the request level. But the app object must be tied to the right cloud.
