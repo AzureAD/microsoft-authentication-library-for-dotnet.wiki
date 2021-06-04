@@ -69,7 +69,7 @@ string GetAccessToken()
 
 This is the North Star and works for OBO as well.
 
-```
+```csharp
 // In your app initialization define a cache 
 // See https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/blob/master/ConfidentialClientTokenCache/Program.cs#L83 for several implementations 
 static var s_cache = InMemoryWithLRU / Redis / SqlServer / L1InMemroy_L2Distributed / etc.
