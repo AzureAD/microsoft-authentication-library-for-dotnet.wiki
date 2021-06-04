@@ -33,19 +33,29 @@ Note: does not work for OBO, use pattern 2 instead
 
 ```csharp
 
-// When your service starts, create a singleton / static ConfidentialClientApplication
-static ConfidentiClientApplication s_cca = ConfidentiClientApplicationBuilder
+static ConfidentiClientApplication s_cca;
+static void Init()
+{
+    // When your service starts, create a singleton / static ConfidentialClientApplication
+    s_cca = ConfidentiClientApplicationBuilder
               .WithCertificate(x509certificate)
               .Create("client_id"); 
+}
 
 // Then, whenever you need a token, specify the authority
-var result = await s_cca .AcquireTokenForClient("scope_for_downstream_api")
+string GetAccessToken()
+{
+    var result = await s_cca .AcquireTokenForClient("scope_for_downstream_api")
                       .WithAuthority("https://login.microsoft.com/<tenant_id>") // do NOT use common or organizations here
                       .WithSendX5C(true) // for SNI
                       .ExecuteAsync();
 
-// You can monitor if the cache was hit
-bool cacheHit = result.AuthenticationResult.AuthenticationResultMetadata.TokenSource == TokenSource.Cache;
+   // You can monitor if the cache was hit
+   bool cacheHit = result.AuthenticationResult.AuthenticationResultMetadata.TokenSource == TokenSource.Cache;
+
+   return result.AccessToken;
+}
+
 ```
 
 
