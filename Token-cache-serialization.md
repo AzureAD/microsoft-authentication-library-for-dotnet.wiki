@@ -4,7 +4,7 @@
 
 In MSAL.NET, an in-memory token cache is provided by default. To take advantage of the in memory cache you will have to keep the Client Application in memory as MSAL.NET doesn't have any statics for the cache. **Please note this is different from ADAL!**
 
-The app token cache (used by `AcquireTokenForClient` in confidential client applications) provides a portioning out of the box. The User token cache doesn't.
+The app token cache (used by `AcquireTokenForClient` in confidential client applications) provides a portioning out of the box. The User token cache doesn't. See [Multi-tenant client credentials use](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Multi-tenant-client_credential-use) for the specific case of multi-tenant applications.
 
 ### Serialization is provided out of the box on mobile platforms
 
