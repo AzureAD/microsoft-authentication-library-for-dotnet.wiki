@@ -33,10 +33,10 @@ Note: does not work for OBO, use pattern 2 instead
 
 ```csharp
 
+// When your service starts, create a singleton / static ConfidentialClientApplication
 static ConfidentiClientApplication s_cca;
 static void Init()
-{
-    // When your service starts, create a singleton / static ConfidentialClientApplication
+{    
     s_cca = ConfidentiClientApplicationBuilder
               .WithCertificate(x509certificate)
               .Create("client_id"); 
@@ -75,17 +75,25 @@ This is the North Star and works for OBO as well.
 static var s_cache = InMemoryWithLRU / Redis / SqlServer / L1InMemroy_L2Distributed / etc.
 
 // Then when you need a token
-var cca = ConfidentialClientApplicationBuilder.Create("client_id")
+string GetAccessToken()
+{
+     var cca = ConfidentialClientApplicationBuilder.Create("client_id")
                .WithAuthority("https://login.microsoftonline.com/<tenantid>")
                .WithCertificate(certificate)
                .Build();
 
-s_cache.Initialize(cca.AppTokenCache); // configure the CCA to use your token cache
+    s_cache.Initialize(cca.AppTokenCache); // configure the CCA to use your token cache
 
-var result = await app.AcquireTokenForClient(new[] {"https://graph.windows.net/.default"})
+    var result = await app.AcquireTokenForClient(new[] {"https://graph.windows.net/.default"})
                  .WithSendX5C(true) // SNI
                  .ExecuteAsync();
 
+   // You can monitor if the cache was hit
+   bool cacheHit = result.AuthenticationResult.AuthenticationResultMetadata.TokenSource == TokenSource.Cache;
+
+   return result.AccessToken;
+
+}
 ```
 
 - [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization) project has several high performance token cache implementations 
