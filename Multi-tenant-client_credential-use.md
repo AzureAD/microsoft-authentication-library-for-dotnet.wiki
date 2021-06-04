@@ -22,14 +22,11 @@ string GetAccessToken()
 
      var result = cca.AcquireTokenForClient().WithSendX5C(true) // for SNI
                       .ExecuteAsync();
-
-    // use result.AccessToken and result.ExpiresOn to cache your own token
 }
 
 ```
-If you keep calling this 
-
-The problem is that you'd be missing out on the pro-active refresh feature MSALs implement. With this feature, services receive tokens available for a long time (12h) and are instructed to refresh them for half that time (6h). This ensures that even if AAD / ESTS goes down, your service has a fresh token that is available for a long time. 
+If you keep calling this `GetAccessToken` above, you'll always make an HTTP request to AAD. 
+If you manage the token expiry on your own, you'll be missing out on the pro-active refresh feature MSALs implement. With this feature, services receive tokens available for a long time (12h) and are instructed to refresh them for half that time (6h). This ensures that even if AAD / ESTS goes down, your service has a fresh token that is available for a long time. 
 
 ## Pattern 1 - let MSAL do it
 Note: does not work for OBO, use pattern 2 instead
