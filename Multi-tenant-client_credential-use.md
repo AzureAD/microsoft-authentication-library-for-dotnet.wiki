@@ -43,7 +43,7 @@ static void Init()
 }
 
 // Then, whenever you need a token, specify the authority
-string GetAccessToken()
+async string GetAccessToken()
 {
     var result = await s_cca .AcquireTokenForClient("scope_for_downstream_api")
                       .WithAuthority("https://login.microsoft.com/<tenant_id>") // do NOT use common or organizations here
@@ -75,7 +75,7 @@ This is the North Star and works for OBO as well.
 static var s_cache = InMemoryWithLRU / Redis / SqlServer / L1InMemroy_L2Distributed / etc.
 
 // Then when you need a token
-string GetAccessToken()
+async string GetAccessToken()
 {
      var cca = ConfidentialClientApplicationBuilder.Create("client_id")
                .WithAuthority("https://login.microsoftonline.com/<tenantid>")
