@@ -41,6 +41,7 @@
   - [Retry-After](retry-after)
   - [State Mismatch Error](StateMismatchError)
 - [Provide your own Httpclient and proxy](httpclient)
+- [Client Credentials Multi-Tenant guidance](Multi-tenant-client_credential-use)
 - [Provide your own WebUI / browser](CustomWebUi)
 - [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
 - [PowerShell support](PowerShell-support)
