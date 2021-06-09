@@ -10,5 +10,5 @@ var result = await app.AcquireTokenForClient(scopes)
                       .WithAuthority("https://login.microsoft.com/123456-1234-2345-1234561234");
 ```
 
-
+An application instance can only deal with one cloud. If your app needs to handle multiple clouds at the same time, please create an app for each of them.
 
