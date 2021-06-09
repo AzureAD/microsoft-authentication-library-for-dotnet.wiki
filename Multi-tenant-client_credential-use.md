@@ -99,5 +99,5 @@ async string GetAccessToken()
 
 - [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization) project has several high performance token cache implementations. 
 - If not using ASP.NET Core, see this [simple sample](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/blob/master/ConfidentialClientTokenCache/Program.cs#L59) that shows how to use a token cache from Microsoft.Identity.Web in ANY application
-- For best performance, in-memory caching with LRU policies plus optional distributed cache, use the [L1/L2 cache](https://github.com/AzureAD/microsoft-identity-web/wiki/L1-Cache-in-Distributed-(L2)-Token-Cache) or the InMemoryCache.
+- Distributed apps are encouraged to use an L1 / L2 cache, where L2 is distributed and shared between all pods (e.g. Redis). See [L1/L2 cache](https://github.com/AzureAD/microsoft-identity-web/wiki/L1-Cache-in-Distributed-(L2)-Token-Cache).
 
