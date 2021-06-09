@@ -1,4 +1,4 @@
-In many scenarios, such as https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Multi-tenant-client_credential-use, it is useful to specify the AAD tenant at the request level instead of the app level. However, the app and the request must always the same cloud, i.e. the host of the authority URL must not be different.
+In many scenarios, such as [client credential flow in multi-tenant apps](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Multi-tenant-client_credential-use), it is useful to specify the AAD tenant at the request level instead of the app level. However, the authority in the app and the request must always be for the same cloud, i.e. the host of the authority URL must not be different.
 
 ```csharp
 var app =  ConfidentialClientApplicationBuilder
