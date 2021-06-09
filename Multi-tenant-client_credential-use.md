@@ -39,6 +39,7 @@ static void Init()
 {    
     s_cca = ConfidentiClientApplicationBuilder
               .WithCertificate(x509certificate)
+              .WithAuthority("https://login.microsoft.com/common") // don't worry about the tenant here, you'll specify it in the request
               .Create("client_id"); 
 }
 
