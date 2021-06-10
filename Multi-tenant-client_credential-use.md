@@ -39,7 +39,8 @@ static void Init()
 {    
     s_cca = ConfidentiClientApplicationBuilder
               .WithCertificate(x509certificate)
-              .WithAuthority("https://login.microsoft.com/common") // don't worry about the tenant here, you'll specify it in the request
+              // don't worry about the tenant here, you'll specify it in the request; but the app and the request must target the same cloud ! (authority env)
+              .WithAuthority("https://login.microsoft.com/common") 
               .Create("client_id"); 
 }
 
