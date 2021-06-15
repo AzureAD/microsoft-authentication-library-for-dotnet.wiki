@@ -18,7 +18,7 @@ For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) 
 * Most bug fixes and enhancements will be shipped with Windows 
 
 
-## WAM Limitations 
+## WAM limitations 
 
 * B2C authorities are not supported
 * Available on Win10, Win Server 2016, Win Server 2019 (on Mac, Linux and earlier Windows MSAL will fallback to a browser)
@@ -82,15 +82,17 @@ The redirect URIs required for WAM are shown below. Developers do **not need** t
             string redirectUri = $"ms-appx-web://microsoft.aad.brokerplugin/{sid}";
 ```
 
-## 2. Token Cache persistence
+## 2. Token cache persistence
 
 It's important to persist MSAL's token cache because MSAL needs to save internal WAM account IDs there. Without it, restarting the app means that `GetAccounts` API will miss some of the accounts. Note that on UWP, MSAL knows where to save the token cache.
 
 ## 3. GetAccounts
 
-`GetAccounts` returns accounts of users who will have previously logged in interactively. 
+`GetAccounts` returns accounts of users who have previously logged in interactively into the app. By default it returns app-only accounts. An app-only account is one that the user does not allow to be "captured" by the OS by selecting **No, sign in to this app only** in the sign in window. Only Work and School accounts allow this option when the user adds a new account: 
 
-In addition to this, WAM can list the "work and school" accounts configured in Windows for Win32 apps but not for UWP apps. This is an opt-in feature, see [Advanced Options](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#advanced-options) below.
+![image](https://user-images.githubusercontent.com/12273384/121862348-a2c67880-ccf2-11eb-9854-80059083ea86.png)
+
+In addition to this, WAM can list the OS-wide Work and School accounts configured in Windows (for Win32 apps but not for UWP apps). To opt-into this feature, set `ListWindowsWorkAndSchoolAccounts` in `WindowsBrokerOptions` to **true**. [Advanced Options](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#advanced-options) describes how to enable it. See [RemoveAsync](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#3-removeasync) on how it affects account removal behavior.
 
 Note: Microsoft (i.e. outlook.com etc.) accounts will not be listed in Win32 nor UWP.
 
@@ -125,7 +127,13 @@ In all other cases MSAL will display the account picker:
 
 Note that the user can add a new account to the list, not present in Windows. 
 
-## Advanced Options
+## 7. RemoveAsync
+- Removes all account information from MSAL's token cache (this includes MSA - i.e. personal accounts - account info and other account information copied by MSAL into its cache).
+- Removes app-only (not OS-wide) accounts.
+
+Note: Apps cannot remove OS accounts. Only users can do that. If an OS account is passed into `RemoveAsync`, and then `GetAccounts` is called with `ListWindowsWorkAndSchoolAccounts` enabled - the same OS account will still be returned. See [GetAccounts](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#3-getaccounts) for details.
+
+## Advanced options
 
 ```csharp
 .WithWindowsBrokerOptions(new WindowsBrokerOptions()
