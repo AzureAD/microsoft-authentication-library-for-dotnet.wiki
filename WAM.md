@@ -92,7 +92,7 @@ It's important to persist MSAL's token cache because MSAL needs to save internal
 
 ![image](https://user-images.githubusercontent.com/12273384/121862348-a2c67880-ccf2-11eb-9854-80059083ea86.png)
 
-In addition to this, WAM can list the OS-wide Work and School accounts configured in Windows (for Win32 apps but not for UWP apps). To opt-into this feature, set `ListWindowsWorkAndSchoolAccounts` in `WindowsBrokerOptions` to **true**. [Advanced Options](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#advanced-options) describes how to enable it. See [RemoveAsync](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#3-removeasync) on how it affects account removal behavior.
+In addition to this, WAM can list the OS-wide Work and School accounts configured in Windows (for Win32 apps but not for UWP apps). To opt-into this feature, set `ListWindowsWorkAndSchoolAccounts` in `WindowsBrokerOptions` to **true**. [Advanced Options](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#advanced-options) describes how to enable it. See [RemoveAsync](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#7-removeasync) on how it affects account removal behavior.
 
 Note: Microsoft (i.e. outlook.com etc.) accounts will not be listed in Win32 nor UWP.
 
