@@ -1,3 +1,5 @@
+## Performance
+
 [Microsoft.Identity.Test.Performance](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/tree/master/tests/Microsoft.Identity.Test.Performance) project uses [BenchmarkDotNet](https://benchmarkdotnet.org/articles/overview.html) library for performance testing of MSAL methods. `AcquireTokenForClientLargeCacheTests.cs` has a benchmark for `AcquireTokenForClient` method and a `ConfidentialClientApplication` with 100k cache items.
 
 This performance test project is a console app. Behind the scenes when the project is run, BenchmarkDotNet builds and outputs this test project into a temporary working directory. Then it spawns a separate process where all the benchmarking measurements are done. 
@@ -40,3 +42,17 @@ Results are consolidated across all the iterations and launches.. They are writt
 PR [#2261](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2261) includes improvements for `AcquireTokenForClient` method, especially when an internal token cache is large (100k+ items). Testing showed 10% - 30% speed improvement. Released in MSAL [4.24.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.24.0).
 
 PR [#2309](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2309) includes a way to disable legacy caching with `WithLegacyCacheCompatibility` builder method. Disabling legacy cache, if not used, speeds up MSAL cache operations, especially for large caches. Released in MSAL [4.25.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.25.0).
+
+## Metrics
+MSAL gathers metrics specific to each request. These are located in `AuthenticationResult.AuthenticationResultMetadata`.
+
+- `TokenSource` - the source of the token: identity provider, MSAL cache, or broker. It is set when the `AuthenticationResult` is created after the token response is received.
+- `DurationTotalInMs` - time spent servicing the request from when `AcquireTokenX` is invoked to when the authentication result is returned (for all flows, client credential, silent, interactive, etc. and includes external work, like time spent in HTTP calls and in user interaction).
+- `DurationInCacheInMs` - time MSAL spent during a request reading and writing to the token cache, i.e. cache serialization in the OnBeforeAccess, OnAfterAccess, etc. callbacks. This time does not include internal MSAL logic for searching through the cache once it's loaded. 
+- `DurationInHttpInMs` - time MSAL spent for HTTP communication during this request. It is set around the send HTTP request call on the HTTP client.
+
+These MSAL-wide aggregate metrics are located in the `Metrics` class.
+- `TotalAccessTokensFromIdP` - Aggregate count of tokens obtained by MSAL from the identity provider. This value is incremented after a valid token response is retrieved from a token endpoint.
+- `TotalAccessTokensFromCache` - Aggregate count of tokens obtained by MSAL from cache. This value is incremented after a valid token is retrieved from the MSAL cache and the response is returned (for example, no proactive refresh needed, token wasn't expired, etc.).
+- `TotalAccessTokensFromBroker` - Aggregate count of tokens obtained by MSAL from broker. This value is incremented after a valid token is retrieved from the broker (Android, WAM, etc.) and the response is returned.
+- `TotalDurationInMs` - Total time spent in MSAL for all requests. Aggregate of `AuthenticationResultMetadata.DurationInCacheInMs`, added at the end of each request.
