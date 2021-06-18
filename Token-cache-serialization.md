@@ -2,6 +2,10 @@
 
 ## Quick summary
 
+The recommendation is:
+- Use [token cache serializers from "Microsoft.Identity.Web"](https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization) for Web App or Web APIs (including "backends" which may be replicated and use some distributed database or cache system to store tokens)
+- Use [Microsoft.Identity.Client.Extensions.Msal](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet/wiki/Cross-platform-Token-Cache) with MSAL.Net for desktop applications (which can use file system to store tokens)
+- Do nothing to do for mobile applications (Xamarin.iOS, Xamarin.Android, UWP) as MSAL.NET handles the cache for you
 
 ## A non-partitioned in-memory token cache is provided by default except for the App token cache.
 
