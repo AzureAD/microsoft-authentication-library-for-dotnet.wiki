@@ -23,7 +23,7 @@ For details about the supported scenarios see [Scenarios](https://aka.ms/msal-ne
 
 Not all the authentication features are available in all platforms, mostly because:
 - mobile platforms (Xamarin and UWP) do not allow confidential client flows, because they are not meant to function as a backend and to store secrets, 
-- on public client (mobile and desktop), the default browser is different from platform to platform and broker availability varies. 
+- on public client (mobile and desktop), the default browser and redirect URIs are different from platform to platform and broker availability varies (details [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/MSAL.NET-uses-web-browser#at-a-glance))
 
 Most of the pages in the wiki describe the most complete platform (.NET Framework), but, topic by topic, it occasionally calls out differences between platforms.
 
