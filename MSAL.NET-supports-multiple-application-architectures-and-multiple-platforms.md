@@ -22,8 +22,8 @@ For details about the supported scenarios see [Scenarios](https://aka.ms/msal-ne
 > Important
 
 Not all the authentication features are available in all platforms, mostly because:
-- they would not make sense in those platforms (for instance iOS and Android applications don't support confidential client flows as these platforms cannot guarantee that application secrets would be safe), 
-- or because of limitations of the platform itself (for instance .NET Core does not provide UI, and therefore acquisition of tokens requiring user interaction through a Web browser is not possible in .NET Core). 
+- mobile platforms (Xamarin and UWP) do not allow confidential client flows, because they are not meant to function as a backend and to store secrets, 
+- on public client (mobile and desktop), the default browser is different from platform to platform and broker availability varies. 
 
 Most of the pages in the wiki describe the most complete platform (.NET Framework), but, topic by topic, it occasionally calls out differences between platforms.
 
