@@ -63,7 +63,7 @@ In the same way, the following code instantiates a confidential application (a W
 ```CSharp
 string redirectUri = "https://myapp.azurewebsites.net";
 IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.Create(clientId)
-    .WithClientSecret(clientSecret)
+    .WithClientSecret(clientSecret) // only for web apps, not web APIs nor daemon
     .WithRedirectUri(redirectUri )
     .Build();
 ```
@@ -73,7 +73,7 @@ As you might know, in production, rather than using a client secret, you might w
 ```CSharp
 IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.Create(clientId)
     .WithCertificate(certificate)
-    .WithRedirectUri(redirectUri )
+    .WithRedirectUri(redirectUri )  // only for web apps, not web APIs nor daemon
     .Build();
 ```
 
