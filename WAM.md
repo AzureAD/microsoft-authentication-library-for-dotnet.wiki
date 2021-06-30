@@ -111,7 +111,7 @@ WAM's interactive operations require being on the UI thread. MSAL throws a meani
 Provides an "accelerated" authentication experience if:
 
 1. the MSAL account was originally obtained via WAM (i.e. via `AcquireTokenInteractive` with picker) OR
-1. WAM and find a Work and School account in Windows
+1. WAM can find a Work and School account in Windows
 
 ### 6.2 Interactive + login hint
 
@@ -126,6 +126,10 @@ In all other cases MSAL will display the account picker:
 ![account_picker](https://user-images.githubusercontent.com/12273384/94662380-37717d80-0300-11eb-9b26-299ce826eeca.png)
 
 Note that the user can add a new account to the list, not present in Windows. 
+
+### 6.4 New accounts will be remembered by Windows
+
+If the user chooses the new account route, please note that Windows will remember this account in the "Email & Accounts" section. Work and School have the option of joining the organization's directory or opting out completely, in which case the account will not appear under "Email & Accounts". Microsoft accounts are automatically added to Windows. Apps cannot list these accounts programmatically (but only through the Account Picker).
 
 ## 7. RemoveAsync
 - Removes all account information from MSAL's token cache (this includes MSA - i.e. personal accounts - account info and other account information copied by MSAL into its cache).
