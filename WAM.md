@@ -88,13 +88,13 @@ It's important to persist MSAL's token cache because MSAL needs to save internal
 
 ## 3. GetAccounts
 
-`GetAccounts` returns accounts of users who have previously logged in interactively into the app. By default it returns app-only accounts. An app-only account is one that the user does not allow to be "captured" by the OS by selecting **No, sign in to this app only** in the sign in window. Only Work and School accounts allow this option when the user adds a new account: 
+`GetAccounts` returns accounts of users who have previously logged in interactively into the app. 
 
-![image](https://user-images.githubusercontent.com/12273384/121862348-a2c67880-ccf2-11eb-9854-80059083ea86.png)
+In addition to this, WAM can list the OS-wide Work and School accounts configured in Windows (for Win32 apps but not for UWP apps). To opt-into this feature, set `ListWindowsWorkAndSchoolAccounts` in `WindowsBrokerOptions` to **true**. [Advanced Options](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#advanced-options) describes how to enable it. 
 
-In addition to this, WAM can list the OS-wide Work and School accounts configured in Windows (for Win32 apps but not for UWP apps). To opt-into this feature, set `ListWindowsWorkAndSchoolAccounts` in `WindowsBrokerOptions` to **true**. [Advanced Options](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#advanced-options) describes how to enable it. See [RemoveAsync](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#7-removeasync) on how it affects account removal behavior.
+Applications cannot remove accounts from Windows! See [RemoveAsync](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#7-removeasync) for details.
 
-Note: Microsoft (i.e. outlook.com etc.) accounts will not be listed in Win32 nor UWP.
+Note: Microsoft (i.e. outlook.com etc.) accounts will not be listed in Win32 nor UWP for privacy reasons.
 
 ## 4. AcquireTokenSilent
 
