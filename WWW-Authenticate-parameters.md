@@ -1,5 +1,9 @@
 ## Extract authentication parameters from WWW-Authenticate headers
 
+This article is both a conceptual article of why you'd want to get information from WWW-authenticate headers, and how to do it.
+
+Jump to [How to - use the WwwAuthenticateParameters class](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WWW-Authenticate-parameters#how-to---use-the-wwwauthenticateparameters-class) if you are not interested in the why.
+
 ### Concepts - Why use WwwAuthenticateParameters
 
 Sometimes, you call a web API without begin authenticated with the intension to get the parameters that you'll need to use to authenticate the user (for instance the authority and the scopes). This is done, for APIs that support it, by replying with a WWW-Authenticate header.
