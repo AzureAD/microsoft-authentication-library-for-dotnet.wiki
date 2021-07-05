@@ -35,7 +35,7 @@ WWW-Authenticate=Bearer
 
 The way the client application processes it is, when the error is "insufficient_claims", it extract the `claims`, property and if it's not already a Json blob, convert it from Base64 (if it's already a json blob, it uses it as is). Then this claims is used with .WithClaims() in MSAL.NET
 
-### CA auth context
+#### CA auth context
 
 CA auth context relies on web APIs sending back a wwwAuthenticate header. For details about CA auth context see:
 - [Developers’ guide to Conditional Access authentication context](https://docs.microsoft.com/azure/active-directory/develop/developer-guide-conditional-access-authentication-context)
@@ -55,7 +55,7 @@ WWW-Authenticate=Bearer
 
 The processing will be the same.
 
-### Web APIs using Microsoft identity web and reacting to claims challenges
+#### Web APIs using Microsoft identity web and reacting to claims challenges
 
 Microsoft.Identity.web can send, a wwwAuthenticate header through one of the overrides of the [ITokenAcquisition.ReplyForbiddenWithWwwAuthenticateHeader](https://docs.microsoft.com/dotnet/api/microsoft.identity.web.itokenacquisition.replyforbiddenwithwwwauthenticateheader?view=azure-dotnet-preview) method.
 
@@ -66,6 +66,25 @@ It sends non-standard parameters:
 - proposedAction ("consent")
 
 ### How to use the WwwAuthenticateParameters class
+
+#### Calling a protected API, unauthenticated
+For the first scenario, you just call `WwwAuthenticateParameters.CreateFromResourceResponse` passing the URI of the web API.
+
+```CSharp
+WwwAuthenticateParameters parameters = await WwwAuthenticateParameters.CreateFromResourceResponse("https://yourVault.vault.azure.net/secrets/CertName/CertVersion");
+
+IConfidentialClientApplication app = ConfidentialClientApplication.Create(clientId)
+                                        .WithAuthority(parameters.Authority)
+                                        .BuildAsync();
+                                        
+IAuthenticaiton result = await app.AcquireTokenForApp(parameters.scopes)
+                            .WithClaims(parameters.Claims)
+                            .ExecuteAsync();
+``` 
+
+#### Claim challenge, CAE, CA auth context
+
+
 
 ### See also 
 the spec is available in issue [Help producing elements from wwwAuthenticate header returned by web APIs. #2679](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2679)
