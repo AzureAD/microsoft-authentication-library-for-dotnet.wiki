@@ -88,6 +88,24 @@ IAuthenticaiton result = await app.AcquireTokenForApp(parameters.scopes)
 
 #### Claim challenge, CAE, CA auth context
 
+```CSharp
+HttpResponseMessage response;
+using (HttpRequestMessage httpRequestMessage = new HttpRequestMessage(
+                effectiveOptions.HttpMethod,
+                apiUrl))
+            {
+                if (content != null)
+                {
+                    httpRequestMessage.Content = content;
+                }
+
+                httpRequestMessage.Headers.Add(
+                    Constants.Authorization,
+                    authResult.CreateAuthorizationHeader());
+                reponse = await _httpClient.SendAsync(httpRequestMessage).ConfigureAwait(false);
+            }
+
+            WwwAuthenticateParameters parameters = await WwwAuthenticateParameters.CreateFromResourceResponse(reponse );
 
 
 ### See also 
