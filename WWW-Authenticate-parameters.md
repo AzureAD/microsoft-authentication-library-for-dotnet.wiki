@@ -75,15 +75,16 @@ It sends non-standard parameters:
 For the first scenario, you just call `WwwAuthenticateParameters.CreateFromResourceResponse` passing the URI of the web API.
 
 ```CSharp
-WwwAuthenticateParameters parameters = await WwwAuthenticateParameters.CreateFromResourceResponse("https://yourVault.vault.azure.net/secrets/CertName/CertVersion");
+ WwwAuthenticateParameters parameters = 
+   await WwwAuthenticateParameters.CreateFromResourceResponseAsync("https://yourVault.vault.azure.net/secrets/secret/version");
 
-IConfidentialClientApplication app = ConfidentialClientApplication.Create(clientId)
-                                        .WithAuthority(parameters.Authority)
-                                        .BuildAsync();
-                                        
-IAuthenticaiton result = await app.AcquireTokenForApp(parameters.scopes)
-                            .WithClaims(parameters.Claims)
-                            .ExecuteAsync();
+   IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.Create(clientId)
+     .Build();
+
+   AuthenticationResult result = await app.AcquireTokenForClient(parameters.Scopes)
+     WithAuthority(parameters.Authority)
+     WithClaims(parameters.Claims)
+     ExecuteAsync();
 ``` 
 
 #### Claim challenge, CAE, CA auth context
