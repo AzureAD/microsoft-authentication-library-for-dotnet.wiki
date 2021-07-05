@@ -107,7 +107,7 @@ using (HttpRequestMessage httpRequestMessage = new HttpRequestMessage(
             }
 
             WwwAuthenticateParameters parameters = await WwwAuthenticateParameters.CreateFromResourceResponse(reponse );
-
+```
 
 ### See also 
 the spec is available in issue [Help producing elements from wwwAuthenticate header returned by web APIs. #2679](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2679)
