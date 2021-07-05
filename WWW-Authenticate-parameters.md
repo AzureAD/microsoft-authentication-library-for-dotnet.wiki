@@ -1,6 +1,6 @@
 ## Extract authentication parameters from WWW-Authenticate headers
 
-### Why use WwwAuthenticateParameters
+### Concepts - Why use WwwAuthenticateParameters
 
 Sometimes, you call a web API without begin authenticated with the intension to get the parameters that you'll need to use to authenticate the user (for instance the authority and the scopes). This is done, for APIs that support it, by replying with a WWW-Authenticate header.
 
@@ -65,7 +65,7 @@ It sends non-standard parameters:
 - scopes for the required scopes. This might not be great.
 - proposedAction ("consent")
 
-### How to use the WwwAuthenticateParameters class
+### How to - use the WwwAuthenticateParameters class
 
 #### Calling a protected API, unauthenticated
 For the first scenario, you just call `WwwAuthenticateParameters.CreateFromResourceResponse` passing the URI of the web API.
