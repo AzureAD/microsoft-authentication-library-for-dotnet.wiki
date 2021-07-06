@@ -25,13 +25,13 @@ For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) 
 
 ## WAM calling pattern 
 
+Note: When using MSAL.NET 4.33.0 or earlier, you must call `.WithExperimentalFeatures()` when creating a public client application to be able to use WAM.
 ```csharp
 
 // 1. Configuration - read below about redirect URI
 var pca = PublicClientApplicationBuilder.Create("client_id")
-          .WithExperimentalFeatures() // in public preview
-          .WithBroker()
-          .Build();
+              .WithBroker()
+              .Build();
 
 // 2. Token cache persistence (not required on UWP as MSAL does it for you)
 CacheHelper.BindCache(pca.UserTokenCache); 
