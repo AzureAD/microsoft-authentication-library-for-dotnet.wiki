@@ -9,12 +9,12 @@ Here is an example of how to use the WithCCSRoutingHint api:
      //When creating an authorization Uri
      var uri = await app
                     .GetAuthorizationRequestUrl(TestConstants.s_scope)
-                    .WithCcsRoutingHint("userObjectIdentifier", "tenantIdentifier")
+                    .WithCcsRoutingHint(userObjectIdentifier, tenantIdentifier)
                     .ExecuteAsync(CancellationToken.None)
                     .ConfigureAwait(false);
      //When Acquiring a Token
      app.AcquireTokenByAuthorizationCode(scopes, authCode)
-                    .WithCcsRoutingHint(oid, tid)
+                    .WithCcsRoutingHint(userObjectIdentifier, tenantIdentifier)
                     .ExecuteAsync()
      
 ```
