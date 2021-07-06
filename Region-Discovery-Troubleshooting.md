@@ -11,11 +11,12 @@ string region = Config.AzureRegion ?? ConfidentialClientApplication.AttemptRegio
 
 var cca = ConfidentialClientApplicationBuilder(client_id)
                   .WithAzureRegion(region) 
-                  .WithCertificate(x509cert) 
+                  .WithCertificate(x509cert)
                   .Build();
 var result = await cca
                   .AcquireTokenForClient(scopes)
                   .WithAuthority(AzureCloud.PublicCloud) // The authority here should be tenanted authority in the format "https://login.microsoftonline.com/{TenantId}"
+                  .WithSendX5C(true) // for SNI
                   .ExecuteAsync();
 
 ```
