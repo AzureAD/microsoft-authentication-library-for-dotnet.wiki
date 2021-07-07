@@ -106,7 +106,7 @@ using (HttpRequestMessage httpRequestMessage = new HttpRequestMessage(
                 reponse = await _httpClient.SendAsync(httpRequestMessage).ConfigureAwait(false);
             }
 
-            WwwAuthenticateParameters parameters = await WwwAuthenticateParameters.CreateFromResourceResponse(reponse );
+            WwwAuthenticateParameters parameters = await WwwAuthenticateParameters.CreateFromResourceResponse(response );
 ```
 
 ### See also 
