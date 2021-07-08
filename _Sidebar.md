@@ -49,6 +49,7 @@
 - [Experimental Features](Experimental-Features)
 - [Proof of Possession (PoP) tokens](Proof-Of-Possession-(PoP)-tokens)
 - Using in [Azure functions](msal-net-in-azure-functions)
+- [Extract info from WWW-Authenticate headers](WWW-Authenticate-parameters)
 
 ### News
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)
