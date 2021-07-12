@@ -114,5 +114,5 @@ using (HttpRequestMessage httpRequestMessage = new HttpRequestMessage(
 ```
 
 ### See also 
-the spec is available in issue [Help producing elements from wwwAuthenticate header returned by web APIs. #2679](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2679)
-
+- the spec is available in issue [Help producing elements from wwwAuthenticate header returned by web APIs. #2679](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2679)
+- This PR shows how the API was used for CAE: https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/pull/512
