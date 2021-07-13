@@ -1,11 +1,11 @@
 ## At a glance  ##
 
-The following tables focus on public client availability of webview and how "is device managed" CA policy can be satisfied by these webviews.
-Note that username / password, integrated windows auth and device code flow CANNOT satisfy the "is deviced managed" CA policy 
+The following tables focus on public client availability of web views and how "Is device managed" Conditional Access policy can be satisfied by these web views.
+Note that username / password, integrated windows authentication and device code flow CANNOT satisfy the "Is device managed" CA policy.
 
 ### Availability per platform
 
-| Platform     | embedded webview | system webview | Broker (Authenticator / Company Portal / WAM) | MSAL default |
+| Platform     | Embedded WebView| System Browser| Broker (Authenticator / Company Portal / WAM) | MSAL Default |
 | ------------ | ---------------- | -------------- | --------------------------------------------- | ------------ |
 | Android      | ADAL + MSAL      | MSAL           | MSAL + ADAL (broken on ADAL due to OS updates)              | system       |
 | iOS          | ADAL + MSAL      | MSAL           | MSAL + ADAL                                   | system       |
@@ -16,17 +16,17 @@ Note that username / password, integrated windows auth and device code flow CANN
 
 ### Can it satisfy the "Device is managed" CA?
 
-| Device is Managed CA? | embedded webview | system webview | Broker (Authenticator / Company Portal / WAM) |
+| Device is Managed CA? | Embedded WebView | System Browser | Broker (Authenticator / Company Portal / WAM) |
 | --------------------- | ---------------- | -------------- | --------------------------------------------- |
 | Android               | no               | no             | yes                                           |
 | iOS                   | no               | no             | yes                                           |
 | UWP                   | no               | no             | yes                                           |
-| Net classic          | yes, but buggy (1)   | yes (2)            | yes                                           |
-| Net core             | yes, but buggy (1)   | yes (2)           | yes                                           |
-| Net5                 | yes, but buggy (1)  | yes  (2)          | yes                                           |
+| .NET Classic          | yes, but buggy (1)   | yes (2)            | yes                                           |
+| .NET Core             | yes, but buggy (1)   | yes (2)           | yes                                           |
+| .NET 5                 | yes, but buggy (1)  | yes  (2)          | yes                                           |
 
-(1) - doesn't work well on older, but supported, operating systems like Win Server 2016
-(2) - works with IE, Edge and Chrome + Windows 10 accounts extension (usually installed by Office)
+- (1) - doesn't work well on older, but supported, operating systems like Win Server 2016
+- (2) - works with IE, Edge and Chrome + Windows 10 accounts extension (usually installed by Office)
 
 ## Summary 
 On Xamarin.Android and Xamarin.iOS, MSAL is able to use app specific urls to intercept a code from AAD.
@@ -122,4 +122,4 @@ var authResult = AcquireTokenInteractive(scopes)
 
 ## .NET Core does not support embedded browser
 
-For .NET Core, an embedded browser is not available because .NET Core does not provide UI yet. 
+For .NET Core, by default an embedded browser is not available because .NET Core does not provide UI yet. However, you can use [WebView2](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WebView2) embedded browser in .NET Core. 
