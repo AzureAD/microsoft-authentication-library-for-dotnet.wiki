@@ -10,9 +10,9 @@ Note that username / password, integrated windows authentication and device code
 | Android      | ADAL + MSAL      | MSAL           | MSAL + ADAL (broken on ADAL due to OS updates)              | system       |
 | iOS          | ADAL + MSAL      | MSAL           | MSAL + ADAL                                   | system       |
 | UWP          | ADAL + MSAL      | N/A            | MSAL                                          | embedded     |
-| Net classic | ADAL + MSAL      | MSAL           | MSAL                                          | embedded     |
-| Net core    | ADAL + MSAL      | MSAL           | MSAL                                          | system       |
-| Net5        | MSAL             | MSAL           | MSAL                                          | embedded     |
+| .NET Classic | ADAL + MSAL      | MSAL           | MSAL                                          | embedded     |
+| .NET Core    | ADAL + MSAL      | MSAL           | MSAL                                          | system       |
+| .NET 5| MSAL             | MSAL           | MSAL                                          | embedded     |
 
 ### Can it satisfy the "Device is managed" CA?
 
