@@ -143,3 +143,16 @@ Sample | Platform | Description
 
 In case you want to learn more about Integrated Windows Authentication:
 - How this was done with the V1 endpoint: [AcquireTokenSilent using Integrated authentication on Windows (Kerberos) in ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos))
+
+## Troubleshooting
+
+If you encounter the error code "parsing_wstrust_response_failed" It may be due to a number of configuration issues in the ADFS environment.
+
+Some of those issues include:
+
+- An account is not being available to perform IWA
+- An IWA policy is preventing auto-IWA authentication
+
+It is also possible that the currently used version of .NET may have an issue with the HttpClient where the client is unable to handle the 401 [Negotiate](https://www.ietf.org/rfc/rfc4559.txt)/NTLM challenge presented by the endpoint for Windows authentication. You may be able to try using your own [HttpClient](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/HttpClient) or changing the current version of .NET to work around this issue.
+
+For more information see [AD FS Troubleshooting - Integrated Windows Authentication](https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/troubleshooting/ad-fs-tshoot-iwa)
