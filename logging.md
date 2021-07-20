@@ -19,7 +19,7 @@ var app = PublicClientApplicationBuilder.Create(config.ClientId)
           .Buid();
 ```
 
-*Important*: exception messages are not captured if enablePiiLogging is set to false (PII = personal identifiable info). If you need to contact support, please try to send PII logs. Do not post PII logs on GitHub!
+*Important*: exception messages are not captured if enablePiiLogging is set to false (PII = personal identifiable info). If you need to contact support, please try to send **Verbose** logs with **PII **s. Do not post PII logs on GitHub!
 
 Example logs: [logs with pii example](files/example_logging_pii.txt) and [logs without pii example](files/example_logging_no_pii.txt) 
 
