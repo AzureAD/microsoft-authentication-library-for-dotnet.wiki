@@ -40,7 +40,7 @@ static void Init()
     s_cca = ConfidentiClientApplicationBuilder
               .WithCertificate(x509certificate)
               // don't worry about the tenant here, you'll specify it in the request; but the app and the request must target the same cloud ! (authority env)
-              .WithAuthority("https://login.microsoft.com/common") 
+              .WithAuthority("https://login.microsoftonline.com/common") 
               .Create("client_id"); 
 }
 
@@ -48,7 +48,7 @@ static void Init()
 async string GetAccessToken()
 {
     var result = await s_cca .AcquireTokenForClient("scope_for_downstream_api")
-                      .WithAuthority("https://login.microsoft.com/<tenant_id>") // do NOT use common or organizations here
+                      .WithAuthority("https://login.microsoftonline.com/<tenant_id>") // do NOT use common or organizations here
                       .WithSendX5C(true) // for SNI
                       .ExecuteAsync();
 
