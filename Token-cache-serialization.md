@@ -81,10 +81,10 @@ cacheHelper.RegisterCache(pca.UserTokenCache);
 
 In the case of web apps or web APIs, caching should be handled differently than for public client applications. It's highly recommended to leverage a token cache serializer, which can be distributed cache, (e.g. Redis, Cosmos, or SQL Server, distributed in memory cache), or a correctly partitioned in memory cache.
 
-> **Important:**
-> 
+# **Important:**
+ 
 > For web apps and web APIs, there should be one token cache per user (per account) and thus the cache should be serialized per account. The `TokenCacheNotificationArgs` contains a cache key which can be used to partition the cache. 
-> 
+ 
 
 Indeed, by default MSAL's cache has all the accounts with their tokens in memory. By using token cache serializers you partition the token caches depending on the cache key that is used because the cache is swapped between the storage (which can be memory) and MSAL memory each time it's needed. This means MSAL.NET only has very small caches at once in its memory. This is safer (you can only access what you should access to), and more performant. The partition is key-ed by the `TokenCacheNotificationArgs.SuggestedCacheKey`
 
