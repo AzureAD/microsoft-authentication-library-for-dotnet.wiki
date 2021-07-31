@@ -55,6 +55,7 @@ Date | Release | Blog post| Main features
 *(Not Started)* | *MSAL Future* | | Optional Claims, Note: Managed identity support is now available in Azure Identity in preview, this means all Azure SDK's will have this support built in)
 *(Next/In progress)* | [See milestones](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestones) | | 
 *Releases* | [All releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases) |   |
+July 30th, 2021 | [4.35.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.35.1) | [MSAL 4.35.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.35.1) | Performance fixes
 July 23rd, 2021 | [4.35.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.35.0) | [MSAL 4.35.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.35.0) | IAccount now provides TenantProfiles
 July 8th, 2021 | [4.34.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.34.0) | [MSAL 4.34.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.34.0) | WAM is now generally available. WWW-Authenticate support
 June 15th, 2021 | [4.32.1](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.32.1) | | Improved logging for cache performance and bug fixes
