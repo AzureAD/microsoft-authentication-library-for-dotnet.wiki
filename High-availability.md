@@ -2,42 +2,37 @@ For client credential (app 2 app) flow, please see https://github.com/AzureAD/mi
 
 # Use the latest MSAL 
 
-MSAL is used by many applications, both Microsoft internal and external. We treat scalability issues as high priority bugs. Using the latest version of the library ensures it has the latest scalability improvements.
+Semantic versioning is followed to the letter. Use the latest MSAL to get the latest bug fixes.
 
-You also want to check if you should use Microsoft Identity Web, a higher level library for web apps and web APIs, which does a lot of what is described below for your. See [Is MSAL right for me?](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Is-MSAL.NET-right-for-me%3F), which proposes a decision tree to choose the best solution depending on your platform and contraints.
+You also want to check if you should use Microsoft Identity Web, a higher level library for web apps and web APIs, which does a lot of what is described below for your. See [Is MSAL right for me?](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Is-MSAL.NET-right-for-me%3F), which proposes a decision tree to choose the best solution depending on your platform and constraints.
 
 # Use the token cache 
 
+**Default behaviour:** MSAL caches the tokens in memory. Each `ConfidentialClientApplication` instance has its own internal token cache. In-memory cache can be lost, for example, if the object instance is disposed or the whole application is stopped. 
+
+**Recommendation:** All apps should persist their token caches. Web apps and Web APIs should use an L1 / L2 token cache where L2 is a distributed store like Redis to handle scale. Desktop apps should use [this token cache serialization strategy](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization#token-cache-for-a-public-client-application).
+
 > Note: if you use Microsoft.Identity.Web, you don't need to worry about the cache, as it implements the right cache behavior. If you don't use Microsoft.Identity.Web but are building a web app or web API, you'd want to consider an [hybrid approach](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Is-MSAL.NET-right-for-me%3F#use-hybrid-model-msalnet-and-microsoft-identity-web)
-
-**Default behaviour:** MSAL builds an internal in-memory cache of tokens when it fetches tokens from AAD.
-
-**Recommendation:** Make sure you call `AcquireTokenSilent` method which first checks the cache for a valid token before making a call to AAD. 
-
-**Default behaviour:** Each `PublicClientApplication` (PCA) or `ConfidentialClientApplication` (CCA) maintains a token cache in memory.
-
-**Recommendation:** Do not re-create a new application object for each token request, unless cache serialization is enabled (see next point), because once the application instance is garbage collected, the internal cache will be disposed of too.
-
-**Default behaviour:** Using a singleton `ConfidentialClientApplication` tends to lead to slower performance, as each request has to search through many cache items. This does not apply to `AcquireTokenForClient` / app cache.
-
-**Recommendation:** See [token caching](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization#token-cache-for-a-web-app-or-web-api-confidential-client-application)
 
 **Default behaviour:** MSAL maintains a secondary ADAL token cache for migration scenarios between ADAL and MSAL. ADAL cache operations are very slow.
 **Recommendation:** Disable ADAL cache if you are not interested in migrating from ADAL. This will make a **BIG** perf improvement - see perf measurements [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2309). 
 
 Add `WithLegacyCacheCompatibility(false)` when constructing your app to disable ADAL caching.
 
-# Serialize your token cache
+# Add monitoring around MSAL operations
 
-> Note: if you use Microsoft.Identity.Web, you don't need to worry about the cache, as it implements the right cache behavior. If you don't use Microsoft.Identity.Web but are building a web app or web API, you'd want to consider an [hybrid approach](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Is-MSAL.NET-right-for-me%3F#use-hybrid-model-msalnet-and-microsoft-identity-web)
+MSAL exposes important metrics as part of [AuthenticationResult.AuthenticationResultMetadata](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Microsoft.Identity.Client/AuthenticationResultMetadata.cs#L9) object: 
 
-**Default behaviour:** MSAL caches the tokens in memory. Each `ConfidentialClientApplication` instance has its own internal token cache. In-memory cache can be lost, for example, if the object instance is disposed or the whole application is stopped. 
-
-**Recommendation:** Use the cache read and write callbacks, exposed by MSAL, to persist the internal cache. Customers have reported good results when using Redis and other distributed cache stores. Details [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization).
+| Metric       | Meaning     | When to trigger an alarm?    |
+| :------------- | :----------: | -----------: |
+|  DurationTotalInMs | Total time spent in MSAL, including network calls and cache   | Alarm on overall high latency (>1s). Value depends on token source. From the cache: 1 cache access. From AAD: 2 cache accesses + 1 HTTP call. First ever call (per-process) will take longer due to 1 extra HTTP call. |
+|  DurationInCacheInMs | Time spent loading or saving the token cache, which are customized by the app developer (e.g. save to Redis). Alarm on spikes. |
+|  DurationInHttpInMs| Time spent making HTTP calls to AAD. Alarm on spikes. |
+|  TokenSource| Indicates the source of the token. Tokens are retrieved from the cache much faster (e.g. ~100ms vs ~700ms). Can be used to monitor and alarm the cache hit ratio. |
 
 # Retry Policy
 
-**Default behaviour**: MSAL will retry failed 5xx requests once, then block similar requests for 1 minute.
+**Default behaviour**: MSAL will retry failed 5xx requests once.
 
 **Recommendation**: 
 
@@ -63,26 +58,19 @@ In web app and web API scenarios, it is recommended to use a new `ConfidentialCl
 Increase application availability by issuing longer lived access tokens and implementing a pro-active renewal strategy.
 
 ## Status quo 
-By default, AAD issues access tokens with a 1h expiration. MSAL considers the token as expired 5 min before and will request a new token from AAD. This is a silent operation. If an AAD outage occurs when a refresh is needed, MSAL will fail. The failure propagates to the calling application and impacts availability.
+By default, AAD issues access tokens with a 1h expiration. If an AAD outage occurs when a refresh is needed, MSAL will fail. The failure propagates to the calling application and impacts availability.
 
 ## Pro-active token renewal
 To overcome this MSAL tries to ensure than an app always has fresh tokens. AAD outages rarely take more than a few hours, so if MSAL can guarantee that a token always has at least a few hours of availability left, the application will not be impacted by the AAD outage. 
 
-### Conditions for use
-- Use MSAL.NET 
-- [Configure](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-configurable-token-lifetimes) a token lifetime of more than 1h 
+Use MSAL.NET and [configure](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-configurable-token-lifetimes) a token lifetime of more than 1h 
 
 Then observe the `refresh_in` field in the response from ESTS:
 
 ![image](https://user-images.githubusercontent.com/12273384/108714872-05acbd80-7512-11eb-855d-a42b6ff01b0c.png)
 
-### Internal MSAL Algorithm
 
-- ESTS issues `expires_in` and `refresh_in` along with a token response. These are in seconds. They are cached by MSAL.
-- `AcquireTokenSilent`, `AcquireTokenForClient`, `AcquireTokenOnBehalfOf` looks in the token cache for a token
-- If a token is found, it is not expired and should be refreshed, then MSAL will make a call to ESTS to get a new token. 
-- If this call fails because ESTS is down (i.e. HTTP 5xx error), then MSAL will return the old token, which is still valid.
-- Note that MSAL only refreshes the token when the app calls one of these `AcquireToken*` methods. It does not schedule background requests, as it would not be feasible for most application types.
+
 
 
 
