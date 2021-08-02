@@ -24,7 +24,7 @@ Add `WithLegacyCacheCompatibility(false)` when constructing your app to disable 
 MSAL exposes important metrics as part of [AuthenticationResult.AuthenticationResultMetadata](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Microsoft.Identity.Client/AuthenticationResultMetadata.cs#L9) object: 
 
 | Metric       | Meaning     | When to trigger an alarm?    |
-| :------------- | :----------: | -----------: |
+| :------------- | :----------: | :----------- |
 |  DurationTotalInMs | Total time spent in MSAL, including network calls and cache   | Alarm on overall high latency (>1s). Value depends on token source. From the cache: 1 cache access. From AAD: 2 cache accesses + 1 HTTP call. First ever call (per-process) will take longer due to 1 extra HTTP call. |
 |  DurationInCacheInMs | Time spent loading or saving the token cache, which are customized by the app developer (e.g. save to Redis).| Alarm on spikes. |
 |  DurationInHttpInMs| Time spent making HTTP calls to AAD.  | Alarm on spikes.|
