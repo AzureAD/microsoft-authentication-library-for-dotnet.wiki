@@ -9,10 +9,9 @@ A modern embedded browser based on Microsoft Edge, capable of performing Windows
 - [WebView2 runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) must be installed on the machine 
 
 ## Evergreen runtime
-WebView2 runtime is not available on Windows by default. Applications should install it or guide the end users to install it. Installing it requires admin access.
+WebView2 runtime is not available on all Windows machines by default. Edge needs to be installed. Applications may choose to install it or guide the end users to install it. Installing it requires admin access.
 
-## Fixed runtime
-As an alternative to the evergreen runtime, apps can bundle a fixed runtime. 
+
 
 ```csharp
 var builder = pca.AcquireTokenInteractive(scopes)
