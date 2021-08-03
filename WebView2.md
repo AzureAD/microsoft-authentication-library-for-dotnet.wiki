@@ -11,27 +11,9 @@ A modern embedded browser based on Microsoft Edge, capable of performing Windows
 ## Evergreen runtime
 WebView2 runtime is not available on all Windows machines by default. Edge needs to be installed. Applications may choose to install it or guide the end users to install it. Installing it requires admin access.
 
-
-
-```csharp
-var builder = pca.AcquireTokenInteractive(scopes)
-  .WithUseEmbeddedWebView(true);
-
-// checks for the evergreen WebView2 runtime 
-if (!pca.IsEmbeddedWebViewAvailable())
-{
-    builder = builder.WithEmbeddedWebViewOptions(
-        new EmbeddedWebViewOptions()
-        {
-            WebView2BrowserExecutableFolder = @"c:\my_app\webview2\fixed_version"
-        });
-}
-
-```
-
 ## Changes to call pattern
 
-- On .NET5-windows, there is no change
+- On .NET5-windows10.xxx, there is no change
 - On .NET Classic and .NET Core 3.1, add a reference to [Microsoft.Identity.Client.Desktop]( https://www.nuget.org/packages/Microsoft.Identity.Client.Desktop/) and call `.WithDesktopFeatures()`
 
 ```CSharp
