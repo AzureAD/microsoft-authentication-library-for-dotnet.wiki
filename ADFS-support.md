@@ -29,7 +29,9 @@ In that case the authority you'll want to use to build your application is somet
  
 MSAL.NET supports ADFS 2019 (PR is [ADFS Compatibility with MSAL #834](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/834)), which understands PKCE and scopes, after a service pack [KB 4490481](https://support.microsoft.com/en-us/help/4490481/windows-10-update-kb4490481) is applied to Windows Server
 
-However for MSAL.NET we have no plans to support, a direct connection to ADFS 2016 (it does not support PKCE and still uses resources, not scope). If you need to support today scenarios requiring a direct connection to ADFS 2016, please use the latest version of ADAL. When you have upgraded your on-premise system to ADFS 2019, you'll be able to use MSAL.NET
+However for MSAL.NET we have no plans to support, a direct connection to ADFS 2016 (it does not support PKCE and still uses resources, not scope). If you need to support today scenarios requiring a direct connection to ADFS 2016, please use the latest version of ADAL. When you have upgraded your on-premise system to ADFS 2019, you'll be able to use MSAL.NET.
+
+With ADFS2019, MSAL still depends on Azure Active Directory for the userrealm endpoint as described above, and leverages Azure AD to issue a JWT token using the SAML 1.1 token issued by ADFS. MSAL.NET currently does not support the scenario of ADFS 2019 installation without Azure AD.
 
 ## See also
 - [Troubleshooting IWA/ADFS Setup](https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/troubleshooting/ad-fs-tshoot-iwa)
