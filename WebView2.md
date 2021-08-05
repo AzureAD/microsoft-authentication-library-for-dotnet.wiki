@@ -18,7 +18,7 @@ WebView2 runtime is not available on all Windows machines by default. Edge needs
 
 ```CSharp
 
-var pca = PublicClienntApplicationBuilder
+var pca = PublicClientApplicationBuilder
     .Create("client_id")
     .WithDesktopFeatures()
     .Build()
