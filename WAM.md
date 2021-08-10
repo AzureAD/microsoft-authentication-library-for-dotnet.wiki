@@ -48,7 +48,7 @@ try
 }
 catch (MsalUiRequiredException) // no change in the pattern
 {
-    // 5. Switch to the UI thread for next call (wasn't required before)
+    // 5. New! Switch to the UI thread for next call . Not required for console apps.
     await SwitchToUiThreadAsync(); // not actual code, this is different on each platform / tech
 
     // 6. AcquireTokenInteractive
