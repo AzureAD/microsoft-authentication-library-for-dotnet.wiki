@@ -10,7 +10,7 @@ Diagram:
 
 <img src="https://user-images.githubusercontent.com/19942418/124992678-245ead00-dff8-11eb-816c-aaf3edc70aa3.png" width="550" height="400">
 
-Sometimes, you call a web API without begin authenticated with the intension to get the parameters that you'll need to use to authenticate the user (for instance the authority and the scopes). This is done, for APIs that support it, by replying with a WWW-Authenticate header.
+Sometimes, you call a web API without being authenticated with the intension to get the parameters that you'll need to use to authenticate the user (for instance the authority and the scopes). This is done, for APIs that support it, by replying with a WWW-Authenticate header.
 
 There are also scenarios where a web API needs more claims from the user. But given web APIs don't have UI interaction, it needs to propagate back the request to the client, again with information in a WWW-Authenticate header. 
 
