@@ -18,7 +18,8 @@ There are several ways to run asynchronous code from a synchronous code. Various
 - [Wait to get result](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1.result?view=net-5.0#remarks)
 
 If you need to run multiple tasks at a time prior to wrapping them, it may be useful to take a look at this one.
-[Consuming the Task-based Asynchronous Pattern](https://docs.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/consuming-the-task-based-asynchronous-pattern)
+
+- [Consuming the Task-based Asynchronous Pattern](https://docs.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/consuming-the-task-based-asynchronous-pattern)
 
 Also, watch out for exceptions and deadlocks.
 - [Understanding Async, Avoiding Deadlocks in C#](https://medium.com/rubrikkgroup/understanding-async-avoiding-deadlocks-e41f8f2c6f5d), blog post by 
