@@ -21,5 +21,5 @@ If you need to run multiple tasks at a time prior to wrapping them, it may be us
 [Consuming the Task-based Asynchronous Pattern](https://docs.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/consuming-the-task-based-asynchronous-pattern)
 
 Also, watch out for exceptions and deadlocks.
-- [Understanding Async, Avoiding Deadlocks in C#](https://medium.com/rubrikkgroup/understanding-async-avoiding-deadlocks-e41f8f2c6f5d), by 
+- [Understanding Async, Avoiding Deadlocks in C#](https://medium.com/rubrikkgroup/understanding-async-avoiding-deadlocks-e41f8f2c6f5d), blog post by 
 [Eke Péter](https://medium.com/@petereke?source=post_page-----e41f8f2c6f5d--------------------------------)
