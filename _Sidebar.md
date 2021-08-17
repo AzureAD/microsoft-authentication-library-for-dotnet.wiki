@@ -70,7 +70,7 @@
 - [TLS issues](tls-issues)
 - [Don't!](do-not)
 - [Troubleshooting](troubleshooting)
-- [Synchronous Programming](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Synchronous-Programming)
+- [Synchronous programming](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Synchronous-Programming)
 
 ### Other resources
 - [MSAL.NET reference documentation](https://docs.microsoft.com/active-directory/adal/microsoft.identity.client)
