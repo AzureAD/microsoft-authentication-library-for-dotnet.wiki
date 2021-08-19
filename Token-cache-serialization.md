@@ -9,6 +9,7 @@ See [Token cache serialization in MSAL.NET](https://docs.microsoft.com/azure/act
 
 The recommendation is:
 - Use [token cache serializers from "Microsoft.Identity.Web"](https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization) for Web App or Web APIs (including "backends" which may be replicated and use some distributed database or cache system to store tokens)
+- In Confidential Client applications, monitor cache hit ratios and cache performance. Details [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/High-availability#add-monitoring-around-msal-operations)
 - Use [Microsoft.Identity.Client.Extensions.Msal](https://github.com/AzureAD/microsoft-authentication-extensions-for-dotnet/wiki/Cross-platform-Token-Cache) with MSAL.Net for desktop applications (which can use file system to store tokens)
 - Nothing to do for mobile applications (Xamarin.iOS, Xamarin.Android, UWP) as MSAL.NET handles the cache for you
 
