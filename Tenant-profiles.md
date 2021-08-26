@@ -25,10 +25,10 @@ class Program
             .ExecuteAsync();
 
         // Display tenants, and claims
-        foreach (var tenantProfile in result.Account.TenantProfiles)
+        foreach (var tenantProfile in result.Account.GetTenantProfiles())
         {
-            Console.WriteLine($"Tenant= {tenantProfile.Value.TenantId}");
-            foreach(var claim in tenantProfile.Value.Claims.Claims)
+            Console.WriteLine($"Tenant= {tenantProfile.TenantId}");
+            foreach(var claim in tenantProfile.ClaimsPrincipal.Claims)
             {
                 Console.WriteLine($"  {claim.Type}={claim.Value}");
             }
