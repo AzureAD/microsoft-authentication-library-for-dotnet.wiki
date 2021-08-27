@@ -143,6 +143,7 @@ Note: Apps cannot remove OS accounts. Only users can do that. If an OS account i
 .WithWindowsBrokerOptions(new WindowsBrokerOptions()
 {
     // GetAccounts will return Work and School accounts from Windows
+    // Note that NEW Microsoft apps (1st parties) can also list MSA accounts
     ListWindowsWorkAndSchoolAccounts = true,
 
     // Legacy support for 1st party apps only
