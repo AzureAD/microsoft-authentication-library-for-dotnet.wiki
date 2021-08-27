@@ -22,6 +22,7 @@ For .NET 5, please make sure to target `net5.0-windows10.0.17763.0` (or higher) 
 
 * B2C authorities are not supported
 * Available on Win10, Win Server 2016, Win Server 2019 (on Mac, Linux and earlier Windows MSAL will fallback to a browser)
+* Not all protected resources accept tokens for Microsoft accounts (MSA) as these are v1 tokens. Graph does accept accept them. Please test.
 
 ## WAM calling pattern 
 
