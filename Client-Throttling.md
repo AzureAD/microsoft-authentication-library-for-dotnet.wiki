@@ -1,6 +1,6 @@
 # Server Throttling
 
-ESTS throttles applications when you are calling it to often. 99% of the cases this happens because token caching is not used:
+AAD throttles applications when you are calling it to often. 99% of the cases this happens because token caching is not used:
 
 1. Setup token caching - see https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore
 2. Sometimes, you are asking for a scope which does not make sense for MSA users like User.ReadBasic.All. This causes cache misses.
