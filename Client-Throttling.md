@@ -5,6 +5,7 @@ AAD throttles applications when you are calling it to often. 99% of the cases th
 1. Setup token caching - see https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization
 2. If you are asking for a scope which does not make sense for MSA users like User.ReadBasic.All - it causes cache misses.
 
+
 The server signals throttling in 2 ways: 
 
 - for client_credentials grant, i.e. `AcquireTokenForClient`, AAD will reply with 429 Too Many Request with a Retry-After: 60 header
@@ -29,7 +30,4 @@ If AAD is having problems it may respond with an HTTP 5xx error code with no Ret
 #### Application is ignoring `MsalUiRequiredException`
 
 MSAL throws `MsalUiRequiredException` when authentication cannot be resolved silently and the end-user needs to use a browser. This is a common occurrence when a tenant admin introduced 2FA or when a user password expires. Retrying the silent authentication cannot succeed. The throttling state is maintained for 2 minutes. Affects only the `AcquireTokenSilent`. Introduced in 4.14.0
-
-#### Force Refresh
-If you are using WithForceRefresh(true), it will ignore the cache and make calls to the backend. This may result in too many calls causing it to throttle.
 
