@@ -9,7 +9,7 @@ AAD throttles applications when you are calling it to often. 99% of the cases th
 The server signals throttling in 2 ways: 
 
 - for client_credentials grant, i.e. `AcquireTokenForClient`, AAD will reply with 429 Too Many Request with a Retry-After: 60 header
-- for user facing calls, AAD will send an message which results in an MsalUiRequiredException with error code "invalid_grant" and message "AADSTS50196: The server terminated an operation because it encountered a loop while processing a request"
+- for user facing calls, AAD will send an message which results in an MsalUiRequiredException - error code "invalid_grant" and message "AADSTS50196: The server terminated an operation because it encountered a loop while processing a request"
 
 ## Client Throttling
 
