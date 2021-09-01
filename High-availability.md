@@ -45,6 +45,10 @@ In web app and web API scenarios, it is recommended to use a new `ConfidentialCl
 
 > Note: Microsoft.Identity.Web does this.
 
+## Reusing the application
+
+If you reuse the application object, then consider adding `WithCacheSynchronization(false)`. This will eliminate locking issues as long as you don't have to delete users from the cache via RemoveAsync(!Account) (this is not a valid Confidential Client API). 
+
 # HttpClient 
 
 **Default behaviour**: An HttpClient is created for each `PublicClientApplication` / `ConfidentialClientApplication`. This does not scale well for web sites / web API where we recommend to have a `ClientApplication` object for each user session.
