@@ -2,7 +2,7 @@
 
 AAD throttles applications when you are calling it to often. 99% of the cases this happens because token caching is not used:
 
-1. Setup token caching - see https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore
+1. Setup token caching - see https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization
 2. If you are asking for a scope which does not make sense for MSA users like User.ReadBasic.All - it causes cache misses.
 
 The server signals throttling in 2 ways: 
@@ -19,6 +19,8 @@ MSAL detects certain conditions (see below) where the application should not mak
 #### AAD is telling the application to back off
 
 If the server is having problems or if an application is requesting tokens too often, AAD will respond with HTTP 429 (Too Many Requests) and with Retry-After header, `Retry-After X seconds`. The application will see an `MsalServiceException` with [header details](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/retry-after). The throttling state is maintained for the X seconds. Affects all flows. Introduced in 4.13.0.
+
+The most likely culprit is that you have not setup token caching. See https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization
 
 #### AAD is having problems
 
