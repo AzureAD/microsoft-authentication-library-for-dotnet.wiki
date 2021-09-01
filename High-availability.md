@@ -47,7 +47,7 @@ In web app and web API scenarios, it is recommended to use a new `ConfidentialCl
 
 ## Reusing the application
 
-If you reuse the application object, then consider adding `WithCacheSynchronization(false)`. This will eliminate locking issues as long as you don't have to delete users from the cache via RemoveAsync(!Account) (if you are calling AcquireTokenForClient / AcquireTokenOnBehalfOf this should be fine). 
+If you reuse the application object, then consider adding `WithCacheSynchronization(false)`. This will eliminate locking issues as long as you don't have to delete users from the cache via `RemoveAsync(IAccount)` (if you are calling `AcquireTokenForClient` / `AcquireTokenOnBehalfOf` this should be fine). 
 
 # HttpClient 
 
