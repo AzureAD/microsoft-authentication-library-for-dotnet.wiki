@@ -49,6 +49,7 @@ async string GetAccessToken()
 {
     var result = await s_cca .AcquireTokenForClient("scope_for_downstream_api")
                       .WithAuthority("https://login.microsoftonline.com/<tenant_id>") // do NOT use common or organizations here
+                      .WithCacheSynchronization(false) // speed up the cache operations when not removing tokens from cache
                       .WithSendX5C(true) // for SNI
                       .ExecuteAsync();
 
