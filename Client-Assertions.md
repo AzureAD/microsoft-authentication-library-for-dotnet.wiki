@@ -1,0 +1,1 @@
+See https://docs.microsoft.com/azure/active-directory/develop/msal-net-client-assertions
