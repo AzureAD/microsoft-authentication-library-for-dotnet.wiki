@@ -182,7 +182,7 @@ If you want to provide your own claims, including the mandatory claims expected 
 
 ### Subject Name Issuer Authentication
 
-Sending the x5c enables application developers to achieve easy certificate roll-over in Azure AD via subject name issuer authentication. Sending the public certificate to Azure AD along with the token request, will enable Azure AD to use it to validate the subject name based on a trusted issuer policy. This saves the application admin from the need to explicitly manage the certificate rollover (either via portal or PowerShell/CLI operation).
+Sending the public certificate "x5t" to Azure AD along with the token request, will enable Azure AD to use it to validate the subject name based on a trusted issuer policy. This is one of the components needed inorder to save the application admin from the need to explicitly manage the certificate rollover (either via portal or PowerShell/CLI operation).
 
 When using certificate credentials (`.WithCertificate`), MSAL.NET handles this automatically when you use .WithX5c(true). However, when you use client assertions, you provide the signed payload, so you need to provide the right claims for sub name issuer certificate rotation to happen.
 
