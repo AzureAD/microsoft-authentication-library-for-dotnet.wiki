@@ -43,6 +43,8 @@ PR [#2261](https://github.com/AzureAD/microsoft-authentication-library-for-dotne
 
 PR [#2309](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2309) includes a way to disable legacy caching with `WithLegacyCacheCompatibility` builder method. Disabling legacy cache, if not used, speeds up MSAL cache operations, especially for large caches. Released in MSAL [4.25.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.25.0).
 
+PR [#2834](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2834) improved performance by removing unnecessary serialization in default app token cache used in client credentials flow. Released in MSAL [4.36.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.36.0).
+
 ## Metrics
 MSAL gathers metrics specific to each request. These are located in `AuthenticationResult.AuthenticationResultMetadata`.
 
