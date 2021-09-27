@@ -1,8 +1,8 @@
 # Server Throttling
 
-AAD throttles applications when you are calling it to often. Most often this happens because token caching is not used:
+AAD throttles applications when you are calling it to often. Most often this happens when token caching is not used, because:
 
-1. Setup token caching - see https://aka.ms/msal-net-token-cache-serialization
+1. Token caching is not setup correctly - see https://aka.ms/msal-net-token-cache-serialization OR
 2. If you are asking for a scope which does not make sense for MSA users like User.ReadBasic.All - it causes cache misses.
 
 
