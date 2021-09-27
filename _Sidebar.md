@@ -43,6 +43,7 @@
 - [Provide your own Httpclient and proxy](httpclient)
 - [Client Credentials Multi-Tenant guidance](Multi-tenant-client_credential-use)
 - [Provide your own WebUI / browser](CustomWebUi)
+- [Performance perspectives](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Performance-testing)
 - [Differences between ADAL.NET and MSAL.NET Apps](Adal-to-Msal)
 - [PowerShell support](PowerShell-support)
 - [Testing apps that use MSAL](Testing-an-app-using-MSAL)
