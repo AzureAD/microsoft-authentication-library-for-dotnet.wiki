@@ -182,10 +182,24 @@ If you want to provide your own claims, including the mandatory claims expected 
 
 ### Subject Name Issuer Authentication
 
-Sending the public certificate "x5t" to Azure AD along with the token request, will enable Azure AD to use it to validate the subject name based on a trusted issuer policy. This is one of the components needed inorder to save the application admin from the need to explicitly manage the certificate rollover (either via portal or PowerShell/CLI operation).
+Sending the public certificate "x5c" to Azure AD along with the token request, will enable Azure AD to use it to validate the subject name based on a trusted issuer policy. This feature is enabled only for a few internal Microsoft tenants.
 
+#### WithSendX5C
 When using certificate credentials (`.WithCertificate`), MSAL.NET handles this automatically when you use .WithX5c(true). However, when you use client assertions, you provide the signed payload, so you need to provide the right claims for sub name issuer certificate rotation to happen.
 
+```csharp
+var app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
+                                          .WithCertificate(certificate, sendX5C: true) // MSAL 4.37+                                                                      
+                                          .Build();
+
+app.BindTokenCache(); // important, see https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore
+
+var result = app.AcquireTokenForClient()
+                .WithSendX5C(true) // legacy (MSAL 4.37 or lower)
+                .ExecuteAsync();
+```
+
+#### Advanced scenario - create your own client assertion with x5c
 In order to construct the x5c claim and add it to the header, please refer to the following code snippet:
 
 ```CSharp
