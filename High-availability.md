@@ -73,6 +73,10 @@ Then observe the `refresh_in` field in the response from ESTS:
 
 ![image](https://user-images.githubusercontent.com/12273384/108714872-05acbd80-7512-11eb-855d-a42b6ff01b0c.png)
 
+Whenever you make **requests for the same token**, MSAL will observe the refresh_in value. If it has elapsed, MSAL will try to get a new token in the background, and keep the token fresh. In the unlikely event that the background refresh fails (e.g. AAD outage), MSAL will return the existing token to the application. 
+
+
+
 
 
 
