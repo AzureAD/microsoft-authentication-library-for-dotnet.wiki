@@ -38,12 +38,16 @@ Sample table with summary results:
 
 Results are consolidated across all the iterations and launches.. They are written to the console at the end of the run and also exported into `.md`, `.csv`, and `.html` files in `BenchmarkDotNet.Artifacts` folder by default. The results are grouped by the benchmark method and any parameters. The main data point is the mean value. Compare this value across runs, before and after code changes. Some other potentially interesting data points exported include median, min, max, skewness, kurtosis, confidence interval. The run log, which contains how many times benchmarks were executed and general debug information, is also exported into the same folder.
 
-### Improvements and test results
+## Improvements and test results
+We regularly work on improving MSAL.NET performance. Listed are some of the recent major improvements. See pull requests for performance data.
+
 PR [#2261](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2261) includes improvements for `AcquireTokenForClient` method, especially when an internal token cache is large (100k+ items). Testing showed 10% - 30% speed improvement. Released in MSAL [4.24.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.24.0).
 
 PR [#2309](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2309) includes a way to disable legacy caching with `WithLegacyCacheCompatibility` builder method. Disabling legacy cache, if not used, speeds up MSAL cache operations, especially for large caches. Released in MSAL [4.25.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.25.0).
 
-PR [#2834](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2834) improved performance by removing unnecessary serialization in default app token cache used in client credentials flow. Released in MSAL [4.36.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.36.0).
+PR [#2834](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2834) improved performance by removing unnecessary serialization and adding partitioning in default app token cache used in client credentials flow. Released in MSAL [4.36.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.36.0).
+
+PR [#2881](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2881) significantly improved caching performance by adding partitioning to the default in-memory user cache used in user flows (like acquire token on-behalf-of, by authorization code). Released in MSAL [4.37.0-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.37.0-preview).
 
 ## Metrics
 MSAL gathers metrics specific to each request. These are located in `AuthenticationResult.AuthenticationResultMetadata`.
