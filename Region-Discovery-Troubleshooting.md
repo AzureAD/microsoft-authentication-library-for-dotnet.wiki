@@ -23,9 +23,11 @@ var result = await cca
 
 ```
 
+<!--
 ## Authority validation
 
 Authority validation is not currently supported for regional Azure authorities. Authority validation will be performed on the authority passed in the request. 
+-->
 
 ## Known errors
 
