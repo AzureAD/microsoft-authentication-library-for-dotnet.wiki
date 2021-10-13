@@ -38,7 +38,7 @@ var cca = ConfidentialClientApplicationBuilder.Create(CLIENT_ID)
 
 result = await cca
       .AcquireTokenForClient (new[] { "scope"})
-      .WithProofOfPosession(popConfig)
+      .WithProofOfPossession(popConfig)
       .ExecuteAsync()
       .ConfigureAwait(false);
 
