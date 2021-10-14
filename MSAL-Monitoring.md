@@ -6,7 +6,7 @@ One of the tools MSAL provides to combat these issues is logging errors when MSA
 
 The following errors will be logged in MSAL:
 
-- When using an authority ending in /common or /organizations for client credential authentication. `AcquireTokenForCleint`
+- When using an authority ending in /common or /organizations for client credential authentication. `AcquireTokenForCleint` (This will be available in 4.37.0)
 
   - "The current authority is targeting the /common or /organizations endpoint which is not reccomended. See https://aka.ms/msal-net-client-credentials for more details"
 
