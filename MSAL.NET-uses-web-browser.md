@@ -20,7 +20,7 @@ Note that username / password, integrated windows authentication and device code
 | --------------------- | ---------------- | -------------- | --------------------------------------------- |
 | Android               | no               | no             | yes                                           |
 | iOS                   | no               | no             | yes                                           |
-| MacOS                 | no               | yes (3)        | yes                                           |
+| MacOS                 | no               | yes (3)        | no (3)                                        |
 | UWP                   | no               | no             | yes                                           |
 | .NET Classic          | yes, but buggy (1)   | yes (2)            | yes                                           |
 | .NET Core             | yes, but buggy (1)   | yes (2)           | yes                                           |
