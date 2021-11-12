@@ -20,6 +20,7 @@ Note that username / password, integrated windows authentication and device code
 | --------------------- | ---------------- | -------------- | --------------------------------------------- |
 | Android               | no               | no             | yes                                           |
 | iOS                   | no               | no             | yes                                           |
+| MacOS                 | no               | yes (3)        | yes                                           |
 | UWP                   | no               | no             | yes                                           |
 | .NET Classic          | yes, but buggy (1)   | yes (2)            | yes                                           |
 | .NET Core             | yes, but buggy (1)   | yes (2)           | yes                                           |
@@ -27,6 +28,7 @@ Note that username / password, integrated windows authentication and device code
 
 - (1) - doesn't work well on older, but supported, operating systems like Win Server 2016
 - (2) - works with IE, Edge and Chrome + Windows 10 accounts extension (usually installed by Office)
+- (3) - works with Safari and SSO extensions enabled on an Intune enrolled device
 
 ## Summary 
 On Xamarin.Android and Xamarin.iOS, MSAL is able to use app specific urls to intercept a code from AAD.
