@@ -6,7 +6,10 @@ var app = ConfidentialClientApplicationBuilder.Create(ClientId)
                .WithCertificate(cert)                                                               
                .Build();
 
+// The App token cache is used by `AcquireTokenForClient`, which gets tokens on behalf of service principals
 app.AppTokenCache.SetCacheOptions(CacheOptions.EnableSharedCacheOptions);
+
+// The User token cache is used by all other AcquireToken* methods, which get tokens on behalf of users
 app.UserTokenCache.SetCacheOptions(CacheOptions.EnableSharedCacheOptions);
 ```
 
