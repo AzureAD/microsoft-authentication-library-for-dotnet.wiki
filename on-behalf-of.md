@@ -8,11 +8,11 @@ You might want to check the decision tree: [Is MSAL.NET right for me?](https://g
 
 ### Scenario
 
-- A client (Web, desktop, mobile, Single-page application) - not represented on the picture below - calls a protected Web API, providing a JWT bearer token in its "Authorization" Http Header.
+- A client (Web, desktop, mobile, Single-page application) - not represented on the picture below - calls a protectedweb API, providing a JWT bearer token in its "Authorization" HTTP Header.
 - The protected Web API validates the token, and uses MSAL.NET `AcquireTokenOnBehalfOf` method to request, to Azure AD, another token so that it can, itself, call a second Web API (named the downstream Web API) on behalf of the user.
 - The protected Web API uses this token to call a downstream API, it can also later call `AcquireTokenSilent` to request tokens for other downstream APIs (but still on behalf of the same user). `AcquireTokenSilent` refreshes the token when needed.
 
-This flow, named the on-behalf-of flow (OBO), is illustrated by the top part of the picture below. The bottom part is a daemon scenario, also possible for Web APIs.
+This flow, named the On-Behalf-Of flow (OBO), is illustrated by the top part of the picture below. The bottom part is a daemon scenario, also possible for web APIs.
 
 ![image](https://user-images.githubusercontent.com/13203188/44857544-dfe61c80-ac24-11e8-8682-f697d6fe07c6.png)
 
@@ -243,16 +243,40 @@ public static string GetMsalAccountId(this ClaimsPrincipal claimsPrincipal)
  return null;
 }
 ```
+## Long-running OBO processes
+One OBO scenario is when a web API runs long running processes on behalf of the user (for example, OneDrive which creates albums for you). Starting with MSAL.NET 4.38.0, this can be implemented as such:
+1. Before you start a long running process, call:
+```csharp
+string sessionKey = // custom key or null
+var authResult = await ((ILongRunningWebApi)confidentialClientApp)
+         .InitiateLongRunningProcessInWebApi(
+              scopes,
+              userToken,
+              ref sessionKey)
+         .ExecuteAsync();
+```
+`userToken` is a user token used to call this web API. `sessionKey` will be used as a key when caching and retrieving the OBO token. If set to `null`, MSAL will set it to the assertion hash of the passed-in user token. It can also be set by the developer to something that identifies a specific user session, like the optional `sid` claim from the user token (for more information, see [Provide optional claims to your app](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-optional-claims)).
+If the cache already contains a valid OBO token with this `sessionKey`, `InitiateLongRunningProcessInWebApi` will return it. Otherwise, the user token will be used to acquire a new OBO token from AAD, which will then be cached and returned.
+
+2. In the long-running process, whenever OBO token is needed, call:
+```csharp
+var authResult = await ((ILongRunningWebApi)confidentialClientApp)
+         .AcquireTokenInLongRunningProcess(
+              scopes,
+              sessionKey)
+         .ExecuteAsync();
+```
+Pass the `sessionKey` which is associated with the current user's session and will be used to retrieve the related OBO token. If the token is expired, MSAL will use the cached refresh token to acquire a new OBO access token from AAD and cache it. If no token is found with this `sessionKey`, MSAL will throw a `MsalClientException`. Make sure to call `InitiateLongRunningProcessInWebApi` first.
 
 ## App registration - specificities for Web APIs
 
-- Web APIs expose scopes. For more information, see [Quickstart: Configure an application to expose web APIs (Preview)](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-expose-web-apis)
+- Web APIs expose scopes. For more information, see [Quickstart: Configure an application to expose web APIs (Preview)](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-expose-web-apis).
 
-- Web APIs decide which version of token they want to accept. For your own Web API, you can change the property of the manifest named `acceptedTokenVersion` (to 1 or 2). For more information, see [Azure Active Directory app manifest](https://docs.microsoft.com/en-us/azure/active-directory/develop/reference-app-manifest)
+- Web APIs decide which version of token they want to accept. For your own web API, you can change the property in the manifest named `accessTokenAcceptedVersion` (to 1 or 2). For more information, see [Azure Active Directory app manifest](https://docs.microsoft.com/en-us/azure/active-directory/develop/reference-app-manifest).
 
 ## Protocol
 
-For more information about the on-behalf-of protocol, see [Azure Active Directory v2.0 and OAuth 2.0 On-Behalf-Of flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow)
+For more information about the On-Behalf-Of protocol, see [Azure Active Directory v2.0 and OAuth 2.0 On-Behalf-Of flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow).
 
 ## Samples illustrating the on-behalf of flow
 
