@@ -37,11 +37,12 @@ static async Task<string> GetTokenAsync
 {    
     var cca = ConfidentiClientApplicationBuilder
               .WithCertificate(x509certificate)
-              .WithAuthority($"https://login.microsoftonline.com/{tenant_id}") // do not use common!
+              .WithAuthority($"https://login.microsoftonline.com/{tenant_id}") // do not use common, unless you override the tenant at the request level
               .WithCacheOptions(CacheOptions.EnableSharedCacheOptions) // cache is shared between all ConfidentiClientApplication objects
               .Create("client_id"); 
 
     var result = await cca .AcquireTokenForClient("scope_for_downstream_api")
+                      .WithTenantId(tid) // optional, if you want to reuse the cca object
                       .ExecuteAsync();
 
    // You can monitor if the cache was hit
