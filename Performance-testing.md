@@ -50,7 +50,7 @@ Diagram shows a performance improvement for P99 latency in milliseconds for clie
 
 <img src="https://user-images.githubusercontent.com/34331512/136514824-83f14e3f-9cfa-43b1-8419-39fd4b6de54d.png" width="400" />
 
-**PR [#2881](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2881)** significantly improved caching performance by adding partitioning to the default in-memory user cache used in user flows (like acquire token on-behalf-of, by authorization code). Released in MSAL [4.37.0-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.37.0-preview).
+**PR [#2881](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/2881)** significantly improved caching performance by adding partitioning to the default in-memory user cache used in user flows (like acquire token on-behalf-of, by authorization code). Released in MSAL [4.37.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.37.0).
 
 ## Metrics
 MSAL gathers metrics specific to each request. These are located in `AuthenticationResult.AuthenticationResultMetadata`.
