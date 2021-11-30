@@ -1,6 +1,7 @@
 ## Logging in MSAL
+MSAL apps generate log messages that can help diagnose issues. An app can configure logging with a few lines of code, and have custom control over the level of detail and whether or not personal and organizational data is logged.
 
-You write your own logging callback:
+Create a logging callback:
 
 ```CSharp
 void MyLoggingMethod(LogLevel level, string message, bool containsPii)
@@ -9,7 +10,7 @@ void MyLoggingMethod(LogLevel level, string message, bool containsPii)
 }
 ```
 
-Then you provide the callback when you create the `PublicClientApplication` or `ConfidentialClientApplication`:
+Then provide the callback to `WithLogging` method when creating the `PublicClientApplication` or `ConfidentialClientApplication`:
 
 ```CSharp
 var app = PublicClientApplicationBuilder.Create(config.ClientId)
@@ -19,16 +20,16 @@ var app = PublicClientApplicationBuilder.Create(config.ClientId)
           .Buid();
 ```
 
-*Important*: exception messages are not captured if enablePiiLogging is set to false (PII = personal identifiable info). If you need to contact support, please try to send **Verbose** logs with **PII** . Do not post PII logs on GitHub!
+*Important*: exception messages are not captured if `enablePiiLogging` is set to `false` (PII = personal identifiable info). If you need to contact support, please try to send **Verbose** logs with **PII** . Do not post PII logs on GitHub!
 
-Example logs: [logs with pii example](files/example_logging_pii.txt) and [logs without pii example](files/example_logging_no_pii.txt) 
+Example logs: [logs with PII example](files/example_logging_pii.txt) and [logs without PII example](files/example_logging_no_pii.txt) 
 
 ## Network traces
 
 **Important**: Network traces typically contain PII information. Please remove sensitive details before posting on GitHub.
 
 You can get a network trace using tools like [Fiddler](https://www.telerik.com/fiddler). 
-If such a tool is not possible to use, for example on mobile, you can modify the HttpClient used by MSAL to log the HTTP traffic. Example HttpClient with logging [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/5a61d0c7adb2d30ffd6c61ac75501f7af1bfa063/tests/Microsoft.Identity.Test.Common/Core/Helpers/HttpSnifferClientFactory.cs#L11) (this should not be used in production, but only for logging) and usage: 
+If such a tool is not possible to use, for example on mobile, you can modify the `HttpClient` used by MSAL to log the HTTP traffic. Example `HttpClient` with logging [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/5a61d0c7adb2d30ffd6c61ac75501f7af1bfa063/tests/Microsoft.Identity.Test.Common/Core/Helpers/HttpSnifferClientFactory.cs#L11) (this should not be used in production, but only for logging) and usage: 
 
 ```csharp          
 var msalPublicClient = PublicClientApplicationBuilder
@@ -39,7 +40,7 @@ var msalPublicClient = PublicClientApplicationBuilder
 
 ## Correlation ID
 
-Logs help understand MSAL's behaviour, client side.
+Logs help understand MSAL's behavior, client side.
 
 To understand what's happening on the service side, the team needs a `correlation id`. This traces an authentication request through the various back-end services. 
 
@@ -69,7 +70,7 @@ By default, MSAL.NET logging does not capture or log any PII or OII. The library
 
 ## Logging in MSAL.NET - detailed
 
-In MSAL, logging is set per application at app creation using the .WithLogging builder modifier. This method takes optional parameters:
+In MSAL, logging is set per application at app creation using the `WithLogging` builder modifier. This method takes optional parameters:
 
 - ``Level`` enables you to decide which level of logging you want. Setting it to Errors will only get errors. The values are the constants of the [LogLevel](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.loglevel?view=azure-dotnet) enumeration.
 - ``PiiLoggingEnabled`` enables you to decide if you want to log PII or not. By default this is set to false, so that your application is compliant with GDPR.
