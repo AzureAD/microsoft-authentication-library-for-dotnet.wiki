@@ -72,10 +72,7 @@ By default, MSAL.NET logging does not capture or log any PII or OII. The library
 
 In MSAL, logging is set per application at application creation using the `WithLogging` builder modifier. This method takes optional parameters:
 
-- `logLevel` enables you to decide which level of logging you want. Setting it to `Error` will only log errors. The values are the constants of the [LogLevel](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.loglevel?view=azure-dotnet) enumeration.
-- ``PiiLoggingEnabled`` enables you to decide if you want to log PII or not. By default this is set to false, so that your application is compliant with GDPR.
-- ``LogCallback`` is set to a delegate that does the logging. If ``PiiLoggingEnabled`` is true, this method will receive the messages twice: once with the ``containsPii`` parameter equals false and the message without PII, and a second time with the ``containsPii`` parameter equals to true and the message might contain PII. In some cases (when the message does not contain PII), the message will be the same.
-- ``DefaultLoggingEnabled`` enables the default logging for the platform. By default it's ``false``. If you set it to ``true`` it uses Event Tracing in Desktop/UWP applications, NSLog on iOS and logcat on Android.
-
-
-
+- `logLevel` enables you to decide the highest level of logging you want, via the [LogLevel](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.loglevel?view=azure-dotnet) enumeration. For example, setting it to `Error` will log errors and important health logs.
+- `enablePiiLogging` enables you to decide if you want to log PII or not. By default this is set to false, so that your application is compliant with GDPR.
+- `loggingCallback` is set to a delegate that does the logging. If `enablePiiLogging` is true, this method will receive messages that can have PII, in which case the `containsPii` flag will be set to true.
+- `enableDefaultPlatformLogging` enables the default logging for the platform. By default it's false. If set to true it uses Event Tracing in Desktop/UWP applications, NSLog on iOS, and logcat on Android.
