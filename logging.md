@@ -70,7 +70,7 @@ By default, MSAL.NET logging does not capture or log any PII or OII. The library
 
 ## Logging in MSAL.NET - detailed
 
-In MSAL, logging is set per application at application creation using the `WithLogging` builder modifier. This method takes optional parameters:
+In MSAL, logging is set at application creation using the `WithLogging` builder modifier. This method takes optional parameters:
 
 - `logLevel` enables you to decide the highest level of logging you want, via the [LogLevel](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.loglevel?view=azure-dotnet) enumeration. For example, setting it to `Error` will log errors and important health logs.
 - `enablePiiLogging` enables you to decide if you want to log PII or not. By default this is set to false, so that your application is compliant with GDPR.
