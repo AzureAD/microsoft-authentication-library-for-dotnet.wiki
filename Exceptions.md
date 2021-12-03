@@ -64,6 +64,8 @@ In some cases, when the Azure AD tenant admin has enabled conditional access pol
 
 To handle the claim challenge, you will need to use the .WithClaim() method of PublicClientApplicationBuilder class as shown above.
 
+### IntuneAppProtectionPolicyRequiredException
+Coming soon...
 
 
 
