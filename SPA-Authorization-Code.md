@@ -74,7 +74,7 @@ client_id=639982ad-d26c-40a5-852a-80817e3fdae6
 &code=OAAABAAAAiL9Kn2Z27UubvWFPbm0gLWQJVzCTE9UkP3pSx1aXxUjq3n8b2JRLk4OxVXr...
 &redirect_uri=https://localhost:44320/
 &grant_type=authorization_code
-&client_secret=JqQX2PNo9bpM0uEihUPzyrh
+&client_secret=JqQX2PNo.........
 &return_spa_code=1
 ```
 
