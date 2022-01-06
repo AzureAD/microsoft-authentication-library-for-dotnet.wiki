@@ -92,7 +92,7 @@ client_id=639982ad-d26c-40a5-852a-80817e3fdae6
 
 #### Successful response
 
-A successful response using `response_mode=query` looks like:
+A successful response using `return_spa_code=1` looks like:
 
 ```JSON
 {
@@ -107,8 +107,12 @@ A successful response using `response_mode=query` looks like:
 
 | Parameter | Description  |
 |-----------|--------------|
-| `code` | The authorization_code that the app requested. The app can use the authorization code to request an access token for the target resource. Authorization_codes are short lived, typically they expire after about 10 minutes. |
-| `state` | If a state parameter is included in the request, the same value should appear in the response. The app should verify that the state values in the request and response are identical. |
+| `token type` | Security token type. |
+| `scope` | If a state parameter is included in the request, the same value should appear in the response. The app should verify that the state values in the request and response are identical. |
+| `expires_in` | Lifetime of the token. |
+| `ext_expires_in` | Extended Lifetime of the token. |
+| `access_token` | An access token is a security token that's issued by an authorization server as part of an OAuth 2.0 flow. It contains information about the user and the resource for which the token is intended. |
+| `spa_code` | The SPA Authorization Code sent from eSTS. |
 
 ## Using Spa Auth Code in the Front End 
 
