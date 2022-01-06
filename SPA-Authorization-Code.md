@@ -42,7 +42,7 @@ Once the user authenticates and grants consent, the Microsoft identity platform 
 
 A successful response using `response_mode=query` looks like:
 
-```HTTP
+```
 GET https://localhost:44320/
 ?code=0.ARwAkq1F9o3jGk21ENGwmnSoyq2CmWN
 &state=12345
@@ -62,7 +62,7 @@ All confidential clients have a choice of using client secrets (symmetric shared
 
 Now that you've acquired an authorization_code and have been granted permission by the user, you can redeem the `code` for an `access_token` to the desired resource. Do this by sending a `POST` request to the `/token` endpoint:
 
-```HTTP
+```
 // Line breaks for legibility only
 
 POST /{tenant}/oauth2/v2.0/token HTTP/1.1
