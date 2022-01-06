@@ -12,7 +12,7 @@ The redirect_uri used to acquire the spa auth code must be of type web.
 
 ## Request an authorization code
 
-The authorization code flow begins with the client directing the user to the `/authorize` endpoint. In this request, the client requests the `openid`, `offline_access`, and `https://graph.microsoft.com/user.read ` permissions from the user. 
+The authorization code flow begins with the client directing the user to the `/authorize` endpoint. In this request, the client requests the `https://graph.microsoft.com/user.read ` permissions from the user. 
 
 ```
 // Line breaks for legibility only
