@@ -6,4 +6,6 @@ Today, applications using this architecture will first interactively authenticat
 
 MSAL 4.40+ supports confidential clients to request the additional "spa auth code" from the eSTS / token endpoint
 
+## Required Redirect URI setup to support the flow 
 
+The redirect_uri used to acquire the spa auth code must be of type web.
