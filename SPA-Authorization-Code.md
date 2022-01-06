@@ -88,3 +88,74 @@ client_id=639982ad-d26c-40a5-852a-80817e3fdae6
 | `grant_type` | required   | Must be `authorization_code` for the authorization code flow.   |
 | `client_secret` | required for confidential web apps | The application secret that you created in the app registration portal for your app. You shouldn't use the application secret in a native app or single page app because client_secrets can't be reliably stored on devices or web pages. It's required for web apps and web APIs, which have the ability to store the client_secret securely on the server side.  Like all parameters discussed here, the client secret must be URL-encoded before being sent, a step usually performed by the SDK. For more information on URI encoding,  see the [URI Generic Syntax specification](https://tools.ietf.org/html/rfc3986#page-12).  The Basic auth pattern of instead providing credentials in the Authorization header, per [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-2.3.1) is also supported. |
 | `return_spa_code`          | required  | This will force eSTS to return the SPA Authorization Code in the response |
+
+** Using Spa Auth Code in the Front End ** 
+
+
+First, configure a new PublicClientApplication from MSAL.js in your single-page application:
+
+Source: [Scripts/HybridSPA.js#L1](./HybridSPA/Scripts/HybridSPA.js#L1)
+
+```JS
+const msalInstance = new msal.PublicClientApplication({
+    auth: {
+        clientId: "{{clientId}}",
+        redirectUri: "http://localhost:3000/auth/client-redirect",
+        authority: "{{authority}}"
+    }
+})
+```
+
+Next, render the code that was acquired server-side, and provide it to the acquireTokenByCode API on the MSAL.js PublicClientApplication instance. Be sure to not include any additional scopes that were not included in the first login request, otherwise the user may be prompted for consent.
+
+The application should also render any account hints, as they will be needed for any interactive requests to ensure the same user is used for both requests
+
+Source: [Scripts/HybridSPA.js#L113](./HybridSPA/Scripts/HybridSPA.js#L113)
+
+```js
+const code = "{{code}}";
+const loginHint = "{{loginHint}}";
+
+const scopes = [ "user.read" ];
+
+return msalInstance.acquireTokenByCode({
+    code,
+    scopes
+})
+    .catch(error => {
+         if (error instanceof msal.InteractionRequiredAuthError) {
+            // Use loginHint/sid from server to ensure same user
+            return msalInstance.loginRedirect({
+                loginHint,
+                scopes
+            })
+        }
+    });
+```
+
+Once the Access Token is retrieved using the new MSAL.js `acquireTokenByCode` api, the token is then used to read the user's profile 
+
+Source: [Scripts/HybridSPA.js#L84](./HybridSPA/Scripts/HybridSPA.js#L84)
+
+```js
+function callMSGraph(endpoint, token, callback) {
+    const headers = new Headers();
+    const bearer = `Bearer ${token}`;
+    headers.append("Authorization", bearer);
+
+    const options = {
+        method: "GET",
+        headers: headers
+    };
+
+    console.log('request made to Graph API at: ' + new Date().toString());
+
+    fetch(endpoint, options)
+        .then(response => response.json())
+        .then(response => callback(response, endpoint))
+        .then(result => {
+            console.log('Successfully Fetched Data from Graph API:', result);
+        })
+        .catch(error => console.log(error))
+}
+```
