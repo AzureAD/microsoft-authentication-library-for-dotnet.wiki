@@ -89,6 +89,27 @@ client_id=639982ad-d26c-40a5-852a-80817e3fdae6
 | `client_secret` | required for confidential web apps | The application secret that you created in the app registration portal for your app. You shouldn't use the application secret in a native app or single page app because client_secrets can't be reliably stored on devices or web pages. It's required for web apps and web APIs, which have the ability to store the client_secret securely on the server side.  Like all parameters discussed here, the client secret must be URL-encoded before being sent, a step usually performed by the SDK. For more information on URI encoding,  see the [URI Generic Syntax specification](https://tools.ietf.org/html/rfc3986#page-12).  The Basic auth pattern of instead providing credentials in the Authorization header, per [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-2.3.1) is also supported. |
 | `return_spa_code`          | required  | This will force eSTS to return the SPA Authorization Code in the response |
 
+
+#### Successful response
+
+A successful response using `response_mode=query` looks like:
+
+```JSON
+{
+    "token_type": "Bearer",
+    "scope": "email openid profile https://graph.microsoft.com/Mail.Read https://graph.microsoft.com/User.Read",
+    "expires_in": 4558,
+    "ext_expires_in": 4558,
+    "access_token": "eyJ0eXAiOiJKV1QiLCJub25jZSI6Ik5jX1NMLWZCajV0T1hPaExic1BWRkFZTHhWbF9td3dqdGRHaGw0Z...............",
+    "spa_code": "0.ARwAkq1F9o3jGk21ENGwmnSoyq2CmWNs0qVAhSqAgX4................."
+}
+```
+
+| Parameter | Description  |
+|-----------|--------------|
+| `code` | The authorization_code that the app requested. The app can use the authorization code to request an access token for the target resource. Authorization_codes are short lived, typically they expire after about 10 minutes. |
+| `state` | If a state parameter is included in the request, the same value should appear in the response. The app should verify that the state values in the request and response are identical. |
+
 ## Using Spa Auth Code in the Front End 
 
 First, configure a new PublicClientApplication from MSAL.js in your single-page application:
