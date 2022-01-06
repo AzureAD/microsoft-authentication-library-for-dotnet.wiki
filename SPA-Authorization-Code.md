@@ -108,7 +108,7 @@ A successful response using `return_spa_code=1` looks like:
 | Parameter | Description  |
 |-----------|--------------|
 | `token type` | Security token type. |
-| `scope` | If a state parameter is included in the request, the same value should appear in the response. The app should verify that the state values in the request and response are identical. |
+| `scope` | A space-separated list of scopes. |
 | `expires_in` | Lifetime of the token. |
 | `ext_expires_in` | Extended Lifetime of the token. |
 | `access_token` | An access token is a security token that's issued by an authorization server as part of an OAuth 2.0 flow. It contains information about the user and the resource for which the token is intended. |
