@@ -87,7 +87,7 @@ client_id=639982ad-d26c-40a5-852a-80817e3fdae6
 | `redirect_uri`  | required  | The same redirect_uri value that was used to acquire the authorization_code. |
 | `grant_type` | required   | Must be `authorization_code` for the authorization code flow.   |
 | `client_secret` | required for confidential web apps | The application secret that you created in the app registration portal for your app. You shouldn't use the application secret in a native app or single page app because client_secrets can't be reliably stored on devices or web pages. It's required for web apps and web APIs, which have the ability to store the client_secret securely on the server side.  Like all parameters discussed here, the client secret must be URL-encoded before being sent, a step usually performed by the SDK. For more information on URI encoding,  see the [URI Generic Syntax specification](https://tools.ietf.org/html/rfc3986#page-12).  The Basic auth pattern of instead providing credentials in the Authorization header, per [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-2.3.1) is also supported. |
-| `return_spa_code`          | required  | This will force eSTS to return the SPA Authorization Code in the response |
+| `return_spa_code`          | required  | This will force eSTS to return the SPA Authorization Code (spa_code) in the response |
 
 
 #### Successful response
