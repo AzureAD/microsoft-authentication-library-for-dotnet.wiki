@@ -2,3 +2,8 @@ This flow enables confidential client applications to request an additional "spa
 
 Today, applications using this architecture will first interactively authenticate the user via the confidential client application, and then attempt to silently authenticate the user a second time with the public client. Unfortunately, this process is both relatively slow, and the silent network request made client-side (in a hidden iframe) will deterministically fail if third-party cookies are disabled/blocked. By acquiring a second authorization code server-side, MSAL.js can skip hidden iframe step, and immediately redeem the authorization code against the /token endpoint. This mitigates issued caused by third-party cookie blocking, and is also more performant
 
+## Availability
+
+MSAL 4.40+ supports confidential clients to request the additional "spa auth code" from the eSTS / token endpoint
+
+
