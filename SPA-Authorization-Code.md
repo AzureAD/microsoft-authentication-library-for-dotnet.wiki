@@ -128,7 +128,7 @@ const msalInstance = new msal.PublicClientApplication({
 })
 ```
 
-Next, render the code that was acquired server-side, and provide it to the acquireTokenByCode API on the MSAL.js PublicClientApplication instance. Be sure to not include any additional scopes that were not included in the first login request, otherwise the user may be prompted for consent.
+Next, render the code that was acquired server-side, and provide it to the acquireTokenByCode API on the MSAL.js PublicClientApplication instance. Do not include any additional scopes that were not included in the first login request, otherwise the user may be prompted for consent.
 
 The application should also render any account hints, as they will be needed for any interactive requests to ensure the same user is used for both requests
 
