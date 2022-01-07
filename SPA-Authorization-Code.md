@@ -11,13 +11,9 @@ MSAL 4.40+ supports confidential clients to request an additional "spa auth code
 The redirect_uri used to acquire the spa auth code must be of type web.
 
 
-### Initial token acquisition
+## Acquire SPA Auth Code in the backend
 
-This sample makes use of OpenId Connect hybrid flow, where at authentication time the app receives both sign in info, the  [id_token](https://docs.microsoft.com/en-us/azure/active-directory/develop/id-tokens)  and artifacts (in this case, an  [authorization code](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow)) that the app can use for obtaining an [access token](https://docs.microsoft.com/en-us/azure/active-directory/develop/access-tokens). This access token can be used to access other resources - in this sample, the Microsoft Graph, for the purpose of reading the user's mailbox.
-
-This sample shows how to use MSAL to redeem the authorization code into an access token, which is saved in a cache along with any other useful artifact (such as associated  [refresh_tokens](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow#refresh-the-access-token)) so that it can be used later on in the application from the controllers' actions to fetch access tokens after they are expired.
-
-The redemption takes place in the `AuthorizationCodeReceived` notification of the authorization middleware. This is the section where the new MSAL.Net `WithSpaAuthorizationCode` API is used to get the `SpaAuthCode` Here there's the relevant code:
+In MSAL.Net, using the new `WithSpaAuthorizationCode` API get the `SpaAuthCode`. 
 
 ```CSharp
 private async Task OnAuthorizationCodeReceived(AuthorizationCodeReceivedNotification context)
@@ -39,28 +35,6 @@ private async Task OnAuthorizationCodeReceived(AuthorizationCodeReceivedNotifica
         }
 ```
 
-Important things to notice:
-
-- The  `IConfidentialClientApplication`  is the primitive that MSAL uses to model the Web application. As such, it is initialized with the main application's coordinates.
-- The scope requested by  `AcquireTokenByAuthorizationCode`  is just the one required for invoking the API targeted by the application as part of its essential features. 
-
-The IConfidentialClientApplication is created in a separate function in the `MsalAppBuilder` class.
-
-```Csharp
-        public static IConfidentialClientApplication BuildConfidentialClientApplication()
-        {
-            if (clientapp == null)
-            {
-                clientapp = ConfidentialClientApplicationBuilder.Create(AuthenticationConfig.ClientId)
-                      .WithClientSecret(AuthenticationConfig.ClientSecret)
-                      .WithRedirectUri(AuthenticationConfig.RedirectUri)
-                      .WithAuthority(new Uri(AuthenticationConfig.Authority))
-                      .WithExperimentalFeatures()
-                      .Build();
-            }
-            return clientapp;
-        }
-```
 ## Using Spa Auth Code in the Front End 
 
 First, configure a new PublicClientApplication from MSAL.js in your single-page application:
