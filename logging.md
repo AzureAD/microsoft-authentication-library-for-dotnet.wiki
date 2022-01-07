@@ -13,14 +13,14 @@ void MyLoggingMethod(LogLevel level, string message, bool containsPii)
 Then provide the callback to `WithLogging` method when creating the `PublicClientApplication` or `ConfidentialClientApplication`:
 
 ```CSharp
-var app = PublicClientApplicationBuilder.Create(config.ClientId)
+var app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
           .WithLogging(MyLoggingMethod, LogLevel.Info,
                        enablePiiLogging: true, 
                        enableDefaultPlatformLogging: false) // the platform logger for .NET FW / .NET Core is EventSource
           .Buid();
 ```
 
-**Important:** exception messages are not captured if `enablePiiLogging` is set to `false` (PII is Personally Identifiable Information). If you need to contact support, please try to send **Verbose** logs with **PII**. **Do not post PII logs on GitHub!**
+**Important:** exception messages are not captured if `enablePiiLogging` is set to `false` (PII = Personally Identifiable Information). If you need to contact support, please try to send **Verbose** logs with **PII**. **Do not post PII logs on GitHub!**
 
 Example of logs - [logs with PII](files/example_logging_pii.txt) and [logs without PII](files/example_logging_no_pii.txt).
 
