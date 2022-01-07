@@ -50,11 +50,11 @@ The correlation ID can be obtained in three ways:
 2. From a service exception - `MsalServiceException.CorrelationId`.
 3. By passing a custom correlation ID to `.WithCorrelationId(Guid)` builder method when building a token request. Use a different ID value for each request. Don't use a constant or we won't be able to differentiate requests.
 
-## WAM logging
+## Windows Broker (WAM) logging
 
 If you are using WAM, collect the MSAL verbose logs first. If more investigation is needed, follow: https://aka.ms/wamhot - this will use a tool created by Office that collects WAM traces. You can use the tool with any program.
 
-## WAM network traces
+## Windows Broker (WAMnetwork traces
 
 If using Fiddler, please configure it as if capturing from an UWP app:
 
@@ -80,3 +80,4 @@ Send the latest.cab, which contains all the collected logs, file to us.
 
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to enable this by setting `enablePiiLogging` to `true` in `WithLogging` builder. By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements, in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
+
