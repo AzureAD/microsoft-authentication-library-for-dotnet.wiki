@@ -1,4 +1,4 @@
-## Logging in MSAL
+## Add a log callback
 MSAL apps generate log messages that can help diagnose issues. An app can configure logging with a few lines of code, and have custom control over the level of detail and whether or not personal and organizational data is logged.
 
 Create a logging callback:
