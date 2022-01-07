@@ -80,12 +80,3 @@ Send the latest.cab, which contains all the collected logs, file to us.
 
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to enable this by setting `enablePiiLogging` to `true` in `WithLogging` builder. By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements, in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
-
-## Logging in MSAL.NET - detailed
-
-In MSAL, logging is set at application creation using the `WithLogging` builder modifier. This method takes optional parameters:
-
-- `logLevel` enables you to decide the highest level of logging you want, via the [LogLevel](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.loglevel?view=azure-dotnet) enumeration. For example, setting it to `Error` will log errors and important health logs.
-- `enablePiiLogging` enables you to decide if you want to log PII or not. By default this is set to false, so that your application is compliant with GDPR.
-- `loggingCallback` is set to a delegate that does the logging. If `enablePiiLogging` is true, this method will receive messages that can have PII, in which case the `containsPii` flag will be set to true.
-- `enableDefaultPlatformLogging` enables the default logging for the platform. By default it's false. If set to true it uses Event Tracing in Desktop/UWP applications, NSLog on iOS, and logcat on Android.
