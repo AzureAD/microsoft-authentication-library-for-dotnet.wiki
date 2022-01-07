@@ -16,7 +16,7 @@ Then provide the callback to `WithLogging` method when creating the `PublicClien
 var app = PublicClientApplicationBuilder.Create(config.ClientId)
           .WithLogging(MyLoggingMethod, LogLevel.Info,
                        enablePiiLogging: true, 
-                       enableDefaultPlatformLogging: true)
+                       enableDefaultPlatformLogging: false) // the platform logger for .NET FW / .NET Core is EventSource
           .Buid();
 ```
 
@@ -64,6 +64,19 @@ If using Fiddler, please configure it as if capturing from an UWP app:
 2. Enable HTTPS decryption, but exclude AD FS from HTTPS decryption: 
 ![image](https://user-images.githubusercontent.com/12273384/116380787-35c35600-a80c-11eb-88a2-210431148c0b.png)
 
+## Full WAM logs
+
+Go to http://aka.ms/icesdptool, which will automatically download a .cab file containing the Office Sign-in and Authentication Diagnostic tool.
+Run the tool and repro your scenario, once the repro is complete. Finish the process.
+
+Note: If do not want to give Fiddler traces simply reject the certificate requests that will pop up.
+
+The wizard will prompt you for a password to safeguard your trace files. Please provide a password. You can enter "1234" as the password (aka the Default password). However, if for personal reasons you decide to enter a different password, please ensure that you communicate that separately to the team doing the investigation downstream.
+
+Finally, open the folder where all the logs collected are stored. It is typically in a folder like
+                %LOCALAPPDATA%\ElevatedDiagnostics\<numbers>
+                Typing "%LOCALAPPDATA%" in your file explorer will take you to the correct location
+Send the latest.cab, which contains all the collected logs, file to us.
 
 ## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
 By default, MSAL.NET logging does not capture or log any PII or OII. The library allows you to enable this by setting `enablePiiLogging` to `true` in `WithLogging` builder. By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements, in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
