@@ -21,6 +21,7 @@ var app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
 ```
 
 **Important:** exception messages are not captured if `enablePiiLogging` is set to `false` (PII = Personally Identifiable Information). If you need to contact support, please try to send **Verbose** logs with **PII**. **Do not post PII logs on GitHub!**
+Logs will never contain passwords or tokens, but PII logs may contain usernames, IDs etc.
 
 Example of logs - [logs with PII](files/example_logging_pii.txt) and [logs without PII](files/example_logging_no_pii.txt).
 
