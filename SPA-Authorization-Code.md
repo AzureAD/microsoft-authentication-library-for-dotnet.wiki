@@ -10,110 +10,57 @@ MSAL 4.40+ supports confidential clients to request an additional "spa auth code
 
 The redirect_uri used to acquire the spa auth code must be of type web.
 
-## Request an authorization code
 
-The authorization code flow begins with the client directing the user to the `/authorize` endpoint. In this request, the client requests the `https://graph.microsoft.com/user.read ` permissions from the user. 
+### Initial token acquisition
 
-```
-// Line breaks for legibility only
+This sample makes use of OpenId Connect hybrid flow, where at authentication time the app receives both sign in info, the  [id_token](https://docs.microsoft.com/en-us/azure/active-directory/develop/id-tokens)  and artifacts (in this case, an  [authorization code](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow)) that the app can use for obtaining an [access token](https://docs.microsoft.com/en-us/azure/active-directory/develop/access-tokens). This access token can be used to access other resources - in this sample, the Microsoft Graph, for the purpose of reading the user's mailbox.
 
-https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize?
-&response_type=code
-&redirect_uri=https://localhost:44320/
-&state=12345
-&scope=https%3A%2F%2Fgraph.microsoft.com%2Fuser.read
-&client_id=639982ad-d26c-40a5-852a-80817e3fdae6
-```
+This sample shows how to use MSAL to redeem the authorization code into an access token, which is saved in a cache along with any other useful artifact (such as associated  [refresh_tokens](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow#refresh-the-access-token)) so that it can be used later on in the application from the controllers' actions to fetch access tokens after they are expired.
 
-| Parameter    | Required/optional | Description |
-|--------------|-------------|--------------|
-| `tenant`    | required    | The `{tenant}` value in the path of the request can be used to control who can sign into the application. The allowed values are `common`, `organizations`, `consumers`, and tenant identifiers. For more detail, see [protocol basics](active-directory-v2-protocols.md#endpoints). Critically, for guest scenarios where you sign a user from one tenant into another tenant, you *must* provide the tenant identifier to correctly sign them into the resource tenant.|
-| `client_id`   | required    | The **Application (client) ID** that the [Azure portal – App registrations](https://go.microsoft.com/fwlink/?linkid=2083908) experience assigned to your app.  |
-| `response_type` | required    | Must include `code` for the authorization code flow. Can also include `id_token` or `token` if using the [hybrid flow](#request-an-id-token-as-well-hybrid-flow). |
-| `redirect_uri` | required | The redirect_uri of your app, where authentication responses can be sent and received by your app. It must exactly match one of the redirect_uris you registered in the portal, except it must be URL-encoded. For native & mobile apps, you should use one of the recommended values -  `https://login.microsoftonline.com/common/oauth2/nativeclient` (for apps using embedded browsers) or `http://localhost` (for apps that use system browsers). |
-| `scope`  | required    | A space-separated list of [scopes](v2-permissions-and-consent.md) that you want the user to consent to.  For the `/authorize` leg of the request, this can cover multiple resources, allowing your app to get consent for multiple web APIs you want to call. |
-| `state`                 | recommended | A value included in the request that will also be returned in the token response. It can be a string of any content that you wish. A randomly generated unique value is typically used for [preventing cross-site request forgery attacks](https://tools.ietf.org/html/rfc6749#section-10.12). The value can also encode information about the user's state in the app before the authentication request occurred, such as the page or view they were on. |
+The redemption takes place in the `AuthorizationCodeReceived` notification of the authorization middleware. This is the section where the new MSAL.Net `WithSpaAuthorizationCode` API is used to get the `SpaAuthCode` Here there's the relevant code:
 
-At this point, the user will be asked to enter their credentials and complete the authentication. The Microsoft identity platform will also ensure that the user has consented to the permissions indicated in the `scope` query parameter. If the user has not consented to any of those permissions, it will ask the user to consent to the required permissions.
+```CSharp
+private async Task OnAuthorizationCodeReceived(AuthorizationCodeReceivedNotification context)
+        {
+            try
+            {
+                // Upon successful sign in, get the access token & cache it using MSAL
+                IConfidentialClientApplication clientApp = MsalAppBuilder.BuildConfidentialClientApplication();
+                AuthenticationResult result = await clientApp.AcquireTokenByAuthorizationCode(new[] { "user.read" }, context.Code)
+                    .WithSpaAuthorizationCode(true)
+                    .ExecuteAsync();
 
-Once the user authenticates and grants consent, the Microsoft identity platform will return a response to your app at the indicated `redirect_uri`, using the method specified in the `response_mode` parameter.
-
-#### Successful response
-
-A successful response using `response_mode=query` looks like:
-
-```
-GET https://localhost:44320/
-?code=0.ARwAkq1F9o3jGk21ENGwmnSoyq2CmWN
-&state=12345
-&session_state=a0ae5f98-92b
+                HttpContext.Current.Session.Add("Spa_Auth_Code", result.SpaAuthCode);
+            }
+            catch
+            {
+ 
+            }
+        }
 ```
 
-| Parameter | Description  |
-|-----------|--------------|
-| `code` | The authorization_code that the app requested. The app can use the authorization code to request an access token for the target resource. Authorization_codes are short lived, typically they expire after about 10 minutes. |
-| `state` | If a state parameter is included in the request, the same value should appear in the response. The app should verify that the state values in the request and response are identical. |
+Important things to notice:
 
-## Redeem a code for an access token
+- The  `IConfidentialClientApplication`  is the primitive that MSAL uses to model the Web application. As such, it is initialized with the main application's coordinates.
+- The scope requested by  `AcquireTokenByAuthorizationCode`  is just the one required for invoking the API targeted by the application as part of its essential features. 
 
-All confidential clients have a choice of using client secrets (symmetric shared secrets generated by the Microsoft identity platform) and [certificate credentials](active-directory-certificate-credentials.md)(asymmetric keys uploaded by the developer).  For best security, we recommend using certificate credentials. Public clients (native applications and single page apps) must not use secrets or certificates when redeeming an authorization code - always ensure that your redirect URIs correctly indicate the type of application and [are unique](reply-url.md#localhost-exceptions). 
+The IConfidentialClientApplication is created in a separate function in the `MsalAppBuilder` class.
 
-### Request an access token with a client_secret
-
-Now that you've acquired an authorization_code and have been granted permission by the user, you can redeem the `code` for an `access_token` to the desired resource. Do this by sending a `POST` request to the `/token` endpoint:
-
+```Csharp
+        public static IConfidentialClientApplication BuildConfidentialClientApplication()
+        {
+            if (clientapp == null)
+            {
+                clientapp = ConfidentialClientApplicationBuilder.Create(AuthenticationConfig.ClientId)
+                      .WithClientSecret(AuthenticationConfig.ClientSecret)
+                      .WithRedirectUri(AuthenticationConfig.RedirectUri)
+                      .WithAuthority(new Uri(AuthenticationConfig.Authority))
+                      .WithExperimentalFeatures()
+                      .Build();
+            }
+            return clientapp;
+        }
 ```
-// Line breaks for legibility only
-
-POST /{tenant}/oauth2/v2.0/token HTTP/1.1
-Host: https://login.microsoftonline.com
-Content-Type: application/x-www-form-urlencoded
-
-client_id=639982ad-d26c-40a5-852a-80817e3fdae6
-&scope=https://graph.microsoft.com/user.read
-&code=OAAABAAAAiL9Kn2Z27UubvWFPbm0gLWQJVzCTE9UkP3pSx1aXxUjq3n8b2JRLk4OxVXr...
-&redirect_uri=https://localhost:44320/
-&grant_type=authorization_code
-&client_secret=JqQX2PNo.........
-&return_spa_code=1
-```
-
-| Parameter  | Required/optional | Description     |
-|------------|-------------------|----------------|
-| `tenant`   | required   | The `{tenant}` value in the path of the request can be used to control who can sign into the application. The allowed values are `common`, `organizations`, `consumers`, and tenant identifiers. For more detail, see [protocol basics](active-directory-v2-protocols.md#endpoints).  |
-| `client_id` | required  | The Application (client) ID that the [Azure portal – App registrations](https://go.microsoft.com/fwlink/?linkid=2083908) page assigned to your app. |
-| `scope`      | optional   | A space-separated list of scopes. The scopes must all be from a single resource, along with OIDC scopes (`profile`, `openid`, `email`). For a more detailed explanation of scopes, refer to [permissions, consent, and scopes](v2-permissions-and-consent.md). This is a Microsoft extension to the authorization code flow, intended to allow apps to declare the resource they want the token for during token redemption.|
-| `code`          | required  | The authorization_code that you acquired in the first leg of the flow. |
-| `redirect_uri`  | required  | The same redirect_uri value that was used to acquire the authorization_code. |
-| `grant_type` | required   | Must be `authorization_code` for the authorization code flow.   |
-| `client_secret` | required for confidential web apps | The application secret that you created in the app registration portal for your app. You shouldn't use the application secret in a native app or single page app because client_secrets can't be reliably stored on devices or web pages. It's required for web apps and web APIs, which have the ability to store the client_secret securely on the server side.  Like all parameters discussed here, the client secret must be URL-encoded before being sent, a step usually performed by the SDK. For more information on URI encoding,  see the [URI Generic Syntax specification](https://tools.ietf.org/html/rfc3986#page-12).  The Basic auth pattern of instead providing credentials in the Authorization header, per [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-2.3.1) is also supported. |
-| `return_spa_code`          | required  | This will force eSTS to return the SPA Authorization Code (spa_code) in the response |
-
-
-#### Successful response
-
-A successful response using `return_spa_code=1` looks like:
-
-```JSON
-{
-    "token_type": "Bearer",
-    "scope": "email openid profile https://graph.microsoft.com/Mail.Read https://graph.microsoft.com/User.Read",
-    "expires_in": 4558,
-    "ext_expires_in": 4558,
-    "access_token": "eyJ0eXAiOiJKV1QiLCJub25jZSI6Ik5jX1NMLWZCajV0T1hPaExic1BWRkFZTHhWbF9td3dqdGRHaGw0Z...............",
-    "spa_code": "0.ARwAkq1F9o3jGk21ENGwmnSoyq2CmWNs0qVAhSqAgX4................."
-}
-```
-
-| Parameter | Description  |
-|-----------|--------------|
-| `token type` | Security token type. |
-| `scope` | A space-separated list of scopes. |
-| `expires_in` | Lifetime of the token. |
-| `ext_expires_in` | Extended Lifetime of the token. |
-| `access_token` | An access token is a security token that's issued by an authorization server as part of an OAuth 2.0 flow. It contains information about the user and the resource for which the token is intended. |
-| `spa_code` | The SPA Authorization Code sent from eSTS. |
-
 ## Using Spa Auth Code in the Front End 
 
 First, configure a new PublicClientApplication from MSAL.js in your single-page application:
