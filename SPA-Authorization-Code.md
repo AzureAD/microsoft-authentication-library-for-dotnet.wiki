@@ -37,7 +37,7 @@ private async Task OnAuthorizationCodeReceived(AuthorizationCodeReceivedNotifica
 
 ## Using Spa Auth Code in the Front End 
 
-First, configure a new PublicClientApplication from MSAL.js in your single-page application:
+Configure a PublicClientApplication from MSAL.js in your single-page application:
 
 ```JS
 const msalInstance = new msal.PublicClientApplication({
