@@ -17,22 +17,22 @@ In MSAL.Net, using the new `WithSpaAuthorizationCode` API get the `SpaAuthCode`.
 
 ```CSharp
 private async Task OnAuthorizationCodeReceived(AuthorizationCodeReceivedNotification context)
-        {
-            try
-            {
-                // Upon successful sign in, get the access token & cache it using MSAL
-                IConfidentialClientApplication clientApp = MsalAppBuilder.BuildConfidentialClientApplication();
-                AuthenticationResult result = await clientApp.AcquireTokenByAuthorizationCode(new[] { "user.read" }, context.Code)
-                    .WithSpaAuthorizationCode(true)
-                    .ExecuteAsync();
+{
+ try
+ {
+  // Upon successful sign in, get the access token & cache it using MSAL
+  IConfidentialClientApplication clientApp = MsalAppBuilder.BuildConfidentialClientApplication();
+  AuthenticationResult result = await clientApp.AcquireTokenByAuthorizationCode(new[] { "user.read" }, context.Code)
+      .WithSpaAuthorizationCode(true)
+      .ExecuteAsync();
 
-                HttpContext.Current.Session.Add("Spa_Auth_Code", result.SpaAuthCode);
-            }
-            catch
-            {
+   HttpContext.Current.Session.Add("Spa_Auth_Code", result.SpaAuthCode);
+ }
+ catch
+ {
  
-            }
-        }
+ }
+}
 ```
 
 ## Using Spa Auth Code in the Front End 
