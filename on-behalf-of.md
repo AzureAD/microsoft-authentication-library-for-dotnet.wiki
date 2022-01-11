@@ -4,7 +4,7 @@ If you are building a web API on to of ASP.NET Core, we recommend that you use M
 
 You might want to check the decision tree: [Is MSAL.NET right for me?](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Is-MSAL.NET-right-for-me%3F).
 
-## Getting tokens on behalf of a user (Service to service calls)
+## Getting tokens on behalf of a user
 
 ### Scenario
 
