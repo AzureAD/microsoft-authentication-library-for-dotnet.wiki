@@ -156,6 +156,11 @@ Internally MSAL.NET uses native Windows methods ([COM](https://docs.microsoft.co
 
 One solution is to not run the app as elevated, if possible. Another potential workaround is to call `WindowsNativeUtils.InitializeProcessSecurity` method when the app starts up. This will set the security of the processes used by WAM to the same levels. See [this sample app](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/tests/devapps/WAM/NetCoreWinFormsWam/Program.cs#L18-L21) for an example. However, note, that this workaround is not guaranteed to succeed to due external factors like the underlying CLR behavior. In that case, an `MsalClientException` will be thrown. See issue [#2560](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2560) for additional information.
 
+### MsalServiceException with error code WAM-plugin_process_interrupted. 
+This error occurs due to 2 basic scenarios:
+1. When application is making user-initiated action, for example saving file in cloud. In this case, this is the application responsibility to display error to the user in non-intrusive way and have a control element, which allow user to repeat the action again.
+2. When application doing some background operations, like syncing emails. For such operation it is important to do back off retry logic.
+
 ## Sample
 
 [WPF sample that uses WAM](https://github.com/azure-samples/active-directory-dotnet-desktop-msgraph-v2)
