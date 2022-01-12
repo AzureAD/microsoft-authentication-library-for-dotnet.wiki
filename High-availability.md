@@ -31,8 +31,12 @@ MSAL exposes important metrics as part of [AuthenticationResult.AuthenticationRe
 |  `TokenSource` | Indicates the source of the token. Tokens are retrieved from the cache much faster (for example, ~100 ms versus ~700 ms). Can be used to monitor and alarm the cache hit ratio. | Use with `DurationTotalInMs`. |
 |  `CacheRefreshReason` | Specifies the reason for fetching the access token from the identity provider. See [Possible Values](see https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Microsoft.Identity.Client/Cache/CacheRefreshReason.cs) . | Use with `TokenSource`. |
 
-Possible values for cache refresh reason - 
+# Logging
 
+Listen to `warnings` and `errors` coming from MSAL logs. These can be silent errors or strong recommendations to use a different config. 
+It is not recommended to set `verbose` logging in production, as it produces a lot of messages and it impacts perf.
+
+Details about logging can be found [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/logging)
 
 # Retry Policy
 
