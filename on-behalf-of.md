@@ -77,6 +77,16 @@ var authResult = await ((ILongRunningWebApi)confidentialClientApp)
 ```
 Pass the `sessionKey` which is associated with the current user's session and will be used to retrieve the related OBO token. If the token is expired, MSAL will use the cached refresh token to acquire a new OBO access token from AAD and cache it. If no token is found with this `sessionKey`, MSAL will throw a `MsalClientException`. Make sure to call `InitiateLongRunningProcessInWebApi` first.
 
+### Cache eviction for long-running OBO processes
+
+It is strongly recommended to [use a distributed persisted cache](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore) in a web api scenario. Since these APIs store the refresh token, MSAL will not suggest an expiration, as they can be used over and over again.
+
+It is recommended that you set L1 and L2 eviction policies manually, for example a max size for the L1 cache and a sliding expiration for the L2. 
+
+### Removing accounts
+
+MSAL cannot perform account removal for OBO when using L2 caches. It is recommended to use eviction policies. If immediate removal is needed, delete the L2 cache node associated with the sessionKey.
+
 ## App registration - specificities for Web APIs
 
 - Web APIs expose scopes. For more information, see [Quickstart: Configure an application to expose web APIs (Preview)](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-expose-web-apis).
