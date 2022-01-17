@@ -55,7 +55,7 @@ The correlation ID can be obtained in three ways:
 
 If you are using WAM, collect the MSAL verbose logs first. If more investigation is needed, follow: https://aka.ms/wamhot - this will use a tool created by Office that collects WAM traces. You can use the tool with any program.
 
-## Windows Broker (WAMnetwork traces
+## Windows Broker (WAM) network traces
 
 If using Fiddler, please configure it as if capturing from an UWP app:
 
