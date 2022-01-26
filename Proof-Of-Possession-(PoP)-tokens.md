@@ -28,6 +28,9 @@ PopAuthenticationConfiguration popConfig = new PopAuthenticationConfiguration(ne
 //HttpMethod is optional
 popConfig.HttpMethod = HttpMethod.Get;
 
+// Server nonce (optional)
+// popConfig.Nonce = 
+
 //PopCryptoProvider is optional. Do not set to use MSAL'S internal implementation.
 popConfig.PopCryptoProvider = new ECDCertificatePopCryptoProvider();
           
