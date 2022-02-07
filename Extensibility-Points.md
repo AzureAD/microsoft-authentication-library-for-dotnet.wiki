@@ -37,6 +37,7 @@ private static Task ModifyRequestAsync(OnBeforeTokenRequestData requestData)
 }
    
 ```
+Available from MSAL 4.41+
 
 ## Inject extra query parameters
 
