@@ -12,7 +12,7 @@ Details [here](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.cl
 
 Allows apps to add query (GET) parameters to applications, customizing the experience. This mainly controls the UX login experience exposed by the `/authorize` endpoint, but the parameters are sent to the `/token` endpoint request as well. 
 
-Useful to target AAD service slices where new features or bug fixes are deployed first.
+Useful to target AAD service slices where new features or bug fixes are deployed first and to customize the UX experience with features not exposed by MSAL.
 
 Details [here](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.abstractacquiretokenparameterbuilder-1.withextraqueryparameters?view=azure-dotnet#microsoft-identity-client-abstractacquiretokenparameterbuilder-1-withextraqueryparameters(system-string))
 
