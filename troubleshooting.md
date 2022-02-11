@@ -1,3 +1,30 @@
+## Region auto-discovery failure
+
+### Symptom 
+
+You hit the global ESTS endpoint instead of a regional endpoint. 
+
+### Possible causes
+
+a. The Azure system you deployed to does not support region discovery  (e.g. IMDS service is not available, or REGION_NAME variable is not set by Azure team)
+b. IMDS call times out or fails. Currently it is set to wait for 2 seconds for a response.
+
+### How to debug the issue
+
+Auto-discovery happens once and only once. The outcome is stored in memory and auto-discovery is not attempted again, for performance reasons. So to understand why auto-discovery fails, you need to capture the logs when the process starts. 
+
+1. To understand what endpoint you hit, monitor `AuthenticationResult.AuthenticationResultMetadata.TokenEndpoint`. Regionalized endpoints are in the format `<region>.login.microsoft.com/<tenant>/oauth2/v2.0/token`
+
+2. Add verbose logging to MSAL
+
+Logging details [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/logging#add-a-log-callback ). Note that you should not run with Verbose logging for a long time, as it impacts perf.
+
+3. Restart the service 
+
+Restart your service and capture logs. Look at `AuthenticationResult.AuthenticationResultMetadata.TokenEndpoint` to understand if auto-discovery failed. Send the logs to the MSAL team. 
+
+
+
 
 ## AcquireTokenInteractive crashes on UWP app for ARM64
 
