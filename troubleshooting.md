@@ -23,7 +23,7 @@ Logging details [here](https://github.com/AzureAD/microsoft-authentication-libra
 
 Restart your service and capture logs. Look at `AuthenticationResult.AuthenticationResultMetadata.TokenEndpoint` to understand if auto-discovery failed. Send the logs to the MSAL team. 
 
-
+Note: https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2975 will improve troubleshooting.
 
 
 ## AcquireTokenInteractive crashes on UWP app for ARM64
