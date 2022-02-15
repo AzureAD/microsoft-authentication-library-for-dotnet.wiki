@@ -36,9 +36,9 @@ Note the name of the group. This will need to be assigned at later stages.
     - Conditions. Select multiple options as follows
         - Device Platforms - Yes and iOS + Android
         - Client Apps -> Yes and select all the options
-        - Grant -> Select "Require app protection policy"
-        - At the bottom of the screen in Enable Policy select On
-        - Create
+    - Grant -> Select "Require app protection policy"
+    - At the bottom of the screen in Enable Policy select On
+    - Create
 - Navigate to App Registrations (Note: NOT Enterprise.Need to do at two places)
 - Select the app you created.
 - Click on "Add and Application ID URI"
