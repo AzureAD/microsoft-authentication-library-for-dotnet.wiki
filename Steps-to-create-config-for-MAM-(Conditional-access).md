@@ -66,7 +66,11 @@ Note the name of the group. This will need to be assigned at later stages.
         - Click on Add a Permission
         - Choose My APIs
         - Select the one that was added in the Enterprise App (i.e. Hello.World)
-        - Select "Grant admin consent for <dir name>" (Even if Admin Consent required column shows no)
+    - Click Add a permission again
+        - Select APIs my organization uses
+        - Select Microsoft Mobile Application Management - DeviceManagementManagedApps.ReadWrite
+        - Click Add permission
+    - Select "Grant admin consent for <dir name>" (Even if Admin Consent required column shows no)
 
 <br/>**You are done with setting up the Client App**
 
