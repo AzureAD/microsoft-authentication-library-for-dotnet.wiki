@@ -53,7 +53,7 @@ Note the name of the group. This will need to be assigned at later stages.
 ### Setup Client App
 **In [Azure Active Directory](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview):**
 - In App registration, create a new App - Choose Multi-tenant option
-- Add platform URI for iOS and Android
+- Add platform URI for iOS
 - In API Permissions
     - Add permissions for the scope created in the Entreprise App
         - Click on Add a Permission
