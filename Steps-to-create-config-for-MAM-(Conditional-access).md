@@ -8,7 +8,8 @@ There can be a scenario with a client App and a backend enterprise app. The user
 - Create a test user (e.g. XamTestuser@XamTester.onmicrosoft.com)
 - In the user - Licenses -> Click on assignments
 - Select the following
-    - Enterprise Mobility + Security ES
+    - Azure Active Directory Premium License
+    - Enterprise Mobility + Security
     - Intune
     - Microsoft 365 Business standard
 <br/>Note: The policies do not apply to the guest user
