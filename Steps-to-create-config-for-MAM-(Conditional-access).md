@@ -48,7 +48,11 @@ Note the name of the group. This will need to be assigned at later stages.
 - Click on API Permissions section
     - If permission created in the previous is missing,
         - Click on Add a permission
-        - Select the permission created in the earlier stage and click Add Permission
+          - Select the permission created in the earlier stage and click Add Permission
+        - Click Add a permission again
+          - Select APIs my organization uses
+          - Select Microsoft Mobile Application Management - DeviceManagementManagedApps.ReadWrite
+          - Click Add permission
     - Grant Admin consent
 
 <br/>**You are done with setting up the Enterprise App and Conditional Acces policy**
