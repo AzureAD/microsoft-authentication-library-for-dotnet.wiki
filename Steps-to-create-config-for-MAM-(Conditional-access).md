@@ -23,7 +23,7 @@ Note the name of the group. This will need to be assigned at later stages.
     1. Create New Application
     2. Click Create your own application
     3. Select "Register an application to integrate with Azure AD (App you're developing)" option
-    4. After Create, it will take you to Register An Application screen. (Pain - Navigate to another screen).
+    4. After Create, it will take you to Register An Application screen. (This navigates to another screen).
     5. Select Multitenant and click Register.
     6. This will take you to the screen in #1
 - Navigate to Enterprise Applications
@@ -39,7 +39,7 @@ Note the name of the group. This will need to be assigned at later stages.
         - Grant -> Select "Require app protection policy"
         - At the bottom of the screen in Enable Policy select On
         - Create
-- Navigate to App Registrations (Note: NOT Enterprise. Pain to do at two places)
+- Navigate to App Registrations (Note: NOT Enterprise.Need to do at two places)
 - Select the app you created.
 - Click on "Add and Application ID URI"
 - Click on Add a scope (e.g. Hello.World)
