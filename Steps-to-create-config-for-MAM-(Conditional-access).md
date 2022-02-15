@@ -41,7 +41,7 @@ Note the name of the group. This will need to be assigned at later stages.
     - Create
 - Navigate to App Registrations (Note: NOT Enterprise.Need to do at two places)
 - Select the app you created.
-- Click on "Add and Application ID URI"
+- Click on "Add Application ID URI"
 - Click on Add a scope (e.g. Hello.World)
 - It will generate a guid and App ID Uri and ask you to create a scope
 - Note the URI of the scope. This is needed in the client application
