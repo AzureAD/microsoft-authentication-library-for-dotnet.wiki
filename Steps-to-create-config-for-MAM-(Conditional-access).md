@@ -30,12 +30,12 @@ Note the name of the group. This will need to be assigned at later stages.
 - Select The application that you created.
 - Assign user group that were created earlier.
 - Click on Conditional Access.
-- Click New policy. Here are the options to select
-    - Users workload identities -> Select the group that was created earlier
-    - Cloud Apps or actions -> This would have the Enterprise app that was created
-    - Conditions. Select multiple options as follows
-        - Device Platforms - Yes and iOS + Android
-        - Client Apps -> Yes and select all the options
+- Click New policy. Here are the options to select:
+    - In "Users or workload identities" -> Select the group that was created earlier.
+    - In "Cloud Apps or actions" -> Verify that this has the Enterprise app that was created.
+    - In "Conditions", Select multiple options as follows:
+        - Device Platforms - Select Yes and choose iOS + Android.
+        - Client Apps -> Select Yes and select all the options.
     - Grant -> Select "Require app protection policy"
     - At the bottom of the screen in Enable Policy select On
     - Create
