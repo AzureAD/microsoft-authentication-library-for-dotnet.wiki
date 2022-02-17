@@ -97,8 +97,7 @@ Note the name of the group. This will need to be assigned at later stages.
 **In [Intune Portal](https://endpoint.microsoft.com/):**
 - Click on Apps -> App Protection policies -> Create Policy iOS/MacOS
 - After the Basic screen, it will lead to the Apps screen
-- Apps Screen -> Select Target policy to = Selected Apps
-    - 
+- on the Apps Screen -> Select Target policy to Selected Apps
 - Data Protection screen -> You can select the options you want, I selected the following options.
     - Send org data to other apps = Policy managed apps
     - Save copies of org data = block
