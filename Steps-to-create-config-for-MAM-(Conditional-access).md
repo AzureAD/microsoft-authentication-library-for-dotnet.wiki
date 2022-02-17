@@ -39,7 +39,7 @@ Note the name of the group. This will need to be assigned at later stages.
     - Grant -> Select "Require app protection policy"
     - At the bottom of the screen in Enable Policy select On
     - Create
-- Navigate to App Registrations (Note: NOT Enterprise.Need to do at two places)
+- Navigate to App Registrations (Note: This is not Enterprise applications.)
 - Select the app you created.
 - Click on "Add Application ID URI"
 - Click on Add a scope (e.g. Hello.World)
