@@ -105,4 +105,4 @@ Note the name of the group. This will need to be assigned at later stages.
 - Access requirements screen -> Kept the defaults
 - Conditional Launch -> Kept the defaults
 - Assignments -> Included groups -> Add the group you created
-<br/> **Your creates App protection policy**
+<br/> **Your created App protection policy**
