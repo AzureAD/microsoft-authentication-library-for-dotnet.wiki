@@ -1,13 +1,13 @@
 # This is a DRAFT. Please do not use.
 ## Scenario
 There can be a scenario with a client App and a backend enterprise app. The user of the client app wants to access certain scopes defined in the backend enterprise app. The scope is accessible only when certain app protection policy and access conditions are met. In such situation Access Token is issued only when the conditions are met.
-<br/>This article describes steps to create the required configuration for the above scenario.
+<br/>This article describes steps to create the required configuration for the above scenario. At the same time, the article avoids going into granular details.
 
 ### Setup User and Group for testing
 **In [Azure Active Directory](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview):**
 - Create a test user (e.g. XamTestuser@XamTester.onmicrosoft.com)
 - In the User -> Licenses -> Click on assignments.
-- Select the following licenses
+- Select the following licenses:
     - Azure Active Directory Premium License
     - Enterprise Mobility + Security
     - Intune
@@ -17,19 +17,19 @@ There can be a scenario with a client App and a backend enterprise app. The user
 Note the name of the group. This will need to be assigned at later stages.
 - Add the user to the test group.
 
-### Setup Enterprise App and Conditional Acces policy
+### Setup Enterprise App and Conditional Access policy
 **In [Azure Active Directory](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview):**
 - In the Enterpise Applications section:
-    1. Create New Application
-    2. Click Create your own application
-    3. Select "Register an application to integrate with Azure AD (App you're developing)" option
-    4. After Create, it will take you to Register An Application screen. (This navigates to another screen).
+    1. Create New Application.
+    2. Click Create your own application.
+    3. Select "Register an application to integrate with Azure AD (App you're developing)" option.
+    4. After Create, it will take you to Register An Application screen.
     5. Select Multitenant and click Register.
-    6. This will take you to the screen in #1
-- Navigate to Enterprise Applications
-- Select The application that you created
-- Assign user group created earlier
-- Click on Conditional Access
+    6. This will take you to the screen in #1.
+- Navigate to Enterprise Applications.
+- Select The application that you created.
+- Assign user group that were created earlier.
+- Click on Conditional Access.
 - Click New policy. Here are the options to select
     - Users workload identities -> Select the group that was created earlier
     - Cloud Apps or actions -> This would have the Enterprise app that was created
