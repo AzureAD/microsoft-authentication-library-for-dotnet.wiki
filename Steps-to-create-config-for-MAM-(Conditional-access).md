@@ -1,21 +1,21 @@
 # This is a DRAFT. Please do not use.
 ## Scenario
-There can be a scenario with a client App and a backend enterprise app. The user of the client app wants to access certain scopes defined in the backend enterprise app. The scope is accessible only when certain app protection policy and access conditions are met.
+There can be a scenario with a client App and a backend enterprise app. The user of the client app wants to access certain scopes defined in the backend enterprise app. The scope is accessible only when certain app protection policy and access conditions are met. In such situation Access Token is issued only when the conditions are met.
 <br/>This article describes steps to create the required configuration for the above scenario.
 
 ### Setup User and Group for testing
 **In [Azure Active Directory](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview):**
 - Create a test user (e.g. XamTestuser@XamTester.onmicrosoft.com)
-- In the user - Licenses -> Click on assignments
-- Select the following
+- In the User -> Licenses -> Click on assignments.
+- Select the following licenses
     - Azure Active Directory Premium License
     - Enterprise Mobility + Security
     - Intune
     - Microsoft 365 Business standard
-<br/>Note: The policies do not apply to the guest user
-- Create a test group (e.g. MAM_Test_Users)
+<br/>Note: The policies do not apply to the guest user.
+- Create a test group (e.g. MAM_Test_Users).
 Note the name of the group. This will need to be assigned at later stages.
-- Add the user to the test group
+- Add the user to the test group.
 
 ### Setup Enterprise App and Conditional Acces policy
 **In [Azure Active Directory](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview):**
