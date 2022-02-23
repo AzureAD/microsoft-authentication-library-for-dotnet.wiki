@@ -1,6 +1,6 @@
 Multi-cloud support is available for `PublicClientApplications` which enables the user to sign in to an AAD tenant or use an MSA account with an e-mail. Some points to note about instance-aware
 * Instance aware helps complete the scenario where any an account from any cloud can be signed-in using the default value for environment. If instance aware is not activated, the calling app has to provide the correct environment for the account.
-* It enables applications to pass in a default public cloud authority to the library and can still get tokens for resources (like Graph) from national clouds.
+* It enables applications to pass in a default public cloud authority to the library and can still get tokens for resources (Graph) from national clouds.
 * The user and the resource should belong to single national cloud.
 * It is applicable only when using /organizations or /common in the authority url as compared to a tenantId guid.
 
