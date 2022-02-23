@@ -10,7 +10,7 @@ Sample to enable multi-cloud support:
 
 ```
     IPublicClientApplication pca = PublicClientApplicationBuilder
-        .Create(labResponse.App.AppId)
+        .Create(AppId)
         .WithAuthority("https://login.microsoftonline.com/common")
         .WithMultiCloudSupport(true)
         .Build();
