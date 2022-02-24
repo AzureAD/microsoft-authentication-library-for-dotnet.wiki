@@ -100,4 +100,4 @@ function callMSGraph(endpoint, token, callback) {
 ```
 ## Sample
 
-[ASP.NET MVC project that uses the SPA Authorization Code in the Front End](https://github.com/gladjohn/hybridSPA)
+[ASP.NET MVC project that uses the SPA Authorization Code in the Front End](https://github.com/Azure-Samples/ms-identity-aspnet-webapp-openidconnect)
