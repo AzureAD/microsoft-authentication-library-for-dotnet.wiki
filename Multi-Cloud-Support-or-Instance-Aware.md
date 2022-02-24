@@ -30,3 +30,5 @@ Sample to enable multi-cloud support:
         .ExecuteAsync(CancellationToken.None)
         .ConfigureAwait(false);
 ```
+
+The environment used to acquire a token can be found using `account.Environment` to create a mapping to respective resource endpoint.
