@@ -11,23 +11,23 @@ Currently, multi-cloud support is available for `Interactive flows` for web.
 
 # Sample to enable multi-cloud support:
 
-```
+```csharp
     IPublicClientApplication pca = PublicClientApplicationBuilder
         .Create(AppId)
         .WithAuthority("https://login.microsoftonline.com/common")
         .WithMultiCloudSupport(true)
         .Build();
 
-    \\ Acquire a token interactively
+    // Acquire a token interactively
     AuthenticationResult result = await pca
         .AcquireTokenInteractive(s_scopes)
         .ExecuteAsync()
         .ConfigureAwait(false);
 
-    \\ Get Accounts
+    // Get Accounts
     var accounts = await pca.GetAccountsAsync().ConfigureAwait(false);
 
-    \\ Acquire a token silently
+    // Acquire a token silently
     result = await pca
         .AcquireTokenSilent(s_scopes, accounts.FirstOrDefault()) \\ Use the account to make the silent call
         .ExecuteAsync(CancellationToken.None)
