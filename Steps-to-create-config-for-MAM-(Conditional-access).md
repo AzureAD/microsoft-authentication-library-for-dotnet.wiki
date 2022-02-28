@@ -1,4 +1,3 @@
-# This is a DRAFT. Please do not use.
 ## Scenario
 There can be a scenario with a client App and a backend enterprise app. The user of the client app wants to access certain scopes defined in the backend enterprise app. The scope is accessible only when certain app protection policy and access conditions are met. In such situation Access Token is issued only when the conditions are met.
 <br/>This article describes steps to create the required configuration for the above scenario. At the same time, the article avoids going into granular details.
