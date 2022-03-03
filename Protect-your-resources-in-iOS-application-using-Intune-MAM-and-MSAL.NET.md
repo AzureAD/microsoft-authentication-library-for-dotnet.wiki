@@ -1,3 +1,4 @@
+**Note: This is currently only for iOS and not for Android is not implemented yet.**
 # Scenario
 There are scenarios when just user authentication may not be sufficient to protect certain resources. The device that accesses it should also be compliant as per policies defined in Intune.  
 Azure Active Directory (AAD) ensures that the access token is not issued till the device is compliant as per the conditional access policy. This page explains how a resource can be reached by MSAL.NET while being protected by Intune MAM.
