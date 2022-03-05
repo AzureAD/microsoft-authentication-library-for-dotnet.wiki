@@ -34,10 +34,11 @@ var authResult = await app.AcquireTokenForClient(scopes: new [] {  "some_app_id_
                    .ExecuteAsync();
 
 ```
+**Important: do not use `common` or `organizations` authority for client credential flows.**
 
 For more information, see [AuthenticationConfig.cs](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/blob/5199032b352a912e7cc0fce143f81664ba1a8c26/daemon-console/AuthenticationConfig.cs#L67-L87)
 
-Important: Token cache performance was significantly improved in MSAL 4.30
+Note: Token cache performance was significantly improved in MSAL 4.30.0.
 
 ### Custom Cache Serialization
 
@@ -45,7 +46,7 @@ If your service is multi-tenant (i.e. it needs tokens for a resource that is in 
 
 You can serialize the token cache to a location of your choice for example in-memory or in distributed location like Redis. You would do this to: 
 
-- share the token cache between several instances of ConfidentialClientApplication OR
+- share the token cache between several instances of `ConfidentialClientApplication` OR
 - persist the token cache to Redis to share it between different machines
 
 Please see [distributed cache implementations](https://github.com/AzureAD/microsoft-identity-web/tree/master/src/Microsoft.Identity.Web/TokenCacheProviders/Distributed) and [binding the token cache](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/token-cache-serialization#token-cache-for-a-daemon-app).
