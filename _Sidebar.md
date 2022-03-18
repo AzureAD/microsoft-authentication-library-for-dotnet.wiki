@@ -70,9 +70,9 @@
 - [Install NuGet package from other sources](./Installing-a-nuget-package-from-a-source-other-than-NuGet.org)
 - [Getting scopes / consent for several Web APIs](Acquiring-tokens-interactively#withextrascopetoconsent)
 - [TLS issues](tls-issues)
-- [Don't!](do-not)
 - [Troubleshooting](troubleshooting)
 - [Synchronous programming](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Synchronous-Programming)
+- [Target Framework Override](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Override-the-target-framework)
 
 ### Other resources
 - [MSAL.NET reference documentation](https://docs.microsoft.com/active-directory/adal/microsoft.identity.client)
