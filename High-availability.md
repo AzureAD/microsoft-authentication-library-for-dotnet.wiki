@@ -85,6 +85,54 @@ Note: from MSAL 4.37 onwards, you can observe this by inspecting the `Authentica
 
 Whenever you make **requests for the same token**, MSAL will observe the refresh_in value. If it has elapsed, MSAL will try to get a new token in the background, and keep the token fresh. In the unlikely event that the background refresh fails (e.g. AAD outage), MSAL will return the existing token to the application. 
 
+## Certificate Rotation
+
+Certs for the confidential client app must be rotated for security reasons (don't use secrets in prod!). There are several ways to handle cert rotation, listing is in ordered of most preferred to least preferred. 
+
+1. Use Microsoft.Identity.Web's certificate handling logic
+
+In web app / web api scenarios, you should use Microsoft.Identity.Web, a higher-level API over MSAL. It handles certificate rotation for when the certificate is stored in KeyVault and handles Managed Identity for you as well. 
+
+https://github.com/AzureAD/microsoft-identity-web/wiki/Certificates#getting-certificates-from-key-vault
+
+This is the preferred solution for non-Microsoft internal services using ASP.NET Core. 
+
+2. (internal only) Rely on Subject Name / Issuer certificates
+
+This mechanism allows AAD to identify a cert based on SN/I instead of x5t. It is a stop-gap solution, there are no plans to make it available to 3p.
+https://aka.ms/msal-net-sni
+
+This is the preferred solution for Microsoft internal services. 
+
+3. Use Azure Managed Identity
+
+If you are on an Azure service / VM, then you can use a concept called Managed Identity. This allows you to get app to app (client_credentials) tokens without the use of a cert. You'll need to use Azure SDK instead of MSAL  https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/how-to-use-vm-sdk
+
+Consider using Microsoft.Identity.Web if you are on ASP.NET Core.
+
+
+4. Write your own simple cert reload logic
+
+AAD will reject an expired certificate with an error, which MSAL will report as an `MsalServiceException`
+
+```csharp
+        private bool IsInvalidClientCertificateError(MsalServiceException exMsal)
+        {
+            return !_retryClientCertificate &&
+                string.Equals(exMsal.ErrorCode, "invalid_client", StringComparison.OrdinalIgnoreCase) &&
+                exMsal.Message.Contains("AADSTS700027", StringComparison.OrdinalIgnoreCase);
+        }
+```
+
+At this stage your app should try to reload the KeyVault certificate.
+
+
+
+5. Re-create the CCA object
+
+Create a new ConfidentialClientApplication object on each request. But make sure to point it to the same token cache! https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore
+
+Variation: keep a dictionary of [cert_thumbprint] -> CCA
 
 
 
