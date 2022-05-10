@@ -463,4 +463,4 @@ In the AAD Portal, in the App Registration for this client, you will see this in
 
 `Original exception: AADSTS700030: Invalid certificate - subject name in certificate is not authorized. SubjectNames/SubjectAlternativeNames (up to 10) in token certificate are: graph.contoso.net`
 
-This means that the subject name configured in the application does not match the certificate used. 
+This means that the subject name configured in the application does not match the certificate used. More details at [https://aka.ms/msal-net-sni](https://aka.ms/msal-net-sni).
