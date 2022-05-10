@@ -78,7 +78,4 @@ Important: The 2 properties and the sign method on this interface will be called
 
 ## Future work
 
-We await questions and feedback on this feature. The next steps for this are: 
-
-- allow PoP tokens on other platforms, .NET Core in particular
-- protect the Refresh Tokens with the same technique, i.e. PoP refresh tokens.
+POP tokens on public client flows, which can only be done with the help of a broker. 
