@@ -1,6 +1,6 @@
 ## Performance
 
-[Microsoft.Identity.Test.Performance](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/tree/master/tests/Microsoft.Identity.Test.Performance) project uses [BenchmarkDotNet](https://benchmarkdotnet.org/articles/overview.html) library for performance testing of MSAL methods. Classes `AcquireTokenForClientLargeCacheTests`, `AcquireTokenForOboCacheTests`, `TokenCacheTests` contain benchmark test methods which test the cache for different scenarios.
+[Microsoft.Identity.Test.Performance](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/tree/master/tests/Microsoft.Identity.Test.Performance) project uses [BenchmarkDotNet](https://benchmarkdotnet.org/articles/overview.html) library for performance testing of MSAL methods. [Program.cs](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/tests/Microsoft.Identity.Test.Performance/Program.cs) lists the classes which have the benchmark methods which test the cache for different scenarios.
 
 This performance test project is a console app. Behind the scenes when the project is run, BenchmarkDotNet builds and outputs this test project into a temporary working directory. Then it creates a separate process where all the benchmarking measurements are done. 
 
@@ -8,17 +8,18 @@ BenchmarkDotNet is customizable.  BenchmarkDotNet tests are set up similarly to 
 
 ### Running tests
 There are multiple ways to run the tests.
-First:
+One way:
 - Build Microsoft.Client.Test.Performance in `Release` mode.
 - Go to the `{project directory}/bin/Release/{framework directory}/` and run the project executable.
+- The results will be printed to the console window.
 
-Another one:
+Another way:
 - Go to the project directory.
 - Run `dotnet run -c Release` in the console window.
 
 `BenchmarkDotNet.Artifacts` folder with the exported results will be created in the directory from which the executable was run from.
 
-The test project can be ran multiple times using the methods above and then the results aggregated manually. Second way is to call `WithLaunchCount(this Job job, int count)` method in `Program.cs` when setting up the BenchmarkDotNet job. This will specify how many times the BenchmarkDotNet will launch the benchmark process.
+The test project can be ran multiple times using the methods above and then the results aggregated manually. Another way to run the project multiple times is to add `WithLaunchCount(this Job job, int count)` method in `Program.cs` when setting up the BenchmarkDotNet job. This will specify how many times the BenchmarkDotNet will launch the benchmark process.
 
 #### Testing code changes
 - Build and run the perf project to establish baseline numbers.
@@ -36,7 +37,10 @@ Sample table with summary results:
 | AcquireTokenForClientTestAsync |          10000 |  5,111.33 μs |  97.121 μs | 103.918 μs |
 | AcquireTokenForClientTestAsync |         100000 | 98,313.18 μs | 783.933 μs | 733.292 μs |
 
-Results are consolidated across all the iterations and launches.. They are written to the console at the end of the run and also exported into `.md`, `.csv`, and `.html` files in `BenchmarkDotNet.Artifacts` folder by default. The results are grouped by the benchmark method and any parameters. The main data point is the mean value. Compare this value across runs, before and after code changes. Some other potentially interesting data points exported include median, min, max, skewness, kurtosis, confidence interval. The run log, which contains how many times benchmarks were executed and general debug information, is also exported into the same folder.
+Results are consolidated across all the iterations and launches.. They are written to the console at the end of the run and also exported into `.md`, `.csv`, and `.html` files in `BenchmarkDotNet.Artifacts` folder by default. The results are grouped by the benchmark method and any parameters. The main data point is the median value. Compare this value across runs, before and after code changes. Some other potentially interesting data points exported include mean, min, max, skewness, kurtosis, confidence interval. The run log, which contains how many times benchmarks were executed and general debug information, is also exported into the same folder.
+
+#### Automated tests
+The process of running the tests described above is automated. The tests run when changes are merged into the main branch and can also be run manually on a feature branch. Currently the results have to be compared manually.
 
 ## Improvements and test results
 We regularly work on improving MSAL.NET performance. Performance related GitHub issues are tagged with [performance](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/labels/performance) label. Listed are some of the recent major improvements. See pull requests for performance data.
@@ -55,7 +59,7 @@ Diagram shows a performance improvement for P99 latency in milliseconds for clie
 **PR [#3233](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/3233)** improves token filtering and reduces allocated memory. Released in MSAL [4.43.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.43.0).
 
 ## Metrics
-MSAL gathers metrics specific to each request. These are located in `AuthenticationResult.AuthenticationResultMetadata`.
+MSAL gathers metrics specific to each request, which are exposed in `AuthenticationResult.AuthenticationResultMetadata`. More info in [doc](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore#monitor-cache-hit-ratios-and-cache-performance).
 
 - `TokenSource` - the source of the token: identity provider, MSAL cache, or broker. It is set when the `AuthenticationResult` is created after the token response is received.
 - `DurationTotalInMs` - time spent servicing the request from when `AcquireTokenX` is invoked to when the authentication result is returned (for all flows, client credential, silent, interactive, etc. and includes external work, like time spent in HTTP calls and in user interaction).
