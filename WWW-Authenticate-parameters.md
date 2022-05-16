@@ -83,12 +83,15 @@ For the first scenario, you just call `WwwAuthenticateParameters.CreateFromResou
    await WwwAuthenticateParameters.CreateFromResourceResponseAsync("https://yourVault.vault.azure.net/secrets/secret/version");
 
    IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.Create(clientId)
+     .WithAuthority(parameters.Authority)     
      .Build();
 
-   AuthenticationResult result = await app.AcquireTokenForClient(parameters.Scopes)
-     WithAuthority(parameters.Authority)
-     WithClaims(parameters.Claims)
-     ExecuteAsync();
+   // Token Caching explained at: https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization
+   app.AppTokenCache.SetCacheOptions(CacheOptions.EnableSharedCacheOptions);
+
+   AuthenticationResult result = await app.AcquireTokenForClient(new[] {"you_should_know_the_scope_in_advance")
+     .WithClaims(parameters.Claims)
+     .ExecuteAsync();
 ``` 
 
 #### Claim challenge, CAE, CA auth context
