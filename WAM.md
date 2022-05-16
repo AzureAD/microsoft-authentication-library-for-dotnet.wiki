@@ -6,7 +6,7 @@ MSAL 4.25+ supports WAM on UWP, .NET Classic, .NET Core 3.1, and .NET 5.
 
 For .NET Classic and .NET Core 3.1, WAM functionality is fully supported but you have to add a reference to Microsoft.Identity.Client.Desktop package, alongside MSAL, and instead of WithBroker(), call .WithWindowsBroker().
 
-For .NET 5, target net5.0-windows10.0.17763.0 (or higher) and not just net5.0. Your app will still run on older versions of Windows if you add <SupportedOSPlatformVersion>7</SupportedOSPlatformVersion> in the csproj. MSAL will use a browser when WAM is not available.
+For .NET 5, target net5.0-windows10.0.17763.0 (or higher) and not just net5.0. Your app will still run on older versions of Windows if you add `<SupportedOSPlatformVersion>7</SupportedOSPlatformVersion>` in the csproj. MSAL will use a browser when WAM is not available.
 
 *The learn more about MSAL WAM, please refer to*: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam
 
