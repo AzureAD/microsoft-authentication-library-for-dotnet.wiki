@@ -13,7 +13,7 @@ For .NET 5, target net5.0-windows10.0.17763.0 (or higher) and not just net5.0. Y
 ## New WAM Preview in MSAL 4.44+
 The New MSAL WAM Preview is an abstraction layer based on MSAL C++, it enables the most secure authentication patterns provided by Identity including PoP tokens.
 
-MSAL 4.44+ supports WAM on .NET Classic, .NET Core 3.1, and .NET 5.
+MSAL 4.44+ supports WAM on .NET Classic, .NET Core 3.1, and .NET 5. UWP support will be add later.
 
 For .NET Classic and .NET Core 3.1, WAM functionality is fully supported but you have to add a reference to Microsoft.Identity.Client.Broker package, alongside MSAL, and instead of WithBroker(), call .WithBrokerPreview().
 
