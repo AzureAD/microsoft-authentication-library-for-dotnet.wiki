@@ -11,7 +11,7 @@ For .NET 5, target net5.0-windows10.0.17763.0 (or higher) and not just net5.0. Y
 *The learn more about MSAL WAM, please refer to*: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam
 
 ## New WAM Preview in MSAL 4.44+
-The New MSAL WAM Preview is an abstraction layer based on MSAL C++, it enables the most secure authentication patterns provided by Identity including AT-POP
+The New MSAL WAM Preview is an abstraction layer based on MSAL C++, it enables the most secure authentication patterns provided by Identity including PoP tokens.
 
 ## Proof of Possession Access Tokens
 
