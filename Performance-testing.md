@@ -58,6 +58,8 @@ Diagram shows a performance improvement for P99 latency in milliseconds for clie
 
 **PR [#3233](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/3233)** improves token filtering and reduces allocated memory. Released in MSAL [4.43.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.43.0).
 
+**PR [#3250](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/3250)** shows the performance of creating a new app builder and difference between acquire token calls that use serialization and don't.
+
 ## Metrics
 MSAL gathers metrics specific to each request, which are exposed in `AuthenticationResult.AuthenticationResultMetadata`. More info in [doc](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore#monitor-cache-hit-ratios-and-cache-performance).
 
