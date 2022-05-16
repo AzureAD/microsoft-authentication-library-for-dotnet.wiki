@@ -78,3 +78,13 @@ catch (MsalUiRequiredException) // no change in the pattern
                               .ExecuteAsync();
 }
 ```
+
+## Redirect URI
+
+WAM redirect URIs do not need to be configured in MSAL, but they must be configured in the app registration.
+
+### Win32 (.NET framework / .NET 5)
+
+```
+ms-appx-web://microsoft.aad.brokerplugin/{client_id}
+```
