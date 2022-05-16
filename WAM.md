@@ -13,6 +13,8 @@ For .NET 5, target net5.0-windows10.0.17763.0 (or higher) and not just net5.0. Y
 ## New WAM Preview in MSAL 4.44+
 The New MSAL WAM Preview is an abstraction layer based on MSAL C++, it enables the most secure authentication patterns provided by Identity including PoP tokens.
 
+For .NET Classic and .NET Core 3.1, WAM functionality is fully supported but you have to add a reference to Microsoft.Identity.Client.Broker package, alongside MSAL, and instead of WithBroker(), call .WithBrokerPreview().
+
 ## Proof of Possession Access Tokens
 
 MSAL already supports [PoP tokens in confidential client flows](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Proof-Of-Possession-%28PoP%29-tokens) starting MSAL 4.8+, With the new MSAL WAM Broker you can acquire PoP tokens for public client flows as well. 
