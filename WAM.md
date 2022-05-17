@@ -6,7 +6,10 @@ The New MSAL WAM Preview is an abstraction layer based on MSAL C++, it enables t
 
 MSAL 4.44+ supports WAM on .NET Classic and .NET (.NET Core 3.1, NET5 and up). It is not supported on UWP.
 
-For .NET Classic and .NET Core 3.1, WAM functionality is fully supported but you have to add a reference to Microsoft.Identity.Client.Broker package, alongside MSAL, and instead of `.WithBroker()`, call `.WithBrokerPreview()`.
+To enable it: 
+
+- add a reference to Microsoft.Identity.Client.Broker 
+- instead of `.WithBroker()`, call `.WithBrokerPreview()`.
 
 The old WAM experience is documented at: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam
 
