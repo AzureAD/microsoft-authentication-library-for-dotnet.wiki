@@ -90,3 +90,18 @@ WAM redirect URIs do not need to be configured in MSAL, but they must be configu
 ```
 ms-appx-web://microsoft.aad.brokerplugin/{client_id}
 ```
+
+## GetAccounts
+
+`GetAccounts` returns accounts of users who have previously logged in interactively into the app.
+
+WAM can also list the OS-wide Work and School accounts which will be made available in the new broker soon. 
+
+
+## RemoveAsync
+
+- Removes all account information from MSAL's token cache (this includes MSA - i.e. personal accounts - account info and other account information copied by MSAL into its cache).
+- Removes app-only (not OS-wide) accounts.
+
+>[!NOTE]
+> Apps cannot remove OS accounts. Only users can do that. 
