@@ -2,9 +2,11 @@ MSAL is able to call Web Account Manager, a Windows 10 component that ships with
 
 
 ## New WAM Preview in MSAL 4.44+
-The New MSAL WAM Preview is an abstraction layer based on MSAL C++, it enables the most secure authentication patterns provided by Identity including PoP tokens. 
+The New MSAL WAM Preview is an abstraction layer based on MSAL C++ which fixes a number of issues with the existing WAM implementation: 
 
-MSAL 4.44+ supports WAM on .NET Classic and .NET (.NET Core 3.1, NET5 and up). It is not supported on UWP.
+- assembly size issues
+- run-as-admin issues
+- adds support for POP tokens
 
 To enable it: 
 
@@ -12,6 +14,12 @@ To enable it:
 - instead of `.WithBroker()`, call `.WithBrokerPreview()`.
 
 The old WAM experience is documented at: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam
+
+## Known limitations
+
+- not supported on UWP
+- the option to list the Windows accounts is not yet available (but logging in with the default Windows account is)
+
 
 ## Proof of Possession Access Tokens
 
