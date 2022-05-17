@@ -50,41 +50,6 @@ Using an authentication broker such as WAM has numerous benefits.
 - Available on Win10+ and Win Server 2019+. On Mac, Linux and earlier Windows MSAL will fallback to a browser.
 - Not available on Xbox.
 
-## WAM calling pattern
-
-You can use the following pattern to use WAM.
-
-```csharp
-// 1. Configuration - read below about redirect URI
-var pca = PublicClientApplicationBuilder.Create("client_id")
-              .WithBrokerPreview()
-              .Build();
-
-// Add a token cache, see https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=desktop
-
-// 2. GetAccounts
-var accounts = await pca.GetAccountsAsync();
-var accountToLogin = // choose an account, or null, or use PublicClientApplication.OperatingSystemAccount for the default OS account
-
-try
-{
-    // 3. AcquireTokenSilent 
-    var authResult = await pca.AcquireTokenSilent(new[] { "User.Read" }, accountToLogin)
-                              .ExecuteAsync();
-}
-catch (MsalUiRequiredException) // no change in the pattern
-{
-    // 4. Specific: Switch to the UI thread for next call . Not required for console apps.
-    await SwitchToUiThreadAsync(); // not actual code, this is different on each platform / tech
-
-    // 5. AcquireTokenInteractive
-    var authResult = await pca.AcquireTokenInteractive(new[] { "User.Read" })
-                              .WithAccount(accountToLogin)  // this already exists in MSAL, but it is more important for WAM
-                              .WithParentActivityOrWindow(myWindowHandle) // to be able to parent WAM's windows to your app (optional, but highly recommended; not needed on UWP)
-                              .ExecuteAsync();
-}
-```
-
 ## Redirect URI
 
 WAM redirect URIs do not need to be configured in MSAL, but they must be configured in the app registration.
