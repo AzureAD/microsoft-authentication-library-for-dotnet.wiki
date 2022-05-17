@@ -1,21 +1,14 @@
 MSAL is able to call Web Account Manager, a Windows 10 component that ships with the OS. This component acts as an authentication broker and users of your app benefit from integration with accounts known from Windows, such as the account you signed-in with in your Windows session.
 
-# Availability
-
-MSAL 4.25+ supports WAM on UWP, .NET Classic, .NET Core 3.1, and .NET 5.
-
-For .NET Classic and .NET Core 3.1, WAM functionality is fully supported but you have to add a reference to Microsoft.Identity.Client.Desktop package, alongside MSAL, and instead of `.WithBroker()`, call `.WithWindowsBroker()`.
-
-For .NET 5, target net5.0-windows10.0.17763.0 (or higher) and not just net5.0. Your app will still run on older versions of Windows if you add `<SupportedOSPlatformVersion>7</SupportedOSPlatformVersion>` in the csproj. MSAL will use a browser when WAM is not available.
-
-*To learn more about MSAL WAM, please refer to*: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam
 
 ## New WAM Preview in MSAL 4.44+
-The New MSAL WAM Preview is an abstraction layer based on MSAL C++, it enables the most secure authentication patterns provided by Identity including PoP tokens.
+The New MSAL WAM Preview is an abstraction layer based on MSAL C++, it enables the most secure authentication patterns provided by Identity including PoP tokens. 
 
-MSAL 4.44+ supports WAM on .NET Classic, .NET Core 3.1, and .NET 5. UWP support will be add later.
+MSAL 4.44+ supports WAM on .NET Classic and .NET (.NET Core 3.1, NET5 and up). It is not supported on UWP.
 
 For .NET Classic and .NET Core 3.1, WAM functionality is fully supported but you have to add a reference to Microsoft.Identity.Client.Broker package, alongside MSAL, and instead of `.WithBroker()`, call `.WithBrokerPreview()`.
+
+The old WAM experience is documented at: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam
 
 ## Proof of Possession Access Tokens
 
