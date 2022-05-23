@@ -10,7 +10,7 @@ The New MSAL WAM Preview is an abstraction layer based on MSAL C++ which fixes a
 
 To enable it: 
 
-- add a reference to Microsoft.Identity.Client.Broker 
+- add a reference to Microsoft.Identity.Client.Broker (and you can remove any reference to Microsoft.Identity.Client.Desktop)
 - instead of `.WithBroker()`, call `.WithBrokerPreview()`.
 
 The old WAM experience is documented at: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam
