@@ -65,8 +65,8 @@ If you are upgrading an existing API, consider supporting both Bearer and PoP to
 
 ## Bring your own key
 
-The POP feature in MSAL allows users to provide their own key management for additional control over cryptograpgic operations in POP.
-The interface is An abstraction over an the asymmetric key operations needed by POP, that encapsulates a pair of public and private keys and some typical crypto operations. All symetric operations are SHA256.
+The POP feature in MSAL allows users to provide their own key management for additional control over cryptographic operations in POP.
+The interface is An abstraction over an the asymmetric key operations needed by POP, that encapsulates a pair of public and private keys and some typical crypto operations. All symmetric operations are SHA256.
 
 Important: The 2 properties and the sign method on this interface will be called at different times but MUST return details of the same private / public key pair, i.e. do not change to a different key pair mid way. Best to have this class immutable. Ideally there should be a single public / private key pair associated with a machine, so implementers of this interface should consider exposing a singleton. Please click the links below for more information.
 
@@ -78,9 +78,9 @@ Important: The 2 properties and the sign method on this interface will be called
 
 ## Future work
 
-POP tokens on public client flows can be achieved with the use of the new [preview WAM Broker (See Here)](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#new-wam-preview-in-msal-444) on windows.
+POP tokens on public client flows can be achieved with the use of the new [preview WAM Broker (See Here)](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#new-wam-preview-in-msal-444) on windows. Contrary to the confidential client flow, it is not possible to provide your own key to sign the POP token
 
-In order to utilize the new broker to perform proof-of-possession, see the code snippet below.
+In order to utilize the new broker to perform POP, see the code snippet below.
 
 ### Code Snippet
 
@@ -89,7 +89,7 @@ In order to utilize the new broker to perform proof-of-possession, see the code 
 using Microsoft.Identity.Client.Broker; //Required for the use of the preview broker
 
 //The PoP token will be bound to this user / machine and to `GET https://www.contoso.com/tranfers` (the query params are not bound)
-//the nonce is a requirement in this case and needs to be acquired from the resource before using this api
+//the nonce is a requirement in this case and needs to be acquired from the resource before using this api.
 
 // Server nonce is required
 string nonce = "nonce";
