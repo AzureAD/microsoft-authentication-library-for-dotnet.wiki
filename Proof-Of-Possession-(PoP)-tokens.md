@@ -78,4 +78,52 @@ Important: The 2 properties and the sign method on this interface will be called
 
 ## Future work
 
-POP tokens on public client flows, which can only be done with the help of a broker. 
+POP tokens on public client flows can be achieved with the use of the new [preview WAM Broker (See Here)](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#new-wam-preview-in-msal-444) on windows.
+
+In order to utilize the new broker to perform proof-of-possession, see the code snippet below.
+
+### Code Snippet
+
+
+```csharp
+using Microsoft.Identity.Client.Broker; //Required for the use of the preview broker
+
+//The PoP token will be bound to this user / machine and to `GET https://www.contoso.com/tranfers` (the query params are not bound)
+//the nonce is a requirement in this case and needs to be acquired from the resource before using this api
+
+// Server nonce is required
+string nonce = "nonce";
+
+//HttpMethod is optional
+HttpMethod method = HttpMethod.Get;
+
+//Request URI
+Uri requestUri = new Uri("https://www.contoso.com/tranfers?user=me");
+          
+var pca = PublicClientApplicationBuilder.Create(CLIENT_ID)
+    .WithExperimentalFeatures()     // Currently POP is marked as an experimental feature
+    .WithBrokerPreview()  //Enables the use of broker on public clients only.
+    .Build();
+
+//Interactive Request
+AuthenticationResult result = await pca
+      .AcquireTokenInteractive(new[] { "scope"})
+      .WithProofOfPossession(nonce, method, requestUri)
+      .ExecuteAsync()
+      .ConfigureAwait(false);
+
+//The PoP token will be available on the AuthenticationResult returned form the acquireToken call
+result.AccessToken;
+
+//To create the auth header
+var authHeader = new AuthenticationHeaderValue(result.TokenType, result.AccessToken);
+
+//Silent Request
+var accounts = await pca.GetAccountsAsync().ConfigureAwait(false);
+var result = await pca.AcquireTokenSilent(new[] { "scope"}, accounts.FirstOrDefault())
+       .WithProofOfPossession(nonce, method, requestUri)
+       .ExecuteAsync()
+       .ConfigureAwait(false);
+
+```
+
