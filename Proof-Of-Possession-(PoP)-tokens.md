@@ -78,12 +78,11 @@ Important: The 2 properties and the sign method on this interface will be called
 
 ## Proof of Possession for Public Clients
 
-POP tokens on public client flows can be achieved with the use of the new [preview WAM Broker (See Here)](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#new-wam-preview-in-msal-444) on windows. Contrary to the confidential client flow, it is not possible to provide your own key to sign the POP token
+POP tokens on public client flows can be achieved with the use of the new [preview WAM Broker (See Here)](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#new-wam-preview-in-msal-444) on windows. Contrary to the confidential client flow, it is not possible to provide your own key to sign the POP token.
 
 In order to utilize the new broker to perform POP, see the code snippet below.
 
 ### Code Snippet
-
 
 ```csharp
 using Microsoft.Identity.Client.Broker; //Required for the use of the preview broker
