@@ -23,7 +23,7 @@ The OBO call is done by calling the [AcquireTokenOnBehalf](https://docs.microsof
 
 This call looks in the cache by itself - so you do not need to call `AcquireTokenSilent` and does not store refresh tokens. 
 
-For scenarios where continuous access is needed without an assertion, see [OBO for long lived processes](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/on-behalf-of/_edit#long-running-obo-processes)
+For scenarios where continuous access is needed without an assertion, see [OBO for long lived processes](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/on-behalf-of#long-running-obo-processes)
 
 ```CSharp
 private void AddAccountToCacheFromJwt(IEnumerable<string> scopes, JwtSecurityToken jwtToken, ClaimsPrincipal principal, HttpContext httpContext)
