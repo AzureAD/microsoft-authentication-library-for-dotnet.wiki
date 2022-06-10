@@ -23,7 +23,7 @@ The old WAM experience is documented at: https://docs.microsoft.com/en-us/azure/
 
 ## Proof of Possession Access Tokens
 
-MSAL already supports [PoP tokens in confidential client flows](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Proof-Of-Possession-%28PoP%29-tokens) starting MSAL 4.8+, With the new MSAL WAM Broker you can acquire PoP tokens for public client flows as well. 
+MSAL already supports [PoP tokens in confidential client flows](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Proof-Of-Possession-%28PoP%29-tokens) starting MSAL 4.8+, With the new MSAL WAM Broker you can acquire [PoP tokens for public client flows](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Proof-Of-Possession-(PoP)-tokens) as well. 
 
 Bearer tokens are the norm in modern identity flows, however they are vulnerable to being stolen and used to access a protected resource. 
 
