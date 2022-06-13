@@ -1,5 +1,3 @@
-This is a new feature introduced in MSAL 4.8. Currently it is supported only for confidential client flows.
-
 # Proof of Possession Access Tokens
 
 Bearer tokens are the norm in modern identity flows, however they are vulnerable to being stolen and used to access a protected resource. 
