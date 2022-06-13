@@ -1,5 +1,4 @@
-# Proof of Possession Access Tokens
-
+## Proof of Possession Confidential Clients
 Bearer tokens are the norm in modern identity flows, however they are vulnerable to being stolen and used to access a protected resource. 
 
 Proof of Possession (PoP) tokens mitigate this threat via 2 mechanisms: 
