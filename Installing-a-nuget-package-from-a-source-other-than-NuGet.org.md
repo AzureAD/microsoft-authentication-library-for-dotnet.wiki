@@ -7,8 +7,6 @@ There are times when you need to take a dependency on a non official version of 
 
 Easiest is to use local folder as a nuget source - see details in this [SO post](https://stackoverflow.com/questions/10240029/how-do-i-install-a-nuget-package-nupkg-file-locally)  (from my experience you don't need to use `nuget init` and `nuget add` for simple scenarios like this)
 
-You can also [configure the package manager](https://docs.microsoft.com/en-gb/nuget/hosting-packages/overview) to consume packages from MyGet 
-
 ## What not to do 
 
 - do not unzip the nupkg file (yes, it's just a zip) and take a reference to the dll itself - there are many DLLs in the package and you might use the wrong one. 
