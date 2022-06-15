@@ -50,7 +50,7 @@ Here's information on how to run the [msidentity-app-sync-tool](https://github.c
 
 It's available on [NuGet](https://www.nuget.org/packages/msidentity-app-sync/).
 
-### I'm adding auth to an existing app or I'm migration from ADAL
+### I'm adding auth to an existing app or I'm migrating from ADAL
 
 Just take the code you need from Microsoft Identity Web to update your app. Here's an example:
 
