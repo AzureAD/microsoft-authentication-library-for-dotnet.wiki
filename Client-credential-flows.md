@@ -144,7 +144,6 @@ Sample | Platform | Description
 
 You can find more information in:
 
-- The reference documentation for [ConfidentialClientApplication Constructors](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.confidentialclientapplication.-ctor?view=azure-dotnet) and [AcquireTokenForClientAsync](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.confidentialclientapplication.acquiretokenforclientasync?view=azure-dotnet)
 - The protocol documentation: [Azure Active Directory v2.0 and the OAuth 2.0 client credentials flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-client-creds-grant-flow)
 
 > Vanity URL: [https://aka.ms/msal-net-client-credentials](https://aka.ms/msal-net-client-credentials)
