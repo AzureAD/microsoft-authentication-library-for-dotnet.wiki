@@ -1,4 +1,11 @@
-## At a glance  ##
+# Brokers first
+
+MSAL libraries are transitioning to use brokers (Authenticator app on mobile, WAM on Windows) instead of browsers. These provide enhanced security. It is strongly recommended that you use a broker-first approach. If the broker is not available, MSAL will fallback to a webview.
+
+For desktop broker support, see https://aka.ms/msal-net-wam
+For mobile, see chapter 2 of the sample https://github.com/Azure-Samples/active-directory-xamarin-native-v2
+
+## At a glance  
 
 The following tables focus on public client availability of web views and how "Is device managed" Conditional Access policy can be satisfied by these web views.
 Note that username / password, integrated windows authentication and device code flow CANNOT satisfy the "Is device managed" CA policy.
@@ -29,6 +36,31 @@ Note that username / password, integrated windows authentication and device code
 - (1) - doesn't work well on older, but supported, operating systems like Win Server 2016
 - (2) - works with IE, Edge and Chrome + Windows 10 accounts extension (usually installed by Office)
 - (3) - works with Safari and SSO extensions enabled on an Intune enrolled device
+
+## System browser on desktop
+
+For MSAL to use a system browser on desktop, it needs to: 
+
+- find a local port which is unused, e.g. `1234`
+- start listening to it (i.e. `http://localhost:1234`)
+- start the browser process, by calling on the operating system to open the authorization url, e.g. `https://login.microsoftonline.com/common/oauth/v2.0/authorize?redirect_uri=http://localhost:1324`
+- allow the user to perform interactive steps for auth (credentials, Win Hello, MFA etc.)
+- AAD redirects the browser to `http://localhost:1234?auth_code=secret-auth-code` which MSAL can then exchange for a token
+
+### Is http://localhost safe?
+
+- There are no known attacks for http://localhost redirect uri
+- A process cannot listen to a local socket which is already listened to
+- Even if somehow a malicious app intercepts the auth code (no such known attacks, but possible if malicious app has admin access to the box), it cannot exchange it for a token because it needs a temporary secret which only your app knows, as described by [PKCE](https://oauth.net/2/pkce/) protocol 
+
+### Why don't you use https://localhost ?
+
+This confusion arises by misunderstanding public client (deskop / mobile apps) with confidential client (web site / web api). 
+
+- Desktop apps cannot be deployed with certificates. 
+- No network communication happens when the browser redirects to http://localhost
+- PKCE protects against Man-in-the-Middle attacks
+
 
 ## Summary 
 On Xamarin.Android and Xamarin.iOS, MSAL is able to use app specific urls to intercept a code from AAD.
