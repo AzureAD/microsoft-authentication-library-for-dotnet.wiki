@@ -156,4 +156,4 @@ var authResult = AcquireTokenInteractive(scopes)
 
 ## .NET Core does not support embedded browser
 
-For .NET Core, by default an embedded browser is not available because .NET Core does not provide UI yet. However, you can use [WebView2](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WebView2) embedded browser in .NET Core. 
+For .NET Core, by default an embedded browser is not available because .NET Core does not provide UI yet.
