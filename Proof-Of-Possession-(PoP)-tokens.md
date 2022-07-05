@@ -73,6 +73,10 @@ Important: The 2 properties and the sign method on this interface will be called
 
 [Example ECD key implementation](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/tests/Microsoft.Identity.Test.Common/Core/Helpers/ECDCertificatePopCryptoProvider.cs)
 
+## Can I create the Signed Http Request (SHR) part of the POP token myself?
+
+https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/main/tests/Microsoft.Identity.Test.Integration.netfx/HeadlessTests/PoPTests.cs#L288
+
 ## Proof of Possession for Public Clients
 
 POP tokens on public client flows can be achieved with the use of the new [preview WAM Broker (See Here)](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/WAM#new-wam-preview-in-msal-444) on windows. Contrary to the confidential client flow, it is not possible to provide your own key to sign the POP token.
