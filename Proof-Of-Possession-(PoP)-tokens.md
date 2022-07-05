@@ -75,6 +75,8 @@ Important: The 2 properties and the sign method on this interface will be called
 
 ## Can I create the Signed Http Request (SHR) part of the POP token myself?
 
+If you want to do key management and to create the SHR yourlsef, please see: 
+
 https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/main/tests/Microsoft.Identity.Test.Integration.netfx/HeadlessTests/PoPTests.cs#L288
 
 ## Proof of Possession for Public Clients
