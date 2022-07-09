@@ -25,13 +25,13 @@ The CI build will not run on a PR opened from a fork, as a security measure. The
 git remote -v 
 
 # add a remote to the fork of the contributor
-git add remote joe repo_url
+git remote add joe joes_repo_url
 
 # sync
 git fetch joe
 
 # checkout the contributor's branch 
-git checkout joes_feature
+git checkout joes_feature_branch
 
 # push it to the original repository (AzureAD/MSAL)
 git push origin
