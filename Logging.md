@@ -1,3 +1,42 @@
+## Identity Logger
+Msal now takes advantage of the IdentityLogger interface to provide logging for messages. This comes with the benefit of enabling one logger implementation to be sharable between our partner SDks (Identity Web, IdentityModel). In order to take advantage of this new api you will need to provide an implementation of the IIdentityLogger interface.
+
+IIdentityLogger implementation
+```CSharp
+    class MyIdentityLogger : IIdentityLogger
+    {
+        public EventLogLevel MinLogLevel { get; }
+
+        public TestIdentityLogger(EventLogLevel logLevel = EventLogLevel.Verbose)
+        {
+            MinLogLevel = logLevel;
+        }
+
+        public bool IsEnabled(EventLogLevel eventLogLevel)
+        {
+            return eventLogLevel <= MinLogLevel;
+        }
+
+        public void Log(LogEntry entry)
+        {
+            //Log Message here:
+            Console.WriteLine(entry.message);
+        }
+    }
+```
+
+Using IdentityLogger:
+```CSharp
+    MyIdentityLogger testLogger = new MyIdentityLogger(logLevel);
+
+    var app = ConfidentialClientApplicationBuilder
+        .Create(TestConstants.ClientId)
+        .WithClientSecret("secret")
+        .WithExperimentalFeatures() //Currently an experimental feature, will be removed soon
+        .WithLogging(testLogger, piiLogging)
+        .Build();
+```
+
 ## Add a log callback
 MSAL apps generate log messages that can help diagnose issues. An app can configure logging with a few lines of code, and have custom control over the level of detail and whether or not personal and organizational data is logged.
 
