@@ -1,5 +1,5 @@
 ## Identity Logger
-Msal now takes advantage of the IdentityLogger interface to provide logging for messages. This comes with the benefit of enabling one logger implementation to be sharable between our partner SDks (Identity Web, IdentityModel). In order to take advantage of this new api you will need to provide an implementation of the IIdentityLogger interface.
+MSAL.NET now takes advantage of the IdentityLogger interface to provide logging for messages (MSAL.NET 4.45.0+). This comes with the benefit of enabling one logger implementation to be sharable between our partner SDks (Identity Web, IdentityModel). In order to take advantage of this new api you will need to provide an implementation of the IIdentityLogger interface.
 
 IIdentityLogger implementation
 ```CSharp
@@ -27,13 +27,13 @@ IIdentityLogger implementation
 
 Using IdentityLogger:
 ```CSharp
-    MyIdentityLogger testLogger = new MyIdentityLogger(logLevel);
+    MyIdentityLogger myLogger = new MyIdentityLogger(logLevel);
 
     var app = ConfidentialClientApplicationBuilder
         .Create(TestConstants.ClientId)
         .WithClientSecret("secret")
         .WithExperimentalFeatures() //Currently an experimental feature, will be removed soon
-        .WithLogging(testLogger, piiLogging)
+        .WithLogging(myLogger, piiLogging)
         .Build();
 ```
 
