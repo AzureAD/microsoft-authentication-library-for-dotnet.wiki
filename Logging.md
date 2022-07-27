@@ -1,7 +1,7 @@
 ## Identity Logger
 MSAL.NET now takes advantage of the IdentityLogger interface to provide logging for messages (MSAL.NET 4.45.0+). This comes with the benefit of enabling one logger implementation to be sharable between our partner SDks (Identity Web, IdentityModel). In order to take advantage of this new api you will need to provide an implementation of the IIdentityLogger interface. This also enables you to change the behavior of the identity logger without having to rebuild your MSAL implementation. For example, you could configure the log level in the IsEnabled method to use a environment variable for greater flexibility during debugging.
 
-IIdentityLogger interface
+#### IIdentityLogger Interface
 ```CSharp
     public interface IIdentityLogger
     {
@@ -13,6 +13,7 @@ IIdentityLogger interface
         //   eventLogLevel:
         //     Log level of a message.
         bool IsEnabled(EventLogLevel eventLogLevel);
+
         //
         // Summary:
         //     Writes a log entry.
@@ -24,15 +25,35 @@ IIdentityLogger interface
     }
 ```
 
-IIdentityLogger implementation
+#### IIdentityLogger Implementation
+
+###### Log Level as Environment Variable
+
+It is highly recommended to configure your code to use an environment variable on the machine to set the log level as it will enable your code to change the MSAL logging level without needing to rebuild the application. This is critical for diagnostic purposes, enabling us to quickly gather the required logs from the application that is currently deployed and in production.
+
+See [EventLogLevel](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/src/Microsoft.IdentityModel.Abstractions/EventLogLevel.cs) for details on the available log levels.
+
+Example: 
+
 ```CSharp
     class MyIdentityLogger : IIdentityLogger
     {
         public EventLogLevel MinLogLevel { get; }
 
-        public TestIdentityLogger(EventLogLevel logLevel = EventLogLevel.Verbose)
+        public TestIdentityLogger()
         {
-            MinLogLevel = logLevel;
+            //Try to pull the log level from an environment variable
+            var msalEnvLogLevel = Environment.GetEnvironmentVariable("MSAL_LOG_LEVEL");
+
+            if (Enum.TryParse(msalEnvLogLevel, out EventLogLevel msalLogLevel))
+            {
+                MinLogLevel = msalLogLevel;
+            }
+            else
+            {
+                //Recommended default log level
+                MinLogLevel = EventLogLevel.Informational;
+            }
         }
 
         public bool IsEnabled(EventLogLevel eventLogLevel)
