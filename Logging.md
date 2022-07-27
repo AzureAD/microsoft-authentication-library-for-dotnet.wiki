@@ -1,4 +1,4 @@
-## Identity Logger
+## Identity Logger (Expiremental)
 MSAL.NET now takes advantage of the IdentityLogger interface to provide logging for messages (MSAL.NET 4.45.0+). This comes with the benefit of enabling one logger implementation to be sharable between our partner SDks (Identity Web, IdentityModel). In order to take advantage of this new api you will need to provide an implementation of the IIdentityLogger interface. This also enables you to change the behavior of the identity logger without having to rebuild your MSAL implementation. For example, you could configure the log level in the IsEnabled method to use a environment variable for greater flexibility during debugging.
 
 #### IIdentityLogger Interface
@@ -81,7 +81,7 @@ Using IdentityLogger:
         .Build();
 ```
 
-## Add a log callback
+## Add a log callback (Legacy)
 MSAL apps generate log messages that can help diagnose issues. An app can configure logging with a few lines of code, and have custom control over the level of detail and whether or not personal and organizational data is logged.
 
 Create a logging callback:
