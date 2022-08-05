@@ -74,5 +74,4 @@ WAM can also list the OS-wide Work and School accounts which will be made availa
 - Removes all account information from MSAL's token cache (this includes MSA - i.e. personal accounts - account info and other account information copied by MSAL into its cache).
 - Removes app-only (not OS-wide) accounts.
 
->[!NOTE]
-> Apps cannot remove OS accounts. Only users can do that. 
+> **Note:** Apps cannot remove OS accounts. Only users can do that. 
