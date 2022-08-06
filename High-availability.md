@@ -33,10 +33,10 @@ MSAL exposes important metrics as part of [AuthenticationResult.AuthenticationRe
 
 # Logging
 
-Listen to `warnings` and `errors` coming from MSAL logs. These can be silent errors or strong recommendations to use a different config. 
-It is not recommended to set `verbose` logging in production, as it produces a lot of messages and it impacts perf.
+Listen to `Warning` and `Error` level messages coming from MSAL logs. These can be silent errors or strong recommendations to use a different config. 
+It is not recommended to set `Verbose` logging in production, as it produces a lot of messages and it impacts perf.
 
-Details about logging can be found [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/logging)
+Details about logging can be found [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/logging).
 
 # Retry Policy
 
@@ -70,20 +70,19 @@ If you reuse the application object, then consider adding `WithCacheSynchronizat
 Increase application availability by issuing longer lived access tokens and implementing a pro-active renewal strategy.
 
 ## Status quo 
-By default, AAD issues access tokens with a 1h expiration. If an AAD outage occurs when a refresh is needed, MSAL will fail. The failure propagates to the calling application and impacts availability.
+By default, Azure AD issues access tokens with 1 hour expiration. If an Azure AD outage occurs when a token needs to be refreshed, MSAL will fail. The failure propagates to the calling application and impacts availability.
 
 ## Pro-active token renewal
-To overcome this MSAL tries to ensure than an app always has fresh tokens. AAD outages rarely take more than a few hours, so if MSAL can guarantee that a token always has at least a few hours of availability left, the application will not be impacted by the AAD outage. 
+To improve availability MSAL tries to ensure than an app always has fresh unexpired tokens. AAD outages rarely take more than a few hours, so if MSAL can guarantee that a token always has at least a few hours of availability left, the application will not be impacted by the AAD outage. 
 
-Use MSAL.NET and [configure](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-configurable-token-lifetimes) a token lifetime of more than 1h 
-
-Then observe the `refresh_in` field in the response from ESTS:
-
+When Azure AD returns a token response, it includes a `refresh_in` field. It's a recommendation when to refresh a token and is half the token expiration time. 
 ![image](https://user-images.githubusercontent.com/12273384/108714872-05acbd80-7512-11eb-855d-a42b6ff01b0c.png)
 
-Note: from MSAL 4.37 onwards, you can observe this by inspecting the `AuthenticationResult.AuthenticationResultMetadata.RefreshOn` field.
+Note: From MSAL 4.37.0 and above, you can observe this value by inspecting the `AuthenticationResult.AuthenticationResultMetadata.RefreshOn`.
 
-Whenever you make **requests for the same token**, MSAL will observe the refresh_in value. If it has elapsed, MSAL will try to get a new token in the background, and keep the token fresh. In the unlikely event that the background refresh fails (e.g. AAD outage), MSAL will return the existing token to the application. 
+Additionally you can configure a token lifetime of more than the default 1 hour, as described [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-configurable-token-lifetimes.
+
+Whenever you make **requests for the same token**, MSAL will automatically check this `refresh_in` value. If it has elapsed, MSAL will try to get a new token in the background, and keep the token fresh. In the unlikely event that the background refresh fails (e.g. AAD outage), MSAL will return the existing token to the application. 
 
 ## Certificate Rotation
 
