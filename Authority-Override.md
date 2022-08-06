@@ -8,7 +8,7 @@ var app =  ConfidentialClientApplicationBuilder
 
 var result = await app.AcquireTokenForClient(scopes)
                       .WithTenantId("123456-1234-2345-1234561234");
-
+// OR
 var result = await app.AcquireTokenForClient(scopes)
                       .WithTenantIdFromAuthority("https://login.microsoftonline.com/123456-1234-2345-1234561234");
 ```
