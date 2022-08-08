@@ -39,15 +39,8 @@ public static extern IntPtr GetConsoleWindow();
 IntPtr windowHandle = GetConsoleWindow();
 
 var builder = pca.AcquireTokenInteractive(scopes)
-                .WithUseEmbeddedWebView(true)
-                //.WithExtraQueryParameters("domain_hint=live.com") -- will force AAD login with browser
-                //.WithExtraQueryParameters("msafed=0")             -- will force MSA login with browser
-                .WithEmbeddedWebViewOptions(
-                new EmbeddedWebViewOptions()
-                {
-                    Title = "Hello world",
-                })
-                .WithParentActivityOrWindow(this.Handle);
+                .WithUseEmbeddedWebView(true)               
+                .WithParentActivityOrWindow(windowHandle );
 ```
 
 
