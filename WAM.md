@@ -20,6 +20,37 @@ To enable it:
 - not supported on UWP
 - the option to list the Windows accounts is not yet available (but logging in with the default Windows account is)
 
+## Parent Window Handles
+
+It is now mandatory to tell MSAL the window the interactive experience should be parented to, using `WithParentWindowOrActivity` APIs. Trying to infer a window is not feasible and in the past, this has led to bad user experience where the auth window is hidden behind the application. 
+
+```csharp
+
+// In a WinForms app, in a Form
+IntPtr windowHandle = this.Handle;
+
+// In a WPF app 
+IntPtr windowHandle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+
+// In a console app
+[DllImport("kernel32.dll")]
+public static extern IntPtr GetConsoleWindow();
+
+IntPtr windowHandle = GetConsoleWindow();
+
+var builder = pca.AcquireTokenInteractive(scopes)
+                .WithUseEmbeddedWebView(true)
+                //.WithExtraQueryParameters("domain_hint=live.com") -- will force AAD login with browser
+                //.WithExtraQueryParameters("msafed=0")             -- will force MSA login with browser
+                .WithEmbeddedWebViewOptions(
+                new EmbeddedWebViewOptions()
+                {
+                    Title = "Hello world",
+                })
+                .WithParentActivityOrWindow(this.Handle);
+```
+
+
 
 ## Proof of Possession Access Tokens
 
