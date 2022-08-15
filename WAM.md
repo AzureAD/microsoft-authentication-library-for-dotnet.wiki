@@ -29,7 +29,7 @@ IntPtr windowHandle = this.Handle;
 IntPtr windowHandle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
 ```
 
-For console applications it is a bit more involved, because of the terminal window and its tabs. The logic below will be added as a helper in MSAL, tracking work item https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/3590 
+For console applications it is a bit more involved, because of the terminal window and its tabs. 
 
 ```csharp
 enum GetAncestorFlags
@@ -64,6 +64,7 @@ public IntPtr GetConsoleOrTerminalWindow()
 }
 ```
 
+> The logic below will be added as a helper in MSAL, tracking work item [3590](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/3590)
 
 
 ## Proof of Possession Access Tokens
