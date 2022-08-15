@@ -30,7 +30,7 @@ IntPtr windowHandle = new System.Windows.Interop.WindowInteropHelper(this).Handl
 
 For console applications it is a bit more involved, because of the terminal window and its tabs. The logic below will be added as a helper in MSAL, tracking work item https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/3590 
 
-```csarp
+```csharp
 enum GetAncestorFlags
 {
     /// <summary>
