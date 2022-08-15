@@ -2,7 +2,7 @@ MSAL is able to call Web Account Manager, a Windows 10 component that ships with
 
 
 ## New WAM Preview in MSAL 4.44+
-The New MSAL WAM Preview is an abstraction layer based on MSAL C++ which fixes a number of issues with the existing WAM implementation: 
+The New MSAL WAM Preview is an abstraction layer based on MSAL C++ which fixes a number of issues with the existing WAM implementation. New applications should use this implementation.
 
 - assembly size issues
 - run-as-admin issues
@@ -14,6 +14,7 @@ To enable it:
 - instead of `.WithBroker()`, call `.WithBrokerPreview()`.
 
 > **Note:** The old WAM experience is documented at: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam
+
 
 ## Parent Window Handles
 
