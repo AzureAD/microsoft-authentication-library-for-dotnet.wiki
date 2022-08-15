@@ -15,11 +15,6 @@ To enable it:
 
 > **Note:** The old WAM experience is documented at: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam
 
-## Known limitations
-
-- not supported on UWP
-- the option to list the Windows accounts is not yet available (but logging in with the default Windows account is)
-
 ## Parent Window Handles
 
 It is now mandatory to tell MSAL the window the interactive experience should be parented to, using `WithParentWindowOrActivity` APIs. Trying to infer a window is not feasible and in the past, this has led to bad user experience where the auth window is hidden behind the application. 
