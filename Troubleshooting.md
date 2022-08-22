@@ -1,3 +1,27 @@
+## Javascript errors in the embedded browser
+
+### Symptom
+
+You are using a desktop application which launches a browser in a window which is used to authenticate. Javascript errors occur which block navigation.
+
+### Possible causes
+
+WebView1 (WebBrowser) control is used by MSAL on Windows. By default it uses a very old engine, comparable to IE7, which breaks, especially if you use your own ADFS server or a custom MFA provider.
+
+### Long term fix
+
+Move to login with WAM, which is available on Win 10+ and on Win Server 2019+ - https://aka.ms/msal-net-wam 
+
+### Workaround
+
+If the above is not possible, another way of handling this is to force the embedded browser to user newer version of IE. There is a registry property and enable IE11 emulation on the internal browser:
+
+This is for ssms.exe, but you can replace with your app:
+
+New-ItemProperty -path 'HKLM:\SOFTWARE\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_BROWSER_EMULATION' -name 'Ssms.exe' -value '11000' -PropertyType 'DWord'
+You might have to do it for Powershell.exe / Powershell_ISE.exe were added as well
+
+
 ## Region auto-discovery failure
 
 ### Symptom 
