@@ -13,7 +13,7 @@ The New MSAL WAM Preview is an abstraction layer based on MSAL C++ which fixes a
 - add a reference to [Microsoft.Identity.Client.Broker](https://www.nuget.org/packages/Microsoft.Identity.Client.Broker/4.46.1-preview) (and you can remove any reference to Microsoft.Identity.Client.Desktop)
 - instead of `.WithBroker()`, call `.WithBrokerPreview()`.
 
-> **Note:** The old WAM experience is documented at: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam and showcases details about redirect URI, fallback experience on older Windows, Mac and Linux etc.
+> **Note:** The old WAM experience is documented at: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam and showcases details about redirect URI, fallback experience on older Windows, Mac and Linux etc. which remain valid.
 
 ```csharp
 var pca = PublicClientApplicationBuilder
