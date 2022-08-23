@@ -15,7 +15,13 @@ The New MSAL WAM Preview is an abstraction layer based on MSAL C++ which fixes a
 
 > **Note:** The old WAM experience is documented at: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam
 
-
+```csharp
+var pca = PublicClientApplicationBuilder
+              .Create("1234...")
+              .WithAuthority("https://login.microsoftonline.com/common")
+              .WithBrokerPreview(true)   // this method exists in Microsoft.Identity.Client.Broker package
+              .Build();
+```
 ## Parent Window Handles
 
 It is now mandatory to tell MSAL the window the interactive experience should be parented to, using `WithParentWindowOrActivity` APIs. Trying to infer a window is not feasible and in the past, this has led to bad user experience where the auth window is hidden behind the application. 
