@@ -8,7 +8,7 @@ The New MSAL WAM Preview is an abstraction layer based on MSAL C++ which fixes a
 - run-as-admin issues
 - adds support for POP tokens
 
-To enable it: 
+### To enable WAM preview 
 
 - add a reference to Microsoft.Identity.Client.Broker (and you can remove any reference to Microsoft.Identity.Client.Desktop)
 - instead of `.WithBroker()`, call `.WithBrokerPreview()`.
