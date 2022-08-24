@@ -88,42 +88,15 @@ In order to utilize the new broker to perform POP, see the code snippet [here](h
 
 For more details, see [RFC 7800](https://tools.ietf.org/html/rfc7800)
 
-## WAM value proposition
-
-Using an authentication broker such as WAM has numerous benefits.
-
-- Enhanced security (your app does not have to manage the powerful refresh token)
-- Better support for Windows Hello, Conditional Access and FIDO keys
-- Integration with Windows' "Email and Accounts" view
-- Better Single Sign-On (users don't have to reenter passwords)
-- Most bug fixes and enhancements will be shipped with Windows
-
-## WAM limitations
-
-- B2C and ADFS authorities are not supported. MSAL will fallback to a browser.
-- Available on Win10+ and Win Server 2019+. On Mac, Linux and earlier Windows MSAL will fallback to a browser.
-- Not available on Xbox.
-
 ## Redirect URI
 
 WAM redirect URIs do not need to be configured in MSAL, but they must be configured in the app registration.
-
-### Win32 (.NET framework / .NET 5)
 
 ```
 ms-appx-web://microsoft.aad.brokerplugin/{client_id}
 ```
 
-## GetAccounts
+## Username / Password flow 
 
-`GetAccounts` returns accounts of users who have previously logged in interactively into the app.
+This flow is not recommended except in test scenarios or in scenarios where service principal access to a resource gives it too much access and you can only scope it down with user flows. When using WAM, `AcquireTokenByUsernamePassword` will let WAM handle the protocol and fetch tokens. 
 
-WAM can also list the OS-wide Work and School accounts which will be made available in the new broker soon. 
-
-
-## RemoveAsync
-
-- Removes all account information from MSAL's token cache (this includes MSA - i.e. personal accounts - account info and other account information copied by MSAL into its cache).
-- Removes app-only (not OS-wide) accounts.
-
-> **Note:** Apps cannot remove OS accounts. Only users can do that. 
