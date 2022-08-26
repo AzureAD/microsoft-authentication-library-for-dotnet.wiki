@@ -26,7 +26,7 @@ MSAL.NET uses an interface named `IIdentityLogger` interface to provide logging 
     }
 ```
 
-#### IIdentityLogger Implementation
+#### IIdentityLogger Implementations
 
 ###### Log Level as Environment Variable
 
