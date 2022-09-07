@@ -73,7 +73,7 @@ Important: The 2 properties and the sign method on this interface will be called
 
 [Example ECD key implementation](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/9895855ac4fcf52893fbc2b06ee20ea3eda1549a/tests/Microsoft.Identity.Test.Common/Core/Helpers/ECDCertificatePopCryptoProvider.cs#L11)
 
-## Can I create the Signed Http Request (SHR) part of the POP token myself?
+## How to add more claims / How do I create the Signed Http Request (SHR) part of the POP token myself?
 
 If you want to do key management and to create the SHR yourlsef, please see: 
 
