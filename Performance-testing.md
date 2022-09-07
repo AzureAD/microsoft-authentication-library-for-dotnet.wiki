@@ -61,15 +61,4 @@ Diagram shows a performance improvement for P99 latency in milliseconds for clie
 **PR [#3250](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/3250)** shows the performance of creating a new app builder and difference between acquire token calls that use serialization and don't.
 
 ## Metrics
-MSAL gathers metrics specific to each request, which are exposed in `AuthenticationResult.AuthenticationResultMetadata`. More info in [doc](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore#monitor-cache-hit-ratios-and-cache-performance).
-
-- `TokenSource` - the source of the token: identity provider, MSAL cache, or broker. It is set when the `AuthenticationResult` is created after the token response is received.
-- `DurationTotalInMs` - time spent servicing the request from when `AcquireTokenX` is invoked to when the authentication result is returned (for all flows, client credential, silent, interactive, etc. and includes external work, like time spent in HTTP calls and in user interaction).
-- `DurationInCacheInMs` - time MSAL spent during a request reading and writing to the token cache, i.e. cache serialization in the OnBeforeAccess, OnAfterAccess, etc. callbacks. This time does not include internal MSAL logic for searching through the cache once it's loaded. 
-- `DurationInHttpInMs` - time MSAL spent for HTTP communication during this request. It is set around the send HTTP request call on the HTTP client.
-
-These MSAL-wide aggregate metrics are located in the `Metrics` class.
-- `TotalAccessTokensFromIdP` - Aggregate count of tokens obtained by MSAL from the identity provider. This value is incremented after a valid token response is retrieved from a token endpoint.
-- `TotalAccessTokensFromCache` - Aggregate count of tokens obtained by MSAL from cache. This value is incremented after a valid token is retrieved from the MSAL cache and the response is returned (for example, no proactive refresh needed, token wasn't expired, etc.).
-- `TotalAccessTokensFromBroker` - Aggregate count of tokens obtained by MSAL from broker. This value is incremented after a valid token is retrieved from the broker (Android, WAM, etc.) and the response is returned.
-- `TotalDurationInMs` - Total time spent in MSAL for all requests. Aggregate of `AuthenticationResultMetadata.DurationInCacheInMs`, added at the end of each request.
+See information about MSAL-provided metrics in [token cache documentation](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore#monitor-cache-hit-ratios-and-cache-performance).
