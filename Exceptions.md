@@ -1,9 +1,21 @@
 ## Exceptions in MSAL.NET
 
 Exceptions in MSAL.NET are intended for app developers to troubleshoot and not for displaying to end-users. Exception messages are not localized. 
-MSAL throws `MsalClientException` for things that go wrong inside the library (e.g. bad configuration) and `MsalServiceException` for things that go wrong service side or in the broker (e.g. a secret expired).
 
-Client exceptions have an error code which you can use to handle the exception. The error codes are explained [in the MsalError class](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/c49e2c6f85408df3d207f05cf0214430ab83bda6/src/client/Microsoft.Identity.Client/MsalError.cs#L11).
+## The different types of exceptions
+
+![image](https://user-images.githubusercontent.com/12273384/189374111-e1e788dd-89c3-4ff3-a808-fc7924f9c4a0.png)
+
+| Exception               | Description                                                                                                                                                                                                    |
+|-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| MsalException           | Base class for MSAL exceptions.                                                                                                                                                                                |
+| MsalClientException     | Errors which occur in the library itself, for example an incomplete configuration.                                                                                                                             |
+| MsalServiceException    | Represents errors transmitted by the token provider (AAD). These are either [bad requests](https://docs.microsoft.com/en-us/azure/active-directory/develop/reference-aadsts-error-codes#handling-error-codes-in-your-application) - expired credentials, authorization issues etc. sent as HTTP 400 / 401 or HTTP 5xx errors, indicating a problem with the service. |
+| MsalUiRequiredException | Special AAD error which indicates that the user must interactively login.                                                                                                                                      |
+
+No other exception is caught by MSAL. Any network issues, cancellations etc. are bubbled up to the application.
+
+MSAL throws `MsalClientException` for things that go wrong inside the library (e.g. bad configuration) and `MsalServiceException` for things that go wrong service side or in the broker (e.g. a secret expired).
 
 ### Common exceptions 
 
@@ -20,8 +32,6 @@ Developers are expected to implement their own retry policies when calling MSAL.
 See also [Simple retry for errors with HTTP error codes 500-600](retry-after#simple-retry-for-errors-with-http-error-codes-500-600) and [Http 429 (Retry After)](retry-after#http-429-retry-after)
 
 ### Exception types
-
-<img alt="MSAL.NET Exception" src="https://user-images.githubusercontent.com/13203188/55964057-4976e080-5c74-11e9-8880-b8f631e38da0.png" width="70%"/>
 
 When processing exceptions, you can use the exception type itself and the `ErrorCode` member to distinguish between exceptions. The values of `ErrorCode` are constants of [MsalError](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.msalerror?view=azure-dotnet#fields)
 
@@ -56,16 +66,13 @@ catch(MsalUiRequiredException ex)
 
 ```
 
-
-
 ### Handling Claim challenge exceptions in MSAL.NET
 
 In some cases, when the Azure AD tenant admin has enabled conditional access policies, your application will need to handle claim challenge exceptions. This will appear as an `MsalServiceException` which `Claims` property won't be empty. For instance if the conditional access policy is to have a managed device (Intune) the error will be something like `AADSTS53000: Your device is required to be managed to access this resource` or something similar.
 
 To handle the claim challenge, you will need to use the .WithClaim() method of PublicClientApplicationBuilder class as shown above.
 
-### IntuneAppProtectionPolicyRequiredException
-Coming soon...
+
 
 
 
