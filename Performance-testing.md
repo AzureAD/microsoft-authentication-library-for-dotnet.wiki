@@ -39,17 +39,29 @@ The comparison can also be done using the build pipeline. Simply run the automat
 
 #### Viewing results
 Sample table with summary results:
-|                         Method | TokenCacheSize |         Mean |      Error |     StdDev |
-|------------------------------- |--------------- |-------------:|-----------:|-----------:|
-| AcquireTokenForClientTestAsync |            100 |     62.14 μs |   0.934 μs |   0.873 μs |
-| AcquireTokenForClientTestAsync |           1000 |    383.90 μs |   7.596 μs |   9.876 μs |
-| AcquireTokenForClientTestAsync |          10000 |  5,111.33 μs |  97.121 μs | 103.918 μs |
-| AcquireTokenForClientTestAsync |         100000 | 98,313.18 μs | 783.933 μs | 733.292 μs |
+|                Method |   CacheSize | EnableCacheSerialization |          Mean |      Gen0 |     Gen1 |     Gen2 |   Allocated |
+|---------------------- |------------ |------------------------- |--------------:|----------:|---------:|---------:|------------:|
+| AcquireTokenForClient |           ? |                        ? |    261.408 us |         - |        - |        - |    69.58 KB |
+| AcquireTokenForClient |     (1, 10) |                    False |     16.461 us |    0.8850 |        - |        - |    22.13 KB |
+| AcquireTokenForClient |     (1, 10) |                     True |    163.788 us |   10.9863 |   3.1738 |        - |   271.28 KB |
+| AcquireTokenForClient | (10000, 10) |                    False |     33.558 us |    0.8545 |        - |        - |    22.14 KB |
+| AcquireTokenForClient | (10000, 10) |                     True |    176.403 us |   10.9863 |  10.9863 |        - |   271.28 KB |
+| AcquireTokenForClient |     (1, 10) |                    False |     16.461 us |    0.8850 |        - |        - |    22.13 KB |
+| AcquireTokenForClient |     (1, 10) |                     True |    163.788 us |   10.9863 |   3.1738 |        - |   271.28 KB |
+| AcquireTokenForClient |   (1, 1000) |                    False |    226.126 us |    5.1270 |        - |        - |   130.85 KB |
+| AcquireTokenForClient |   (1, 1000) |                     True | 25,559.469 us | 1093.7500 | 843.7500 | 562.5000 | 18362.87 KB |
 
-Results are consolidated across all the iterations and launches.. They are written to the console at the end of the run and also exported into `.md`, `.csv`, and `.html` files in `BenchmarkDotNet.Artifacts` folder by default. The results are grouped by the benchmark method and any parameters. The main data point is the median value. Compare this value across runs, before and after code changes. Some other potentially interesting data points exported include mean, min, max, skewness, kurtosis, confidence interval. The run log, which contains how many times benchmarks were executed and general debug information, is also exported into the same folder.
+Results are consolidated across all the iterations and launches. They are written to the console at the end of the run and also exported into `.md`, `.csv`, and `.html` files in `BenchmarkDotNet.Artifacts` folder by default. The results are grouped by the benchmark method and any parameters. The main metrics to pay attention to are mean speed and allocated memory. Compare these value across runs, before and after code changes.  The run log, which contains how many times benchmarks were executed and general debug information, is also exported into the same folder.
 
-#### About test cases
-TBD
+#### Test cases
+The tests cover common MSAL usage scenarios.
+- **Method** - end-to-end token acquisition (for client, on-behalf-of, silent) or other operation (get account, remove account). The focus is to test commonly used methods in high-throughput applications. There are also other tests, like JSON operation or builder tests, which can be ran when needed.
+- **Token cache size** - the number of tokens the cache is prepopulated with. The internal token cache is partitioned into key-value pairs. In the table above cache size column display it as `(number of keys/partitions, number of tokens per cache entry/partition/key)`. See [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/main/src/client/Microsoft.Identity.Client/TokenCacheNotificationArgs.cs#L188-L191) for what the cache keys are in different scenarios.
+  - First scenario covered is when the cache is empty, so the request goes all the way to HTTP manager (for testing, web calls are mocked).
+  - A simple scenario few cache entries with few tokens in each (ex. few resources accessed for each tenant or by one user).
+  - The more common scenario is many cache entries with few tokens in each. This also shows that the number of cache entries / keys doesn't affect the performance much (besides internal .NET operations) because the filtering operations to find a token are done only on the specific cache entry, which is retrieved in O(n) time.
+  - A less common scenario is a lot of tokens per cache entry (generally for client credential app tokens).
+- **Enabled token cache serialization** - whether cache serialization is enabled or disabled (as described in [docs](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore#monitor-cache-hit-ratios-and-cache-performance)). When disabled MSAL uses internal in-memory cache, pre-populated with tokens as described above. When enabled, MSAL pre-populates and serializes into a .NET Memory Cache structure. The serialization is what adds the perf hit between these two options.
 
 ## Improvements and test results
 We regularly work on improving MSAL.NET performance. Performance related GitHub issues are tagged with [performance](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/labels/performance) label. Listed are some of the recent major improvements. See pull requests for performance data.
