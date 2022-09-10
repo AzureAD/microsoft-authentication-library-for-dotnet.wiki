@@ -81,7 +81,7 @@ Diagram shows a performance improvement for P99 latency in milliseconds for clie
 
 **PR [#3250](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/3250)** shows the performance of creating a new app builder and difference between acquire token calls that use serialization and don't.
 
-**PR [#3605](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/3605)** adds new .NET 6 target which uses System.Text.Json (STJ) library for JSON operations (instead of Newtonsoft Json.NET). The test results show about TBD% improvement of using .NET 6 MSAL binary with STJ over .NET Core 2.1 binary with Json.NET. Released in MSAL [4.47.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.47.0).
+**PR [#3605](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/pull/3605)** adds new .NET 6 target which uses System.Text.Json (STJ) library for JSON operations (instead of Newtonsoft Json.NET). When using .NET 6 MSAL binary with STJ over .NET Core 2.1 binary with Json.NET, the test results show an average 60% improvement in speed and memory allocation for JSON operations and an average 20% speed improvement for end-to-end token acquisition calls. Released in MSAL [4.47.0](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases/tag/4.47.0).
 
 ## Metrics
 See information about MSAL-provided metrics in [token cache documentation](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore#monitor-cache-hit-ratios-and-cache-performance).
