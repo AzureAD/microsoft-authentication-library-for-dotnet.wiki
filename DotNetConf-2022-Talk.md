@@ -1,5 +1,4 @@
-Placeholder -
-# How to Authenticate users in Maui [Video - Coming soon]()
+# How to Authenticate users in Maui [Video](https://www.youtube.com/watch?v=QO8XKsJ51Gc)
 # Resources from the talk
 
 * [NuGet](https://www.nuget.org/packages/Microsoft.Identity.Client/) package for MSAL.NET.
