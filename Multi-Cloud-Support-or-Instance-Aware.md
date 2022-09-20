@@ -1,3 +1,5 @@
+**Important**: this feature is only available to 1st party applications (Microsoft applications), which have the same client_id across all clouds. 3rd party applications have different client IDs for each cloud, and cannot use this feature.
+
 # What is instance aware?
 * Instance aware helps complete the scenario where any an account from any cloud can be signed-in using the default value for environment. If instance aware is not activated, the calling app has to provide the correct environment for the account.
 * It enables applications to pass in a default public cloud authority to the library and can still get tokens for resources (Graph) from national clouds.
