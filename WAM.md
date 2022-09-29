@@ -100,6 +100,12 @@ ms-appx-web://microsoft.aad.brokerplugin/{client_id}
 
 This flow is not recommended except in test scenarios or in scenarios where service principal access to a resource gives it too much access and you can only scope it down with user flows. When using WAM, `AcquireTokenByUsernamePassword` will let WAM handle the protocol and fetch tokens. 
 
+## WAM limitations
+
+- B2C and ADFS authorities aren't supported. MSAL will fall back to a browser.
+- Available on Win10+ and Win Server 2019+. On Mac, Linux, and earlier versions of Windows, MSAL will fall back to a browser.
+- Not available on Xbox.
+
 ## Troubleshooting
 
 ### " Unable to load DLL 'msalruntime' or one of its dependencies: The specified module could not be found." error message
