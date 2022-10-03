@@ -108,7 +108,7 @@ This flow is not recommended except in test scenarios or in scenarios where serv
 
 ## Troubleshooting
 
-### " Unable to load DLL 'msalruntime' or one of its dependencies: The specified module could not be found." error message
+### "Unable to load DLL 'msalruntime' or one of its dependencies: The specified module could not be found." error message
 
 This message indicates that either the [Microsoft.Identity.Client.NativeInterop](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop) package was not properly installed or the WAM runtimes DLL was not restored in the appropriate folders. To resolve this issue: 
 
@@ -122,6 +122,15 @@ The DLL search order is,
 - `runtimes` folder under the NuGet [global-packages](https://learn.microsoft.com/en-us/nuget/consume-packages/managing-the-global-packages-and-cache-folders) folder where [Microsoft.Identity.Client.NativeInterop](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop) is installed. 
 
 ![image](https://user-images.githubusercontent.com/90415114/193084876-f67638a2-7a10-4b6e-8943-43c851be8687.png)
+
+### "MsalClientException (ErrCode 5376): At least one scope needs to be requested for this authentication flow." error message
+
+This message indicates that you need to request at least one application scope (e.g. user.read) along with other OIDC scopes (profile, email or offline_access). 
+
+```
+var authResult = await pca.AcquireTokenInteractive(new[] { "user.read" })
+                                      .ExecuteAsync();
+``` 
 
 ### Connection issues
 
