@@ -43,19 +43,13 @@ Details about logging can be found [here](https://github.com/AzureAD/microsoft-a
 **Default behaviour**: MSAL will retry failed 5xx requests once.
 
 **Recommendation**: 
-
-- Add your own retry logic around `AcquireToken*` methods, using a library like Poly. 
-- ESTS may reply with a 429 Too Many Requests that contains a Retry-After header. Make sure to obey this value, otherwise you will get throttled.  [More details about Retry-After](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/retry-after)
+- See https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Retry-Policy for writing a retry policy with Polly
 
 # One Confidential Client per session
 
 In web app and web API scenarios, it is recommended to use a new `ConfidentialClientApplication` on each session and to serialize in the same way - one token cache per session. This scales well and also increases security. The [official samples](https://docs.microsoft.com/en-gb/azure/active-directory/develop/sample-v2-code) show how to do this.
 
 > Note: Microsoft.Identity.Web does this.
-
-## Reusing the application
-
-If you reuse the application object, then consider adding `WithCacheSynchronization(false)`. This will eliminate locking issues as long as you don't have to delete users from the cache via `RemoveAsync(IAccount)` (if you are calling `AcquireTokenForClient` / `AcquireTokenOnBehalfOf` this should be fine). 
 
 # HttpClient 
 
@@ -83,7 +77,7 @@ When Azure AD returns a long lived token, it includes a `refresh_in` field. It i
 
 Note: From MSAL 4.37.0 and above, you can observe this value by inspecting the `AuthenticationResult.AuthenticationResultMetadata.RefreshOn`.
 
-Additionally you can configure a token lifetime of more than the default 1 hour, as described [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-configurable-token-lifetimes.
+Additionally, you can configure a token lifetime of more than the default 1 hour, as described [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-configurable-token-lifetimes.
 
 Whenever you make **requests for the same token**, i.e. whenever MSAL is able to serve a token from its cache, then MSAL will automatically check the `refresh_in` value. If it has elapsed, MSAL will issue a token request to AAD in the background, but will return the existing, valid token to the application. In the unlikely event that the background refresh fails (e.g. AAD outage), the app is not affected.
 
@@ -106,14 +100,7 @@ https://aka.ms/msal-net-sni
 
 This is the preferred solution for Microsoft internal services. 
 
-3. Use Azure Managed Identity
-
-If you are on an Azure service / VM, then you can use a concept called Managed Identity. This allows you to get app to app (client_credentials) tokens without the use of a cert. You'll need to use Azure SDK instead of MSAL  https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/how-to-use-vm-sdk
-
-Consider using Microsoft.Identity.Web if you are on ASP.NET Core.
-
-
-4. Write your own simple cert reload logic
+3. Write your own simple cert reload logic
 
 AAD will reject an expired certificate with an error, which MSAL will report as an `MsalServiceException`
 
@@ -128,13 +115,9 @@ AAD will reject an expired certificate with an error, which MSAL will report as 
 
 At this stage your app should try to reload the KeyVault certificate.
 
-
-
-5. Re-create the CCA object
+4. Re-create the CCA object
 
 Create a new ConfidentialClientApplication object on each request. But make sure to point it to the same token cache! https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore
-
-Variation: keep a dictionary of [cert_thumbprint] -> CCA
 
 
 
