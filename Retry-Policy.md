@@ -22,7 +22,8 @@ public async Task<AuthenticationResult> GetTokenAsync()
 
     AsyncRetryPolicy retryPolicy = GetMsalRetryPolicy();
 
-    AuthenticationResult result = await retryPolicy.ExecuteAsync(() => app.AcquireTokenForClient(TestConstants.s_scope.ToArray()).ExecuteAsync())
+    AuthenticationResult result = await retryPolicy.ExecuteAsync(
+             () => app.AcquireTokenForClient(TestConstants.s_scope.ToArray()).ExecuteAsync())
         .ConfigureAwait(false);
 
     return result;
