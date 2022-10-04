@@ -4,6 +4,8 @@ MSAL.NET implements a simple retry-once mechanism for errors with HTTP error cod
 
 ## Example Retry policy
 
+Note: This sample is currently under review. You must use MSAL 4.47.2 or higher to use it.
+
 ```csharp
         public async Task<AuthenticationResult> GetTokenAsync()
         {
