@@ -1,6 +1,6 @@
 ## MSAL implements a simple "retry-once" for errors with HTTP error codes 5xx
 
-MSAL.NET implements a simple retry-once mechanism for errors with HTTP error codes 500-600. Highly scalable services should disable the default and define their own policies.
+MSAL.NET implements a simple retry-once mechanism for errors with HTTP error codes 500-600. For bigger availability, consider disabling the default retry policy and define your own.
 
 ## Example Retry policy
 
