@@ -21,6 +21,9 @@ public async Task<AuthenticationResult> GetTokenAsync()
         // Disable MSAL's internal simple retry policy
         retryOnceOn5xx: false)
         .Build();
+    
+    // For caching see https://learn.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnet#in-memory-token-cache-1
+    app.AddInMemoryCache(); 
 
     AsyncRetryPolicy retryPolicy = GetMsalRetryPolicy();
 
