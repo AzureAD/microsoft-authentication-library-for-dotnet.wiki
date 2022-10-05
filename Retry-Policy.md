@@ -10,7 +10,7 @@ Note that (AAD) may return a Retry-After header indicating to clients to pause f
 
 ## Example Retry policy
 
-Note: You must use MSAL 4.47.2 or higher.
+Note: You must use MSAL 4.47.2 or higher for this.
 
 ```csharp
 public async Task<AuthenticationResult> GetTokenAsync()
