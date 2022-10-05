@@ -1,12 +1,12 @@
 # Retry Policies
 
-This document explains how to implement a custom retry policy around token acquisition operations. For other tips on how to increase the availability of your service, see https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/High-availability
+This document explains how to implement a custom retry policy around token acquisition operations. For other tips on how to increase the availability of your service, see [High Availability](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/High-availability).
 
 ## MSAL implements a simple "retry-once" for errors with HTTP error codes 5xx
 
 MSAL.NET implements a simple retry-once mechanism for errors with HTTP error codes 500-600. For more control / availability, consider disabling the default retry policy and define your own.
 
-Note that (AAD) may return a Retry-After header indicating to clients to pause for a few seconds, which needs to be taken into account. 
+Note that Azure Active Directory (AAD) may return a Retry-After header indicating to clients to pause for a few seconds, which needs to be taken into account. 
 
 ## Example Retry policy
 
@@ -60,11 +60,11 @@ private static AsyncRetryPolicy GetMsalRetryPolicy()
 }
 
 /// <summary>
-///  Retry any MsalException marked as retryable - see IsRetryiable property and HttpRequestException
+///  Retry any MsalException marked as retryable - see IsRetryable property and HttpRequestException
 ///  If Retry-After header is present, return the value.
 /// </summary>
 /// <remarks>
-/// In MSAL 4.47.2 IsRetryiable includes HTTP 408, 429 and 5xx AAD errors but may be expanded to transient AAD errors in the future. 
+/// In MSAL 4.47.2 IsRetryable includes HTTP 408, 429 and 5xx AAD errors but may be expanded to transient AAD errors in the future. 
 /// </remarks>
 private static bool IsMsalRetryableException(Exception ex, out TimeSpan retryAfter)
 {
@@ -109,17 +109,17 @@ private static TimeSpan GetRetryAfterValue(HttpResponseHeaders headers)
 The example above shows how to introduce a retry policy at MSAL level, since MSAL transforms HTTP errors 5xx into MSAL specific exceptions.
 It is also possible, to use an HTTP level retry policy, which can be introduced directly via the HttpClient.
 
-Both possibilities are valid, with a slight preference for library-level retry policy. The reason for this is that we are trying to classify more exceptions as retry-able, for example AAD error AADSTS50087 (see https://learn.microsoft.com/en-us/azure/active-directory/develop/reference-aadsts-error-codes#aadsts-error-codes for full list). Tracking [item](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/3649)
+Both possibilities are valid, with a slight preference for library-level retry policy. The reason for this is that we are trying to classify more exceptions as retry-able, for example AAD error AADSTS50087 (see [AAD error codes](https://learn.microsoft.com/en-us/azure/active-directory/develop/reference-aadsts-error-codes#aadsts-error-codes) for full list). Tracking [work item](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/3649).
 
 ## Fallback instead of retry
 
-Internally, AAD uses several fallback mechanisms which help applications retrieve tokens even when AAD is struggling. Regional token issuers (ESTSR) automatically fallback to the global issuer if they go down. An emergency token issuer, which does not depend on Azure infrastructure, takes over if AAD goes down. 
+Internally, AAD uses several fallback mechanisms which help applications retrieve tokens even when AAD is struggling. Regional token issuers (ESTS-R) automatically fallback to the global issuer if they go down. An emergency token issuer, which does not depend on Azure infrastructure, takes over if AAD goes down. 
 
 Client applications do not need to do anything to benefit from these measures.
 
 
 ## What is the Retry-After header?
 
-When the Service Token Server (STS) is too busy or having problems, it returns an HTTP error [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429). It may also return other HTTP error codes, such as 503. Alongside the response it will add a [Retry-After header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After), which indicates that the client should wait before calling again. The wait delay is in seconds, as per spec. 
+When the Security Token Service (STS) is too busy or having problems, it returns an HTTP error [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429). It may also return other HTTP error codes, such as 503. Alongside the response it will add a [Retry-After header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After), which indicates that the client should wait before calling again. The wait delay is in seconds, as per spec. 
 
 `MsalServiceException` surfaces `System.Net.Http.Headers.HttpResponseHeaders` as a property named `Headers`. You can therefore leverage additional information to the Error code to improve the reliability of your applications. In the case we just described, you can use the `RetryAfter` property (of type `RetryConditionHeaderValue`) and compute when to retry.
