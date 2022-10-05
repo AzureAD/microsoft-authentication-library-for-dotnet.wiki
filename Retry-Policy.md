@@ -11,8 +11,8 @@ Note: This sample is currently under review. You must use MSAL 4.47.2 or higher 
 ```csharp
 public async Task<AuthenticationResult> GetTokenAsync()
 {
-    var app = ConfidentialClientApplicationBuilder.Create(TestConstants.ClientId)
-                                                    .WithClientSecret(TestConstants.ClientSecret)
+        var app = ConfidentialClientApplicationBuilder.Create(ClientId)
+                                                    .WithClientSecret(ClientSecret)
                                                     .WithHttpClientFactory(
         // consider using a higly scalable HttpClient, the default one is not great.
         // See https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines#recommended-use 
