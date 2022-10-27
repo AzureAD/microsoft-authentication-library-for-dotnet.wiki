@@ -24,7 +24,7 @@ var pca = PublicClientApplicationBuilder
 ```
 ## Parent Window Handles
 
-It is now mandatory to tell MSAL the window the interactive experience should be parented to, using `WithParentWindowOrActivity` APIs. Trying to infer a window is not feasible and in the past, this has led to bad user experience where the auth window is hidden behind the application. 
+It is now mandatory to tell MSAL the window the interactive experience should be parented to, using `WithParentActivityOrWindow` APIs. Trying to infer a window is not feasible and in the past, this has led to bad user experience where the auth window is hidden behind the application. 
 
 ```csharp
 
