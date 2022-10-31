@@ -1,6 +1,8 @@
 ## Identity Logger Interface
 
-MSAL.NET uses an interface named `IIdentityLogger` interface to provide logging for messages (MSAL.NET 4.45.0+). This comes with the benefit of enabling one logger implementation to be sharable between our partner SDks (Microsoft.Identity.Web, Microsoft.IdentityModel). In order to take advantage of this new API you will need to provide an implementation of the `IIdentityLogger` interface. This also enables you to dynamically change the behavior of the logger without having to rebuild your MSAL implementation. For example, you could configure the log level in the `IsEnabled` method to use an environment variable for greater flexibility during debugging.
+MSAL.NET uses an interface named `IIdentityLogger` interface to provide logging for messages (MSAL.NET 4.45.0+). This comes with the benefit of enabling one logger implementation to be sharable between our partner SDks (Microsoft.Identity.Web, Microsoft.IdentityModel). In order to take advantage of this new API you will need to provide an implementation of the `IIdentityLogger` interface. 
+
+This interface enables you to dynamically change the behavior of the logger without having to rebuild your MSAL implementation. For example, you could configure the log level in the `IsEnabled` method to use an environment variable for greater flexibility during debugging.
 
 #### IIdentityLogger Interface
 ```CSharp
