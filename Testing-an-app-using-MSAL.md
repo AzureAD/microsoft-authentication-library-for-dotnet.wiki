@@ -49,28 +49,7 @@ For native clients, there are several approaches to testing:
 
 ### Xamarin Apps
 
-The MSAL team are currently running tests on a Xamarin app that uses MSAL.net; We are using [App Center](https://appcenter.ms/apps) to manage devices, test runs etc. The test framework is [Xamarin.UITest](https://docs.microsoft.com/en-us/appcenter/test-cloud/uitest/). A limitation that we have found is that we are unable to test system browsers, only embedded browsers.
-
-When evaluating a test framework, it is worth also having a look at the Appium and other test frameworks, as well as other CI / CD providers in the mobile space.
-
-## Testing the token cache
-
-No matter what platform you use, MSAL stores tokens in a token cache. On some platforms, you tell MSAL how to serialize this cache. On others - the mobile platforms - MSAL does it for you. From an application perspective, the token cache is responsible for 3 things:
-
-1. storing tokens in the cache after they were acquired (e.g. via AcquireTokenInteractive)
-1. fetching tokens from the cache when doing AcquireTokenSilent()
-1. fetching account metadata from the cache when doing GetAccount()
-
-So if you want to test cache scenarios, consider writing a scenario that would: 
-
-- acquire one or more tokens (e.g. using ROPC / Username-password flow, which is the simplest for testing)
-- verify that GetAccounts works
-- verify that AcquireTokenSilent works
-
-You might want to also test that:
-
-- restarting the app does not blow away the cache
-- AcquireTokenSilent does not refresh the RT (i.e. network call to AAD), but serves the AT if it has not expired. You can achieve this and other HTTP related scenarios by taking control of the HttpClient via IHttpClientFactory, see [Providing an HttpClient](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/HttpClient).
+The MSAL team are currently running tests on a Xamarin app that uses MSAL.net; We are using [App Center](https://appcenter.ms/apps) to manage devices, test runs etc. The test framework is [Xamarin.UITest](https://docs.microsoft.com/en-us/appcenter/test-cloud/uitest/). A limitation that we have found is that we are unable to test system browsers, only embedded browsers. 
 
 ## Feedback 
 
