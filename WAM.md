@@ -132,6 +132,16 @@ var authResult = await pca.AcquireTokenInteractive(new[] { "user.read" })
                                       .ExecuteAsync();
 ``` 
 
+### Account Picker does not show up
+
+Sometimes a Windows update messes up the Account Picker component - which shows the list of acccounts in Windows and the option to add new accounts. The symptom is that the picker does not come up for a small number of users. 
+
+A possible workaround is to re-register this component. Run this script from an Admin powershell console:
+
+```powerhsell
+if (-not (Get-AppxPackage Microsoft.AccountsControl)) { Add-AppxPackage -Register "$env:windir\SystemApps\Microsoft.AccountsControl_cw5n1h2txyewy\AppxManifest.xml" -DisableDevelopmentMode -ForceApplicationShutdown } Get-AppxPackage Microsoft.AccountsControl
+```
+
 ### Connection issues
 
 The application user sees an error message similar to "Please check your connection and try again". If this issue occurs regularly, see the [troubleshooting guide for Office](https://learn.microsoft.com/en-us/microsoft-365/troubleshoot/authentication/connection-issue-when-sign-in-office-2016), which also uses WAM.
