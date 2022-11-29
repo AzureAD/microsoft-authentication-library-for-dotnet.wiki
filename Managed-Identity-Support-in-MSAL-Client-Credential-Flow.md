@@ -3,4 +3,26 @@
 # Managed Identity for Confidential Client
 A common challenge for developers is the management of secrets, credentials, certificates, and keys used to secure communication between services. Managed identities eliminate the need for developers to manage these credentials.
 
-This document is a placeholder for details about managed identity support in MSAL.
+# How to use managed identity in MSAL
+```
+IConfidentialClientApplication cca = ConfidentialClientApplicationBuilder.Create(clientId)
+    .WithExperimentalFeatures()
+    .Build();
+
+AuthenticationResult result = await cca.AcquireTokenForClient(scopes)
+    .WithManagedIdentity(userAssignedClientOrResourceId) // userAssignedClientIdOrResourceId is optional. To be provided only in case of user assigned managed identity.
+    .ExecuteAsync()
+    .ConfigureAwait(false);
+```
+
+# Supported by MSAL
+MSAL supports the following sources for managed identity
+In Progress:
+* App services
+* IMDS 
+* Cloud Shell
+* Azure Arc
+* Service Fabric
+
+# Common Exceptions
+TBD
