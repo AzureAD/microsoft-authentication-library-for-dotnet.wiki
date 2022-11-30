@@ -15,6 +15,10 @@ AuthenticationResult result = await cca.AcquireTokenForClient(scopes)
     .ConfigureAwait(false);
 ```
 
+* The scopes array should contain a single scope as managed identity acquires token for a resource.
+* The parameter userAssignedClientIdOrResourceId can either contain the client id of the user assigned managed identity or the resource id in case the client id is not yet available.
+* For system assigned managed identity the parameter userAssignedClientIdOrResourceId need not be passed.
+
 # Supported by MSAL
 MSAL supports the following sources for managed identity
 In Progress:
