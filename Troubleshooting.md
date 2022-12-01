@@ -2,7 +2,12 @@
 
 ### Symptom
 
-You are using a desktop application which launches a browser in a window which is used to authenticate. Javascript errors occur which block navigation.
+You are using a desktop application which launches a browser in a window which is used to authenticate. 
+
+And you have one of the following issues : 
+
+- Javascript errors occur which block navigation.
+- A message stating the browser is not up-to-date or is not supported
 
 ### Possible causes
 
