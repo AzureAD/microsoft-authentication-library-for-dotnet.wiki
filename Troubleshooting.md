@@ -1,4 +1,4 @@
-## Javascript errors in the embedded browser
+## JavaScript errors in the embedded browser
 
 ### Symptom
 
@@ -7,7 +7,7 @@ You are using a desktop application which launches a browser in a window which i
 And you have one of the following issues : 
 
 - Javascript errors occur which block navigation.
-- A message stating the browser is not up-to-date or is not supported
+- A message stating the `browser is not up-to-date or is not supported`
 
 ### Possible causes
 
