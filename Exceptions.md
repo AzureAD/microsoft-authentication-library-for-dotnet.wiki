@@ -46,33 +46,21 @@ The "Ui Required" is proposed as a specialization of ``MsalServiceException`` na
 - you need to consent
 - you need to go through a multi-factor authentication experience.
 
+To remediate, call an AcquireToken* method that prompts the user, for example `AcquireTokenInteractive` in public clients, redirect the user to login in websites or respond with a 401 in a web api.
 
-The remediation is to call `AcquireTokenInteractive`
+### Continous Access Evaluation
 
-```CSharp
-try
-{ 
- app.AcquireTokenXXX(scopes, account)
-   .WithYYYY(...)
-   .ExecuteAsync()
-}
-catch(MsalUiRequiredException ex)
-{
- app.AcquireTokenInteractive(scopes)
-    .WithAccount(account)
-    .WithClaims(ex.Claims)
-    .ExcecuteAsync();
-}
-
-```
+See https://learn.microsoft.com/en-us/azure/active-directory/develop/app-resilience-continuous-access-evaluation?tabs=dotnet
 
 ### Handling Claim challenge exceptions in MSAL.NET
 
 In some cases, when the Azure AD tenant admin has enabled conditional access policies, your application will need to handle claim challenge exceptions. This will appear as an `MsalServiceException` which `Claims` property won't be empty. For instance if the conditional access policy is to have a managed device (Intune) the error will be something like `AADSTS53000: Your device is required to be managed to access this resource` or something similar.
 
-To handle the claim challenge, you will need to use the .WithClaim() method of PublicClientApplicationBuilder class as shown above.
+To handle the claim challenge, you will need to use the `.WithClaims(claims)` method.
 
+### Retry policies
 
+See [Retry-Policy](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Retry-Policy)
 
 
 
