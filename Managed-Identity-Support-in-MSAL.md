@@ -21,6 +21,7 @@ AuthenticationResult result = await cca.AcquireTokenForClient(scopes)
 
 # Supported by MSAL
 MSAL supports the following sources for managed identity
+
 Supported: 
 
 In Progress:
