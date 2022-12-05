@@ -21,6 +21,8 @@ AuthenticationResult result = await cca.AcquireTokenForClient(scopes)
 
 # Supported by MSAL
 MSAL supports the following sources for managed identity
+Supported: 
+
 In Progress:
 * App services
 * IMDS 
@@ -29,4 +31,5 @@ In Progress:
 * Service Fabric
 
 # Common Exceptions
-TBD
+## MsalServiceException Error Code: managed_identity_failed_response Error Message: An unexpected error occurred while fetching the AAD token
+This exception might mean that the scope added is either not supported or is in wrong format. An example of expected scope is `https://management.azure.com/.default`
