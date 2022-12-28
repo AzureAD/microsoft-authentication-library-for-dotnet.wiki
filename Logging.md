@@ -178,6 +178,7 @@ The following are NOT considered PII:
 - scopes (resource). E.g. `User.Read`, `https://contoso.onmicrosoft.com/my_api`
 - redirect uri 
 - exception traces and exception messages (MSAL will not use PII in exception messages it generates)
+- AAD error messages and codes
 - HTTP status codes
 - correlation id
 - certificate thumbprint
@@ -196,7 +197,6 @@ The following are considered highly sensitive and will **never **be logged:
 
 - any token (access token, id token, refresh token etc.)
 - HTTP responses that might contain tokens
-- 
 
 
 
