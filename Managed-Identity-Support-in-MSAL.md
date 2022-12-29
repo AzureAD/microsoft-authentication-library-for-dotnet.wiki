@@ -23,12 +23,12 @@ AuthenticationResult result = await cca.AcquireTokenForClient(scopes)
 MSAL supports the following sources for managed identity
 
 Supported: 
+* App services
+* IMDS (VMs)
+* Azure Arc
 
 In Progress:
-* App services
-* IMDS 
 * Cloud Shell
-* Azure Arc
 * Service Fabric
 
 # Common Exceptions
