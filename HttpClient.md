@@ -50,7 +50,7 @@ When you call `.AcquireTokenInteractive`, MSAL pops up a browser and instructs i
 
 #### Dispose guarantee
 
-MSAL will **not **call Dispose() on the HttpClient. The thinking behind this based on https://stackoverflow.com/questions/15705092/do-httpclient-and-httpclienthandler-have-to-be-disposed
+MSAL will **not** call Dispose() on the HttpClient. The thinking behind this based on https://stackoverflow.com/questions/15705092/do-httpclient-and-httpclienthandler-have-to-be-disposed
 
 ### .NET Core IHttpClientFactory
 
