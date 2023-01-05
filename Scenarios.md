@@ -80,7 +80,7 @@ In all the scenarios you might want to:
 
 - troubleshoot yourself by activating [logs](logging) or Telemetry
 - understand how to react to [exceptions](exceptions#exceptions-in-msalnet) due to the Azure AD service [MsalServiceException](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.msalserviceexception?view=azure-dotnet-preview#fields), or to something wrong happening in the client itself [MsalClientException](https://docs.microsoft.com/en-us/dotnet/api/microsoft.identity.client.msalclientexception?view=azure-dotnet-preview#fields)
-- use MSAL.NET with a [proxy]()
+- use MSAL.NET with a [proxy](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/httpclient)
 
 ### Protecting the app itself with Intune
 
