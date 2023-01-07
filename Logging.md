@@ -79,7 +79,6 @@ Using IdentityLogger:
     var app = ConfidentialClientApplicationBuilder
         .Create(TestConstants.ClientId)
         .WithClientSecret("secret")
-        .WithExperimentalFeatures() //Currently an experimental feature, will be removed soon
         .WithLogging(myLogger, piiLogging)
         .Build();
 ```
