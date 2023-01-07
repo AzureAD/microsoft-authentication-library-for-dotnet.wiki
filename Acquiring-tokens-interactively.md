@@ -197,9 +197,9 @@ For Microsoft personal accounts users, re-prompting for consent on each native c
 
 Depending on the platforms, you will need to do a bit of extra work to use MSAL.NET. For more details on each platform, see:
 
-- [Xamarin Android specificities](Xamarin-android-specificities)
-- [Xamarin iOS specificities](Xamarin-ios-specificities) 
-- [UWP specificities](uwp-specificities) 
+- [Xamarin Android specifics](Xamarin-Android-specifics-2x)
+- [Xamarin iOS specifics](Xamarin-iOS-Specifics) 
+- [UWP specifics](UWP-Specifics) 
 
 ## Samples illustrating acquiring tokens interactively with MSAL.NET
 
