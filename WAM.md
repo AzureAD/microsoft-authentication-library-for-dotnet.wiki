@@ -1,19 +1,20 @@
-MSAL is able to call Web Account Manager, a Windows 10 component that ships with the OS. This component acts as an authentication broker and users of your app benefit from integration with accounts known from Windows, such as the account you signed-in with in your Windows session.
-
+MSAL is able to call Web Account Manager (WAM), a Windows 10+ component that ships with the OS. This component acts as an authentication broker allowing the users of your app benefit from integration with accounts known to Windows, such as the account you signed into your Windows session.
 
 ## New WAM Preview in MSAL 4.44+
-The New MSAL WAM Preview is an abstraction layer based on MSAL C++ which fixes a number of issues with the existing WAM implementation. **New applications should use this implementation**. 
+The new MSAL WAM Preview is an abstraction layer based on MSAL C++ which fixes a number of issues with the existing WAM implementation and provides other benefits. **New applications should use this implementation** (also see [WAM limitations](#wam-limitations)).
 
-- assembly size issues
-- run-as-admin issues
-- adds support for POP tokens
+- New implementation is more stable, easier to add new features, less chance of regressions.
+- Works in apps that are run-as-admin.
+- Adds support for Proof-of-Possession tokens.
+- Fixes assembly size issues.
 
 ### To enable WAM preview 
 
-- add a reference to [Microsoft.Identity.Client.Broker](https://www.nuget.org/packages/Microsoft.Identity.Client.Broker/4.46.1-preview) (and you can remove any reference to Microsoft.Identity.Client.Desktop)
+- add a reference to [Microsoft.Identity.Client.Broker](https://www.nuget.org/packages/Microsoft.Identity.Client.Broker) (and you can remove any reference to Microsoft.Identity.Client.Desktop)
 - instead of `.WithBroker()`, call `.WithBrokerPreview()`.
 
-> **Note:** The old WAM experience is documented at: https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam and showcases details about redirect URI, fallback experience on older Windows, Mac and Linux etc. which remain valid.
+> **Note:** The old WAM experience is documented at [Acquire a token using WAM
+](https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam) and showcases details about redirect URI, fallback experience on older Windows, Mac and Linux, etc. which remain valid.
 
 ```csharp
 var pca = PublicClientApplicationBuilder
@@ -103,8 +104,8 @@ This flow is not recommended except in test scenarios or in scenarios where serv
 ## WAM limitations
 
 - B2C and ADFS authorities aren't supported. MSAL will fall back to a browser.
-- Available on Win10+ and Win Server 2019+. On Mac, Linux, and earlier versions of Windows, MSAL will fall back to a browser.
-- Not available on Xbox.
+- Available on Windows 10+ and Windows Server 2019+. On Mac, Linux, and earlier versions of Windows, MSAL will fall back to a browser.
+- WAM Preview is not available on UWP; instead use the old WAM implementation.
 
 ## Troubleshooting
 
