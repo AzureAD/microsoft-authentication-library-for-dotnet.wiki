@@ -165,38 +165,7 @@ Finally, open the folder where all the logs collected are stored. It is typicall
                 Typing "%LOCALAPPDATA%" in your file explorer will take you to the correct location
 Send the latest.cab, which contains all the collected logs, file to us.
 
-## Personal Identifiable Information (PII) 
-By default, MSAL.NET logging does not capture or log any PII. MSAL does however log organizational identifiable information by default. The library allows you to enable this by setting `enablePiiLogging` to `true` in `WithLogging` builder. By turning on PII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements, in particular [GDPR](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources).
+## Personal and organizational data
+By default, the MSAL logger doesn't capture any highly sensitive personal or organizational data. The library provides the option to enable logging personal and organizational data if you decide to do so.
 
-### Examples of what MSAL logs by default 
-
-The following are NOT considered PII:
-
-- client id (app id). E.g. `16dab2ba-145d-4b1b-8569-bf4b9aed4dc8`
-- tenant id (directory id). E.g. `72f988bf-86f1-41af-91ab-2d7cd011db47` or `contoso.onmicrosoft.com`
-- authority (this typically includes the cloud and the tenant id or the B2C policy id). E.g. `https://login.microsoft.com/contoso.onmicrosoft.com` or `https://private_cloud/123` or B2C's `https://contoso.b2clogin.com/tfp/contoso.onmicrosoft.com/B2C_1_ROPC_Auth`
-- scopes (resource). E.g. `User.Read`, `https://contoso.onmicrosoft.com/my_api`
-- redirect uri 
-- exception traces and exception messages (MSAL will not use PII in exception messages it generates)
-- AAD error messages and codes
-- HTTP status codes
-- correlation id
-- certificate thumbprint
-
-The following are considered PII:
-
-- UPN, email, first name, last name etc.
-- object id
-- login hint
-- authorization uri (because it might have the login hint)
-- most HTTP requests (because they might contain login hints)
-- HTTP request headers 
-- other id token claims 
-
-The following are considered highly sensitive and will **never **be logged: 
-
-- any token (access token, id token, refresh token etc.)
-- HTTP responses that might contain tokens
-
-
-
+The following sections provide more details about MSAL error logging for your application.
