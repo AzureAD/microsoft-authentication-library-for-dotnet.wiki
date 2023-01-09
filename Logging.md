@@ -1,10 +1,10 @@
 ## Identity Logger Interface
 
-MSAL.NET uses an interface named `IIdentityLogger` interface to provide logging for messages (MSAL.NET 4.45.0+). This comes with the benefit of enabling one logger implementation to be sharable between our partner SDks (Microsoft.Identity.Web, Microsoft.IdentityModel). In order to take advantage of this new API you will need to provide an implementation of the `IIdentityLogger` interface. 
+MSAL.NET uses an interface named `IIdentityLogger` to provide logging for messages (MSAL.NET 4.45.0+). This comes with the benefit of enabling one logger implementation to be sharable between our partner SDKs (Microsoft.Identity.Web, Microsoft.IdentityModel). In order to take advantage of this new API you will need to provide an implementation of the `IIdentityLogger` interface. 
 
-This interface enables you to dynamically change the behavior of the logger without having to rebuild your MSAL implementation. For example, you could configure the log level in the `IsEnabled` method to use an environment variable for greater flexibility during debugging.
+This interface enables you to dynamically change the behavior of the logger without having to rebuild your MSAL implementation. For example, you could configure the `IsEnabled` method to the log level from an environment variable or app configuration for greater flexibility during debugging.
 
-#### IIdentityLogger Interface
+### IIdentityLogger Interface
 ```CSharp
     public interface IIdentityLogger
     {
@@ -28,15 +28,15 @@ This interface enables you to dynamically change the behavior of the logger with
     }
 ```
 
-#### IIdentityLogger Implementations
+### IIdentityLogger Implementations
 
-###### Log Level as Environment Variable
+#### Log Level as Environment Variable
 
 It is highly recommended to configure your code to use an environment variable on the machine to set the log level as it will enable your code to change the MSAL logging level without needing to rebuild the application. This is critical for diagnostic purposes, enabling us to quickly gather the required logs from the application that is currently deployed and in production.
 
 See [EventLogLevel](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/src/Microsoft.IdentityModel.Abstractions/EventLogLevel.cs) for details on the available log levels.
 
-Example: 
+Sample `IIdentityLogger`implementation: 
 
 ```CSharp
     class MyIdentityLogger : IIdentityLogger
@@ -72,7 +72,7 @@ Example:
     }
 ```
 
-Using IdentityLogger:
+Using `IIdentityLogger` implementation in MSAL:
 ```CSharp
     MyIdentityLogger myLogger = new MyIdentityLogger(logLevel);
 
@@ -109,6 +109,24 @@ var app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
 Logs will never contain passwords or tokens, but PII logs may contain usernames, IDs etc.
 
 Example of logs - [logs with PII](files/example_logging_pii.txt) and [logs without PII](files/example_logging_no_pii.txt).
+
+## Logging in a distributed token cache
+If you use Microsoft.Identity.Web's token cache serializers in .NET Framework or .NET Core, you can still benefit from detailed token cache logs.
+
+To enable detailed logging for Microsoft.Identity.Web's token cache serializers in .NET Framework or .NET Core, set the [LoggerFilterOptions.MinLevel](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.loggerfilteroptions.minlevel?view=dotnet-plat-ext-7.0#microsoft-extensions-logging-loggerfilteroptions-minlevel) property to [LogLevel.Debug](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.loglevel?view=dotnet-plat-ext-7.0):
+
+```csharp
+// more code here
+     app.AddDistributedTokenCache(services =>
+     {
+                services.AddDistributedMemoryCache();
+                services.AddLogging(configure => configure.AddConsole())
+                        .Configure<LoggerFilterOptions>(options => options.MinLevel = Microsoft.Extensions.Logging.LogLevel.Debug);
+     });
+// more code here
+```
+
+See more sample code using Microsoft Identity Web token cache serializers in the [ConfidentialClientTokenCache sample](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2/blob/master/ConfidentialClientTokenCache/Program.cs). Also see [Implement a custom logging provider](https://learn.microsoft.com/en-us/dotnet/core/extensions/custom-logging-provider) for more details.
 
 ## Network traces
 
