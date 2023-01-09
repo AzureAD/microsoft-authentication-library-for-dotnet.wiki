@@ -1,3 +1,5 @@
+> See also: [Logging in MSAL.NET](https://learn.microsoft.com/en-us/azure/active-directory/develop/msal-logging-dotnet) on Microsoft Docs.
+
 ## Identity Logger Interface
 
 MSAL.NET uses an interface named `IIdentityLogger` to provide logging for messages (MSAL.NET 4.45.0+). This comes with the benefit of enabling one logger implementation to be sharable between our partner SDKs (Microsoft.Identity.Web, Microsoft.IdentityModel). In order to take advantage of this new API you will need to provide an implementation of the `IIdentityLogger` interface. 
