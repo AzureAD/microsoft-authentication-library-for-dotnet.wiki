@@ -4,7 +4,7 @@
 - passwords (in any case MSAL is only given the password in the Username / Password (ROPC) flow. MSAL does not have access to the password entered by the user in a browser)
 - authorization codes
 - PKCE code
-- successful network responses from the /authorize or /token endpoint (they might contain tokens or auth codes)
+- successful network responses from the /authorize or /token endpoint (they might contain tokens or auth codes) 
 - network requests (they might contain passwords)
 - private keys of certs
 
@@ -12,7 +12,7 @@
 
 - username
 - login hint
-- id token claims (note that MSAL only parses the id token, it never looks at access token / refresh token)
+- id token claims (note that MSAL only parses the id token, it never looks at access token / refresh token) - this includes names, address and other user details.
 - authorization uri (it may contain a login hint)
 - Object ID aka `oid`
 
