@@ -8,8 +8,8 @@ You might want to check the decision tree: [Is MSAL.NET right for me?](https://g
 
 ### Scenario
 
-- A client (Web, desktop, mobile, Single-page application) - not represented on the picture below - calls a protectedweb API, providing a JWT bearer token in its "Authorization" HTTP Header.
-- The protected Web API validates the token, and uses MSAL.NET `AcquireTokenOnBehalfOf` method to request, to Azure AD, another token so that it can, itself, call a second Web API (named the downstream Web API) on behalf of the user.
+- A client (web, desktop, mobile, single-page application) - not represented on the picture below - calls a protected web API, providing a JWT bearer token in its "Authorization" HTTP header.
+- The protected web API validates the incoming user token, and uses MSAL.NET `AcquireTokenOnBehalfOf` method to request from Azure AD another token so that it can, itself, call another web API (named the downstream web API) on behalf of the user.
 
 
 This flow, named the On-Behalf-Of flow (OBO), is illustrated by the top part of the picture below. The bottom part is a daemon scenario, also possible for web APIs.
@@ -24,6 +24,8 @@ The OBO call is done by calling the [AcquireTokenOnBehalf](https://docs.microsof
 This call looks in the cache by itself - so you do not need to call `AcquireTokenSilent` and does not store refresh tokens. 
 
 For scenarios where continuous access is needed without an assertion, see [OBO for long lived processes](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/on-behalf-of#long-running-obo-processes)
+
+> **Note:** Make sure to pass an access token, not an ID token, into the `AcquireTokenOnBehalfOf` method. The purpose of an ID token is as a confirmation that a user was authenticated and it contains some user-related information. While an access token determines whether a user has access to a resource, which is more appropriate in this On-Behalf-Of scenario. MSAL is focused on getting good access tokens. ID tokens are also obtained and cached but their expiry is not tracked. So it's possible for an ID token to expire and `AcquireTokenSilent` will not refresh it.
 
 ```CSharp
 private void AddAccountToCacheFromJwt(IEnumerable<string> scopes, JwtSecurityToken jwtToken, ClaimsPrincipal principal, HttpContext httpContext)
@@ -60,11 +62,11 @@ string sessionKey = // custom key or null
 var authResult = await ((ILongRunningWebApi)confidentialClientApp)
          .InitiateLongRunningProcessInWebApi(
               scopes,
-              userToken,
+              userAccessToken,
               ref sessionKey)
          .ExecuteAsync();
 ```
-`userToken` is a user token used to call this web API. `sessionKey` will be used as a key when caching and retrieving the OBO token. If set to `null`, MSAL will set it to the assertion hash of the passed-in user token. It can also be set by the developer to something that identifies a specific user session, like the optional `sid` claim from the user token (for more information, see [Provide optional claims to your app](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-optional-claims)).
+`userAccessToken` is a user access token used to call this web API. `sessionKey` will be used as a key when caching and retrieving the OBO token. If set to `null`, MSAL will set it to the assertion hash of the passed-in user token. It can also be set by the developer to something that identifies a specific user session, like the optional `sid` claim from the user token (for more information, see [Provide optional claims to your app](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-optional-claims)).
 If the cache already contains a valid OBO token with this `sessionKey`, `InitiateLongRunningProcessInWebApi` will return it. Otherwise, the user token will be used to acquire a new OBO token from AAD, which will then be cached and returned.
 
 2. In the long-running process, whenever OBO token is needed, call:
@@ -140,6 +142,7 @@ private async Task GetTodoList(bool isAppStarting)
 ...
 
 // Once the token has been returned by MSAL, add it to the http authorization header, before making the call to access the To Do list service.
+// Make sure to use an access token and not an ID token
 _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", result.AccessToken);
 
 // Call the To Do list service.
