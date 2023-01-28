@@ -81,13 +81,15 @@ Pass the `sessionKey` which is associated with the current user's session and wi
 
 ### Cache eviction for long-running OBO processes
 
-It is strongly recommended to [use a distributed persisted cache](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore) in a web api scenario. Since these APIs store the refresh token, MSAL will not suggest an expiration, as they can be used over and over again.
+It is strongly recommended to [use a distributed persisted cache](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnetcore) in a web API scenario. Since these APIs store the refresh token, MSAL will not suggest an expiration, as refresh tokens have a long lifetime and can be used over and over again.
 
 It is recommended that you set L1 and L2 eviction policies manually, for example a max size for the L1 cache and a sliding expiration for the L2. 
 
+**Note:** In a case when `AcquireTokenInLongRunningProcess` throws an exception that it cannot find tokens and the L2 cache has a cache entry for the same cache key, verify that the L2 cache read operation completed successfully. If using Microsoft.Identity.Web.TokenCache to enable distributed cache, you can set [OnL2CacheFailure](https://github.com/AzureAD/microsoft-identity-web/wiki/Token-Cache-Troubleshooting#i-configured-a-distributed-l2-cache-but-nothings-gets-written-to-it) event to retry the L2 call and/or add extra logs, which can be enabled [like this](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Logging#logging-in-a-distributed-token-cache).
+
 ### Removing accounts
 
-MSAL cannot perform account removal for OBO when using L2 caches. It is recommended to use eviction policies. If immediate removal is needed, delete the L2 cache node associated with the sessionKey.
+MSAL cannot perform account removal for OBO when using L2 caches. It is recommended to use eviction policies. If immediate removal is needed, delete the L2 cache node associated with the `sessionKey`.
 
 ## App registration - specificities for Web APIs
 
