@@ -18,7 +18,7 @@ AuthenticationResult result = await cca.AcquireTokenForClient(scopes)
 * The scopes array should contain a single scope as managed identity acquires token for a resource.
 * The parameter userAssignedClientIdOrResourceId can either contain the client id of the user assigned managed identity or the resource id in case the client id is not yet available.
 * For system assigned managed identity the parameter userAssignedClientIdOrResourceId need not be passed.
-* For failed requests, the error response contains a correlation id that can be used for further investigation. The MSAL's correlation id generated in MSAL or passed in to MSAL is different than the one returned in server error response.
+* For failed requests, the error response contains a correlation id that can be used for further investigation. The MSAL's correlation id generated in MSAL or passed in to MSAL is different than the one returned in server error response as MSAL cannot pass the correlation id to managed identity token acquisition endpoints.
 
 # Supported by MSAL
 MSAL supports the following sources for managed identity
