@@ -114,7 +114,7 @@ This flow is not recommended except in test scenarios or in scenarios where serv
 This message indicates that either the [Microsoft.Identity.Client.NativeInterop](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop) package was not properly installed or the WAM runtimes DLL was not restored in the appropriate folders. To resolve this issue: 
 
 1. Ensure that [Microsoft.Identity.Client.NativeInterop](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop) package has been restored properly, and
-1. the runtimes folders are also restored and placed under the package path
+1. the runtimes folders are also restored and placed under the package path. If the runtimes are not restored, please add a direct reference to the [Microsoft.Identity.Client.NativeInterop](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop) package
 
 The DLL search order is,
 
