@@ -189,6 +189,4 @@ Finally, open the folder where all the logs collected are stored. It is typicall
 Send the latest.cab, which contains all the collected logs, file to us.
 
 ## Personal and organizational data
-By default, the MSAL logger doesn't capture any highly sensitive personal or organizational data. The library provides the option to enable logging personal and organizational data if you decide to do so.
-
-The following sections provide more details about MSAL error logging for your application.
+See https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/PII
