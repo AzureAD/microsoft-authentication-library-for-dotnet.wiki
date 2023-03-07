@@ -55,6 +55,7 @@ static extern IntPtr GetAncestor(IntPtr hwnd, GetAncestorFlags flags);
 [DllImport("kernel32.dll")]
 static extern IntPtr GetConsoleWindow();
 
+// This is your window handle!
 public IntPtr GetConsoleOrTerminalWindow()
 {
    IntPtr consoleHandle = GetConsoleWindow();
