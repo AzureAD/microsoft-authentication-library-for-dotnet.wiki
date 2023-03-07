@@ -27,16 +27,9 @@ var pca = PublicClientApplicationBuilder
 
 It is now mandatory to tell MSAL the window the interactive experience should be parented to, using `WithParentActivityOrWindow` APIs. Trying to infer a window is not feasible and in the past, this has led to bad user experience where the auth window is hidden behind the application. 
 
-```csharp
+For UI apps like WinForms, WPF, WinUI3 see https://learn.microsoft.com/en-us/windows/apps/develop/ui-input/retrieve-hwnd
 
-// In a WinForms app, in a Form
-IntPtr windowHandle = this.Handle;
-
-// In a WPF app 
-IntPtr windowHandle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
-```
-
-For console applications it is a bit more involved, because of the terminal window and its tabs. 
+For console applications it is a bit more involved, because of the terminal window and its tabs. Use the following code:
 
 ```csharp
 enum GetAncestorFlags
