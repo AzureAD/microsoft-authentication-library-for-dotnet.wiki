@@ -1,5 +1,6 @@
 > See also: [Logging in MSAL.NET](https://learn.microsoft.com/en-us/azure/active-directory/develop/msal-logging-dotnet) on Microsoft Docs.
 
+
 ## Identity Logger Interface
 
 MSAL.NET uses an interface named `IIdentityLogger` to provide logging for messages (MSAL.NET 4.45.0+) - use `WithLogging(IIdentityLogger, bool pii)` when constructing your client application object. When the `pii` flag is set to true, MSAL will collect personal information, such as usernames, but will never log tokens or passwords. For details see https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/PII
