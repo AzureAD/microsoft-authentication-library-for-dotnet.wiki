@@ -34,8 +34,8 @@ AuthenticationResult result = await mi.AcquireTokenManagedIdentity(resource) // 
 
 > By default MSAL supports in-memory caching. To explore MSAL's caching options to provide custom cache see https://aka.ms/msal-net-token-cache-serialization. Currently, we would recommend to not share a cache between 2 azure sources with system assigned managed identity enabled. This is a known issue where same token will be shared for both the sources.
 
-# Supported by MSAL
-MSAL supports the following sources for managed identity
+# Managed Identity Sources Supported by MSAL
+MSAL supports the following sources for managed identity. [Here](https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/managed-identities-status) is the list of Azure services that can use managed identities to access other services
 
 Supported: 
 * Azure App Services 
