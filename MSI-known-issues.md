@@ -1,0 +1,1 @@
+For a list of [known issues](https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/known-issues) with managed identities for Azure resources
