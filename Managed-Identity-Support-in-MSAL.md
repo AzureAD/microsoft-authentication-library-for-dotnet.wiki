@@ -38,7 +38,7 @@ AuthenticationResult result = await mi.AcquireTokenManagedIdentity(resource) // 
 MSAL supports the following sources for managed identity. [Here](https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/managed-identities-status) is the list of Azure services that can use managed identities to access other services
 
 Supported: 
-* Azure App Services 
+* Azure App Services (api-version : 2019-08-01)
 * IMDS (VMs)
 * Azure Arc
 * Cloud Shell
