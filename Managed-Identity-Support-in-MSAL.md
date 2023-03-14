@@ -33,7 +33,7 @@ AuthenticationResult result = await mi.AcquireTokenManagedIdentity(resource) // 
 MSAL supports the following sources for managed identity
 
 Supported: 
-* App services / Azure functions
+* Azure App Services 
 * IMDS (VMs)
 * Azure Arc
 * Cloud Shell
