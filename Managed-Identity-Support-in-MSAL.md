@@ -3,6 +3,11 @@
 A common challenge for developers is the management of secrets, credentials, certificates, and keys used to secure communication between services. Managed identities eliminate the need for developers to manage these credentials. For more information on managed identity see: https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview
 
 # How to use managed identity in MSAL
+
+There are two types of managed identities. You can learn more about managed identity types [here](https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview#managed-identity-types)
+
+MSAL supports acquiring tokens for both managed identity types.
+
 ## System assigned managed identity
 ```
 IManagedIdentityApplication mi = ManagedIdentityApplicationBuilder.Create()
