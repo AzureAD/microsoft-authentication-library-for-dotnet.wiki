@@ -9,10 +9,10 @@ There are two types of managed identities. You can learn more about managed iden
 MSAL supports acquiring tokens for both managed identity types.
 
 ## System assigned managed identity
-```
+```csharp
 IManagedIdentityApplication mi = ManagedIdentityApplicationBuilder.Create()
-                .WithExperimentalFeatures()
-                .Build();
+    .WithExperimentalFeatures()
+    .Build();
 
 AuthenticationResult result = await mi.AcquireTokenManagedIdentity(resource) // resource to acquire token for. For example https://management.azure.com
     .ExecuteAsync()
@@ -20,10 +20,10 @@ AuthenticationResult result = await mi.AcquireTokenManagedIdentity(resource) // 
 ```
 
 ## User assigned managed identity
-```
+```csharp
 IManagedIdentityApplication mi = ManagedIdentityApplicationBuilder.Create(userAssignedId) // userAssignedId can be client id or resource id (if client id is not generated) for the user assigned managed identity
-                .WithExperimentalFeatures()
-                .Build();
+    .WithExperimentalFeatures()
+    .Build();
 
 AuthenticationResult result = await mi.AcquireTokenManagedIdentity(resource) // resource to acquire token for. For example https://management.azure.com
     .ExecuteAsync()
