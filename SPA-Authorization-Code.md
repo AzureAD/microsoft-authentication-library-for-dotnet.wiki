@@ -21,7 +21,7 @@ private async Task OnAuthorizationCodeReceived(AuthorizationCodeReceivedNotifica
  try
  {
   // Upon successful sign in, get the access token & cache it using MSAL
-  IConfidentialClientApplication clientApp = MsalAppBuilder.BuildConfidentialClientApplication();
+  IConfidentialClientApplication cca = ConfidentialClientApplicationBuilder.Create(ClientId).Build();
   AuthenticationResult result = await clientApp.AcquireTokenByAuthorizationCode(new[] { "user.read" }, context.Code)
       .WithSpaAuthorizationCode(true)
       .ExecuteAsync();
