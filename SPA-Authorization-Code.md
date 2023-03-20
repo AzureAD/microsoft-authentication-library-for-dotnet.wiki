@@ -102,9 +102,11 @@ function callMSGraph(endpoint, token, callback) {
 
 # Advanced scenario - Bridged SPA Auth code protocol
 
+In this modified scenario, the app developer is given the Windows Account Id of a user instead of the SPA auth code, if the user is connected to Windows. This allows the SPA to call directly the Windows broker for tokens, which provides enhanced security.
+
 1. The app developer adds `nativebroker=1` to the /authorize call
 
-`Note: MSAL doesn't directly call /authorize endpoint, ASP.NET / ASP.NET Core does this. OWIN allows you to intercept this call to modify the authorization uri.`
+`Note: MSAL doesn't directly call /authorize endpoint, ASP.NET / ASP.NET Core does this. OWIN allows you to intercept this call to modify the authorization uri. MSAL allows you to craft the authorization URI using `GetAuthorizationUrl` API.`
 
 2. AAD attempts to connect the user to Windows
 3. MSAL adds a parameter `return_spa_code=1` to the /token call (via `WithSpaAuthorizationCode` API)
