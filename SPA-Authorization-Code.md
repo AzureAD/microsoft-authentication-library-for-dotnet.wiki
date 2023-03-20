@@ -104,7 +104,7 @@ function callMSGraph(endpoint, token, callback) {
 
 1. The app developer adds `nativebroker=1` to the /authorize call
 
-Note: MSAL doesn't directly call /authorize endpoint, ASP.NET / ASP.NET Core does this. OWIN allows you to intercept this call to modify the authorization uri.
+`Note: MSAL doesn't directly call /authorize endpoint, ASP.NET / ASP.NET Core does this. OWIN allows you to intercept this call to modify the authorization uri.`
 
 2. AAD attempts to connect the user to Windows
 3. MSAL adds a parameter `return_spa_code=1` to the /token call (via `WithSpaAuthorizationCode` API)
