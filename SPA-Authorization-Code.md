@@ -6,6 +6,12 @@ Today, applications using this architecture will first interactively authenticat
 
 MSAL 4.40+ supports confidential clients to request an additional "spa auth code" from the eSTS / token endpoint
 
+## At a glance
+
+1. MSAL adds a parameter `return_spa_code=1` on the /token call
+2. the STS returns a `spa_code` alongside the tokens meant for backend to access protected APIs
+3. the front-end SPA gets the `spa_code` and redeems it for tokens for itself - the SPA can now also access protected APIs
+
 ## Required Redirect URI setup to support the flow 
 
 The redirect_uri used to acquire the spa auth code must be of type web.
@@ -93,6 +99,20 @@ function callMSGraph(endpoint, token, callback) {
         .catch(error => console.log(error))
 }
 ```
+
+# Advanced scenario - Bridged SPA Auth code protocol
+
+1. The app developer adds `nativebroker=1` to the /authorize call
+
+Note: MSAL doesn't directly call /authorize endpoint, ASP.NET / ASP.NET Core does this. OWIN allows you to intercept this call to modify the authorization uri.
+
+2. AAD attempts to connect the user to Windows
+3. MSAL adds a parameter `return_spa_code=1` to the /token call (via `WithSpaAuthorizationCode` API)
+4. Depending or whether AAD managed to connect the user to Windows or not: 
+- `AuthenticationResult.SpaCode` is populated
+- `AuthenticationResult.SpaAccountId` is populated
+
+
 ## Sample
 
 [ASP.NET MVC project that uses the SPA Authorization Code in the Front End](https://github.com/Azure-Samples/ms-identity-aspnet-webapp-openidconnect)
