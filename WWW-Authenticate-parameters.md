@@ -55,7 +55,7 @@ The wwwAuthenticate header returned by CA auth context is similar to the one ret
 ```Text
 HTTP 401; Unauthorized
 WWW-Authenticate=Bearer
-  client_id="guid of the resource"
+  client_id="guid of the resource",
   authorization_uri="https://login.windows.net/common/oauth2/authorize",
   error="insufficient_claims",
   claims="eyJhY2Nlc3NfdG9rZW4iOnsibmJmIjp7ImVzc2VudGlhbCI6dHJ1ZSwgInZhbHVlIjoiMTYwNDEwNjY1MSJ9fX0="
