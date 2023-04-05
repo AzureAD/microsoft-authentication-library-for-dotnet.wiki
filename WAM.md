@@ -1,27 +1,27 @@
 MSAL is able to call Web Account Manager (WAM), a Windows 10+ component that ships with the OS. This component acts as an authentication broker allowing the users of your app benefit from integration with accounts known to Windows, such as the account you signed into your Windows session.
 
 ## Improved experience using Windows broker (WAM) is now generally available starting 4.52+
-The new MSAL WAM Preview is an abstraction layer based on MSAL C++ which fixes a number of issues with the existing WAM implementation and provides other benefits. **New applications should use this implementation** (also see [WAM limitations](#wam-limitations)).
+The new MSAL WAM is an abstraction layer based on MSAL C++ which fixes a number of issues with the old WAM implementation and provides other benefits. **New applications should use this implementation** (also see [WAM limitations](#wam-limitations)).
 
 - New implementation is more stable, easier to add new features, less chance of regressions.
 - Works in apps that are run-as-admin.
 - Adds support for Proof-of-Possession tokens.
 - Fixes assembly size issues.
 
-### To enable WAM preview 
+### To enable WAM 
 
-- add a reference to [Microsoft.Identity.Client.Broker](https://www.nuget.org/packages/Microsoft.Identity.Client.Broker) (and you can remove any reference to Microsoft.Identity.Client.Desktop)
-- instead of `.WithBroker()`, call `.WithBrokerPreview()`.
+- add a reference to [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) (and you can remove any reference to Microsoft.Identity.Client.Desktop)
 
 > **Note:** The old WAM experience is documented at [Acquire a token using WAM
 ](https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam) and showcases details about redirect URI, fallback experience on older Windows, Mac and Linux, etc. which remain valid.
 
 ```csharp
-var pca = PublicClientApplicationBuilder
-              .Create("1234...")
-              .WithAuthority("https://login.microsoftonline.com/common")
-              .WithBrokerPreview(true)   // this method exists in Microsoft.Identity.Client.Broker package
-              .Build();
+var pca = PublicClientApplicationBuilder.Create("1234...")
+            .WithAuthority("https://login.microsoftonline.com/common")
+            .WithParentActivityOrWindow(() => hwnd)
+            .WithBroker(new BrokerOptions(BrokerOptions.OperatingSystems.Windows))
+            .WithLogging((x, y, z) => Console.WriteLine($"{x} {y}"), LogLevel.Verbose, true)
+            .Build();
 ```
 ## Parent Window Handles
 
