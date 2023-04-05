@@ -1,6 +1,6 @@
 MSAL is able to call Web Account Manager (WAM), a Windows 10+ component that ships with the OS. This component acts as an authentication broker allowing the users of your app benefit from integration with accounts known to Windows, such as the account you signed into your Windows session.
 
-## improved experience using Windows broker (WAM) is now generally available starting 4.52+
+## Improved experience using Windows broker (WAM) is now generally available starting 4.52+
 The new MSAL WAM Preview is an abstraction layer based on MSAL C++ which fixes a number of issues with the existing WAM implementation and provides other benefits. **New applications should use this implementation** (also see [WAM limitations](#wam-limitations)).
 
 - New implementation is more stable, easier to add new features, less chance of regressions.
