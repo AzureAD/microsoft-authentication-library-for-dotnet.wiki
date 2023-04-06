@@ -10,7 +10,7 @@ The new MSAL WAM is an abstraction layer based on MSAL C++ which fixes a number 
 
 ### To enable WAM 
 
-- add a reference to [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) (and you can remove any reference to Microsoft.Identity.Client.Desktop)
+Add a reference to [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) (and you can remove any reference to Microsoft.Identity.Client.Desktop)
 
 > **Note:** The old WAM experience is documented at [Acquire a token using WAM
 ](https://docs.microsoft.com/en-us/azure/active-directory/develop/scenario-desktop-acquire-token-wam) and showcases details about redirect URI, fallback experience on older Windows, Mac and Linux, etc. which remain valid.
