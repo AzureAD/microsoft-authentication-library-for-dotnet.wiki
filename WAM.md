@@ -32,9 +32,9 @@ See the table below for a detailed mapping.
 |----------------|------------------------------|---------------------------------------|-----------------------------------------|
 | net48 	 |   :heavy_check_mark:	        |   :heavy_check_mark:	                |   :heavy_check_mark: (not recommended)  |  	
 | net6.0	 |   :heavy_check_mark:	        |   :heavy_check_mark:	                |   &cross;                               |  	
-| net6.0-windows |   :heavy_check_mark:	        |   &cross; 	                        |   :&cross;                              | 	
-| UWP            |   :heavy_check_mark:	        |   &cross; 	                        |   :&cross;                              |
-| .NET MAUI      |   :heavy_check_mark:	        |   &cross; 	                        |   :&cross;                              |
+| net6.0-windows |   :heavy_check_mark:	        |   &cross; 	                        |   &cross;                               | 	
+| UWP            |   :heavy_check_mark:	        |   &cross; 	                        |   &cross;                               |
+| .NET MAUI      |   :heavy_check_mark:	        |   &cross; 	                        |   &cross;                               |
 | netcoreapp3.1  |   :heavy_check_mark:	        |   :heavy_check_mark:	                |   :heavy_check_mark: (not recommended)  |  	
 
 Because the netcoreapp3.1 target framework has reached the [end of life](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core) this past December, our team will no longer offer support for applications using MSAL with the specific version of .NET Core. We recommend upgrading to the latest version of the .NET platform, where possible.
