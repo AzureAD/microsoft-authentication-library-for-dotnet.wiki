@@ -39,6 +39,8 @@ See the table below for a detailed mapping.
 
 Because the netcoreapp3.1 target framework has reached the [end of life](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core) on Dec 13, 2022, our team will no longer offer support for applications using MSAL with the specific version of .NET Core. We recommend upgrading to the latest version of the .NET platform, where possible.
 
+No changes are required for UWP applications. Because the platform does not support the updated broker, existing applications should continue using WebAuthenticationBroker.
+
 ## Parent Window Handles
 
 It is now mandatory to tell MSAL the window the interactive experience should be parented to, using `WithParentActivityOrWindow` APIs. Trying to infer a window is not feasible and in the past, this has led to bad user experience where the auth window is hidden behind the application. 
