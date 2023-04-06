@@ -156,3 +156,6 @@ if (-not (Get-AppxPackage Microsoft.AccountsControl)) { Add-AppxPackage -Registe
 ### Connection issues
 
 The application user sees an error message similar to "Please check your connection and try again". If this issue occurs regularly, see the [troubleshooting guide for Office](https://learn.microsoft.com/en-us/microsoft-365/troubleshoot/authentication/connection-issue-when-sign-in-office-2016), which also uses WAM.
+
+## Feedback
+We would like to extend a huge thank you to our partners and community for helping shape the new broker API. As the library evolves, we would love to hear more from you on how we can improve the developer experience and our feature set – open a [new issue](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues) for any feedback and we will address it as soon as possible. 
