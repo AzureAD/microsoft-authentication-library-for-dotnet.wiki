@@ -24,7 +24,9 @@ var pca = PublicClientApplicationBuilder.Create("1234...")
             .Build();
 ```
 
-Most of the frameworks supported by MSAL.NET will only need the [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) package, with a few exceptions. See the table below for a detailed mapping. 
+Most of the frameworks supported by MSAL.NET will only need the [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) package, with a few exceptions. 
+
+See the table below for a detailed mapping. 
 
 |   Framework	 |   Microsoft.Identity.Client	|   Microsoft.Identity.Client.Broker	|   Microsoft.Identity.Client.Desktop	  |
 |----------------|------------------------------|---------------------------------------|-----------------------------------------|
