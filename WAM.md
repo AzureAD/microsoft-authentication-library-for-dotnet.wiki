@@ -23,6 +23,19 @@ var pca = PublicClientApplicationBuilder.Create("1234...")
             .WithLogging((x, y, z) => Console.WriteLine($"{x} {y}"), LogLevel.Verbose, true)
             .Build();
 ```
+
+Most of the frameworks supported by MSAL.NET will only need the [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) package, with a few exceptions. See the table below for a detailed mapping. 
+
+|   Framework	 |   Microsoft.Identity.Client	|   Microsoft.Identity.Client.Broker	|   Microsoft.Identity.Client.Desktop	  |
+|----------------|------------------------------|---------------------------------------|-----------------------------------------|
+| net48 	 |   :heavy_check_mark:	        |   :heavy_check_mark:	                |   :heavy_check_mark: (not recommended)  |  	
+| net6.0	 |   :heavy_check_mark:	        |   :heavy_check_mark:	                |   &cross;                               |  	
+| net6.0-windows |   :heavy_check_mark:	        |   &cross; 	                        |   :&cross;                              | 	
+| UWP            |   :heavy_check_mark:	        |   &cross; 	                        |   :&cross;                              |
+| .NET MAUI      |   :heavy_check_mark:	        |   &cross; 	                        |   :&cross;                              |
+| netcoreapp3.1  |   :heavy_check_mark:	        |   :heavy_check_mark:	                |   :heavy_check_mark: (not recommended)  |  	
+
+Because the netcoreapp3.1 target framework has reached the [end of life](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core) this past December, our team will no longer offer support for applications using MSAL with the specific version of .NET Core. We recommend upgrading to the latest version of the .NET platform, where possible.
 ## Parent Window Handles
 
 It is now mandatory to tell MSAL the window the interactive experience should be parented to, using `WithParentActivityOrWindow` APIs. Trying to infer a window is not feasible and in the past, this has led to bad user experience where the auth window is hidden behind the application. 
