@@ -120,7 +120,7 @@ MSAL.NET no longer accepts a string form of a header as it tended to cause issue
         }
 
     IReadOnlyList<WwwAuthenticateParameters> parametersList = 
-           await WwwAuthenticateParameters.CreateFromAuthenticationResponseAsync(response.Headers);
+           await WwwAuthenticateParameters.CreateFromAuthenticationHeaders(response.Headers);
 
     var bearerParams = parametersList.Where(param => param.AuthenticationScheme == "Bearer").FirstOrDefault();
         
@@ -129,7 +129,7 @@ MSAL.NET no longer accepts a string form of a header as it tended to cause issue
     //Or
 
     IReadOnlyList<WwwAuthenticateParameters> parameters = 
-           await WwwAuthenticateParameters.CreateFromAuthenticationResponseAsync(response.Headers, "Bearer");
+           await WwwAuthenticateParameters.CreateFromAuthenticationHeaders(response.Headers, "Bearer");
 ```
 
 #### Claim challenge, CAE, CA auth context
