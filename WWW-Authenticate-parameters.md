@@ -105,7 +105,7 @@ You also have the option to return a list of parsed WWWAuthenticatieHeaders in c
     var popParams = parameterList.Where(param => param.AuthenticationScheme == "Pop").FirstOrDefault();
 ```
 
-#### String format of WWW Authenticate Header
+#### String format of WWW-Authenticate Header
 MSAL.NET no longer accepts a string form of a header as it tended to cause issues. Instead, we only accept a `HttpResponseHeaders` collection. This will add additional format verification provided by .Net natively. If you would still like to use a string you can simply create a HttpResponseHeaders collection as shown below:
 
 ```csharp
