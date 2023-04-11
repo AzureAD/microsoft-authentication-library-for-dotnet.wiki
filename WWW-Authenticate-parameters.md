@@ -76,11 +76,11 @@ It sends non-standard parameters:
 ### How to - use the WwwAuthenticateParameters class
 
 #### Calling a protected API, unauthenticated
-For the first scenario, you just call `WwwAuthenticateParameters.CreateFromResourceResponse` passing the URI of the web API.
+For the first scenario, you just call `WwwAuthenticateParameters.CreateFromAuthenticationResponseAsync` passing the URI of the web API.
 
 ```CSharp
  WwwAuthenticateParameters parameters = 
-   await WwwAuthenticateParameters.CreateFromResourceResponseAsync("https://yourVault.vault.azure.net/secrets/secret/version");
+   await WwwAuthenticateParameters.CreateFromAuthenticationResponseAsync("https://yourVault.vault.azure.net/secrets/secret/version", "Bearer");
 
    IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.Create(clientId)
      .WithAuthority(parameters.Authority)     
@@ -92,7 +92,44 @@ For the first scenario, you just call `WwwAuthenticateParameters.CreateFromResou
    AuthenticationResult result = await app.AcquireTokenForClient(new[] {"you_should_know_the_scope_in_advance")
      .WithClaims(parameters.Claims)
      .ExecuteAsync();
-``` 
+```
+
+You also have the option to return a list of parsed WWWAuthenticatieHeaders in case you need to need more than one. 
+
+```csharp
+    IReadOnlyList<WwwAuthenticateParameters> parameterList = 
+           await WwwAuthenticateParameters.CreateFromAuthenticationResponseAsync("https://yourVault.vault.azure.net/secrets/secret/version");
+
+    var bearerParams = parameterList.Where(param => param.AuthenticationScheme == "Bearer").FirstOrDefault();
+        
+    var popParams = parameterList.Where(param => param.AuthenticationScheme == "Pop").FirstOrDefault();
+```
+
+MSAL.NET no longer accepts a string form of a header as it tended to cause issues. Instead, we only accept a `HttpResponseHeaders` collection. This will add additional format verification provided by .Net nativly. If you would still like to use a string you can simply create a HttpResponseHeaders collection as shown below:
+
+```csharp
+    string headerAsString = "Bearer authorization_uri=...";
+
+    HttpResponseMessage response = new HttpResponseMessage()
+        {
+            Headers =
+            {//Be mindful that the name(key) of the header should be added as the first parameter
+                { "WWW-Authenticate", headerAsString }
+            }
+        }
+
+    IReadOnlyList<WwwAuthenticateParameters> parametersList = 
+           await WwwAuthenticateParameters.CreateFromAuthenticationResponseAsync(response.Headers);
+
+    var bearerParams = parametersList.Where(param => param.AuthenticationScheme == "Bearer").FirstOrDefault();
+        
+    var popParams = parametersList.Where(param => param.AuthenticationScheme == "Pop").FirstOrDefault();
+
+    //Or
+
+    IReadOnlyList<WwwAuthenticateParameters> parameters = 
+           await WwwAuthenticateParameters.CreateFromAuthenticationResponseAsync(response.Headers, "Bearer");
+```
 
 #### Claim challenge, CAE, CA auth context
 
@@ -113,7 +150,10 @@ using (HttpRequestMessage httpRequestMessage = new HttpRequestMessage(
                 reponse = await _httpClient.SendAsync(httpRequestMessage).ConfigureAwait(false);
             }
 
-            WwwAuthenticateParameters parameters = await WwwAuthenticateParameters.CreateFromResourceResponse(response );
+            IReadOnlyList<WwwAuthenticateParameters> parametersList = await WwwAuthenticateParameters.CreateFromAuthenticationHeaders(response.Headers);
+
+            //or
+            string challenge = GetClaimChallengeFromResponseHeaders(response.Headers)
 ```
 
 ### See also 
