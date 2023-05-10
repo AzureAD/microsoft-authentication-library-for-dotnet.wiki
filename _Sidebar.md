@@ -24,7 +24,6 @@
 - [Username / Password](Username-Password-Authentication)
 - [Device Code Flow](Device-Code-Flow) for devices without a Web browser
 - [ADFS support](ADFS-support)
-- [MSAL with Unity](Troubleshooting-Unity)
 
 #### Web Apps / Web APIs / daemon apps
 - [Acquiring a token for the app](Client-credential-flows)
