@@ -157,6 +157,13 @@ using (HttpRequestMessage httpRequestMessage = new HttpRequestMessage(
             string challenge = GetClaimChallengeFromResponseHeaders(response.Headers)
 ```
 
+### What about the resource / scope ?
+
+Applications should not trust the WWW-Authenticate headers blindly, as a compromised resource could manipulate apps into getting tokens for different tokens. Applications should validation the resource first, e.g. by comparing the host part of the resource against a list of known good hosts. 
+
+You can se the indexer to retrieve the raw value of the resource / scope: `parameters["Resource"]` or `parameters["Scope"]`
+If a resource is used, add "/.default" to it to transform it into a scope, e.g. "https://graph.microsoft.com/.default" is the OAuth2 scope for "https://graph.microsoft.com" resource. MSAL only works with scopes.
+
 ### See also 
 - the spec is available in issue [Help producing elements from wwwAuthenticate header returned by web APIs. #2679](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/2679)
 - This PR shows how the API was used for CAE: https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/pull/512
