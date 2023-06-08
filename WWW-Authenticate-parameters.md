@@ -159,7 +159,7 @@ using (HttpRequestMessage httpRequestMessage = new HttpRequestMessage(
 
 ### What about the resource / scope ?
 
-Applications should not trust the WWW-Authenticate headers blindly, as a compromised resource could manipulate apps into getting tokens for different tokens. Applications should validation the resource first, e.g. by comparing the host part of the resource against a list of known good hosts. 
+Applications should not trust the WWW-Authenticate headers blindly, as a compromised resource could manipulate apps into getting tokens for other downstream APIs. Applications should validation the resource first, e.g. by comparing the host part of the resource against a list of known good hosts. 
 
 You can se the indexer to retrieve the raw value of the resource / scope: `parameters["Resource"]` or `parameters["Scope"]`
 If a resource is used, add "/.default" to it to transform it into a scope, e.g. "https://graph.microsoft.com/.default" is the OAuth2 scope for "https://graph.microsoft.com" resource. MSAL only works with scopes.
