@@ -3,7 +3,7 @@ Prerequisites to build MSAL.NET can be found [here](https://github.com/AzureAD/m
 
 ## Fast build 
 
-MSAL .Net supports MANY target frameworks, by default it does not enable the mobile targets and the legacy targets. Unit tests will run with these.
+MSAL .Net supports many target frameworks, by default it does not enable the mobile targets and the legacy targets. Unit tests will run with these.
 
 To load all targets, open [this file](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Microsoft.Identity.Client/Microsoft.Identity.Client.csproj#L3) and comment in the targets you are interested in. 
 
