@@ -3,19 +3,18 @@ Prerequisites to build MSAL.NET can be found [here](https://github.com/AzureAD/m
 
 ## Fast build 
 
-MSAL .Net supports MANY target frameworks (seven!), but most of the time contributors are only interested in one or two. To get MSAL to build for all the frameworks, you'll need a hefty Visual Studio 2019 installation plus several Windows SDKs. 
-To work around against this, open [this file](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Microsoft.Identity.Client/Microsoft.Identity.Client.csproj#L3) and comment out the targets you are not interested in. Keeping the pure .NET targets and eliminating UWP and Xamarin results in a fast build and you can run all unit tests.
+MSAL .Net supports MANY target frameworks, by default it does not enable the mobile targets and the legacy targets. Unit tests will run with these.
 
-You may need to restart VS after you comment out targets.
+To load all targets, open [this file](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/master/src/client/Microsoft.Identity.Client/Microsoft.Identity.Client.csproj#L3) and comment in the targets you are interested in. 
 
-### Visual Studio for Mac
+To get MSAL to build for all the frameworks, you'll need a hefty Visual Studio 2019 installation plus several Windows SDKs. 
 
-MSAL is a multi-target library and at the time of writing, VS for Mac is not able to understand and layout this project correctly. You can still build from the command line. 
+Note: Do not use VS Code or VS for Mac as it is not able to understand and layout this project correctly. 
 
 ## Build 
 
-1. Load LibsAndSamples.sln for a bigger solution with lots of apps that exercise MSAL. Load LibsNoSamples.sln for a small solution that has the library and the tests. 
-2. Build in VS or via the command line with "msbuild /t:restore" and "msbuild"
+Load LibsAndSamples.sln for a bigger solution with lots of apps that exercise MSAL. Load LibsNoSamples.sln for a small solution that has the library and the tests. 
+
 
 Note: if you run into strong name validation issues, please log a bug. Workaround is to disable it on your dev box by running Admin Dev Prompt > `sn -Vr *`
 
@@ -23,16 +22,14 @@ Note: if you run into strong name validation issues, please log a bug. Workaroun
 
 You won't be able to run the Integration test or Automation tests because they require access to a Microsoft KeyVault which is locked down. These tests will run as part of our DevOps pipelines though.
 
+Microsoft contributors can run integration tests by following instructions [here](https://microsoft.sharepoint.com/teams/ADAL/_layouts/OneNote.aspx?id=%2Fteams%2FADAL%2FSiteAssets%2FDevEx%20Notebook&wd=target%28ID4S%2FMSAL.NET%2FTechnical%2FTesting.one%7C267ED97C-4551-49B4-B9C4-BA1239EC9C9F%2FMSAL%20desktop%20integration%20tests%7CF69C92B6-4A10-404A-9E9E-0FE513BF2897%2F%29
+onenote:https://microsoft.sharepoint.com/teams/ADAL/SiteAssets/DevEx%20Notebook/ID4S/MSAL.NET/Technical/Testing.one#MSAL%20desktop%20integration%20tests&section-id={267ED97C-4551-49B4-B9C4-BA1239EC9C9F}&page-id={F69C92B6-4A10-404A-9E9E-0FE513BF2897}&end).
+
 ## Package
 
-From VS or from the command line if you wish to control the versioning:
+To test an MSAL package, use the package command from VS. Or from the command line:
 
 `msbuild <msal>.csproj /t:pack /p:MsalClientSemVer=1.2.3-preview`
 
-### Command Line
-
-Use `msbuild` commands - `msbuild /t:restore` and `msbuild`. Do not rely on `dotnet` command line because it is only for .Net Core, but this library has many other targets.
-
-Note: To enable us to target Xamarin as well as .Net core, we took a dependency on the MsBuild SDK extras - https://github.com/onovotny/MSBuildSdkExtras See this [issue](https://github.com/onovotny/MSBuildSdkExtras/issues/102) about using `dotnet` 
 
 
