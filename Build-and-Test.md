@@ -20,10 +20,9 @@ Note: if you run into strong name validation issues, please log a bug. Workaroun
 
 ## Run tests
 
-You won't be able to run the Integration test or Automation tests because they require access to a Microsoft KeyVault which is locked down. These tests will run as part of our DevOps pipelines though.
+Microsoft contributors can run integration tests by following instructions [here](https://microsoft.sharepoint.com/teams/ADAL/_layouts/OneNote.aspx?id=%2Fteams%2FADAL%2FSiteAssets%2FDevEx%20Notebook&wd=target%28ID4S%2FMSAL.NET%2FTechnical%2FTesting.one%7C267ED97C-4551-49B4-B9C4-BA1239EC9C9F%2FMSAL%20desktop%20integration%20tests%7CF69C92B6-4A10-404A-9E9E-0FE513BF2897%2F%29).
 
-Microsoft contributors can run integration tests by following instructions [here](https://microsoft.sharepoint.com/teams/ADAL/_layouts/OneNote.aspx?id=%2Fteams%2FADAL%2FSiteAssets%2FDevEx%20Notebook&wd=target%28ID4S%2FMSAL.NET%2FTechnical%2FTesting.one%7C267ED97C-4551-49B4-B9C4-BA1239EC9C9F%2FMSAL%20desktop%20integration%20tests%7CF69C92B6-4A10-404A-9E9E-0FE513BF2897%2F%29
-onenote:https://microsoft.sharepoint.com/teams/ADAL/SiteAssets/DevEx%20Notebook/ID4S/MSAL.NET/Technical/Testing.one#MSAL%20desktop%20integration%20tests&section-id={267ED97C-4551-49B4-B9C4-BA1239EC9C9F}&page-id={F69C92B6-4A10-404A-9E9E-0FE513BF2897}&end).
+External contributors can only run the unit tests. The CI build will run integration tests. 
 
 ## Package
 
