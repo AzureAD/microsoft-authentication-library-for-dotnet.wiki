@@ -25,9 +25,11 @@ If the above is not possible, another way of handling this is to force the embed
 
 This is for ssms.exe, but you can replace with your app:
 
-```New-ItemProperty -path 'HKLM:\SOFTWARE\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_BROWSER_EMULATION' -name 'Ssms.exe' -value '11000' -PropertyType 'DWord'```
+```New-ItemProperty -path 'HKLM:\SOFTWARE\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_BROWSER_EMULATION' -name 'Ssms.exe' -value '11001' -PropertyType 'DWord'```
 
-You might have to do it for Powershell.exe / Powershell_ISE.exe were added as well
+You might have to do it for Powershell.exe / Powershell_ISE.exe were added as well.
+
+Note: 11000 means IE11 and 11001 means IE11 Edge mode.
 
 
 ## Region auto-discovery failure
