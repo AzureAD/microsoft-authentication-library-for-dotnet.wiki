@@ -29,7 +29,7 @@ This is for ssms.exe, but you can replace with your app:
 
 You might have to do it for Powershell.exe / Powershell_ISE.exe were added as well.
 
-Note: 11000 means IE11 and 11001 means IE11 Edge mode.
+Note: 11000 means IE11 and 11001 means IE11 Edge mode. See https://stackoverflow.com/questions/38514184/how-can-i-get-the-webbrowser-control-to-show-modern-contents/38514446#38514446
 
 
 ## Region auto-discovery failure
