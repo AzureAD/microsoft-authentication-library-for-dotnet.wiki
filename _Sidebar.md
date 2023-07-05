@@ -56,11 +56,6 @@
 - [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)
 - [iOS12 Security Advisory](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/iOS12)
 
-### Contribute
-- [Overview](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/Contributing-overview)
-  - [Build & test MSAL.NET](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/build-and-test)
-- [Submitting Bugs and Feature Requests](Submitting-Bugs-and-Feature-Requests)
-
 ### FAQ
 - [Device authentication errors](device-authentication-errors)
 - [Moving from MSAL 2.x to MSAL 3.x and above](MSAL.NET-2.x-to-MSAL.NET-3.x)
