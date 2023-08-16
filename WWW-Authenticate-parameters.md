@@ -1,1 +1,1 @@
-This page has moved to https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/web-apps-apis/on-behalf-of-flow
+This page has moved to https://learn.microsoft.com/entra/msal/dotnet/advanced/extract-authentication-parameters
