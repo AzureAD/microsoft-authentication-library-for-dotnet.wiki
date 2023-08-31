@@ -58,7 +58,6 @@
 
 ### FAQ
 - [Device authentication errors](device-authentication-errors)
-- [Moving from MSAL 2.x to MSAL 3.x and above](MSAL.NET-2.x-to-MSAL.NET-3.x)
 - [Usage of Web browsers](MSAL.NET-uses-web-browser)
 - [Install NuGet package from other sources](./Installing-a-nuget-package-from-a-source-other-than-NuGet.org)
 - [Getting scopes / consent for several Web APIs](Acquiring-tokens-interactively#withextrascopetoconsent)
