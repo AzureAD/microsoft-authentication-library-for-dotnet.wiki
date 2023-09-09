@@ -1,1 +1,1 @@
-See [Token cache serialization in MSAL.NET](https://docs.microsoft.com/azure/active-directory/develop/msal-net-token-cache-serialization?tabs=aspnet).
+See [Token cache serialization in MSAL.NET](https://docs.microsoft.com/azure/active-directory/develop/msal-net-token-cache-serialization).
