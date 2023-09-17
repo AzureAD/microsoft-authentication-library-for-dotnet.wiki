@@ -4,9 +4,9 @@
 - [Is MSAL.NET right for me](MSAL.NET-or-Microsoft.Identity.Web)
 - [Scenarios](scenarios)
 - [Register your app with AAD](Register-your-application-with-Azure-Active-Directory)
-- [Client Applications](Client-Applications)
-- [Acquiring Tokens](Acquiring-Tokens)
-- [MSAL Samples](https://docs.microsoft.com/en-us/azure/active-directory/develop/sample-v2-code)
+- [Client applications](Client-Applications)
+- [Acquiring tokens](Acquiring-Tokens)
+- [MSAL samples](https://docs.microsoft.com/azure/active-directory/develop/sample-v2-code)
 - [Known Issues](known%20issues)
 
 ### Acquiring tokens
