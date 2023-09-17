@@ -1,1 +1,1 @@
-This page has moved to https://learn.microsoft.com/entra/msal/dotnet/advanced/high-availability
+See [High availability considerations in MSAL.NET](https://learn.microsoft.com/entra/msal/dotnet/advanced/high-availability).
