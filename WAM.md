@@ -1,1 +1,2 @@
-This page has moved to https://docs.microsoft.com/azure/active-directory/develop/scenario-desktop-acquire-token-wam
+See [Using MSAL.NET with Web Account Manager (WAM)](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/desktop-mobile/wam) and [Desktop app that calls web APIs: Acquire a token by using WAM
+](https://learn.microsoft.com/azure/active-directory/develop/scenario-desktop-acquire-token-wam).
