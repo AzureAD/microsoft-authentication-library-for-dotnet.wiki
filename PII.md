@@ -7,6 +7,8 @@ MSAL libraries, for simplicity, expose a single "allow PII" (personal identifiab
 
 ##  Logging Cheat Sheet
 
+Here's what never gets logged, what gets logged only as "PII" and what gets logged all the time.
+
 | Never                                                              | PII                                           | Not PII                                                                 |
 |--------------------------------------------------------------------|-----------------------------------------------|-------------------------------------------------------------------------|
 | tokens (of any type)                                               | username                                      | tenant id                                                               |
