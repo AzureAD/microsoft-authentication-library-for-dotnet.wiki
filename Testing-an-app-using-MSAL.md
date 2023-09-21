@@ -17,7 +17,7 @@ If you have Conditional Access configured, automating around it will be difficul
 
 Pros: end to end testing with real tokens  
 
-Cons: UI automation is flaky. It's tedious to automate the login screens. Live accounts and "Work and School" have slightly different UI flows.
+Cons: UI automation is flaky. It's tedious to automate the login screens. Live accounts and "Work and School" have slightly different UI flows. You can't automate 2FA / MFA, but you can provision a test user for which MFA does not apply.
 
 **Strategy 2**: Use ROPC (Username/Password flow) to get tokens and test only your controllers
 
