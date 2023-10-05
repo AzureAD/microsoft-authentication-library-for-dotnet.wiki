@@ -1,1 +1,1 @@
-## **Documentation moved to [docs.microsoft.com](https://docs.microsoft.com/azure/active-directory/develop/msal-net-migration-ios-broker)**
+See [Migrate iOS applications that use Microsoft Authenticator from ADAL.NET to MSAL.NET](https://learn.microsoft.com/entra/msal/dotnet/how-to/migrate-ios-broker).
