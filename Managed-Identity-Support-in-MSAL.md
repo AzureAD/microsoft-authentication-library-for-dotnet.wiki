@@ -1,1 +1,1 @@
-See https://aka.ms/msal-net-managed-identity
+See [Managed identity with MSAL.NET](https://aka.ms/msal-net-managed-identity).
