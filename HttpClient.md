@@ -1,1 +1,1 @@
-Docs moved to https://learn.microsoft.com/entra/msal/dotnet/advanced/httpclient
+See [Providing your own HttpClient, supporting HTTP proxies, and customization of user agent headers](https://learn.microsoft.com/entra/msal/dotnet/advanced/httpclient).
