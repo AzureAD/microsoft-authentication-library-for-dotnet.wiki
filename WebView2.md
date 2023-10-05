@@ -1,3 +1,1 @@
->⚠️ **Note**
->
->This page moved to [Microsoft Learn](https://learn.microsoft.com/entra/msal/dotnet/advanced/webview2).
+See [Using WebView2 with MSAL.NET](https://learn.microsoft.com/entra/msal/dotnet/advanced/webview2).
