@@ -1,1 +1,1 @@
-## **Documentation moved to [docs.microsoft.com](https://docs.microsoft.com/azure/active-directory/develop/msal-net-migration-android-broker)**
+See [Migrate Android applications that use a broker from ADAL.NET to MSAL.NET](https://learn.microsoft.com/entra/msal/dotnet/how-to/migrate-android-broker).
