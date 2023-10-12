@@ -1,1 +1,1 @@
-Now see [Sample code - case of ASP.NET Core applications](Client-Applications#sample-code---case-of-aspnet-core-applications)
+See [Public client and confidential client applications](https://learn.microsoft.com/azure/active-directory/develop/msal-client-applications).
