@@ -1,1 +1,1 @@
-## **Documentation moved to [docs.microsoft.com](https://docs.microsoft.com/azure/active-directory/develop/msal-net-system-browser-android-considerations)**
+See [Xamarin Android system browser considerations for using MSAL.NET](https://learn.microsoft.com/azure/active-directory/develop/msal-net-system-browser-android-considerations).
