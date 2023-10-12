@@ -1,1 +1,1 @@
-## **Documentation moved to [docs.microsoft.com](https://docs.microsoft.com/azure/active-directory/develop/msal-net-xamarin-ios-considerations)**
+See [Considerations for using Xamarin iOS with MSAL.NET](https://learn.microsoft.com/azure/active-directory/develop/msal-net-xamarin-ios-considerations).
