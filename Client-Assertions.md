@@ -1,2 +1,1 @@
-The documentation has now moved to https://docs.microsoft.com/azure/active-directory/develop/msal-net-client-assertions
-the previous wiki page is available from [Client Assertions.old](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Client-Assertions.old)
+See [Confidential client assertions](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/web-apps-apis/confidential-client-assertions).
