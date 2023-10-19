@@ -1,4 +1,4 @@
-> This is for MSAL.NET 2.x. if you are interested in MSAL.NET 3.x see [Username Password in MSAL.NET 3.x](Username-Password-Authentication)
+> This page is for an older MSAL.NET version. See [Username and password (ROPC) authentication with MSAL.NET](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/desktop-mobile/username-password-authentication) for updated documentation.
 
 ## Username / Password flow
 
