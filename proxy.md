@@ -1,1 +1,1 @@
-See https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/httpclient
+See [Providing your own HttpClient, supporting HTTP proxies, and customization of user agent headers](https://learn.microsoft.com/entra/msal/dotnet/advanced/httpclient).
