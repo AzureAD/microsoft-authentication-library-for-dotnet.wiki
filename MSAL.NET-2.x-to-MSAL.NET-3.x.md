@@ -1,3 +1,5 @@
+> See [Microsoft Authentication Library for .NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/) for updated documentation.
+
 This page explains how to change the code to move from the MSAL 2.x to MSAL 3.x
 
 ```CSharp
