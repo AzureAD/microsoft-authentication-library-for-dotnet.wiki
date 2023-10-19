@@ -1,1 +1,1 @@
-See our [Contributing](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/main/CONTRIBUTING.md) guide.
+See the [Contributing](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/main/CONTRIBUTING.md) guide.
