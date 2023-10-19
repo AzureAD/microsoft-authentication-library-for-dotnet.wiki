@@ -1,6 +1,4 @@
-> This page is for MSAL 2.x
-> 
-> If you are interested in MSAL 3.x, please see [exceptions](exceptions)
+> This page is for an older MSAL.NET version. See [Exceptions in MSAL.NET](https://learn.microsoft.com/entra/msal/dotnet/advanced/exceptions/) for updated documentation.
 
 ### Exceptions in MSAL.NET
 
