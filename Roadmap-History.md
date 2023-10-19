@@ -1,6 +1,6 @@
-## Roadmap
+See [past releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases) and [planned work](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/milestones).
 
-See [current roadmap here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki).
+## Roadmap
 
 Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
