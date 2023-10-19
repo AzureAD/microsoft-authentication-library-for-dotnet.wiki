@@ -1,3 +1,5 @@
+> This page is for an older MSAL.NET version. See [Client credential flows in MSAL.NET](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/web-apps-apis/client-credential-flows) for updated documentation.
+
 ## Client credential flows in MSAL.NET 2.x
 
 > This article is for MSAL.NET 3.x. If you are interested in MSAL.NET 3.x, please visit [Client credential flows in MSAL.NET](Client-credential-flows)
