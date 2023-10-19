@@ -1,3 +1,5 @@
+> This page is for an older MSAL.NET version. See [Acquiring tokens interactively](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/desktop-mobile/acquiring-tokens-interactively) for updated documentation.
+
 ## AcquireTokenAsync
 In MSAL.NET, all the overrides of ``AcquireTokenAsync`` are interactive. 
 
