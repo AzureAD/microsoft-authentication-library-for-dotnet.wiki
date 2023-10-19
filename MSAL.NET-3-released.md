@@ -1,3 +1,5 @@
+> See [Microsoft Authentication Library for .NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/) for updated documentation.
+
 # MSAL.NET 3.0.0 released
 
 ## Overview
