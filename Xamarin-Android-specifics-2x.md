@@ -1,1 +1,1 @@
-## **Documentation moved to [docs.microsoft.com](https://docs.microsoft.com/azure/active-directory/develop/msal-net-xamarin-android-considerations)**
+See [Using MSAL.NET With MAUI and Xamarin](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/desktop-mobile/xamarin).
