@@ -1,2 +1,1 @@
-## **Documentation moved to [docs.microsoft.com](https://docs.microsoft.com/azure/active-directory/develop/msal-net-xamarin-android-considerations)**
-
+See [Configuration requirements and troubleshooting tips for Xamarin Android with MSAL.NET](https://learn.microsoft.com/azure/active-directory/develop/msal-net-xamarin-android-considerations).
