@@ -1,6 +1,4 @@
-> This page is for MSAL 2.x
-> 
-> If you are interested in MSAL 3.x, please see [on behalf of](on-behalf-of)
+> This page is for an older MSAL.NET version. See [On-behalf-of flows with MSAL.NET](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/web-apps-apis/on-behalf-of-flow) for updated documentation.
 
 ## Getting tokens on behalf of a user (Service to service calls)
 
