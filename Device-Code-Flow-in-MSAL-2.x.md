@@ -1,6 +1,4 @@
-> This page is for MSAL 2.x
-> 
-> If you are interested in MSAL 3.x, please see [Device code flow in MSAL](Device-Code-Flow)
+> This page is for an older MSAL.NET version. See [Using Device Code Flow in MSAL.NET](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/desktop-mobile/device-code-flow) for updated documentation.
 
 ## Why would you use Device Code Flow?
 
