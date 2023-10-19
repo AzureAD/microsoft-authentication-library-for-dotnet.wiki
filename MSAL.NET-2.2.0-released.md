@@ -1,3 +1,5 @@
+> See [Microsoft Authentication Library for .NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/) for updated documentation.
+
 MSAL.NET 2.2.0 released on October 2018 on top of [MSAL.NET 2.1](MSAL-.NET-2.1-released)
 
 ## MSAL.NET 2.2.0 now supports Device Code Flow. 
