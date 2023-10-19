@@ -1,1 +1,1 @@
-See https://aka.ms/msal-net-region-discovery.
+See [Region discovery troubleshooting](https://learn.microsoft.com/entra/msal/dotnet/resources/region-discovery-troubleshooting).
