@@ -1,3 +1,5 @@
+> See [Microsoft Authentication Library for .NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/) for updated documentation.
+
 # MSAL.NET 4.2.1 released
 
 We are excited to announce the release of MSAL.NET 4.2.1 which brings a number of new features:
