@@ -1,3 +1,5 @@
+> This page is for an older MSAL.NET version. See [Understanding the AcquireTokenAsync API](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/acquiretokensilentasync-api) for updated documentation.
+
 ### Token are cached
 
 Once MSAL.NET has acquired a user token to call  a Web API, it caches it. Next time the application wants a token, it should first call ``AcquireTokenSilentAsync`` first, to verify if an acceptable token is in the cache, or can get derived. If not, a call to AcquireTokenAsync (in public client applications), or AcquireTokenXXX in confidential client applications will be needed. The only exceptions are:
