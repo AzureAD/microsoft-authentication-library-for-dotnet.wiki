@@ -1,1 +1,1 @@
-See [Use Microsoft Authenticator or Intune Company Portal on Xamarin applications](https://learn.microsoft.com/en-us/azure/active-directory/develop/msal-net-use-brokers-with-xamarin-apps).
+See [Use Microsoft Authenticator or Intune Company Portal on Xamarin applications](https://learn.microsoft.com/azure/active-directory/develop/msal-net-use-brokers-with-xamarin-apps).
