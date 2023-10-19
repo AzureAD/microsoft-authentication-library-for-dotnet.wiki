@@ -1,4 +1,4 @@
-> This page is for an older MSAL.NET version. See [Using MSAL.NET to get tokens by authorization code (for web sites)](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/web-apps-apis/authorization-codes) for an updated documentation.
+> This page is for an older MSAL.NET version. See [Using MSAL.NET to get tokens by authorization code (for web sites)](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/web-apps-apis/authorization-codes) for updated documentation.
 
 ### Getting tokens by authorization code (Web Sites)
 When users login to Web applications (web sites) using Open Id connect, the web application receives an authorization code which it can redeem to acquire a token for Web APIs.
