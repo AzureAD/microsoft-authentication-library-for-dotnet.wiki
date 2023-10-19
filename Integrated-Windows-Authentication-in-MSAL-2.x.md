@@ -1,6 +1,4 @@
-> This page is for MSAL 2.x
-> 
-> If you are interested in MSAL 3.x, please see [Integrated Windows Authentication in MSAL](Integrated-Windows-Authentication)
+> This page is for an older MSAL.NET version. See [Using MSAL.NET with Integrated Windows Authentication (IWA)](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/desktop-mobile/integrated-windows-authentication) for updated documentation.
 
 ## Integrated Windows Authentication
 
