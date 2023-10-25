@@ -12,56 +12,6 @@ We recommend using higher level SDKs like Microsoft.Identity.Web and Azure.Ident
 
 # MSAL experience
 
-## MSI CAE
-
-```csharp
-
-public async AuthenticationResult GetMsiTokenAsync(string claims)
-{
-    ManagedIdentityApplication mia = ManagedIdentityApplication
-                                         .Create(ManagedIdentityType.SystemAssigned)
-                                         .WithClientCapabilities(new[] {"cp1"} );
-
-    // if claims are not null, cache is bypassed and a new token is acquired.
-    var authResult = await mia.AcquireToken("https://management.arm.com/.default")
-                              .WithClaims(claims) 
-                              .ExecuteAsync();
-
-    return authResult;
-}
-
-
-public async HttpResponse CallProtectedApi(AuthenticationResult ar, HttpRequest request)
-{
-    request.Headers.Authorization.Add(ar.GetAuthorizationHeader());
-    HttpResponse response = await s_httpClient.SendAsync(request);
-
-    if (response.StatusCode == 401)
-    { 
-        string claims = ParseClaimsChallenge(response);
-        if (claims != null) 
-        {
-            AuthenticationResult arWithClaims = GetMsiTokenAsync(claims);
-            return CallProtectedApi(arWithClaims);  // TODO: break the recursion loop after 1-2 attempts
-        }
-    }
- 
-    return response;
-    
-}
-
-string ParseClaimsChallenge(HttpResponse response)
-{
-    var params = WWWAuthenticeHeaders.Parse(response);
-    return params.Claims;
-}
-
-private static HttpClient s_httpClient = new HttpClient();
-
-public static HttpClient GetHttpClient()
-{
-   return s_httpClient;
-}
 
 ```
 
@@ -69,14 +19,14 @@ public static HttpClient GetHttpClient()
 
 ```csharp
 
-public async AuthenticationResult GetMsiTokenAsync(string claims)
+public async AuthenticationResult GetMsiTokenAsync(string resource, string claims )
 {
     ManagedIdentityApplication mia = ManagedIdentityApplication
                                          .Create(ManagedIdentityType.SystemAssigned)
                                          .WithClientCapabilities(new[] {"cp1"} );
 
     // if claims are not null, cache is bypassed and a new token is acquired.
-    var authResult = await mia.AcquireToken("https://management.arm.com/.default")
+    var authResult = await mia.AcquireToken(resource)
                               .WithClaims(claims) 
                               .TryMtlsProofOfPosession() // if resource doesn't support it, we'll still get a Bearer
                               .ExecuteAsync();
@@ -85,7 +35,7 @@ public async AuthenticationResult GetMsiTokenAsync(string claims)
 }
 
 
-public async HttpResponse CallProtectedApi(AuthenticationResult ar, HttpRequest request)
+public async HttpResponse CallProtectedApiAsync(AuthenticationResult ar, HttpRequest request)
 {
     request.Headers.Authorization.Add(ar.GetAuthorizationHeader());
     var httpClient = GetHttpClient(ar.MtlsCertificate);
@@ -124,4 +74,16 @@ public static HttpClient GetHttpClient(X509Certificate2 certificate)
    
 }
 
+// ORCHESTRATION LOGIC
+
+var ar = await GetMsiTokenAsync("https://arm.management.com/.default", claims: null);
+HttpRequest request = new HttpRequest("https://arm.management.com/list_stuff");
+HttpResponse response = await CallProtectedApiAsync(ar, request);
+
+
 ```
+
+### FIC + CAE + TB
+
+// Leg1 - get MSI token 
+var ar = await GetMsiTokenAsync("https://arm.management.com/.default");
