@@ -1,3 +1,6 @@
+> This page is for an older MSAL.NET version. See [Microsoft Authentication Library for .NET
+](https://learn.microsoft.com/entra/msal/dotnet/) for updated documentation.
+
 ### Registering your application with the Microsoft identity platform for developers.
 Before using MSAL.NET you will have to [register your applications](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app) with the Microsoft Identity platform for developers (formerly named Azure AD v2.0)
 
