@@ -2,7 +2,7 @@
 
 | SDK            | MSI CAE support | MSI TB support | FIC CAE | FIC TB | Ease of use |
 |----------------|-----------------|----------------|---------|--------|-------------|
-| MSAL           | private preview | N              | Y        | N      | Hard        |
+| MSAL           | private preview | N              | ?       | N      | Hard        |
 | ID.Web         | in progress [work item](https://github.com/AzureAD/microsoft-identity-web/issues/2550)               | N              | in progress [work item](https://github.com/AzureAD/microsoft-identity-web/issues/2550)      | N      | Easy        |
 | Azure.Identity | N               | N              | N       | N      | ?           |
 
