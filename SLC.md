@@ -62,11 +62,6 @@ It is helpful to review the [existing sample](https://github.com/Azure-Samples/a
 // "Copy to Output Directory" property of the appsettings.json file is "Copy if newer").
 var tokenAcquirerFactory = TokenAcquirerFactory.GetDefaultInstance();
 
-// Add console logging or other services if you wish
-tokenAcquirerFactory.Services.AddLogging(
-    (loggingBuilder) => loggingBuilder.SetMinimumLevel(LogLevel.Warning)
-                                      .AddConsole());
-
 // Create a downstream API service named 'MyApi' which comes loaded with several
 // utility methods to make HTTP calls to the DownstreamApi configurations found
 // in the "MyWebApi" section of your appsettings.json file.
