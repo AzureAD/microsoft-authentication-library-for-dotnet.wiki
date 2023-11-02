@@ -3,7 +3,7 @@
 | SDK            | MSI CAE support | MSI TB support | FIC CAE | FIC TB | Ease of use |
 |----------------|-----------------|----------------|---------|--------|-------------|
 | MSAL           | private preview | N              | Y        | N      | Hard        |
-| ID.Web         | N               | N              | N [work item](https://github.com/AzureAD/microsoft-identity-web/issues/2550)      | N      | Easy        |
+| ID.Web         | in progress [work item](https://github.com/AzureAD/microsoft-identity-web/issues/2550)               | N              | in progress [work item](https://github.com/AzureAD/microsoft-identity-web/issues/2550)      | N      | Easy        |
 | Azure.Identity | N               | N              | N       | N      | ?           |
 
 ## When to use which SDK?
@@ -84,22 +84,58 @@ Console.WriteLine($"result = {result?.Count()}");
 <details>
 <summary>FIC</summary>
 
-```csharp
+### Config 
+```json
+{​
+
+ "AzureAd": {​
+
+   "Instance": "https://login.microsoftonline.com/",​
+   "TenantId": "7f58f645-c190-4ce5-9de4-e2b7acd2a6ab",​
+   "ClientId": "56c9a633-236e-45ee-9af1-a53d9811fbd6",​
+   "ClientCredentials": [​
+    {​
+      "SourceType": "SignedAssertionFromManagedIdentity",​
+      "ManagedIdentityClientId": "02c0b640-8e3d-405e-999d-4781f2f0438a" # ignore for System Assigned 
+
+    }]​
+
+},
 ```
 
+> [!NOTE]  
+> The code is identical to the client_credentials code / MSI code above. It's all config driven.
+
+```csharp
+// Get the Token acquirer factory instance. By default it reads an appsettings.json
+// file if it exists in the same folder as the app (make sure that the 
+// "Copy to Output Directory" property of the appsettings.json file is "Copy if newer").
+var tokenAcquirerFactory = TokenAcquirerFactory.GetDefaultInstance();
+
+// Create a downstream API service named 'MyApi' which comes loaded with several
+// utility methods to make HTTP calls to the DownstreamApi configurations found
+// in the "MyWebApi" section of your appsettings.json file.
+tokenAcquirerFactory.Services.AddDownstreamApi("MyApi",
+    tokenAcquirerFactory.Configuration.GetSection("MyWebApi"));
+var sp = tokenAcquirerFactory.Build();
+
+// Extract the downstream API service from the 'tokenAcquirerFactory' service provider.
+var api = sp.GetRequiredService<IDownstreamApi>();
+
+// You can use the API service to make direct HTTP calls to your API. Token
+// acquisition is handled automatically based on the configurations in your
+// appsettings.json file.
+var result = await api.GetForAppAsync<IEnumerable<TodoItem>>("MyApi");
+Console.WriteLine($"result = {result?.Count()}");
+```
 
 </details>
-
-## FIC
-
 
 
 # MSAL experience
 
-
-```
-
-
+<details>
+<summary>Vanilla MSI</summary>
 
 ```csharp
 
@@ -166,6 +202,9 @@ HttpResponse response = await CallProtectedApiAsync(ar, request);
 
 
 ```
+</details>
+
+
 
 ### FIC + CAE + TB
 
