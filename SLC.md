@@ -1,21 +1,110 @@
-# Which SDK to use?
+# Which SDKs support the new MSI features ?
 
 | SDK            | MSI CAE support | MSI TB support | FIC CAE | FIC TB | Ease of use |
 |----------------|-----------------|----------------|---------|--------|-------------|
-| MSAL           | Y               | N              | Y       | N      | Hard        |
-| ID.Web         | N               | N              | Y       | N      | Easy        |
+| MSAL           | private preview | N              | Y        | N      | Hard        |
+| ID.Web         | N               | N              | N [work item](https://github.com/AzureAD/microsoft-identity-web/issues/2550)      | N      | Easy        |
 | Azure.Identity | N               | N              | N       | N      | ?           |
 
-## When to use each SDK?
+## When to use which SDK?
 
-We recommend using higher level SDKs like Microsoft.Identity.Web and Azure.Identity; Applications needing full control (e.g. other SDKs) can use MSAL directly.
+We recommend using higher level SDKs where possible:
+
+- Microsoft.Identity.Web 
+- Azure.Identity
+
+Applications needing full control (e.g. other SDKs) can use MSAL directly.
+
+#### How do higher level APIs help?
+
+Microsoft.Identity.Web and Azure.Identity (?) control both:
+
+1. Getting tokens 
+2. Calling protected APIs
+
+MSAL only controls (1) Getting Tokens. CAE and TB require auth logic to cover (2) Calling Protected APIs, such as interpreting 401 responses, parsing WWW-Authenticate headers, opening MTLS connections etc.
+
+# Id.Web Experience
+
+It is helpful to review the [existing sample](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/1-Call-MSGraph/daemon-console) for performing client_credentials: 
+
+<details>
+<summary>Vanilla MSI</summary>
+
+### Configuration 
+
+```JSON
+ "DownstreamApis": {
+        "allUsers": {
+            "BaseUrl": "https://graph.microsoft.com/v1.0",
+            "RelativePath": "/users",
+            "Scopes": [ "https://graph.microsoft.com/.default" ],
+            "AcquireTokenOptions" : {
+               "UseManagedIdentity": {
+                    // No property = system-assigned
+                    // For user-assigned set ClientID, ObjectId or HostResource
+               }
+             }
+         }
+       }
+
+```
+
+#### Code
+
+> [!NOTE]  
+> The code is identical to client_credentials, only the configuration differs
+
+
+```csharp
+// Get the Token acquirer factory instance. By default it reads an appsettings.json
+// file if it exists in the same folder as the app (make sure that the 
+// "Copy to Output Directory" property of the appsettings.json file is "Copy if newer").
+var tokenAcquirerFactory = TokenAcquirerFactory.GetDefaultInstance();
+
+// Add console logging or other services if you wish
+tokenAcquirerFactory.Services.AddLogging(
+    (loggingBuilder) => loggingBuilder.SetMinimumLevel(LogLevel.Warning)
+                                      .AddConsole());
+
+// Create a downstream API service named 'MyApi' which comes loaded with several
+// utility methods to make HTTP calls to the DownstreamApi configurations found
+// in the "MyWebApi" section of your appsettings.json file.
+tokenAcquirerFactory.Services.AddDownstreamApi("MyApi",
+    tokenAcquirerFactory.Configuration.GetSection("MyWebApi"));
+var sp = tokenAcquirerFactory.Build();
+
+// Extract the downstream API service from the 'tokenAcquirerFactory' service provider.
+var api = sp.GetRequiredService<IDownstreamApi>();
+
+// You can use the API service to make direct HTTP calls to your API. Token
+// acquisition is handled automatically based on the configurations in your
+// appsettings.json file.
+var result = await api.GetForAppAsync<IEnumerable<TodoItem>>("MyApi");
+Console.WriteLine($"result = {result?.Count()}");
+```
+
+</details>
+
+<details>
+<summary>FIC</summary>
+
+```csharp
+```
+
+
+</details>
+
+## FIC
+
+
 
 # MSAL experience
 
 
 ```
 
-## MSI CAE + TB
+
 
 ```csharp
 
