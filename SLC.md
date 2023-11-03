@@ -31,7 +31,7 @@ MSAL only controls (1) Getting Tokens. CAE and TB require auth logic to cover (2
 It is helpful to review the [existing sample](https://github.com/Azure-Samples/active-directory-dotnetcore-daemon-v2/tree/master/1-Call-MSGraph/daemon-console) for performing client_credentials: 
 
 <details>
-<summary>Vanilla MSI</summary>
+<summary>Simple MSI</summary>
 
 ### Configuration 
 
@@ -137,7 +137,7 @@ Console.WriteLine($"result = {result?.Count()}");
 # MSAL experience
 
 <details>
-<summary>Vanilla MSI</summary>
+<summary>Simple MSI</summary>
 
 ```csharp
 
