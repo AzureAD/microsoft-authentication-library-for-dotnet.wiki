@@ -336,5 +336,5 @@ var authResult = await GetTokenUsingFicAsync(new Options() { ClientId = id, Tena
 HttpRequest request = new HttpRequest("https://arm.management.com/list_stuff");
 HttpResponse response = await CallProtectedApiAsync(ar, request);
 ```
-
+</details>
 
