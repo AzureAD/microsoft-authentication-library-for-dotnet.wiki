@@ -228,7 +228,113 @@ HttpResponse response = await CallProtectedApiAsync(ar, request);
 </details>
 
 
+<details>
+<summary>FIC</summary>
 
-### FIC + CAE + TB
+```csharp
 
-IN progress...
+
+// Leg 1 - get MSI token (identical to vanilla MSI but with resource hardcoded)
+public async Task<AuthenticationResult> GetMsiTokenAsync(string claims)
+{
+    ManagedIdentityApplication mia = ManagedIdentityApplication
+                                         .Create(ManagedIdentityType.SystemAssigned)
+                                         .WithClientCapabilities(new[] {"cp1"} ); // NEW: claims support for MSI
+
+    // if claims are not null, cache is bypassed and a new token is acquired.
+    var authResult = await mia.AcquireToken("api://AzureADTokenExchange/.default")
+                              // NEW: claims support
+                              .WithClaims(claims) 
+                              // NEW: MTLS POP support (if EITHER client or resource don't support MTLS, Bearer token will be issued)
+                              .TryMtlsProofOfPosession() 
+                              .ExecuteAsync();
+
+    // App may choose to monitor the following:
+
+    // Claim challenges are only supported when new IMDS SLC endpoint is deployed (TBD on key provisioning)
+    Metrics.Log("cae_support", mia.IsClaimsChallengeSupported());
+
+    // MTLS is supported by the client if IMDS SLC endpoint is deployed and a KeyGuard key is found (TBD on key provisioning)
+    Metrics.Log("mtls_client_support", mia.IsMtlsSupportedByClient());
+
+    // For POP token to be issued, both client and RP must provide support 
+    Metrics.Log("token_type", authResult.TokenType); // Bearer or MTLS-POP (?)
+
+    return authResult;
+}
+
+// Leg 2 - use MSI token as assertion
+public async Task<AuthenticationResult> GetTokenUsingFicAsync(AuthOptions options, string claims = null)
+{     
+     AuthenticationResult msiAuthResult = await GetMsiTokenAsync();
+     
+     var builder =  ConfidentialClientApplicationBuilder
+                        .Create(options.ClientId)  
+                        .WithClientCapabilities(new[] "cp1")
+                        // Note: other options such as Tenant ID, host etc. should be configured
+                        .WithAssertion(msiAuthResult.AccessToken)
+     
+     bool isMtlsBoundToken = result.TokenType == "MTLS";
+     
+     if (isMtlsBoundToken)
+     {
+           // For ConfidentialClient, the cert must be specified explicitly for non-FIC flows ?          
+           builder = builder.TryMtlsProofOfPosession(msiAuthResult.MtlsCertificate);
+     }
+     
+     var cca = builder.Build();
+     var result = await cca.AcquireTokenForClient(options.Scope).WithClaims(claims).ExecuteAsync();
+     
+     return result;
+}
+
+// 3. Call protected API and handle CAE - identical to MSI case
+public async HttpResponse CallProtectedApiAsync(AuthenticationResult ar, HttpRequest request)
+{
+    // 1. Add auth header which can be "Bearer eyXYZ" or "MTLS? eyXYZ"
+    request.Headers.Authorization.Add(ar.GetAuthorizationHeader());
+
+    // 2. Create HTTP client with client MTLS cert to talk to resource
+    var httpClient = GetHttpClient(ar.MtlsCertificate);    
+    HttpResponse response = await s_httpClient.SendAsync(request);
+
+    // 3. If response is 401, perform the CAE dance
+    if (response.StatusCode == 401)
+    { 
+        // parse the WWWAuthenticate header and look for claim challenge
+        string claims = WWWAuthenticateHeaders.Parse(response);
+        if (claims != null) 
+        {
+            AuthenticationResult arWithClaims = GetTokenUsingFicAsync(claims);
+
+            // TODO: break the recursion loop after 1-2 attempts
+            return CallProtectedApi(arWithClaims);  
+        }
+    }
+ 
+    return response;
+    
+}
+
+private static ConcurrentDictionary<string, HttpClient> s_httpClients = 
+   new ConcurrentDictionary<string, HttpClient>();
+
+public static HttpClient GetHttpClient(X509Certificate2 certificate)
+{
+   if (certificate=null) { 
+      return s_httpClients.GetOrAdd("non_mtls", (cert) => return new HttpClient());
+   }
+   
+    return s_httpClients.GetOrAdd(cert.Thumbprint, (cert) => return new HttpClient() { ClientCertificate = cert);
+   
+}
+
+// ORCHESTRATION LOGIC
+
+var assertionResult = await GetMsiTokenAsync(claims: null);
+var authResult = await GetTokenUsingFicAsync(new Options() { ClientId = id, TenantId = tid }, claims: null)
+HttpRequest request = new HttpRequest("https://arm.management.com/list_stuff");
+HttpResponse response = await CallProtectedApiAsync(ar, request);
+```
+
+
