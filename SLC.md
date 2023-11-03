@@ -231,5 +231,4 @@ HttpResponse response = await CallProtectedApiAsync(ar, request);
 
 ### FIC + CAE + TB
 
-// Leg1 - get MSI token 
-var ar = await GetMsiTokenAsync("https://arm.management.com/.default");
+IN progress...
