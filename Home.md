@@ -1,3 +1,3 @@
->👋 **Note**
+> :information_source: **Note**
 >
->Documentation for MSAL.NET has [moved to Microsoft Learn](https://learn.microsoft.com/entra/msal/dotnet/).
+>Documentation for MSAL Python has [moved to Microsoft Learn](https://learn.microsoft.com/entra/msal/dotnet/).
