@@ -1,1 +1,0 @@
-See [Using MSAL.NET with UWP applications](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/desktop-mobile/uwp).
