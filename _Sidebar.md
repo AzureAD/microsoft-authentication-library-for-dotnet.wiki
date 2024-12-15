@@ -16,8 +16,7 @@
 - [AcquireTokenInteractive](Acquiring-tokens-interactively)
 - [WAM - the Windows broker](wam) 
 - [.NET Core](System-Browser-on-.Net-Core)
-- [Xamarin Docs](Xamarin-Docs)
-- [UWP](UWP-specifics)
+- [Maui Docs](Xamarin-Docs)
 - [Custom Browser](CustomWebUi)
 - Applying an [AAD B2C policy](AAD-B2C-specifics)
 - [Integrated Windows Authentication](Integrated-Windows-Authentication) for domain or AAD joined machines
