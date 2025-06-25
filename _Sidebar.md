@@ -12,6 +12,11 @@
 ### Acquiring tokens
 - [AcquireTokenSilent](AcquireTokenSilentAsync-using-a-cached-token)
 
+#### Web Apps / Web APIs / daemon apps
+- [Acquiring a token for the app](Client-credential-flows)
+- [Acquiring a token on behalf of a user](on-behalf-of) in Web APIs
+- [Acquiring a token by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) in Web Apps
+
 #### Desktop/Mobile apps
 - [AcquireTokenInteractive](Acquiring-tokens-interactively)
 - [WAM - the Windows broker](wam) 
@@ -24,13 +29,9 @@
 - [Device Code Flow](Device-Code-Flow) for devices without a Web browser
 - [ADFS support](ADFS-support)
 
-#### Web Apps / Web APIs / daemon apps
-- [Acquiring a token for the app](Client-credential-flows)
-- [Acquiring a token on behalf of a user](on-behalf-of) in Web APIs
-- [Acquiring a token by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) in Web Apps
-
 ### Advanced topics
 - [High Availability](High-availability)
+- [Regional](regional)
 - [Token cache serialization](token-cache-serialization)
 - [Logging](logging)
 - [Exceptions in MSAL](exceptions)
@@ -50,10 +51,6 @@
 - Using in [Azure functions](msal-net-in-azure-functions)
 - [Extract info from WWW-Authenticate headers](WWW-Authenticate-parameters)
 - [SPA Authorization Code](SPA-Authorization-Code)
-
-### News
-- [Releases](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/releases)
-- [iOS12 Security Advisory](https://github.com/AzureAd/microsoft-authentication-library-for-dotnet/wiki/iOS12)
 
 ### FAQ
 - [Device authentication errors](device-authentication-errors)
