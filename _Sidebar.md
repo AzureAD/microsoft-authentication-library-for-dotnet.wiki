@@ -16,6 +16,7 @@
 - [Acquiring a token for the app](Client-credential-flows)
 - [Acquiring a token on behalf of a user](on-behalf-of) in Web APIs
 - [Acquiring a token by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) in Web Apps
+- [Credentials] Credentials
 
 #### Desktop/Mobile apps
 - [AcquireTokenInteractive](Acquiring-tokens-interactively)
