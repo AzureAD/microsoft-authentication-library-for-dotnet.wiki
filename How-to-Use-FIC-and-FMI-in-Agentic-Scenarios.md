@@ -4,9 +4,26 @@ This guide explains how to implement the **agent identity flow** using existing 
 
 > If you're not already familiar with Federated Managed Identity (FMI), Federated Identity Credentials (FIC), and the three-leg agent identity flow, see the [Background: Concepts & Protocol](#background-concepts--protocol) section at the end of this document.
 
+### Minimum SDK Versions
+
+| SDK | Minimum Version |
+|-----|----------------|
+| MSAL .NET | 4.83.3 |
+| MSAL Java | 1.25.0 |
+| MSAL Python | 1.37.0 |
+| MSAL Go | 1.8.0 |
+
+### Architecture: 1 Blueprint CCA + N Agent CCAs
+
+The recommended pattern uses **separate confidential client instances** to naturally isolate token caches:
+
+- **1 Blueprint CCA** — a long-lived confidential client that owns the real certificate credential and handles Leg 1 (FMI token acquisition) for all agents. It must use Subject Name + Issuer (SN+I) authentication.
+- **N Agent CCAs** — one long-lived confidential client per agent app ID. Each agent CCA's assertion callback chains back to the Blueprint to obtain a T1 scoped to that agent, then uses T1 as its client assertion for downstream requests.
+
+Because each confidential client instance has its own in-memory token cache, cache isolation happens naturally — no special cache-key configuration is needed. The Blueprint caches T1 per agent (differentiated by `fmi_path`), and each agent CCA caches T2 and user tokens independently.
+
 ## Contents
 
-- [Architecture: 1 Blueprint CCA + N Agent CCAs](#architecture-1-blueprint-cca--n-agent-ccas)
 - [Implementation Guide](#implementation-guide)
   - [Step 1: Create the Blueprint CCA](#step-1-create-the-blueprint-cca)
   - [Step 2: Create an Agent CCA (one per agent)](#step-2-create-an-agent-cca-one-per-agent)
@@ -17,70 +34,6 @@ This guide explains how to implement the **agent identity flow** using existing 
 - [Cache Behavior Summary](#cache-behavior-summary)
 - [Known Limitations](#known-limitations)
 - [Background: Concepts & Protocol](#background-concepts--protocol)
-
----
-
-## Architecture: 1 Blueprint CCA + N Agent CCAs
-
-The recommended pattern is the same across all four SDKs: create one long-lived Blueprint confidential client that owns the certificate credential and handles Leg 1, then create one long-lived agent confidential client per agent app ID whose assertion callback chains back to the Blueprint. In other words, 1 Blueprint holds the certificate and N agent CCAs use assertion callbacks that delegate Leg 1 to that Blueprint.
-
-In practice, the Blueprint acquires T1 for a specific agent, and the agent client uses that T1 as its client assertion for downstream requests. Because the Blueprint and each agent client are separate instances, cache isolation happens naturally without special cache-key customization.
-
-<details><summary><b>C# (.NET)</b></summary>
-
-The recommended pattern uses **separate `ConfidentialClientApplication` instances** to naturally isolate token caches:
-
-- **1 Blueprint CCA** — holds the real credential (certificate) and handles Leg 1 for all agents
-- **1 Agent CCA per agent** — uses a `WithClientAssertion` callback that chains back to the blueprint CCA for its credential
-
-This separation means each CCA has its own in-memory token cache, which avoids cache key collisions without any special configuration.
-
-</details>
-
-<details><summary><b>Java</b></summary>
-
-The same multi-CCA pattern applies in MSAL Java. The key API differences from .NET:
-
-- **Assertion callbacks** use `Function<AssertionRequestOptions, String>` (synchronous) via `ClientCredentialFactory.createFromCallback()`
-- **FMI path** is set via `ClientCredentialParameters.builder(...).fmiPath(agentAppId)`
-- **UserFIC** is invoked via `cca.acquireToken(UserFederatedIdentityCredentialParameters)` — and unlike .NET, Java's implementation includes **built-in cache-then-network** behavior (no need to call `acquireTokenSilently` separately for the first cached hit)
-- **SN+I authentication** is enabled via `.sendX5c(true)` on the builder
-
-</details>
-
-<details><summary><b>Python</b></summary>
-
-The pattern in Python mirrors the .NET and Java approach: separate `ConfidentialClientApplication` instances provide natural cache isolation.
-
-- **1 Blueprint CCA** — holds the certificate credential and handles Leg 1
-- **1 Agent CCA per agent** — uses a `client_assertion` callable that chains back to the blueprint
-
-**Key Python differences**:
-- Credentials are specified as **dicts** — e.g., `{"private_key_pfx_path": path, "public_certificate": True}` for certificates or `{"client_assertion": callable}` for assertion callbacks
-- Token results are **dicts** (not typed objects) — access via `result["access_token"]`, `result.get("token_source")`
-- Assertion callbacks can accept a **context dict** with `client_id`, `token_endpoint`, and `fmi_path` — MSAL detects this via `inspect.signature`
-- There are no async/sync variants — all MSAL Python APIs are synchronous
-
-</details>
-
-<details><summary><b>Go</b></summary>
-
-The Go implementation follows the same multi-CCA pattern. In Go, `confidential.Client` is a value type (not a pointer), and credential creation uses factory functions:
-
-- **1 Blueprint Client** — holds the certificate credential via `NewCredFromCert`, handles Leg 1
-- **1 Agent Client per agent** — uses `NewCredFromAssertionCallback` to chain back to the blueprint
-
-Each `confidential.Client` has its own in-memory token cache, providing natural isolation.
-
-**Key Go differences**:
-- `NewCredFromAssertionCallback` returns `Credential` directly (no error) — the callback is `func(context.Context, AssertionRequestOptions) (string, error)`
-- `AssertionRequestOptions` includes an `FMIPath` field when `WithFMIPath` is set
-- Token results are `AuthResult` structs — `result.AccessToken`, `result.Account`, `result.Metadata.TokenSource`
-- User identification uses **option functions**: `WithUserFICUsername(upn)` or `WithUserObjectID(oid)` (mutually exclusive)
-- All APIs take a `context.Context` parameter and return `(AuthResult, error)`
-- SNI is enabled via the `WithX5C()` client option
-
-</details>
 
 ---
 
