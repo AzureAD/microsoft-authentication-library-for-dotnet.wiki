@@ -13,15 +13,6 @@ This guide explains how to implement the **agent identity flow** using existing 
 | MSAL Python | 1.37.0 |
 | MSAL Go | 1.8.0 |
 
-### Architecture: 1 Blueprint CCA + N Agent CCAs
-
-The recommended pattern uses **separate confidential client instances** to naturally isolate token caches:
-
-- **1 Blueprint CCA** — a long-lived confidential client that owns the real certificate credential and handles Leg 1 (FMI token acquisition) for all agents. It must use Subject Name + Issuer (SN+I) authentication.
-- **N Agent CCAs** — one long-lived confidential client per agent app ID. Each agent CCA's assertion callback chains back to the Blueprint to obtain a T1 scoped to that agent, then uses T1 as its client assertion for downstream requests.
-
-Because each confidential client instance has its own in-memory token cache, cache isolation happens naturally — no special cache-key configuration is needed. The Blueprint caches T1 per agent (differentiated by `fmi_path`), and each agent CCA caches T2 and user tokens independently.
-
 ## Contents
 
 - [Implementation Guide](#implementation-guide)
@@ -38,6 +29,15 @@ Because each confidential client instance has its own in-memory token cache, cac
 ---
 
 ## Implementation Guide
+
+At a high level, the recommended pattern uses **separate confidential client instances** to naturally isolate token caches:
+
+- **1 Blueprint CCA** — a long-lived confidential client that owns the real certificate credential and handles Leg 1 (FMI token acquisition) for all agents. It must use Subject Name + Issuer (SN+I) authentication.
+- **N Agent CCAs** — one long-lived confidential client per agent app ID. Each agent CCA's assertion callback chains back to the Blueprint to obtain a T1 scoped to that agent, then uses T1 as its client assertion for downstream requests.
+
+Because each confidential client instance has its own in-memory token cache, cache isolation happens naturally — no special cache-key configuration is needed. The Blueprint caches T1 per agent (differentiated by `fmi_path`), and each agent CCA caches T2 and user tokens independently.
+
+You can then perform each leg of the agent identity flow independantly as needed to retrieve tokens from either the identity provider or the relevant confidential client instance's in-memory token cache.
 
 ### Step 1: Create the Blueprint CCA
 
