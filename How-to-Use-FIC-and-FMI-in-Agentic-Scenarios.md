@@ -1132,41 +1132,6 @@ cached, _ := service.AcquireUserTokenSilent(ctx, "AGENT_APP_ID", graphScopes, re
 
 ---
 
-## Cache Behavior Summary
-
-The multi-CCA pattern provides natural cache isolation with no special configuration. This applies to MSAL .NET, MSAL Java, MSAL Python, and MSAL Go:
-
-| Token | Cache location | Key components | Isolation mechanism |
-|-------|---------------|----------------|-------------------|
-| T1 (FMI) | Blueprint CCA app cache | `blueprintClientId` + scope + `fmi_path` | `fmi_path` differentiates per agent |
-| T2 (instance) | Agent CCA app cache | `agentAppId` + scope | Separate CCA instance per agent |
-| User token | Agent CCA user cache | `homeAccountId` + `agentAppId` + scope | Different users → different `homeAccountId`; different agents → different CCA |
-
-**Token refresh**: When a cached access token expires, silent retrieval uses the refresh token and the agent CCA's assertion callback (which chains back to the blueprint) to obtain a fresh access token. This works automatically in all four SDKs.
-
-**Removing a user**: In .NET, call `RemoveAsync(account)` on an agent CCA. In Java, call `removeAccount(account)`. In Python, call `remove_account(account)`. In Go, call `RemoveAccount(account)`. Each removes only that user's tokens — other users' tokens and app-level tokens (T2) are unaffected.
-
-**Key difference — UserFIC cache behavior**:
-- **MSAL .NET**: `AcquireTokenByUserFederatedIdentityCredential` always contacts the identity provider. Use `AcquireTokenSilent` for subsequent cached access.
-- **MSAL Java**: `acquireToken(UserFederatedIdentityCredentialParameters)` includes built-in cache-then-network — a repeat call for the same user returns the cached token without hitting the network. `acquireTokenSilently` also works for explicit cache-only retrieval.
-- **MSAL Python**: `acquire_token_by_user_federated_identity_credential` always contacts the identity provider (like .NET). Use `acquire_token_silent` for cache retrieval — it returns `None` on a miss rather than throwing.
-- **MSAL Go**: `AcquireTokenByUserFederatedIdentityCredential` always contacts the identity provider (like .NET and Python). Use `AcquireTokenSilent` for cache retrieval — it returns an error on a miss.
-
----
-
-## Known Limitations
-
-| Area | .NET | Java | Python | Go |
-|------|------|------|--------|----|
-| **UserFIC always hits network** | ✅ — use `AcquireTokenSilent` for cached access | ❌ — Java has built-in cache-then-network | ✅ — use `acquire_token_silent` for cached access | ✅ — use `AcquireTokenSilent` for cached access |
-| **OID-based user identification** | ❌ Not yet supported (UPN only). Workaround: resolve OID→UPN via Graph | ✅ Supported via `UUID` overload | ✅ Supported via `user_object_id=` | ✅ Supported via `WithUserObjectID()` |
-| **Synchronous assertion callback** | N/A (async) | ✅ — `Function` blocks the caller. Mitigate by pre-warming the blueprint cache at startup | N/A (sync by nature) | N/A (sync callback) |
-| **Silent call returns `None` on miss** | N/A (throws `MsalUiRequiredException`) | N/A (throws exception) | ✅ — always check return for `None` before accessing keys | N/A (returns error) |
-| **User identification strictness** | Optional positional param | Overloaded builder | Optional keyword args | Exactly one of `WithUserFICUsername` / `WithUserObjectID` required — omitting or duplicating returns error |
-| **`WithSilentAccount` required** | N/A (`IAccount` param) | N/A | N/A (`account=` param) | ✅ — must pass `WithSilentAccount(account)` or call returns error |
-
----
-
 ## Background: Concepts & Protocol
 
 This section provides background on the underlying Entra ID features and the wire-level protocol. If you're already familiar with Federated Managed Identity (FMI), Federated Identity Credentials (FIC), and the three-leg flow, you can skip this section.
