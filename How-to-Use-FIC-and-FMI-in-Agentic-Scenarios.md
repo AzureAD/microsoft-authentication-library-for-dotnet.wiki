@@ -22,8 +22,6 @@ This guide explains how to implement the **agent identity flow** using existing 
   - [Step 4: Acquire a User-Scoped Token (With User Context)](#step-4-acquire-a-user-scoped-token-with-user-context)
   - [Step 5: Retrieve Cached Tokens (Silent Calls)](#step-5-retrieve-cached-tokens-silent-calls)
 - [Complete Examples](#complete-examples)
-- [Cache Behavior Summary](#cache-behavior-summary)
-- [Known Limitations](#known-limitations)
 - [Background: Concepts & Protocol](#background-concepts--protocol)
 
 ---
