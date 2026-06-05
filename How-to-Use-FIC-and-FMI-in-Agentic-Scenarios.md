@@ -6,12 +6,12 @@ This guide explains how to implement the **agent identity flow** using existing 
 
 ### Minimum SDK Versions
 
-| SDK | Minimum Version |
-|-----|----------------|
-| MSAL .NET | 4.83.3 |
-| MSAL Java | 1.25.0 |
-| MSAL Python | 1.37.0 |
-| MSAL Go | 1.8.0 |
+| SDK | Minimum Version | Notes |
+|-----|----------------|-------|
+| MSAL .NET | 4.83.3 | OID-based UserFIC requires 4.84.2+ |
+| MSAL Java | 1.25.0 | |
+| MSAL Python | 1.37.0 | |
+| MSAL Go | 1.8.0 | |
 
 ## Contents
 
@@ -33,9 +33,15 @@ At a high level, the recommended pattern uses **separate confidential client ins
 - **1 Blueprint CCA** — a long-lived confidential client that owns the real certificate credential and handles Leg 1 (FMI token acquisition) for all agents. It must use Subject Name + Issuer (SN+I) authentication.
 - **N Agent CCAs** — one long-lived confidential client per agent app ID. Each agent CCA's assertion callback chains back to the Blueprint to obtain a T1 scoped to that agent, then uses T1 as its client assertion for downstream requests.
 
-Because each confidential client instance has its own in-memory token cache, cache isolation happens naturally — no special cache-key configuration is needed. The Blueprint caches T1 per agent (differentiated by `fmi_path`), and each agent CCA caches T2 and user tokens independently.
+Because each confidential client instance has its own in-memory token cache, cache isolation happens naturally — no special cache-key configuration is needed:
 
-You can then perform each leg of the agent identity flow independantly as needed to retrieve tokens from either the identity provider or the relevant confidential client instance's in-memory token cache.
+| Token | Cache location | Key components | Isolation mechanism |
+|-------|---------------|----------------|-------------------|
+| T1 (FMI) | Blueprint CCA app cache | `blueprintClientId` + scope + `fmi_path` | `fmi_path` differentiates per agent |
+| T2 (instance) | Agent CCA app cache | `agentAppId` + scope | Separate CCA instance per agent |
+| User token | Agent CCA user cache | `homeAccountId` + `agentAppId` + scope | Different users → different `homeAccountId`; different agents → different CCA |
+
+You can then perform each leg of the agent identity flow independently as needed to retrieve tokens from either the identity provider or the relevant confidential client instance's in-memory token cache.
 
 ### Step 1: Create the Blueprint CCA
 
@@ -203,6 +209,8 @@ ConfidentialClientApplication agentCca = ConfidentialClientApplication
 
 > **Assertion callback context**: The `AssertionRequestOptions` parameter provides `clientId()`, `tokenEndpoint()`, and `clientAssertionFmiPath()`. While the simple example above ignores `options`, production code can use `options.clientAssertionFmiPath()` to dynamically route Leg 1 requests.
 
+> **Note**: The assertion callback is **synchronous** (`Function`, not an async callback) — it blocks the calling thread during Leg 1. In practice this is acceptable because the blueprint CCA caches T1, so only the first call (or an expired T1) incurs a network round-trip. If your application requires fully non-blocking behavior, consider pre-warming the blueprint CCA's cache at startup.
+
 </details>
 
 <details><summary><b>Python</b></summary>
@@ -352,7 +360,6 @@ For the user-scoped scenario, use a two-call pattern on the agent confidential c
 <details><summary><b>C# (.NET)</b></summary>
 
 ```csharp
-string userUpn = "user@contoso.com";
 string[] scopes = new[] { "https://graph.microsoft.com/.default" };
 
 // Leg 2: Get the agent's instance token (T2).
@@ -361,15 +368,22 @@ AuthenticationResult leg2 = await agentCca
     .AcquireTokenForClient(new[] { "api://AzureADTokenExchange/.default" })
     .ExecuteAsync();
 
-// Leg 3: Exchange T2 + user identity for a user-scoped token
+// Leg 3 (UPN): Exchange T2 + UPN for a user-scoped token
+string userUpn = "user@contoso.com";
 AuthenticationResult userToken = await ((IByUserFederatedIdentityCredential)agentCca)
     .AcquireTokenByUserFederatedIdentityCredential(scopes, userUpn, leg2.AccessToken)
     .ExecuteAsync();
 
-// Use userToken.AccessToken for downstream API calls on behalf of the user
+// Leg 3 (OID): Alternatively, identify the user by Object ID (Guid)
+Guid userObjectId = new Guid("11111111-2222-3333-4444-555555555555");
+AuthenticationResult userToken2 = await ((IByUserFederatedIdentityCredential)agentCca)
+    .AcquireTokenByUserFederatedIdentityCredential(scopes, userObjectId, leg2.AccessToken)
+    .ExecuteAsync();
 ```
 
-> **Important**: `AcquireTokenByUserFederatedIdentityCredential` always contacts the identity provider — it does not check the cache before making a network request (see [Known Limitations](#known-limitations)). Call it **once** per user to populate the cache, then use `AcquireTokenSilent` for all subsequent requests.
+> **User identification**: MSAL .NET supports both UPN and OID for user identification via separate overloads. Use `string username` for UPN-based identification, or `Guid userObjectId` for OID-based identification. The `Guid` type provides compile-time disambiguation — `Guid.Empty` is rejected at call time.
+
+> **Important**: `AcquireTokenByUserFederatedIdentityCredential` always contacts the identity provider — it does not check the cache before making a network request. Call it **once** per user to populate the cache, then use `AcquireTokenSilent` for all subsequent requests.
 
 </details>
 
@@ -466,6 +480,8 @@ userResult, err := agentApp.AcquireTokenByUserFederatedIdentityCredential(
 
 After the initial requests complete, each token type has a different silent-retrieval pattern. T1 is handled automatically by the Blueprint inside the assertion callback, T2 is retrieved by calling the agent's client-credentials API again, and user tokens are retrieved via the SDK's silent API using the cached account context.
 
+When a cached access token expires, silent retrieval uses the refresh token and the agent CCA's assertion callback (which chains back to the blueprint) to obtain a fresh access token — this works automatically in all four SDKs.
+
 | Token | How to retrieve silently |
 |-------|------------------------|
 | **T1** (FMI token) | Automatic — the assertion callback calls the Blueprint's client-credentials API, which checks cache first |
@@ -486,6 +502,8 @@ AuthenticationResult cachedUserToken = await agentCca
 
 > **Tip**: Prefer `GetAccountAsync(identifier)` over filtering `GetAccountsAsync()` by UPN — it avoids case-sensitivity issues and is more reliable in multi-account scenarios. Store `userToken.Account.HomeAccountId.Identifier` after the initial `AcquireTokenByUserFederatedIdentityCredential` call for later retrieval.
 
+> **Removing a user**: Call `RemoveAsync(account)` on the agent CCA to remove that user's tokens from the cache. Other users' tokens and app-level tokens (T2) are unaffected.
+
 </details>
 
 <details><summary><b>Java</b></summary>
@@ -502,7 +520,7 @@ IAuthenticationResult cachedUserToken = agentCca.acquireTokenSilently(
 
 > **Tip**: Store the `IAccount` from the initial `acquireToken(UserFederatedIdentityCredentialParameters)` result for later silent retrieval. In multi-user scenarios, match accounts by `homeAccountId()`.
 
-</details>
+> **Removing a user**: Call `removeAccount(account)` on the agent CCA to remove that user's tokens from the cache. Other users' tokens and app-level tokens (T2) are unaffected.</details>
 
 <details><summary><b>Python</b></summary>
 
@@ -536,6 +554,8 @@ if accounts:
 - Automatically refreshes expired access tokens using the refresh token + assertion callback
 - Check the return value for `None` before accessing dict keys
 
+> **Removing a user**: Call `remove_account(account)` on the agent CCA to remove that user's tokens from the cache. Other users' tokens and app-level tokens (T2) are unaffected.
+
 </details>
 
 <details><summary><b>Go</b></summary>
@@ -567,6 +587,8 @@ if err != nil {
 - `WithSilentAccount(account)` is **required** — Go returns an error if omitted
 - Automatically refreshes expired access tokens using the refresh token + assertion callback
 - Check `result.Metadata.TokenSource` for `TokenSourceCache` vs `TokenSourceIdentityProvider`
+
+> **Removing a user**: Call `RemoveAccount(ctx, account)` on the agent client to remove that user's tokens from the cache. Other users' tokens and app-level tokens (T2) are unaffected.
 
 </details>
 
@@ -675,9 +697,33 @@ public class AgentTokenService
             .ExecuteAsync(cancellationToken)
             .ConfigureAwait(false);
 
-        // Leg 3: user-scoped token
+        // Leg 3: user-scoped token (UPN)
         return await ((IByUserFederatedIdentityCredential)agentCca)
             .AcquireTokenByUserFederatedIdentityCredential(scopes, userUpn, leg2.AccessToken)
+            .ExecuteAsync(cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Acquires a user-scoped token using OID-based identification (Legs 1-3).
+    /// Use this overload when you have the user's Object ID instead of their UPN.
+    /// </summary>
+    public async Task<AuthenticationResult> AcquireUserTokenAsync(
+        string agentAppId,
+        string[] scopes,
+        Guid userObjectId,
+        CancellationToken cancellationToken = default)
+    {
+        var agentCca = GetOrCreateAgentCca(agentAppId);
+
+        var leg2 = await agentCca
+            .AcquireTokenForClient(FicScopes)
+            .ExecuteAsync(cancellationToken)
+            .ConfigureAwait(false);
+
+        // Leg 3: user-scoped token (OID)
+        return await ((IByUserFederatedIdentityCredential)agentCca)
+            .AcquireTokenByUserFederatedIdentityCredential(scopes, userObjectId, leg2.AccessToken)
             .ExecuteAsync(cancellationToken)
             .ConfigureAwait(false);
     }
@@ -728,10 +774,15 @@ string[] graphScopes = { "https://graph.microsoft.com/.default" };
 var appToken = await tokenService.AcquireAppTokenAsync("AGENT_APP_ID", graphScopes);
 // Use appToken.AccessToken for API calls
 
-// --- User flow: agent acts on behalf of a user ---
+// --- User flow (UPN): agent acts on behalf of a user ---
 var userToken = await tokenService.AcquireUserTokenAsync(
     "AGENT_APP_ID", graphScopes, "user@contoso.com");
 // Use userToken.AccessToken for user-scoped API calls
+
+// --- User flow (OID): identify user by Object ID instead ---
+Guid userOid = new Guid("11111111-2222-3333-4444-555555555555");
+var userTokenByOid = await tokenService.AcquireUserTokenAsync(
+    "AGENT_APP_ID", graphScopes, userOid);
 
 // Store the identifier for later silent calls
 string accountId = userToken.Account.HomeAccountId.Identifier;
