@@ -12,7 +12,7 @@ This guide explains how to implement the **agent identity flow** using existing 
 | MSAL Java | 1.25.0 | |
 | MSAL Python | 1.37.0 | |
 | MSAL Go | 1.8.0 | |
-
+| MSAL NodeJS | 5.3.0 (TBD) | |
 ## Contents
 
 - [Implementation Guide](#implementation-guide)
