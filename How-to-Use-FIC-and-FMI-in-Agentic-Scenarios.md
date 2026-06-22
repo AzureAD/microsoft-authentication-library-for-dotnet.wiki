@@ -1,6 +1,6 @@
 # Agent Identity Flow — MSAL Developer Guide
 
-This guide explains how to implement the **agent identity flow** using existing shipped MSAL APIs across multiple languages. No custom or experimental APIs are required — the pattern uses standard confidential client application instances with client credentials, user federated identity credential exchange, and silent token retrieval.
+This guide explains how to implement the **agent identity flow** using existing shipped MSAL APIs across multiple languages. No custom or experimental APIs are required — the pattern uses standard confidential client application (CCA) instances with client credentials, user federated identity credential exchange, and silent token retrieval.
 
 > If you're not already familiar with Federated Managed Identity (FMI), Federated Identity Credentials (FIC), and the three-leg agent identity flow, see the [Background: Concepts & Protocol](#background-concepts--protocol) section at the end of this document.
 
