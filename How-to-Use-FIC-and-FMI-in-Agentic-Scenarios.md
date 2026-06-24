@@ -12,7 +12,7 @@ This guide explains how to implement the **agent identity flow** using existing 
 | MSAL Java | 1.25.0 | |
 | MSAL Python | 1.37.0 | |
 | MSAL Go | 1.8.0 | |
-| MSAL NodeJS | 5.3.0 (TBD) | |
+| MSAL Node | 5.3.0 | |
 ## Contents
 
 - [Implementation Guide](#implementation-guide)
@@ -140,6 +140,37 @@ blueprintApp, _ := confidential.New(authority, blueprintClientID, cred, confiden
 ```
 
 > **Note**: `CertFromPEM` accepts PEM-encoded data containing both the certificate chain and private key. The second parameter is the PEM encryption password (empty string for unencrypted keys).
+
+</details>
+
+<details><summary><b>Node.js (TypeScript)</b></summary>
+
+```typescript
+import { ConfidentialClientApplication } from "@azure/msal-node";
+import { readFileSync } from "fs";
+
+const blueprintClientId = "YOUR_BLUEPRINT_CLIENT_ID";
+const tenantId          = "YOUR_TENANT_ID";
+
+const privateKey = readFileSync("/path/to/cert.pem", "utf-8");
+const thumbprint = "YOUR_CERT_SHA256_THUMBPRINT";
+
+const blueprintCca = new ConfidentialClientApplication({
+    auth: {
+        clientId: blueprintClientId,
+        authority: `https://login.microsoftonline.com/${tenantId}`,
+        clientCertificate: {
+            thumbprintSha256: thumbprint,
+            privateKey: privateKey,
+            x5c: privateKey,  // enables SN+I (send x5c chain) — required for FMI flows
+        },
+    },
+});
+```
+
+> **Why `x5c`?** Setting the `x5c` property to the PEM certificate chain enables Subject Name + Issuer (SN+I) authentication, which is required for FMI flows. Without it, Entra ID will reject the Leg 1 token request.
+
+> **Note**: `thumbprintSha256` should be the hex-encoded SHA-256 thumbprint of the certificate. You can also use the legacy `thumbprint` property (SHA-1), but SHA-256 is recommended.
 
 </details>
 
@@ -276,6 +307,42 @@ func createAgentApp(agentAppID string, blueprintApp confidential.Client) (confid
 
 </details>
 
+<details><summary><b>Node.js (TypeScript)</b></summary>
+
+```typescript
+function createAgentCca(agentAppId: string): ConfidentialClientApplication {
+    return new ConfidentialClientApplication({
+        auth: {
+            clientId: agentAppId,
+            authority: `https://login.microsoftonline.com/${tenantId}`,
+            clientAssertion: async (context) => {
+                // Leg 1: Blueprint acquires FMI credential (T1) for this agent.
+                // acquireTokenByClientCredential checks cache first, so only the
+                // first call or an expired T1 hits the network.
+                const result = await blueprintCca.acquireTokenByClientCredential({
+                    scopes: ["api://AzureADTokenExchange/.default"],
+                    fmiPath: agentAppId,
+                });
+                if (!result) {
+                    throw new Error("Leg 1 failed: no result from blueprint");
+                }
+                return result.accessToken;
+            },
+        },
+    });
+}
+```
+
+> **Multiple agents?** Create one agent CCA per agent app ID. Each can share the same `blueprintCca` — the `fmiPath` parameter ensures Leg 1 tokens are cached independently per agent.
+
+**How assertion callbacks work in Node.js**:
+- Pass an **async function** as `clientAssertion` in the auth config — MSAL calls it whenever a fresh client assertion is needed
+- The callback receives a `ClientAssertionConfig` object containing `clientId`, `tokenEndpoint`, and `fmiPath` (when applicable)
+- The callback must return a `Promise<string>` — the raw JWT assertion string
+- **Do not pass a static string** for `clientAssertion` when building long-lived CCA instances — static JWTs expire and cannot be refreshed. Use a callback instead
+
+</details>
+
 ### Step 3: Acquire an App-Only Token (No User Context)
 
 For the app-only scenario, call AcquireTokenForClient (or the SDK equivalent) on the agent confidential client with the downstream resource scopes. The assertion callback handles Leg 1 automatically, so the app-only flow stays a single call from your code and does not require an explicit T2 or user token exchange.
@@ -350,6 +417,25 @@ fmt.Printf("App token: %.40s...\n", result.AccessToken)
 ```
 
 Under the hood, `AcquireTokenByCredential` calls the assertion callback (Leg 1), then uses the resulting T1 to authenticate the agent. The blueprint client caches T1, so subsequent calls skip the network round-trip for Leg 1.
+
+</details>
+
+<details><summary><b>Node.js (TypeScript)</b></summary>
+
+```typescript
+const agentCca = createAgentCca("YOUR_AGENT_APP_ID");
+
+// The assertion callback acquires/refreshes T1 automatically.
+// acquireTokenByClientCredential exchanges T1 for an app token
+// scoped to the downstream API.
+const appToken = await agentCca.acquireTokenByClientCredential({
+    scopes: ["https://graph.microsoft.com/.default"],
+});
+
+// Use appToken.accessToken for downstream API calls
+```
+
+Under the hood, `acquireTokenByClientCredential` invokes the assertion callback (Leg 1), then uses the resulting T1 to authenticate the agent. The blueprint CCA caches T1, so subsequent calls skip the Leg 1 network round-trip.
 
 </details>
 
@@ -476,6 +562,41 @@ userResult, err := agentApp.AcquireTokenByUserFederatedIdentityCredential(
 
 </details>
 
+<details><summary><b>Node.js (TypeScript)</b></summary>
+
+```typescript
+const scopes = ["https://graph.microsoft.com/.default"];
+
+// Leg 2: Get the agent's instance token (T2).
+// The assertion callback handles Leg 1 (T1) automatically.
+const leg2 = await agentCca.acquireTokenByClientCredential({
+    scopes: ["api://AzureADTokenExchange/.default"],
+});
+
+// Leg 3 (UPN): Exchange T2 + UPN for a user-scoped token
+const userToken = await agentCca.acquireTokenByUserFederatedIdentityCredential({
+    scopes,
+    assertion: leg2!.accessToken,
+    username: "user@contoso.com",
+});
+
+// Leg 3 (OID): Alternatively, identify the user by Object ID
+const userToken2 = await agentCca.acquireTokenByUserFederatedIdentityCredential({
+    scopes,
+    assertion: leg2!.accessToken,
+    userObjectId: "11111111-2222-3333-4444-555555555555",
+});
+```
+
+**User identification options** (exactly one required):
+- `username` — identify by UPN (e.g., `"user@contoso.com"`)
+- `userObjectId` — identify by Object ID (e.g., `"11111111-2222-3333-4444-555555555555"`)
+- These are mutually exclusive — specifying both (or neither) throws a validation error at call time
+
+> **Important**: `acquireTokenByUserFederatedIdentityCredential` always contacts the identity provider — it does not check the cache before making a network request. Call it **once** per user to populate the cache, then use `acquireTokenSilent` for all subsequent requests.
+
+</details>
+
 ### Step 5: Retrieve Cached Tokens (Silent Calls)
 
 After the initial requests complete, each token type has a different silent-retrieval pattern. T1 is handled automatically by the Blueprint inside the assertion callback, T2 is retrieved by calling the agent's client-credentials API again, and user tokens are retrieved via the SDK's silent API using the cached account context.
@@ -589,6 +710,34 @@ if err != nil {
 - Check `result.Metadata.TokenSource` for `TokenSourceCache` vs `TokenSourceIdentityProvider`
 
 > **Removing a user**: Call `RemoveAccount(ctx, account)` on the agent client to remove that user's tokens from the cache. Other users' tokens and app-level tokens (T2) are unaffected.
+
+</details>
+
+<details><summary><b>Node.js (TypeScript)</b></summary>
+
+```typescript
+// Get accounts from the agent CCA's cache
+const tokenCache = agentCca.getTokenCache();
+const accounts = await tokenCache.getAllAccounts();
+
+if (accounts.length > 0) {
+    // Try silent retrieval first
+    const cachedToken = await agentCca.acquireTokenSilent({
+        scopes: ["https://graph.microsoft.com/.default"],
+        account: accounts[0],
+    });
+    console.log(`Cached token: ${cachedToken.accessToken.substring(0, 40)}...`);
+}
+```
+
+**`acquireTokenSilent` behavior**:
+- Throws an `InteractionRequiredAuthError` if no cached token is found or the refresh fails (unlike Python which returns `None`)
+- Automatically refreshes expired access tokens using the refresh token + assertion callback
+- The `account` field is **required** — use the `AccountInfo` from the initial `acquireTokenByUserFederatedIdentityCredential` result, or look it up via `getTokenCache().getAllAccounts()`
+
+> **Tip**: Store `userToken.account` after the initial `acquireTokenByUserFederatedIdentityCredential` call. Use `account.homeAccountId` as a stable key for later retrieval via `tokenCache.getAccountByHomeId(homeAccountId)`.
+
+> **Removing a user**: Call `tokenCache.removeAccount(account)` on the agent CCA to remove that user's tokens from the cache. Other users' tokens and app-level tokens (T2) are unaffected.
 
 </details>
 
@@ -1175,6 +1324,224 @@ result, _ = service.AcquireUserToken(ctx, "AGENT_APP_ID", graphScopes, "user@con
 
 // --- Subsequent requests: silent retrieval from cache ---
 cached, _ := service.AcquireUserTokenSilent(ctx, "AGENT_APP_ID", graphScopes, result.Account)
+```
+
+</details>
+
+<details><summary><b>Node.js (TypeScript) — AgentTokenService</b></summary>
+
+This example shows a reusable `AgentTokenService` class that manages the blueprint CCA and any number of agent CCAs, with methods for one-time setup, per-agent CCA creation, and per-request token acquisition:
+
+```typescript
+import {
+    ConfidentialClientApplication,
+    AuthenticationResult,
+    AccountInfo,
+} from "@azure/msal-node";
+
+const FIC_SCOPES = ["api://AzureADTokenExchange/.default"];
+
+/**
+ * Manages the blueprint-to-agent token flow using the multi-CCA pattern.
+ * Create one instance per blueprint application and reuse it for the
+ * lifetime of your service — CCA instances and their caches are long-lived.
+ */
+class AgentTokenService {
+    private readonly blueprintCca: ConfidentialClientApplication;
+    private readonly authority: string;
+    private readonly agentCcas = new Map<string, ConfidentialClientApplication>();
+
+    /**
+     * One-time setup: creates the Blueprint CCA that owns the real credential
+     * and will handle Leg 1 for all agents.
+     */
+    constructor(
+        blueprintClientId: string,
+        tenantId: string,
+        privateKeyPem: string,
+        thumbprintSha256: string
+    ) {
+        this.authority = `https://login.microsoftonline.com/${tenantId}`;
+
+        this.blueprintCca = new ConfidentialClientApplication({
+            auth: {
+                clientId: blueprintClientId,
+                authority: this.authority,
+                clientCertificate: {
+                    thumbprintSha256,
+                    privateKey: privateKeyPem,
+                    x5c: privateKeyPem, // enables SN+I — required for FMI flows
+                },
+            },
+        });
+    }
+
+    /**
+     * Gets or creates an agent CCA for the given agent app ID.
+     * Each agent CCA's assertion callback chains back to the Blueprint
+     * for Leg 1, and caches are isolated per agent automatically.
+     */
+    getOrCreateAgentCca(agentAppId: string): ConfidentialClientApplication {
+        let agentCca = this.agentCcas.get(agentAppId);
+        if (agentCca) return agentCca;
+
+        agentCca = new ConfidentialClientApplication({
+            auth: {
+                clientId: agentAppId,
+                authority: this.authority,
+                clientAssertion: async () => {
+                    const result =
+                        await this.blueprintCca.acquireTokenByClientCredential({
+                            scopes: FIC_SCOPES,
+                            fmiPath: agentAppId,
+                        });
+                    if (!result) {
+                        throw new Error(
+                            "Leg 1 failed: no result from blueprint"
+                        );
+                    }
+                    return result.accessToken;
+                },
+            },
+        });
+
+        this.agentCcas.set(agentAppId, agentCca);
+        return agentCca;
+    }
+
+    /**
+     * Acquires an app-only token (Leg 1 handled by callback → app token).
+     * Use when the agent needs to call a downstream API without user context.
+     */
+    async acquireAppToken(
+        agentAppId: string,
+        scopes: string[]
+    ): Promise<AuthenticationResult> {
+        const agentCca = this.getOrCreateAgentCca(agentAppId);
+        const result =
+            await agentCca.acquireTokenByClientCredential({ scopes });
+        if (!result) throw new Error("App token acquisition failed");
+        return result;
+    }
+
+    /**
+     * Acquires a user-scoped token using UPN-based identification (Legs 1-3).
+     */
+    async acquireUserToken(
+        agentAppId: string,
+        scopes: string[],
+        username: string
+    ): Promise<AuthenticationResult> {
+        const agentCca = this.getOrCreateAgentCca(agentAppId);
+
+        // Leg 2: Get instance token (T2) via agent client.
+        // The assertion callback handles Leg 1 (T1) transparently.
+        const leg2 = await agentCca.acquireTokenByClientCredential({
+            scopes: FIC_SCOPES,
+        });
+        if (!leg2) throw new Error("Leg 2 failed");
+
+        // Leg 3: Exchange T2 for user-scoped token
+        const result =
+            await agentCca.acquireTokenByUserFederatedIdentityCredential({
+                scopes,
+                assertion: leg2.accessToken,
+                username,
+            });
+        if (!result) throw new Error("Leg 3 failed");
+        return result;
+    }
+
+    /**
+     * Acquires a user-scoped token using OID-based identification (Legs 1-3).
+     * Use this overload when you have the user's Object ID instead of their UPN.
+     */
+    async acquireUserTokenByObjectId(
+        agentAppId: string,
+        scopes: string[],
+        userObjectId: string
+    ): Promise<AuthenticationResult> {
+        const agentCca = this.getOrCreateAgentCca(agentAppId);
+
+        const leg2 = await agentCca.acquireTokenByClientCredential({
+            scopes: FIC_SCOPES,
+        });
+        if (!leg2) throw new Error("Leg 2 failed");
+
+        // Leg 3: user-scoped token (OID)
+        const result =
+            await agentCca.acquireTokenByUserFederatedIdentityCredential({
+                scopes,
+                assertion: leg2.accessToken,
+                userObjectId,
+            });
+        if (!result) throw new Error("Leg 3 failed");
+        return result;
+    }
+
+    /**
+     * Silently retrieves a cached user token. Call this for all requests
+     * after the initial acquireUserToken call for a given user.
+     */
+    async acquireUserTokenSilent(
+        agentAppId: string,
+        scopes: string[],
+        account: AccountInfo
+    ): Promise<AuthenticationResult> {
+        const agentCca = this.getOrCreateAgentCca(agentAppId);
+        return agentCca.acquireTokenSilent({ scopes, account });
+    }
+}
+```
+
+### Usage
+
+```typescript
+import { readFileSync } from "fs";
+
+// --- One-time setup (application startup) ---
+const privateKey = readFileSync("/path/to/cert.pem", "utf-8");
+
+const tokenService = new AgentTokenService(
+    "YOUR_BLUEPRINT_CLIENT_ID",
+    "YOUR_TENANT_ID",
+    privateKey,
+    "YOUR_CERT_SHA256_THUMBPRINT"
+);
+
+const graphScopes = ["https://graph.microsoft.com/.default"];
+
+// --- App-only: agent gets a Graph token with no user context ---
+const appToken = await tokenService.acquireAppToken(
+    "AGENT_APP_ID",
+    graphScopes
+);
+// Use appToken.accessToken for API calls
+
+// --- User flow (UPN): agent acts on behalf of a user ---
+const userToken = await tokenService.acquireUserToken(
+    "AGENT_APP_ID",
+    graphScopes,
+    "user@contoso.com"
+);
+// Use userToken.accessToken for user-scoped API calls
+
+// --- User flow (OID): identify user by Object ID instead ---
+const userTokenByOid = await tokenService.acquireUserTokenByObjectId(
+    "AGENT_APP_ID",
+    graphScopes,
+    "11111111-2222-3333-4444-555555555555"
+);
+
+// Store the account for later silent calls
+const account = userToken.account!;
+
+// --- Subsequent requests: silent retrieval from cache ---
+const cached = await tokenService.acquireUserTokenSilent(
+    "AGENT_APP_ID",
+    graphScopes,
+    account
+);
 ```
 
 </details>
